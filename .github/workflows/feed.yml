@@ -71,6 +71,13 @@ jobs:
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # 공고 상세(조건 요약) 읽기 전용 키
+      - name: 새 공고 텔레그램 알림
+        if: ${{ !inputs.probe && !inputs.probe_myhome && steps.guard.outputs.skip != 'true' }}
+        continue-on-error: true   # 알림이 실패해도 피드 커밋은 한다 (보낸 기록은 성공한 것만 feed/sent.json)
+        run: node scripts/notify.mjs   # Secrets 가 없으면 아무것도 안 함
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       - name: 바뀌었으면 커밋
         if: ${{ !inputs.probe && !inputs.probe_myhome && steps.guard.outputs.skip != 'true' }}
         run: |

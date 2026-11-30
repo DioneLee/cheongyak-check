@@ -7,7 +7,7 @@
 <meta name="description" content="서울 청약 공고문 PDF나 공고를 고르고 내 상황을 답하면, 신청할 수 있는지와 실제 한 달 부담을 보여 주는 청약 점수계산. 입력은 이 기기에만 저장돼요.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="청약 체크 — 서울 청약, 내 점수계산">
-<meta property="og:description" content="서울 청약 공고를 고르고 내 상황을 답하면, 신청할 수 있는지와 실제 한 달 부담을 보여 줘요.">
+<meta property="og:description" content="서울 청약·임대 공고 + 단지가 자기 사이트에만 올리는 공실 모집까지 한곳에서">
 <meta property="og:url" content="https://seoul-cheongyak-check.pages.dev/">
 <meta property="og:image" content="https://seoul-cheongyak-check.pages.dev/icons/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -222,7 +222,9 @@ input:focus, select:focus, textarea:focus { outline: none; background: var(--pap
 /* 네이버 지도 이름 목록 칸 (Leaflet 은 .leaflet-popup 이 감쌈) */
 .gmap .mpop.nv { position: relative; min-width: 200px; max-width: 260px; padding: 12px 34px 8px 14px; border-radius: 12px; background: var(--paper); color: var(--ink); box-shadow: 0 6px 20px rgba(0, 27, 55, 0.18); }
 .gmap .mpop .mx { position: absolute; top: 4px; right: 4px; width: 30px; height: 30px; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); font-size: 20px; line-height: 1; box-shadow: none; cursor: pointer; }
-.flist li.flash { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: var(--r1); }
+.flist li.flash, .flist li.linked { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: var(--r1); }
+.pitch { margin: 4px 0 var(--s2); color: var(--muted); font-size: 15px; line-height: 1.5; } .pitch b { color: var(--accent-deep); }
+.pitch .linkbtn { margin-left: 6px; white-space: nowrap; }
 .dj-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 16px 0 12px; border-bottom: 1px solid var(--line); }
 .dj-tools input { grid-column: 1 / -1; } .dj-tools select, .dj-tools input { margin: 0; min-height: 40px; font-size: 14px; padding: 6px 12px; }
 @media (min-width: 720px) { .dj-tools { grid-template-columns: 1fr 1fr 2fr; } .dj-tools input { grid-column: auto; } }
@@ -238,7 +240,7 @@ input:focus, select:focus, textarea:focus { outline: none; background: var(--pap
 .sub-feed .fbtns .dbtn { margin-left: 0; }
 @media (min-width: 720px) {
   .sub-feed .sub { flex-wrap: nowrap; align-items: center; gap: 12px; }
-  .sub-feed .fbtns { flex: none; margin-top: 0; display: grid; grid-template-columns: 112px 132px 112px; }
+  .sub-feed .fbtns { flex: none; margin-top: 0; display: grid; grid-template-columns: 112px 132px 112px 64px; }
   .sub-feed .fbtns > .dbtn[data-diag] { white-space: nowrap; }
   .sub-feed .fbtns > * { width: 100%; justify-content: center; text-align: center; }
 }
@@ -499,7 +501,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent-deep); bo
 .sub-feed .foot { font-family: var(--mono); border-top-color: var(--rule); }
 .calask, .sub-feed .calask { border-radius: 0; background: var(--accent-soft); }
 .dj-tools { border-bottom-color: var(--line); }
-.flist li.flash { outline-color: var(--apricot); border-radius: 0; }
+.flist li.flash, .flist li.linked { outline-color: var(--apricot); border-radius: 0; }
 
 /* 띠·알림: 각 없이 연한 면 */
 .subs-next, .backup-tip, .moved, .dj-new, .import-banner, .ai-send, .demo-banner, .me-bar { border-radius: 0; box-shadow: none; }
@@ -600,12 +602,14 @@ footer { border-top: 1px solid var(--rule); font-family: var(--mono); letter-spa
     <p class="backup-tip" data-backup-tip="notices" hidden><span>가끔 백업해 두세요</span><button type="button" class="primary" data-backup-go>백업 받기</button><button type="button" class="ghost" data-backup-no>닫기</button><span class="msg" role="status"></span></p>
     <section class="dj-new" id="danjiNew" aria-labelledby="h-djnew" hidden><h2 id="h-djnew">관심 단지 새 공고</h2><ul></ul></section>
     <h1 id="h-links" class="tab-title" tabindex="-1">서울 진행중 공고</h1>
+    <p class="pitch">서울 청약·임대 공고 + 단지가 자기 사이트에만 올리는 공실 모집까지 한곳에서<span id="directN"></span><a class="linkbtn" id="tgJoin" target="_blank" rel="noopener noreferrer" hidden>새 공고 텔레그램으로 받기 ↗</a></p>
     <ul class="src-grid" aria-label="공고 원문 사이트">
       <li><a href="https://apply.lh.or.kr" target="_blank" rel="noopener noreferrer"><b>LH 청약플러스 ↗</b><span>LH 임대·분양</span></a></li>
       <li><a href="https://www.i-sh.co.kr" target="_blank" rel="noopener noreferrer"><b>SH 인터넷청약 ↗</b><span>서울 공공주택</span></a></li>
       <li><a href="https://soco.seoul.go.kr/youth/main/main.do" target="_blank" rel="noopener noreferrer"><b>청년안심주택 ↗</b><span>서울 청년·신혼 임대</span></a></li>
       <li><a href="https://www.myhome.go.kr" target="_blank" rel="noopener noreferrer"><b>마이홈포털 ↗</b><span>공공주택 모아보기</span></a></li>
     </ul>
+    <p class="hint" id="nGone" role="status" hidden>공유받은 공고는 목록에서 빠졌어요. 마감 후 30일이 지나면 빠져요.</p>
     <section class="card sub-feed" id="subFeed" hidden></section>
   </section>
 
@@ -746,7 +750,7 @@ footer { border-top: 1px solid var(--rule); font-family: var(--mono); letter-spa
   </section>
       <template id="subQm"><i data-qm="sp"><details class="qm"><summary aria-label="특별공급 설명">?</summary><span>신혼부부·청년처럼 조건이 맞는 사람만 따로 뽑는 몫이에요. 소득·자산 기준이 있고 순위대로 뽑아요.</span></details></i><i data-qm="ge"><details class="qm"><summary aria-label="일반공급 설명">?</summary><span>조건(나이·무주택 등)만 맞으면 누구나 신청하는 몫이에요. 추첨으로 뽑아요.</span></details></i><i data-qm="hl"><details class="qm"><summary aria-label="무주택세대구성원 설명">?</summary><span>주민등록등본에 같이 올라 있는 가족 모두가 집이 없다는 뜻이에요.</span></details></i><i data-qm="hh"><details class="qm"><summary aria-label="가구원 수 설명">?</summary><span>등본에 같이 올라 있는 사람 수예요. 부부 2명에 자녀·태아를 더해요.</span></details></i><i data-qm="ri"><details class="qm"><summary aria-label="소득 순위 설명">?</summary><span>특별공급에서 소득이 낮을수록 먼저 뽑혀요. 기준의 100% 이하 1순위, 110% 이하 2순위, 120% 이하 3순위예요.</span></details></i><i data-qm="rr"><details class="qm"><summary aria-label="지역 순위 설명">?</summary><span>사는 곳이나 직장이 그 단지가 있는 구면 1순위, 서울이면 2순위, 그 밖이면 3순위예요.</span></details></i></template>
 </main>
-<script src="lib/feed-tools.js?v=2026-11-25b"></script><!-- ?v 는 sw.js VERSION 과 같게: 예전 서비스 워커의 저장본(옛 lib)을 쓰지 않게 · check.py 가 확인 -->
+<script src="lib/feed-tools.js?v=2026-11-30a"></script><!-- ?v 는 sw.js VERSION 과 같게: 예전 서비스 워커의 저장본(옛 lib)을 쓰지 않게 · check.py 가 확인 -->
 <footer><div class="wrap">
   <p>계산은 이 브라우저 안에서만 해요. 입력한 내 상황(생년월일·소득·자산)과 공고는 이 기기에만 저장되고, 회원가입·서버 저장은 하지 않아요. 방문 수만 쿠키 없는 Cloudflare Web Analytics로 세요. 통근 길찾기를 누를 때만 단지·회사 주소를 OpenStreetMap 위치 검색에 보내요. '지도'를 누를 때만 네이버 지도를 불러와요(내 조건은 보내지 않아요). AI 읽기를 쓸 때만 공고문을 Google Gemini로 보내요. 캘린더 파일은 브라우저에서 만들어져요. 관심 공고(★)·'신청 가능' 판정도 이 기기에서만 저장·계산하고 서버로 보내지 않아요. 구독 캘린더(webcal)에는 공고 공개 일정만 들어 있어요.</p>
   <p>공고 출처: 마이홈포털·LH 공공데이터 API, SH·서울 청년안심주택(원문 링크), 롯데건설 엘리스(제목·링크) · 지금은 서울 공고만 보여 줘요 · <a href="terms.html">이용약관</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="#settings">데이터 백업·옮기기</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLSe8gYFNOHT7pgHEUZB-1p3AeTqBryBEqUjRCeIbij1mcSL7RQ/viewform" target="_blank" rel="noopener noreferrer">의견 보내기 ↗</a></p>
@@ -771,6 +775,7 @@ const OLD_KEY = 'newlywed-home-v1';   // SUITABLE HOME 저장 데이터: 가져�
 // 예전 주소(GitHub Pages)도 당분간 같이 열리고 구독 캘린더도 계속 갱신된다. 앱 피드 · 예전 주소 띠 링크 · 앱의 구독 캘린더는 NEW_SITE 를 쓴다
 // 맨 위 공유 미리보기(og:) 두 줄만 HTML 이라 글자로 — check.py 가 NEW_SITE 와 같은지 확인
 const NEW_SITE = 'https://seoul-cheongyak-check.pages.dev/', OLD_HOST = 'dionelee.github.io';
+const TG_CHANNEL = '';   // 새 공고 텔레그램 채널 주소 (https://t.me/…) · 비어 있으면 공고 탭 '텔레그램으로 받기' 버튼 숨김 (알림은 scripts/notify.mjs)
 // ON_OLD: 예전 주소 → 맨 위 '주소가 바뀌었어요' 띠 · CAN_READ_SH: SUITABLE HOME(github.io) 저장 공간을 직접 읽을 수 있는 주소 (let: 검사가 바꿔 봄)
 let ON_OLD = location.hostname === OLD_HOST, CAN_READ_SH = location.hostname === OLD_HOST || location.hostname === 'localhost';
 const IS_APP = !!window.Capacitor?.isNativePlatform?.(), SITE = IS_APP ? NEW_SITE : '';
@@ -1268,6 +1273,7 @@ const shortTitle = s => s.replace(/^\s*(\[[^\]]*\]\s*)+/, '').replace(/\s*\((?:�
 const ORG_KO = { 청년안심: '청년안심주택' };
 const feedTitle = i => shortTitle(i.direct ? i.title.replace(/^\s*\[([^\]]+)\]\s*/, '$1 ') : i.title);   // 단지 직접 공고는 [단지 이름] 이 머리말이 아니라 이름
 let subFeed = null, feedAll = false;   // feedAll: '더 보기'를 눌렀으면 전부
+let linkN = null, goN = false;   // #n/{id} 로 연 공고 (강조 유지) · goN: 피드가 오면 그 공고로 한 번 이동 (showN)
 // 카카오톡 안 브라우저(특히 아이폰)는 .ics 내려받기·webcal 링크를 막는다 → 캘린더 버튼을 누르면 기본 브라우저(Safari 등)로 이 페이지를 연다.
 // 관심 공고(★)는 브라우저마다 따로 저장돼서 고른 공고 id 를 주소(?cal=)로 넘기고, 넘어간 쪽은 목록 위에 '캘린더에 추가' 줄을 보여 준다 (누르는 건 사용자)
 const IN_KAKAO = /KAKAOTALK/i.test(navigator.userAgent);
@@ -1310,11 +1316,12 @@ function feedRow(i, t, done, ph = phaseOf(i, t)) {
   const cal = ph === 'done' ? '<span></span>' : i.ev.length && !i.closed ? `<button type="button" class="cbtn" data-ics="${esc(i.id)}">캘린더에 추가</button>` : '<span class="nocal">일정은 공고 원문에서</span>';
   const stn = i.st ? `${i.st.n}${i.st.pre ? '(개통 예정)' : ''}${i.st.w != null ? ` 약 ${i.st.w}분` : `${i.st.exit ? ` ${i.st.exit}번 출구` : ''} (거리 정보 없음)`}${i.st.alt ? ` · ${i.st.alt} 개통 예정` : ''}` : '';
   const whyP = jr ? `<div class="fwhy" data-whyp="${esc(i.id)}"${wo ? '' : ' hidden'}><ul>${jr.why.map(w => `<li class="${w.ok === true ? 'y' : w.ok === false ? 'n' : 'q'}"><b>${w.ok === true ? '✔' : w.ok === false ? '✘' : '?'}</b> ${esc(w.t)}: ${esc(w.v)}</li>`).join('')}</ul><p class="hint">내가 입력한 조건으로 이 브라우저에서만 계산한 참고용이에요. 공고문의 자격을 다 담지 못할 수 있어요.</p></div>` : '';
-  return `<li data-fid="${esc(i.id)}"><div class="frow"><span class="nmrow">${nm}${star}</span><span class="sub"><span class="finfo"><span class="org">${esc(org)}</span>${fix}${tag}${jb}<span>${[kind, i.region !== '서울' ? i.region.replace(/^서울 /, '') : '', stn, when].filter(Boolean).map(esc).join(' · ')}</span></span><span class="fbtns">${cal}${btn || '<span></span>'}<button type="button" class="dbtn" data-diag="${esc(i.id)}">내 점수계산 →</button></span></span></div>${whyP}${i.detail ? `<div class="fdet" data-det="${esc(i.id)}"${open ? '' : ' hidden'}>${open ? detBody(i) : ''}</div>` : ''}</li>`;
+  return `<li data-fid="${esc(i.id)}"${i.id === linkN ? ' class="linked"' : ''}><div class="frow"><span class="nmrow">${nm}${star}</span><span class="sub"><span class="finfo"><span class="org">${esc(org)}</span>${fix}${tag}${jb}<span>${[kind, i.region !== '서울' ? i.region.replace(/^서울 /, '') : '', stn, when].filter(Boolean).map(esc).join(' · ')}</span></span><span class="fbtns">${cal}${btn || '<span></span>'}<button type="button" class="dbtn" data-diag="${esc(i.id)}">내 점수계산 →</button><button type="button" class="dbtn" data-share="${esc(i.id)}">공유</button></span></span></div>${whyP}${i.detail ? `<div class="fdet" data-det="${esc(i.id)}"${open ? '' : ' hidden'}>${open ? detBody(i) : ''}</div>` : ''}</li>`;
 }
 function renderFeed() {
   const box = $('#subFeed'), t = todayYmd(), f = subFeed, done = !!state.subs.wizard.done;
   const seoul = (f?.items || []).filter(i => i.region.startsWith('서울'));
+  const dn = seoul.filter(i => i.direct && phaseOf(i, t) !== 'done').length; $('#directN').innerHTML = dn ? ` · <b>단지 직접 공고 ${dn}건</b>` : '';   // 맨 위 한 줄: 마감 전 단지 직접 공고 수
   box.hidden = !seoul.length; if (box.hidden) return;
   if (!box.querySelector('#feedSearch')) {   // 검색 칸은 한 번만 (한글 입력 중에 다시 그리면 글자가 끊김)
     box.innerHTML = `<div id="feedAsk"></div><div class="ftabs" role="tablist" aria-label="공고 상태" id="feedTabs"></div>
@@ -1398,7 +1405,25 @@ $('#subFeed').addEventListener('click', async e => {
   detOpen.add(id); b.setAttribute('aria-expanded', 'true'); box.hidden = false; box.innerHTML = detBody(i);
   await getDet(i); if (detOpen.has(id)) { const bx = $(`#subFeed [data-det="${CSS.escape(id)}"]`); if (bx) bx.innerHTML = detBody(i); }
 });
-const setFeed = x => { subFeed = normFeed(x); render(); renderDanji(); };   // render 가 피드도 그린다 (진단의 정정공고 표시도 다시)
+const setFeed = x => { subFeed = normFeed(x); render(); renderDanji(); showN(); };
+// 공고별 주소 #n/{id} (공유·텔레그램 링크): 공고 탭에서 그 공고를 펼치고 강조 · 피드가 늦게 오면 온 뒤 한 번 (docs/design/텔레그램_공유.md)
+function showN() {
+  if (!goN || !subFeed) return; goN = false;
+  const i = subFeed.items.find(x => x.id === linkN); $('#nGone').hidden = !!i; if (!i) { renderFeed(); return; }   // 다시 그려 이전 강조를 지움
+  feedView = 'list'; feedTab = phaseOf(i, todayYmd()); feedAll = true; feedQ = { q: '', gu: '' }; const qi = $('#subFeed [data-fq="q"]'); if (qi) qi.value = '';
+  if (i.detail && !detOpen.has(i.id)) { detOpen.add(i.id); getDet(i).then(() => { const bx = $(`#subFeed [data-det="${CSS.escape(i.id)}"]`); if (bx && detOpen.has(i.id)) bx.innerHTML = detBody(i); }); }
+  renderFeed();
+  const li = $(`#subFeed [data-fid="${CSS.escape(i.id)}"]`); if (li) { li.tabIndex = -1; li.scrollIntoView({ block: 'start' }); li.focus({ preventScroll: true }); }
+}
+// 공유: 휴대폰(터치)은 공유 창 · PC 는 링크 복사 · 주소는 언제나 새 주소(앱·예전 주소에서도)
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-share]'); if (!b) return;
+  const i = subFeed?.items.find(x => x.id === b.dataset.share); if (!i) return;
+  const url = `${NEW_SITE}#n/${i.id}`, text = `${feedTitle(i)} · 마감 ${i.to && !i.startOnly ? i.to.replace(/-/g, '.') : '공고 원문에서'} · 신청 가능한지 3분 판정`;
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: feedTitle(i), text, url }); } catch (err) { /* 닫음 */ } return; }
+  try { await navigator.clipboard.writeText(`${text}\n${url}`); b.textContent = '복사했어요'; } catch (err) { b.textContent = '복사 안 됨'; }
+  setTimeout(() => { b.textContent = '공유'; }, 2000);
+});   // render 가 피드도 그린다 (진단의 정정공고 표시도 다시)
 // ---------- 단지 (feed/danji.json · 서울시 청년안심주택 단지 목록 + 그 밖의 서울 민간임대 · scripts/danji.mjs 가 하루 1번) ----------
 // 관심 단지(★)는 공고 ★ 와 따로 이 기기에만. 관심 단지에 새 공고가 오면 공고 탭 맨 위 띠 (앱은 알림도 · bridge.js 가 cc-danji-new 를 듣는다)
 const DKEY = 'cheongyak-check-danji-stars', DSEEN = 'cheongyak-check-danji-seen';
@@ -1972,6 +1997,7 @@ let diagFrom = null;   // 피드에서 '진단 →' 을 눌렀는데 내 공고�
 function route(focus = true) {
   let h = location.hash.slice(1), inner = INNER[h] && document.getElementById(h);   // 탭 안 칸으로 가는 링크 (#subJudge · #aiSet · #ioSet)
   if (inner) { h = INNER[h]; history.replaceState(null, '', '#' + h); for (let e = inner; e; e = e.parentElement?.closest('details')) if (e.tagName === 'DETAILS') e.open = true; }   // #aiSet: 고급도 펼침
+  const nm = /^n\/([\w-]{1,60})$/.exec(h); if (nm) { linkN = nm[1]; goN = true; h = 'notices'; } else if (linkN) { linkN = null; $('#nGone').hidden = true; if (subFeed) renderFeed(); }   // #n/{id}: 주소는 그대로 두고 공고 탭
   if (!TABS.includes(h)) { history.replaceState(null, '', '#notices'); h = 'notices'; }   // 그 밖·예전 주소는 공고 탭 (기록은 남기지 않음)
   if (h !== 'diag') diagFrom = null;
   for (const s of document.querySelectorAll('[data-tab]')) s.hidden = s.dataset.tab !== h;
@@ -1980,6 +2006,7 @@ function route(focus = true) {
   renderDiagFrom();
   if (inner) inner.scrollIntoView({ block: 'start' });
   else if (focus) { window.scrollTo(0, 0); document.querySelector(`[data-tab="${h}"] .tab-title`)?.focus({ preventScroll: true }); }
+  showN();
 }
 function renderDiagFrom() {
   const box = $('#diagFrom'), i = diagFrom; box.hidden = !i; $('#subJudge').hidden = !!i; if (!i) return;
@@ -2011,6 +2038,7 @@ document.addEventListener('click', e => {
 });
 $('#subMe').addEventListener('submit', e => e.preventDefault());   // CSP 로 인라인 onsubmit 이 막혀서 (2026-11-12)
 function render() { save(); renderSubsNext(); renderSubs(); renderImport(); renderMeBar(); renderMoney(); if (subFeed) renderFeed(); renderDiagFrom(); }   // 내 조건이 바뀌면 '신청 가능' 배지도 다시
+if (safeUrl(TG_CHANNEL)) { $('#tgJoin').href = TG_CHANNEL; $('#tgJoin').hidden = false; }
 render(); route(false);
 if ('serviceWorker' in navigator && location.protocol !== 'file:' && !IS_APP) navigator.serviceWorker.register('sw.js').catch(() => {});
 

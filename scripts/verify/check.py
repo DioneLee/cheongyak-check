@@ -228,6 +228,31 @@ ok('캘린더: 일정 있는 공고는 버튼 · 없는 공고는 "일정은 공
   gs.value = '강서구'; gs.dispatchEvent(new fw.Event('input', { bubbles: true })); await W(50);
   ok('구 "강서구" → 진행 중 0 · 예정 1 · 완료 1 · 없을 때 안내', tabs() === '진행 중0*,접수 예정1,완료1' && q('#subFeed .fnone')?.textContent === '검색에 맞는 공고가 없어요.', tabs());
   gs.value = ''; gs.dispatchEvent(new fw.Event('input', { bubbles: true })); await W(50); }
+// 공고별 주소 #n/{id} · 공유 버튼 · 맨 위 한 줄(단지 직접 공고 수) · 텔레그램 버튼 (2026-11-30, docs/design/텔레그램_공유.md)
+{ const DIR = { ...fi('elyes-d1', '2026-11-20'), org: '엘리스', title: '[어바니엘 염창] 공실세대 모집공고', kind: '민간임대', direct: true }, DIRC = { ...DIR, id: 'elyes-d2', closed: true },
+    PL = { ...fi('youth-p2', '2026-11-25'), org: '청년안심', title: '[민간임대] 송정역 케이제이타워 최초모집공고', from: '2026-11-20' }, PITCH = '서울 청약·임대 공고 + 단지가 자기 사이트에만 올리는 공실 모집까지 한곳에서';
+  fw.eval('setFeed')({ updated: '', source: '', items: [PODIUM, LHX, PL, DIR, DIRC] }); await W(80);
+  ok('맨 위 한 줄: 강점 문구 + 마감 전 단지 직접 공고 수 · og:description 같은 문장 · 텔레그램 채널이 비면 버튼 숨김', q('.pitch').textContent.startsWith(PITCH) && q('#directN').textContent === ' · 단지 직접 공고 1건' && q('#tgJoin').hidden && d.querySelector('meta[property="og:description"]').content === PITCH, q('#directN').textContent);
+  fw.location.hash = 'n/youth-p2'; await W(250);
+  const li = q('#subFeed [data-fid="youth-p2"]');
+  ok('#n/{id}: 공고 탭 · 주소 그대로 · 그 공고 단계 탭(접수 예정) · 강조 · 포커스 · "내 점수계산 →" 버튼', vis() === 'notices' && fw.location.hash === '#n/youth-p2' && q('#subFeed [data-ftab="plan"]').getAttribute('aria-selected') === 'true' && li?.classList.contains('linked') && d.activeElement === li && !!li.querySelector('[data-diag]') && q('#nGone').hidden, fw.location.hash + ' ' + li?.className + ' ' + d.activeElement?.tagName);
+  fw.location.hash = 'n/youth-6720'; await W(250);
+  ok('#n/{id}: 상세 있는 공고는 상세가 펼쳐짐 (진행 중 탭)', q('#subFeed [data-ftab="now"]').getAttribute('aria-selected') === 'true' && !q('#subFeed [data-det="youth-6720"]').hidden && q('#subFeed [data-fid="youth-6720"]').classList.contains('linked'));
+  fw.location.hash = 'n/elyes-d2'; await W(250);
+  ok('#n/{id}: 완료 공고 → 완료 탭', q('#subFeed [data-ftab="done"]').getAttribute('aria-selected') === 'true' && q('#subFeed [data-fid="elyes-d2"]').classList.contains('linked'));
+  fw.location.hash = 'n/nope-1'; await W(250);
+  ok('#n/{없는 id}: 공고 탭 + "목록에서 빠졌어요" 한 줄 · 이전 강조 없음', vis() === 'notices' && !q('#nGone').hidden && !q('.flist li.linked'));
+  fw.history.back(); await W(250);
+  ok('뒤로가기 → 이전 공고 주소로', fw.location.hash === '#n/elyes-d2' && q('#subFeed [data-fid="elyes-d2"]')?.classList.contains('linked') && q('#nGone').hidden, fw.location.hash);
+  fw.location.hash = 'notices'; await W(150);
+  ok('다른 주소로 가면 강조·안내 사라짐', q('#nGone').hidden && !q('.flist li.linked'));
+  q('#subFeed [data-ftab="now"]').click(); await W(50);
+  let copied = ''; Object.defineProperty(fw.navigator, 'clipboard', { configurable: true, value: { writeText: async s => { copied = s; } } });
+  const sb = q('#subFeed [data-share="youth-6720"]'); sb.click(); await W(50);
+  ok('공유(PC): 링크 복사 · "{공고명} · 마감 {날짜} · 신청 가능한지 3분 판정" + 새 주소 #n/{id} · 버튼 "복사했어요"', copied === '건대입구역 더포디엄830 · 마감 2026.11.10 · 신청 가능한지 3분 판정\nhttps://seoul-cheongyak-check.pages.dev/#n/youth-6720' && sb.textContent === '복사했어요', copied);
+  let shared = null; const mm = fw.matchMedia; fw.navigator.share = async o => { shared = o; }; fw.matchMedia = s => s === '(pointer: coarse)' ? { matches: true } : mm.call(fw, s);
+  q('#subFeed [data-share="elyes-d1"]').click(); await W(50); fw.matchMedia = mm; delete fw.navigator.share;
+  ok('공유(휴대폰): 공유 창 · 제목 · 주소', shared?.url === 'https://seoul-cheongyak-check.pages.dev/#n/elyes-d1' && shared.title.startsWith('어바니엘 염창') && shared.text.endsWith('· 마감 2026.11.20 · 신청 가능한지 3분 판정'), JSON.stringify(shared)); }
 delete fw.__today;
 { const yn = fw.eval('state.subs.notices[0]');
   fw.eval('setFeed')({ updated: '', source: '', items: [{ ...fi('m1', '2099-01-01'), title: '[정정공고] ' + yn.name, posted: '2026-11-05' }, { ...fi('x1', '2099-01-02'), title: '[SH] 아무개 행복주택 입주자모집공고', url: 'https://www.i-sh.co.kr/x?seq=1', cr: { c: [{ k: 'age', min: 19, max: 39 }, { k: 'homeless', scope: '세대' }], x: 1 } }, { ...fi('x2', '2099-01-03'), title: '[LH] 기준 없는 공고' }] }); await W(80);

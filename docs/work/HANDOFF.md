@@ -1,9 +1,18 @@
-# 인수인계 — 청약 체크 (마지막 정리 2026-11-15)
+# 인수인계 — 청약 체크 (마지막 정리 2026-11-30)
 
 새 세션은 이 파일 → [변경기록.md](변경기록.md)(왜 이렇게 됐는지) → `docs/design/분리설계.md`(설계) 순서로 읽는다.
 
 ## 지금 상태
 
+- 성장 기능 (2026-11-30, `docs/design/텔레그램_공유.md`): 새 공고 텔레그램 알림(`scripts/notify.mjs` · feed.yml '새 공고 텔레그램 알림' · 보낸 기록 `feed/sent.json`) · 공고별 주소 `#n/{id}` + 카드 '공유' 버튼 · 공고 탭 맨 위 한 줄 "… 공실 모집까지 한곳에서 · 단지 직접 공고 N건" · og:description 같은 문장
+  - **텔레그램 켜는 순서 (사용자가 할 일)**:
+    1. 텔레그램에서 `@BotFather` → `/newbot` → 이름·아이디 정하기 → 받은 **봇 토큰**은 아무 데도 붙여 넣지 말고 4번에서만 쓰기
+    2. 텔레그램 → 새 채널 → **공개 채널** · 주소(`t.me/<채널아이디>`) 정하기
+    3. 채널 설정 → 관리자 → 1번 봇을 추가 (메시지 올리기 권한)
+    4. GitHub 저장소 → Settings → Secrets and variables → Actions → New repository secret: `TELEGRAM_BOT_TOKEN` = 봇 토큰 · `TELEGRAM_CHAT_ID` = `@<채널아이디>`
+    5. `gh workflow run feed.yml` → 로그에 `텔레그램 · 첫 실행 → 공고 N건 표시만` 이면 정상 (이때는 안 보냄 · 다음 새 공고부터 보냄)
+    6. 채널 주소 `https://t.me/<채널아이디>` 를 알려 주면 index.html `TG_CHANNEL` 에 넣어 공고 탭 '새 공고 텔레그램으로 받기 ↗' 버튼을 켬
+  - Secrets 가 없으면 알림 단계는 아무것도 안 함 · 끄려면 Secrets 하나를 지우면 됨 · 처음부터 다시(표시만)는 `feed/sent.json` 삭제
 - 화면 디자인 (2026-11-24): '안내서' 테마(숲녹색 · 제목 Noto Serif KR) = index.html `</style>` 바로 앞 CSS 묶음 · 비교했던 다른 버전과 만든 도구는 이 저장소 밖 `orca/projects/cheongyak-variants` ([변경기록.md](변경기록.md) 2026-11-24)
 - **앱(Android·iOS)은 [HANDOFF_app.md](HANDOFF_app.md)** — Capacitor 8 · 테스트 앱 ID · iOS 는 집 Mac 에서
 
@@ -24,7 +33,7 @@
   - 게시판(SH·청년안심)은 목록에서 제목·기관·날짜·원문 링크 · 2026-11-16 부터 공고문 PDF 를 받아 Gemini 요약을 상세로 저장(PDF 원본은 저장 안 함) · 같은 사이트 요청 3초 간격 · 실행마다 robots.txt 확인 · 실제 실행 하루 약 4번
 - 공고 상세(신청 조건 요약): 마이홈은 API 기본 정보 · SH·청년안심은 공고문 PDF → Gemini 요약 + 진단용 값(notice → '진단 →' 바로 결과) (2026-11-16, `docs/design/공고상세.md`) · 엘리스·LH 는 공고문 경로 없음 → '공고 원문 보기'
 - 사용자 PDF 올리기(진단용 값 읽기): 15MB 까지 (사이트 + sjcu Worker `MAX_PDF` · 2026-11-16, Worker 배포는 사용자)
-- 검사 (2026-11-16 마지막: check 190/190 · detail 65/65 · sjcu worker_check 14/14) (2026-11-15): `python scripts/verify/check.py` 165/165 (판정 동등성은 기준 파일 있는 PC 에서만) · `map_check.py` 32 · `csp_check.py` 7 · `node scripts/verify/tools_check.mjs` 33 · `detail_check.mjs` 57 · `feed_check.mjs` 25 · `danji_check.mjs` 30 · `app_bridge_check.mjs` 32 · `cron_check.mjs` 5 · `sw_redirect_check.mjs` 10 (Pages 308 + 서비스 워커)
+- 검사 (2026-11-30 마지막: check 199/199 · notify_check 14 · map 52(문래 건물 점 1개는 가끔 타이밍 NG · 예전 코드도 같음) · detail 66 · app_bridge 34) (2026-11-16: check 190/190 · detail 65/65 · sjcu worker_check 14/14) (2026-11-15): `python scripts/verify/check.py` 165/165 (판정 동등성은 기준 파일 있는 PC 에서만) · `map_check.py` 32 · `csp_check.py` 7 · `node scripts/verify/tools_check.mjs` 33 · `detail_check.mjs` 57 · `feed_check.mjs` 25 · `danji_check.mjs` 30 · `app_bridge_check.mjs` 32 · `cron_check.mjs` 5 · `sw_redirect_check.mjs` 10 (Pages 308 + 서비스 워커)
   - 한글 Windows 에서는 `PYTHONUTF8=1 PYTHONIOENCODING=utf-8` 를 붙여야 출력이 안 깨지고 check.py 가 cp949 오류를 안 냄
   - 판정 동등성 검사는 `../sjcu/index_v28_backup.html`(SUITABLE HOME 마지막 청약 버전)이 있는 PC 에서만 돈다
   - check.py 의 파일 불러오기·PDF 항목이 가끔 타이밍으로 NG → 다시 돌리면 OK
