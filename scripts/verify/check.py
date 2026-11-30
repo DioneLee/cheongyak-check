@@ -38,6 +38,9 @@ ok("광고·외부 추적 코드 없음 (Cloudflare 방문 수 제외)", not re.
 try:
     changed = subprocess.run(["git", "-C", str(REPO), "diff", "--name-only", "HEAD"], capture_output=True, text=True).stdout.split()
     ok("index.html·아이콘·예시를 바꿨으면 sw.js VERSION 도 바꿈", not any(c.startswith(("index.html", "icons/", "samples/", "manifest", "lib/")) for c in changed) or "sw.js" in changed, changed)
+    _tv = lambda s: (re.search(r"const TERMS_V = '([^']+)'", s) or [None, None])[1]
+    _tv_head = _tv(subprocess.run(["git", "-C", str(REPO), "show", "HEAD:index.html"], capture_output=True, text=True, encoding="utf-8").stdout)
+    ok("terms.html 을 바꿨으면 index.html 의 TERMS_V 도 바꿈 (사용자가 바뀐 약관을 다시 확인하게)", "terms.html" not in changed or _tv(src) != _tv_head, f"TERMS_V {_tv_head} → {_tv(src)}")
 except Exception as e:
     ok("git 확인 (처음 커밋 전이면 건너뜀)", True, e)
 
