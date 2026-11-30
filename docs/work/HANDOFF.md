@@ -33,7 +33,7 @@
   - 게시판(SH·청년안심)은 목록에서 제목·기관·날짜·원문 링크 · 2026-11-16 부터 공고문 PDF 를 받아 Gemini 요약을 상세로 저장(PDF 원본은 저장 안 함) · 같은 사이트 요청 3초 간격 · 실행마다 robots.txt 확인 · 실제 실행 하루 약 4번
 - 공고 상세(신청 조건 요약): 마이홈은 API 기본 정보 · SH·청년안심은 공고문 PDF → Gemini 요약 + 진단용 값(notice → '진단 →' 바로 결과) (2026-11-16, `docs/design/공고상세.md`) · 엘리스·LH 는 공고문 경로 없음 → '공고 원문 보기'
 - 사용자 PDF 올리기(진단용 값 읽기): 15MB 까지 (사이트 + sjcu Worker `MAX_PDF` · 2026-11-16, Worker 배포는 사용자)
-- 검사 (2026-11-30 마지막: check 199/199 · notify_check 14 · map 52(문래 건물 점 1개는 가끔 타이밍 NG · 예전 코드도 같음) · detail 66 · app_bridge 34) (2026-11-16: check 190/190 · detail 65/65 · sjcu worker_check 14/14) (2026-11-15): `python scripts/verify/check.py` 165/165 (판정 동등성은 기준 파일 있는 PC 에서만) · `map_check.py` 32 · `csp_check.py` 7 · `node scripts/verify/tools_check.mjs` 33 · `detail_check.mjs` 57 · `feed_check.mjs` 25 · `danji_check.mjs` 30 · `app_bridge_check.mjs` 32 · `cron_check.mjs` 5 · `sw_redirect_check.mjs` 10 (Pages 308 + 서비스 워커)
+- 검사 (2026-11-30 마지막: check 200 (TERMS_V 검사 추가 · "배포 전 점검" = release-check 스킬) · notify_check 14 · map 52(문래 건물 점 1개는 가끔 타이밍 NG · 예전 코드도 같음) · detail 66 · app_bridge 34) (2026-11-16: check 190/190 · detail 65/65 · sjcu worker_check 14/14) (2026-11-15): `python scripts/verify/check.py` 165/165 (판정 동등성은 기준 파일 있는 PC 에서만) · `map_check.py` 32 · `csp_check.py` 7 · `node scripts/verify/tools_check.mjs` 33 · `detail_check.mjs` 57 · `feed_check.mjs` 25 · `danji_check.mjs` 30 · `app_bridge_check.mjs` 32 · `cron_check.mjs` 5 · `sw_redirect_check.mjs` 10 (Pages 308 + 서비스 워커)
   - 한글 Windows 에서는 `PYTHONUTF8=1 PYTHONIOENCODING=utf-8` 를 붙여야 출력이 안 깨지고 check.py 가 cp949 오류를 안 냄
   - 판정 동등성 검사는 `../sjcu/index_v28_backup.html`(SUITABLE HOME 마지막 청약 버전)이 있는 PC 에서만 돈다
   - check.py 의 파일 불러오기·PDF 항목이 가끔 타이밍으로 NG → 다시 돌리면 OK
