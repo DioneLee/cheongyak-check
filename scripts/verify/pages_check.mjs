@@ -9,7 +9,7 @@ let ok = 0; const t = (n, f) => { f(); ok++; console.log('OK', n); };
 const root = mkdtempSync(join(tmpdir(), 'pages-')); mkdirSync(join(root, 'feed/detail'), { recursive: true }); mkdirSync(join(root, 'n'));
 const it = (id, o = {}) => ({ id, org: 'SH', title: `공고 ${id}`, region: '서울 강서구', kind: '행복주택', posted: '2026-11-20', from: '2026-11-25', to: '2026-12-05', startOnly: false, url: 'https://example.org/a?b=1&c=2', direct: false, detail: false, ...o });
 const feed = items => writeFileSync(join(root, 'feed/notices.json'), JSON.stringify({ items }));
-writeFileSync(join(root, 'feed/detail/a.json'), JSON.stringify({ id: 'a', read: '2026-11-21', target: '만 19~39세 <미혼> 청년', eligibility: ['무주택'], income: '100% 이하', asset: null, car: null, supply: [{ type: '401호', area: '34㎡', units: null, price: null, movein: null }], schedule: [{ label: '접수', date: '2026.11.25' }], costs: [], special: [] }));
+writeFileSync(join(root, 'feed/detail/a.json'), JSON.stringify({ id: 'a', read: '2026-11-21', target: '만 19~39세 <미혼> 청년', eligibility: ['무주택'], easy: { summary: '쉬운 <말> 요약', who: '청년께 맞아 보여요', watch: ['소득 확인'] }, income: '100% 이하', asset: null, car: null, supply: [{ type: '401호', area: '34㎡', units: null, price: null, movein: null }], schedule: [{ label: '접수', date: '2026.11.25' }], costs: [], special: [] }));
 writeFileSync(join(root, 'n/old.html'), 'x');
 feed([it('a', { detail: true, posted: '2026-11-19' }), it('b', { org: '엘리스', direct: true, kind: '민간임대', title: '[어바니엘] 공실 & 모집' })]);
 const r = build(root), read = p => readFileSync(join(root, p), 'utf8');
@@ -18,6 +18,8 @@ t('공고마다 n/{id}.html + 목록 · 피드에서 빠진 페이지는 지움'
 t('상세 있는 공고: 대상·자격·소득·공급·일정 · 글자 이스케이프 · 요약 안내', () => { const h = read('n/a.html');
   for (const s of ['만 19~39세 &lt;미혼&gt; 청년', '<li>무주택</li>', '100% 이하', '401호', '2026.11.25', '자동으로 읽어 정리한 요약']) assert.ok(h.includes(s), s);
   assert.ok(!h.includes('<h2>비용</h2>') && !h.includes('<th>입주</th>')); });
+t('쉬운 설명(easy)이 있으면 맨 위 "한눈에 보기" 카드 + AI 안내 · description 도 그 글', () => { const h = read('n/a.html');
+  for (const s of ['한눈에 보기', '쉬운 &lt;말&gt; 요약', '이런 분께 맞아 보여요', '<li>소득 확인</li>', 'AI 가 쉬운 말로 다시 정리한 것']) assert.ok(h.includes(s), s); assert.match(h, /<meta name="description" content="쉬운 &lt;말&gt; 요약 청년께 맞아 보여요">/); assert.ok(!read('n/b.html').includes('한눈에 보기')); });
 t('상세 없는 공고: 원문 확인 안내 · 단지 직접 표시 · 제목 이스케이프', () => { const h = read('n/b.html');
   assert.ok(h.includes('아직 정리하지 못했어요') && h.includes('엘리스 (단지 직접 모집)') && h.includes('[어바니엘] 공실 &amp; 모집')); });
 t('canonical·og 는 확장자 없는 주소 · 판정 버튼은 /#n/{id} · 원문 링크', () => { const h = read('n/a.html');
@@ -32,4 +34,4 @@ t('같은 피드로 다시 만들면 파일이 같음 (날짜만으로 커밋 �
 t('공고가 빠지면 그 페이지도 지움', () => { feed([it('b')]); build(root); assert.ok(!existsSync(join(root, 'n/a.html')) && !read('sitemap.xml').includes('n/a<')); });
 
 rmSync(root, { recursive: true, force: true });
-console.log(`pages_check ${ok}/9`);
+console.log(`pages_check ${ok}/10`);

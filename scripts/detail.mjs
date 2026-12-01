@@ -157,7 +157,7 @@ export function schemaFits(j) {
   walk(j); return opt <= 24 && uni <= 16;
 }
 export const jsonFrom = t => { const a = t.indexOf('{'), b = t.lastIndexOf('}'); return JSON.parse(a >= 0 && b > a ? t.slice(a, b + 1) : t); };
-export async function askClaude(pdf, text = '', { prompt = DETAIL_PROMPT, schema = DETAIL_SCHEMA, log = () => {} } = {}) {
+export async function askClaude(pdf, text = '', { prompt = DETAIL_PROMPT, schema = DETAIL_SCHEMA, effort = 'medium', log = () => {} } = {}) {   // pdf 가 null 이면 글만
   if (!realCallAllowed()) throw Object.assign(new Error('로컬 실행: 실제 Claude 를 부르지 않음 (Actions 에서만)'), { stop: true });
   const client = new Anthropic({ apiKey: claudeKey(), maxRetries: 2, timeout: 180000, fetch: (...a) => globalThis.fetch(...a) });   // fetch 는 그때그때 (검사의 가짜 fetch)
   const js = jsonSchema(schema), fits = schemaFits(js);
@@ -165,8 +165,8 @@ export async function askClaude(pdf, text = '', { prompt = DETAIL_PROMPT, schema
   let r;
   try {
     r = await client.beta.messages.create({ model: CLAUDE, max_tokens: 16000, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
-      output_config: { effort: 'medium', ...(fits ? { format: { type: 'json_schema', schema: js } } : {}) },
-      messages: [{ role: 'user', content: [{ type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: pdf.toString('base64') } }, { type: 'text', text: ask + (text ? `\n\n게시판 본문:\n${text}` : '') }] }] });
+      output_config: { effort, ...(fits ? { format: { type: 'json_schema', schema: js } } : {}) },
+      messages: [{ role: 'user', content: [...(pdf ? [{ type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: pdf.toString('base64') } }] : []), { type: 'text', text: ask + (text ? `\n\n게시판 본문:\n${text}` : '') }] }] });
   } catch (e) {
     if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) { claudeOff = `키 오류 ${e.status}`; throw new Error(`Claude 키 오류 ${e.status}`); }
     if (e instanceof Anthropic.APIError) throw new Error(`Claude HTTP ${e.status ?? '연결 실패'}${e.error?.error?.message ? ` (${String(e.error.error.message).slice(0, 120)})` : ''}`);
@@ -183,6 +183,22 @@ export async function askClaude(pdf, text = '', { prompt = DETAIL_PROMPT, schema
 async function ask(pdf, text, { models, log = () => {}, ...o }) {
   if (claudeOn()) { try { return await askClaude(pdf, text, { ...o, log }); } catch (e) { if (e.stop) throw e; log(`상세 · ${e.message} → Gemini 로`); } }
   return askGemini(pdf, text, { models, ...o });
+}
+// 쉬운 설명 (2026-12-01, docs/design/공고페이지.md): 상세 요약(JSON)만 보고 Claude 가 공고 페이지 '한눈에 보기' 글을 씀 · PDF 안 보냄 · 판정은 하지 않음
+export const EASY_PROMPT = `아래는 서울 주택 입주자 모집공고를 정리한 요약(JSON)이다. 공고 페이지 맨 위 '한눈에 보기' 글을 써줘.
+- 요약에 있는 내용만 쓴다. 없는 조건·숫자를 지어내지 마.
+- 신청할 수 있다고 단정하지 않는다. '…분께 맞아 보여요', '…인지 확인해 보세요'처럼 쓴다.
+- summary: 어떤 공고인지 한 문장 (60자 이내, 지역·주택 종류·대상).
+- who: 이 공고가 맞아 보이는 사람 한 문장 (80자 이내, 나이·혼인·소득 같은 핵심 조건).
+- watch: 신청 전에 놓치기 쉬운 조건이나 주의할 점 최대 3개 (각 60자 이내, 소득·자산 기준, 세대원 조건, 서류·기한, 비용 등 요약에 있는 것).
+- 쉬운 우리말로, 존댓말(…요).`;
+export const EASY_SCHEMA = { type: 'OBJECT', required: ['summary', 'who', 'watch'], properties: { summary: { type: 'STRING' }, who: { type: 'STRING' }, watch: { type: 'ARRAY', items: { type: 'STRING' } } } };
+const EASY_KEYS = ['target', 'eligibility', 'income', 'asset', 'car', 'supply', 'schedule', 'apply', 'costs', 'special', 'addr'];
+export const easyFrom = d => createHash('sha1').update(JSON.stringify(EASY_KEYS.map(k => d[k] ?? null))).digest('hex').slice(0, 12);   // 상세 내용이 바뀌면 다시 씀
+export function cleanEasy(x) {
+  const c = (v, n) => typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, n) : '';
+  const e = { summary: c(x?.summary, 90), who: c(x?.who, 120), watch: (Array.isArray(x?.watch) ? x.watch : []).map(v => c(v, 90)).filter(Boolean).slice(0, 3) };
+  return e.summary && e.who ? e : null;
 }
 export async function askGemini(pdf, text = '', { models = MODELS, prompt = DETAIL_PROMPT, schema = DETAIL_SCHEMA } = {}) {
   const key = geminiKey(); if (!key) throw Object.assign(new Error('GEMINI_API_KEY 없음'), { stop: true });
@@ -329,6 +345,23 @@ export async function addDetails(items, { dir = DETAIL_DIR, max = MAX_NEW, maxFr
       await writeFile(`${dir}${it.id}.json`, JSON.stringify({ ...o, noticeTry: (o.noticeTry || 0) + 1, noticeWhy: why }, null, 1) + '\n', 'utf8'); log(`상세 · ${it.id}: 진단용 값 실패 (${why})`);
     }
   }
+  // 쉬운 설명: Claude 가 켜져 있을 때만 · 상세(AI 또는 API)가 있고 easy 가 없거나 상세가 바뀐 공고 · 한 번에 maxFresh 개 · 3번 실패면 그만
+  let madeEasy = 0;
+  for (const it of items.filter(i => have.has(i.id)).sort(byDue)) {
+    if (!claudeOn() || stopped || madeEasy >= maxFresh || !safeId(it.id)) continue;
+    const o = await readJson(`${dir}${it.id}.json`, null); if (!o || !(o.target || o.eligibility?.length) || (o.easyTry || 0) >= MAX_TRY) continue;
+    const from = easyFrom(o); if (o.easy?.from === from) continue;
+    try {
+      const body = JSON.stringify({ 제목: it.title, 지역: it.region, 종류: it.kind, ...Object.fromEntries(EASY_KEYS.map(k => [k, o[k] ?? null])) });
+      const { data } = await askClaude(null, '', { prompt: `${EASY_PROMPT}\n\n공고 요약:\n${body}`, schema: EASY_SCHEMA, effort: 'low', log });
+      const e = cleanEasy(data); if (!e) throw new Error('쉬운 설명이 비어 있음');
+      const { easyTry, easyWhy, ...rest } = o;
+      await writeFile(`${dir}${it.id}.json`, JSON.stringify({ ...rest, easy: { ...e, from, model: CLAUDE } }, null, 1) + '\n', 'utf8'); madeEasy++; log(`상세 · ${it.id}: 쉬운 설명 씀`);
+    } catch (e) {
+      const why = scrubKey(e.message); if (e.stop) { stopped = why; continue; }
+      await writeFile(`${dir}${it.id}.json`, JSON.stringify({ ...o, easyTry: (o.easyTry || 0) + 1, easyWhy: why }, null, 1) + '\n', 'utf8'); log(`상세 · ${it.id}: 쉬운 설명 실패 (${why})`);
+    }
+  }
   if (skipped) log(`상세 · ${skipped}건은 다음 갱신에 (사용량·붐빔)`);
   await writeFile(quotaFile, JSON.stringify(quota, null, 1) + '\n', 'utf8');
   log(`상세 · 첫 모델 오늘 사용 ${quota.used[MODELS[0]] || 0}/${PRIMARY_BUDGET} (태평양 ${day} · lite ${quota.used[MODELS[1]] || 0}번)`);
@@ -344,7 +377,7 @@ export async function addDetails(items, { dir = DETAIL_DIR, max = MAX_NEW, maxFr
     log(`상세 · 마감까지 미뤄진 공고 ${gone.length}건 → ${deferLog.split('/').slice(-3).join('/')}`); }
   await writeFile(failFile, JSON.stringify(fail, null, 1) + '\n', 'utf8');
   for (const it of items) { it.detail = have.has(it.id); it.dv = it.detail ? await detailStamp(`${dir}${it.id}.json`) : ''; }
-  return { made, madeRe, madeNew, madeNotice, stopped, skipped, have: have.size, use: geminiUse(), today: { day, ...quota.used } };
+  return { made, madeRe, madeNew, madeNotice, madeEasy, stopped, skipped, have: have.size, use: geminiUse(), today: { day, ...quota.used } };
 }
 // 원문 해시(src): PDF 내용 + 게시판 본문의 '글 내용' 줄만 (다음글/이전글 뒤는 버리고, 조회수·등록일·목록·인쇄·공유·첨부 같은 주변 줄은 뺀다)
 // → 같으면 다시 읽은 결과와 합치고, 다르면 교체

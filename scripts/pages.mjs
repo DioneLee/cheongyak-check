@@ -12,7 +12,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const dot = d => (d || '').replaceAll('-', '.');
 const period = i => i.startOnly ? `청약신청일 ${dot(i.to)}` : i.from && i.to ? `${dot(i.from)} ~ ${dot(i.to)}` : i.to ? `~ ${dot(i.to)}` : '공고 원문에서 확인';
 const org = i => i.direct ? `${i.org} (단지 직접 모집)` : ORG[i.org] || i.org;
-const desc = (i, d) => `${i.region} ${i.kind} · 접수 ${period(i)} · ${d?.target || org(i)}`.slice(0, 160);
+const desc = (i, d) => (d?.easy ? `${d.easy.summary} ${d.easy.who}` : `${i.region} ${i.kind} · 접수 ${period(i)} · ${d?.target || org(i)}`).slice(0, 160);
 const list = a => a?.length ? `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
 const row = (k, v) => v ? `<tr><th>${k}</th><td>${esc(v)}</td></tr>` : '';
 
@@ -85,6 +85,7 @@ export function noticePage(i, d) {
 <p class="muted">${esc(i.region)} · ${esc(i.kind)} · 접수 ${esc(period(i))}</p>
 <a class="cta" href="/#n/${i.id}">내 조건으로 신청 가능한지 판정하러 가기 →</a>
 <p class="muted">생년월일·소득·자산을 넣으면 예비 판정을 보여 줘요. 입력한 정보는 이 기기에만 저장돼요.</p>
+${d?.easy ? `<div class="card easy"><h2>한눈에 보기</h2><p>${esc(d.easy.summary)}</p><p><b>이런 분께 맞아 보여요</b> · ${esc(d.easy.who)}</p>${d.easy.watch?.length ? `<p><b>신청 전에 확인할 것</b></p>${list(d.easy.watch)}` : ''}<p class="muted">공고 요약을 AI 가 쉬운 말로 다시 정리한 것이에요. 신청할 수 있는지는 위 버튼의 예비 판정과 공고 원문으로 확인하세요.</p></div>` : ''}
 <div class="card"><table>${facts}</table>
 ${sections || '<p>세부 조건은 아직 정리하지 못했어요. 아래 공고 원문에서 확인해 주세요.</p>'}
 <h2>공고 원문</h2><p><a href="${esc(i.url)}" rel="noopener nofollow">${esc(org(i))} 공고 원문 보기 ↗</a></p>

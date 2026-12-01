@@ -259,14 +259,18 @@ await t('진단용 값 검사(noticeOk): 주택형·소득 기준·가격이 있
   await rm(nd, { recursive: true }); }
 // Claude (2026-12-01): ANTHROPIC_API_KEY 가 있으면 먼저 · 실패하면 Gemini · 월 상한 · 키는 로그에 없음
 { const cd = await mkdtemp(join(tmpdir(), 'det-c-')) + '/', crd = async id => JSON.parse(await readFile(cd + id + '.json', 'utf8')), cl = [];
-  const ccalls = () => calls.filter(c => c.u.hostname === 'api.anthropic.com'), isN = o => String(o?.body).includes('임대주택 입주자 모집공고문을 읽고');
+  const ccalls = () => calls.filter(c => c.u.hostname === 'api.anthropic.com'), isN = o => String(o?.body).includes('임대주택 입주자 모집공고문을 읽고'), isE = o => String(o?.body).includes('한눈에 보기');
+  const EASY = { summary: '  서울 청년 매입임대 공고예요 ', who: '만 19~39세 무주택 미혼 청년께 맞아 보여요', watch: ['소득 100% 이하인지 확인해 보세요', '', 'b', 'c', 'd'] };
   const C = (o, usage = { input_tokens: 30000, output_tokens: 2000 }) => new Response(JSON.stringify({ id: 'msg_1', type: 'message', role: 'assistant', model: 'claude-opus-5-5', content: [{ type: 'text', text: JSON.stringify(o) }], stop_reason: 'end_turn', usage }), { headers: { 'content-type': 'application/json' } });
   process.env.ANTHROPIC_API_KEY = 'TESTONLY-claude-key';
   const CT = (txt, usage = { input_tokens: 30000, output_tokens: 2000 }) => new Response(JSON.stringify({ id: 'msg_1', type: 'message', role: 'assistant', model: 'claude-opus-5-5', content: [{ type: 'text', text: txt }], stop_reason: 'end_turn', usage }), { headers: { 'content-type': 'application/json' } });
-  cla = (u, o) => isN(o) ? CT('```json\n' + JSON.stringify(NOTICE) + '\n```') : C({ ...FULL, target: 'Claude 대상' }); gem = (u, o) => J(isN(o) ? NOTICE : FULL); calls.length = 0;
+  cla = (u, o) => isE(o) ? C(EASY, { input_tokens: 1000, output_tokens: 200 }) : isN(o) ? CT('```json\n' + JSON.stringify(NOTICE) + '\n```') : C({ ...FULL, target: 'Claude 대상' }); gem = (u, o) => J(isN(o) ? NOTICE : FULL); calls.length = 0;
   let r = await D.addDetails([yi(101)], { dir: cd, log: m => cl.push(m), notices: true });
   await t('Claude: 키가 있으면 새 공고 상세·진단용 값을 Claude 로 (Gemini 안 부름)', async () => { const d = await crd('youth-101');
-    assert.equal(d.model, 'claude-opus-5-5'); assert.equal(d.target, 'Claude 대상'); assert.equal(d.noticeModel, 'claude-opus-5-5'); assert.deepEqual(d.notice, NOTICE); assert.equal(gcalls().length, 0); assert.equal(ccalls().length, 2); });
+    assert.equal(d.model, 'claude-opus-5-5'); assert.equal(d.target, 'Claude 대상'); assert.equal(d.noticeModel, 'claude-opus-5-5'); assert.deepEqual(d.notice, NOTICE); assert.equal(gcalls().length, 0); assert.equal(ccalls().length, 3); });
+  await t('쉬운 설명: 상세 요약만 보내(PDF 없음) Claude 가 씀 · 다듬기(공백·최대 3개) · 상세 해시 기록', async () => { const d = await crd('youth-101'), b = JSON.parse(ccalls()[2].o.body);
+    assert.ok(isE(ccalls()[2].o)); assert.equal(b.messages[0].content.length, 1); assert.equal(b.output_config.effort, 'low'); assert.equal(b.output_config.format.type, 'json_schema'); assert.match(b.messages[0].content[0].text, /Claude 대상/);
+    assert.equal(d.easy.summary, '서울 청년 매입임대 공고예요'); assert.deepEqual(d.easy.watch, ['소득 100% 이하인지 확인해 보세요', 'b', 'c']); assert.equal(d.easy.from, D.easyFrom(d)); assert.equal(d.easy.model, 'claude-opus-5-5'); });
   await t('형식 한도(선택 24 · null 허용 16): 상세 형식은 고정 출력 · 진단용 값 형식(index.html NOTICE_SCHEMA)은 넘음', async () => {
     assert.ok(D.schemaFits(D.jsonSchema(D.DETAIL_SCHEMA))); assert.ok(!D.schemaFits(D.jsonSchema((await D.noticeSpec()).schema))); assert.deepEqual(D.jsonFrom('```json\n{"a":1}\n```'), { a: 1 }); });
   await t('진단용 값 요청: 고정 출력 없이 지시문에 형식 · 코드 블록으로 와도 읽음', async () => { const b = JSON.parse(ccalls()[1].o.body);
@@ -277,7 +281,7 @@ await t('진단용 값 검사(noticeOk): 주택형·소득 기준·가격이 있
     const objs = []; JSON.stringify(b.output_config.format.schema, (k, v) => { if (v && v.type === 'object') objs.push(v); return v; });
     assert.ok(objs.length >= 3 && objs.every(x => x.additionalProperties === false)); });
   await t('Claude 사용량: _quota.json 에 이번 달 토큰·금액 · 로그에 토큰 · 키는 로그·파일에 없음', async () => { const q = JSON.parse(await readFile(cd + '_quota.json', 'utf8'));
-    assert.equal(q.claude.calls, 2); assert.equal(q.claude.in, 60000); assert.equal(q.claude.out, 4000); assert.equal(q.claude.usd, 0.32); assert.equal(q.claude.month.length, 7);
+    assert.equal(q.claude.calls, 3); assert.equal(q.claude.in, 61000); assert.equal(q.claude.out, 4200); assert.equal(q.claude.usd, 0.328); assert.equal(q.claude.month.length, 7);
     assert.ok(cl.some(m => m.includes('Claude 토큰 입력 30000 · 출력 2000 · 약 $0.160'))); assert.ok(!cl.join().includes('TESTONLY')); assert.ok(!(await readFile(cd + 'youth-101.json', 'utf8')).includes('TESTONLY')); });
   await writeFile(cd + 'youth-102.json', JSON.stringify({ id: 'youth-102', v: D.DETAIL_V, model: 'gemini-3.6-flash', target: '제미나이', eligibility: ['x'], notice: NOTICE }));
   cl.length = 0; calls.length = 0; r = await D.addDetails([yi(101), yi(102)], { dir: cd, log: m => cl.push(m), notices: true });
@@ -285,7 +289,7 @@ await t('진단용 값 검사(noticeOk): 주택형·소득 기준·가격이 있
     assert.equal(d.model, 'claude-opus-5-5'); assert.equal(d.noticeModel, 'claude-opus-5-5'); assert.ok(cl.some(m => m.includes('gemini-3.6-flash↔claude-opus-5-5 비교')));
     assert.ok((await readFile(cd + '_compare.jsonl', 'utf8')).includes('"to":"claude-opus-5-5"')); });
   cl.length = 0; calls.length = 0; r = await D.addDetails([yi(101), yi(102)], { dir: cd, log: m => cl.push(m), notices: true });
-  await t('Claude: Claude 로 읽은 것은 다시 안 읽음', async () => { assert.equal(ccalls().length, 0, cl.join(' | ')); assert.equal(gcalls().length, 0); });
+  await t('Claude: Claude 로 읽은 것·같은 상세의 쉬운 설명은 다시 안 부름', async () => { assert.equal(ccalls().length, 0, cl.join(' | ')); assert.equal(gcalls().length, 0); });
   cla = () => new Response(JSON.stringify({ type: 'error', error: { type: 'overloaded_error', message: 'x' } }), { status: 529, headers: { 'content-type': 'application/json', 'x-should-retry': 'false' } });
   cl.length = 0; calls.length = 0; r = await D.addDetails([yi(101), yi(102), yi(103)], { dir: cd, log: m => cl.push(m), notices: false });
   await t('Claude 실패(529): 그 공고는 Gemini 규칙대로 (새 공고 = lite) · 로그에 API 오류 문구', async () => { const d = await crd('youth-103'); assert.equal(d.model, 'gemini-3.5-flash-lite'); assert.ok(cl.some(m => m.includes('Claude HTTP 529 (x) → Gemini 로')), cl.join(' | ')); });
@@ -293,11 +297,14 @@ await t('진단용 값 검사(noticeOk): 주택형·소득 기준·가격이 있
   cl.length = 0; calls.length = 0; r = await D.addDetails([yi(101), yi(102), yi(104), yi(105)], { dir: cd, log: m => cl.push(m), notices: false });
   await t('Claude 키 오류(401): 이번 실행은 Claude 끔 (한 번만 부름) · 둘 다 Gemini', async () => { assert.equal(ccalls().length, 1); assert.equal((await crd('youth-105')).model, 'gemini-3.5-flash-lite'); });
   const q = JSON.parse(await readFile(cd + '_quota.json', 'utf8')); q.claude.usd = 60; await writeFile(cd + '_quota.json', JSON.stringify(q));
-  cla = (u, o) => C({ ...FULL, target: 'Claude 대상' }); cl.length = 0; calls.length = 0; r = await D.addDetails([yi(101), yi(102), yi(106)], { dir: cd, log: m => cl.push(m), notices: false });
+  cla = (u, o) => isE(o) ? C(EASY, { input_tokens: 1000, output_tokens: 200 }) : C({ ...FULL, target: 'Claude 대상' }); cl.length = 0; calls.length = 0; r = await D.addDetails([yi(101), yi(102), yi(106)], { dir: cd, log: m => cl.push(m), notices: false });
   await t('월 상한($60)에 닿으면 Claude 안 부름 · 새 공고는 Gemini · Claude 로 읽은 것을 Gemini 로 다시 읽지 않음', async () => {
     assert.equal(ccalls().length, 0); assert.equal((await crd('youth-106')).model, 'gemini-3.5-flash-lite'); assert.equal((await crd('youth-101')).model, 'claude-opus-5-5'); assert.equal(gcalls().length, 1); });
   q.claude.month = '2000-01'; await writeFile(cd + '_quota.json', JSON.stringify(q)); calls.length = 0; r = await D.addDetails([yi(101), yi(107)], { dir: cd, log: () => {}, notices: false });
-  await t('달이 바뀌면 사용액 0부터', async () => { assert.equal((await crd('youth-107')).model, 'claude-opus-5-5'); const q2 = JSON.parse(await readFile(cd + '_quota.json', 'utf8')); assert.equal(q2.claude.calls, 1); assert.equal(q2.claude.usd, 0.16); });
+  await t('달이 바뀌면 사용액 0부터', async () => { assert.equal((await crd('youth-107')).model, 'claude-opus-5-5'); const q2 = JSON.parse(await readFile(cd + '_quota.json', 'utf8')); assert.equal(q2.claude.calls, 2); assert.equal(q2.claude.usd, 0.168); assert.ok((await crd('youth-107')).easy); });
+  const d7 = await crd('youth-107'); await writeFile(cd + 'youth-107.json', JSON.stringify({ ...d7, special: [...(d7.special || []), '새 유의 사항'] })); calls.length = 0;
+  await D.addDetails([yi(101), yi(107)], { dir: cd, log: () => {}, notices: false });
+  await t('쉬운 설명: 상세 내용이 바뀌면 다시 씀 (그 공고만)', async () => { assert.equal(ccalls().length, 1); assert.ok(isE(ccalls()[0].o)); assert.equal((await crd('youth-107')).easy.from, D.easyFrom(await crd('youth-107'))); });
   delete process.env.ANTHROPIC_API_KEY; await rm(cd, { recursive: true }); }
 await rm(dir, { recursive: true });
 console.log(`${ok}개 모두 OK`);
