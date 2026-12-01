@@ -80,139 +80,155 @@
   "exit": "1"
  },
  "notice": {
+  "id": "gaebong-seizium-20261119",
   "kind": "임대",
-  "name": "개봉역 세이지움 개봉 청년안심주택 추가모집공고",
+  "name": "개봉역 청년안심주택 세이지움 개봉 입주자 추가 모집공고",
+  "short": "세이지움 개봉",
+  "addr": "서울특별시 구로구 개봉동 503",
+  "city": "서울",
+  "region": "구로구",
+  "station": "개봉역",
   "noticeDate": "2026-11-19",
-  "incomeBase": [
-   381.3363,
-   586.627,
-   816.8429,
-   880.2202,
-   932.6985
+  "url": "https://seizium-gb.com",
+  "summary": "구로구 개봉역 청년안심주택(공공지원민간임대) 세이지움 개봉에서 청년 2세대(특별 1·일반 1)를 보증금 8,400만원에 추가 모집합니다.",
+  "cite": {
+   "rules": "5-6쪽"
+  },
+  "schedule": [
+   {
+    "key": "notice",
+    "label": "모집공고",
+    "from": "2026-11-19",
+    "to": "2026-11-19"
+   },
+   {
+    "key": "apply",
+    "label": "청약 신청",
+    "from": "2026-11-23",
+    "to": "2026-11-24"
+   },
+   {
+    "key": "announce",
+    "label": "서류심사 대상자 발표",
+    "from": "2026-11-25",
+    "to": "2026-11-25"
+   },
+   {
+    "key": "docs",
+    "label": "당첨자 서류 사본 제출(이메일)",
+    "from": "2026-11-26",
+    "to": "2026-11-27"
+   },
+   {
+    "key": "contract",
+    "label": "계약체결 및 원본서류 제출",
+    "from": "2026-12-02",
+    "to": "2026-12-04"
+   },
+   {
+    "key": "movein",
+    "label": "입주지정기간",
+    "from": "2026-12-18",
+    "to": "2027-01-15"
+   }
   ],
+  "ratios": [],
+  "contractPct": null,
+  "parking": null,
+  "incomeBase": [
+   381.3,
+   586.6,
+   816.8,
+   880.2,
+   932.7
+  ],
+  "incomeExtra": 57.9,
   "rules": {
    "newlywed": null,
    "youth": {
-    "general": {
-     "age": [
-      19,
-      39
-     ],
-     "asset": 25100,
-     "car": 4542,
-     "homeless": "본인",
-     "incomeMax": null,
-     "incomeRanks": [],
-     "marriageDays": null,
-     "preMarried": false,
-     "single": true
-    },
     "special": {
      "age": [
       19,
       39
      ],
-     "asset": 25100,
-     "car": 4542,
-     "homeless": "본인",
+     "marriageDays": null,
+     "single": true,
+     "homeless": "세대",
      "incomeMax": 120,
      "incomeRanks": [
       100,
       110,
       120
      ],
+     "asset": 25100,
+     "car": 4542
+    },
+    "general": {
+     "age": [
+      19,
+      39
+     ],
      "marriageDays": null,
-     "preMarried": false,
-     "single": true
+     "single": true,
+     "homeless": "세대",
+     "car": 4542
     }
    }
   },
   "types": [
    {
-    "area": 18.88,
-    "fee": 33.98,
     "id": "18A",
+    "tier": "youth",
+    "area": 18.88,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 1
+    },
     "prices": {
      "general": [
       [
        8400,
        33.98
       ]
-     ],
-     "special": []
-    },
-    "rooms": null,
-    "tier": "youth",
-    "units": {
-     "general": 1,
-     "special": 0
+     ]
     }
    },
    {
-    "area": 18.55,
-    "fee": 23.63,
     "id": "18B",
+    "tier": "youth",
+    "area": 18.55,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 1,
+     "general": null
+    },
     "prices": {
-     "general": [],
      "special": [
       [
        8400,
        23.63
       ]
      ]
-    },
-    "rooms": null,
-    "tier": "youth",
-    "units": {
-     "general": 0,
-     "special": 1
     }
    }
   ],
-  "addr": "서울특별시 구로구 개봉동 503",
-  "city": "서울특별시",
-  "contractPct": 10,
-  "id": "seizium-gb-2026-1119",
-  "incomeExtra": 57.9278,
   "notes": [
-   "1인 1주택형(타입)에 대해서만 청약 신청 가능",
-   "전세대 전액 보증보험 가입 완료"
-  ],
-  "parking": null,
-  "ratios": [
-   100
-  ],
-  "region": "구로구",
-  "schedule": [
-   {
-    "from": "2026-11-23",
-    "key": "apply",
-    "label": "청약 신청",
-    "to": "2026-11-24"
-   },
-   {
-    "from": "2026-11-25",
-    "key": "announcement",
-    "label": "서류심사 대상자 발표",
-    "to": "2026-11-25"
-   },
-   {
-    "from": "2026-11-26",
-    "key": "document",
-    "label": "당첨자 서류 사본 제출",
-    "to": "2026-11-27"
-   },
-   {
-    "from": "2026-12-02",
-    "key": "contract",
-    "label": "계약체결 및 원본서류제출",
-    "to": "2026-12-04"
-   }
-  ],
-  "short": "개봉역 세이지움",
-  "station": "개봉역",
-  "summary": "개봉역 세이지움 청년안심주택 공공지원 민간임대 입주자 추가모집",
-  "url": "https://seizium-gb.com"
+   "보증금 비율은 공고에 따로 나오지 않습니다. 그래서 ratios는 비워 두었고, prices에는 공고에 적힌 보증금과 월임대료 한 쌍만 넣었습니다.",
+   "추가모집 대상은 일반공급 803호(18A) 1세대와 특별공급 1818호(18B) 1세대입니다.",
+   "공고에 적힌 보증금과 임대료는 타입별 기준 금액입니다. 호실에 따라 다를 수 있고, 계약 후에는 보증금 비율을 바꿀 수 없습니다.",
+   "1인 1타입만 신청할 수 있습니다. 중복 신청하면 모두 탈락하며, 기존 계약자는 이번 추가모집에 신청할 수 없습니다.",
+   "청약자(당첨자), 계약자, 입주자가 모두 같은 사람이어야 합니다. 공동명의 계약은 할 수 없습니다.",
+   "신청자와 입주 예정 세대원 전원이 무주택이어야 합니다. 자동차는 가액 4,542만원 이하로 세대당 1대만 등록할 수 있습니다.",
+   "소득이 같으면 지역 순위를 적용합니다. 순서는 구로구, 서울시, 그 외 지역입니다.",
+   "전 세대가 임대보증금 보증보험 전액 보증에 가입되어 있으며, 보증 종료일은 2027-08-05로 그 전에 갱신할 예정입니다. 근저당은 803호 13,110만원, 1818호 12,750만원이 설정되어 있습니다.",
+   "보증수수료는 임대사업자가 75%, 임차인이 25%를 부담하며, 임차인 부담분은 임대료와 별도로 냅니다.",
+   "입주 전에 계약을 해지하면 해약금 100만원이 발생합니다. 단지 문제로 대출이 불가능하면 전액 환불되지만, 그 증빙 책임은 입주예정자에게 있습니다.",
+   "예비자는 공급 호수의 50배수를 무작위 순번으로 정하며, 예비자 자격은 6개월간 유효합니다.",
+   "임대차 계약기간은 2년이고 2년 단위로 갱신할 수 있습니다. 분양전환 우선권은 없습니다."
+  ]
  },
  "seq": {
   "start": {
@@ -240,5 +256,5 @@
    "s": "2026-12-02|2026-12-04|"
   }
  },
- "noticeModel": "gemini-3.5-flash-lite"
+ "noticeModel": "claude-opus-5-5"
 }

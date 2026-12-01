@@ -97,9 +97,58 @@
   "exit": "3"
  },
  "notice": {
+  "id": "inhere-ssangmun-20261119",
   "kind": "임대",
   "name": "쌍문역 청년안심주택 인히어쌍문 입주자 추가 모집공고",
+  "short": "인히어쌍문 추가모집",
+  "addr": "서울특별시 도봉구 쌍문동 103-6",
+  "city": "서울",
+  "region": "도봉구",
+  "station": "쌍문역",
   "noticeDate": "2026-11-19",
+  "url": "https://naver.me/GIIBJJa4",
+  "summary": "쌍문역 3번 출구 청년안심주택(공공지원민간임대) 인히어쌍문 청년 5세대(특별 3, 일반 2) 추가모집",
+  "cite": {
+   "rules": "5-6"
+  },
+  "schedule": [
+   {
+    "key": "notice",
+    "label": "입주자 모집공고",
+    "from": "2026-11-19",
+    "to": "2026-11-19"
+   },
+   {
+    "key": "apply",
+    "label": "청약 신청",
+    "from": "2026-11-25",
+    "to": "2026-11-25"
+   },
+   {
+    "key": "announce",
+    "label": "서류심사 대상자 발표",
+    "from": "2026-11-26",
+    "to": "2026-11-26"
+   },
+   {
+    "key": "docs",
+    "label": "당첨자 서류 사본 제출(이메일)",
+    "from": "2026-11-30",
+    "to": "2026-11-30"
+   },
+   {
+    "key": "contract",
+    "label": "계약체결 및 원본서류 제출",
+    "from": "2026-12-01",
+    "to": "2026-12-04"
+   }
+  ],
+  "ratios": [
+   30,
+   40
+  ],
+  "contractPct": null,
+  "parking": null,
   "incomeBase": [
    381.3363,
    586.627,
@@ -107,15 +156,15 @@
    880.2202,
    932.6985
   ],
+  "incomeExtra": 57.9278,
   "rules": {
-   "newlywed": {
+   "newlywed": null,
+   "youth": {
     "special": {
      "age": [
       19,
       39
      ],
-     "asset": 345,
-     "car": 4542,
      "homeless": "세대",
      "incomeMax": 120,
      "incomeRanks": [
@@ -123,157 +172,139 @@
       110,
       120
      ],
-     "marriageDays": 2555,
-     "preMarried": true,
-     "single": false
+     "asset": 25100,
+     "car": 4542
+    },
+    "general": {
+     "age": [
+      19,
+      39
+     ],
+     "homeless": "세대",
+     "car": 4542
     }
-   },
-   "youth": {
-    "special": null
    }
   },
   "types": [
    {
+    "id": "A2",
+    "tier": "youth",
     "area": 17.94,
-    "fee": 27.843,
-    "id": "1506",
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 1,
+     "general": null
+    },
     "prices": {
-     "general": [],
      "special": [
+      [],
       [
        3520,
        27.843
       ]
      ]
-    },
-    "rooms": null,
-    "tier": "youth",
-    "units": {
-     "general": null,
-     "special": 1
     }
    },
    {
+    "id": "A4",
+    "tier": "youth",
     "area": 25.65,
-    "fee": 33.504,
-    "id": "1403",
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 1,
+     "general": null
+    },
     "prices": {
-     "general": [],
      "special": [
+      [],
       [
        4160,
        33.504
       ]
      ]
-    },
-    "rooms": null,
-    "tier": "youth",
-    "units": {
-     "general": null,
-     "special": 1
     }
    },
    {
+    "id": "B1",
+    "tier": "youth",
     "area": 20.06,
-    "fee": 36.087,
-    "id": "311",
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 1,
+     "general": null
+    },
     "prices": {
-     "general": [],
      "special": [
       [
        2880,
        36.087
-      ]
+      ],
+      []
      ]
-    },
-    "rooms": null,
-    "tier": "youth",
-    "units": {
-     "general": null,
-     "special": 1
     }
    },
    {
+    "id": "A1",
+    "tier": "youth",
     "area": 19.17,
-    "fee": 37.972,
-    "id": "1115",
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 1
+    },
     "prices": {
      "general": [
+      [],
       [
        4704,
        37.972
       ]
-     ],
-     "special": []
-    },
-    "rooms": null,
-    "tier": "youth",
-    "units": {
-     "general": 1,
-     "special": null
+     ]
     }
    },
    {
+    "id": "C1",
+    "tier": "youth",
     "area": 22.55,
-    "fee": 38.242,
-    "id": "309",
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 1
+    },
     "prices": {
      "general": [
+      [],
       [
        4704,
        38.242
       ]
-     ],
-     "special": []
-    },
-    "rooms": null,
-    "tier": "youth",
-    "units": {
-     "general": 1,
-     "special": null
+     ]
     }
    }
   ],
-  "addr": "서울특별시 도봉구 쌍문동 103-6",
-  "cite": {
-   "rules": "6"
-  },
-  "city": "서울특별시",
-  "contractPct": null,
-  "id": "KTNG-2026-0001",
-  "incomeExtra": 57.9278,
   "notes": [
-   "기존 계약자분들은 본 추가모집에 신청할 수 없습니다."
-  ],
-  "parking": null,
-  "ratios": [
-   40
-  ],
-  "region": "도봉구",
-  "schedule": [
-   {
-    "from": "2026-11-25",
-    "key": "apply",
-    "label": "청약 신청",
-    "to": "2026-11-25"
-   },
-   {
-    "from": "2026-11-30",
-    "key": "document",
-    "label": "서류사본제출",
-    "to": "2026-11-30"
-   },
-   {
-    "from": "2026-12-01",
-    "key": "contract",
-    "label": "계약체결 및 원본서류제출",
-    "to": "2026-12-04"
-   }
-  ],
-  "short": "인히어쌍문 추가모집",
-  "station": "쌍문역",
-  "summary": "쌍문역 청년안심주택 인히어쌍문 공공지원민간임대 입주자 추가 모집공고",
-  "url": "https://naver.me/GIIBJJa4"
+   "호실별로 보증금 비율이 하나만 정해져 있음: A2·A4·A1·C1은 보증금 40%, B1은 보증금 30%. 해당 비율이 없는 자리는 빈 배열로 표시함.",
+   "공급 호실: 특별공급 1506호(A2), 1403호(A4), 311호(B1) / 일반공급 1115호(A1), 309호(C1). 동·호수는 추첨으로 배정됨.",
+   "금액은 타입별 기준 금액이며 호실에 따라 일부 다를 수 있음. 최초 계약이 아니면 기존 호실 금액으로 계약될 수 있고, 계약 후 보증금 비율은 바꿀 수 없음.",
+   "1인 1타입만 신청 가능하며, 중복 신청하면 모두 탈락함. 기존 계약자는 신청할 수 없음.",
+   "신청자(당첨자), 계약자, 입주자(전입자)가 모두 같은 사람이어야 하며 공동명의 계약은 불가함. 네이버폼 아이디 소유자와 신청자가 같아야 함.",
+   "자동차는 가액 4,542만원 이하만 가능하며 세대당 1대만 등록할 수 있음.",
+   "소득이 같으면 지역 순위를 적용함: 1순위 도봉구(거주·대학·직장), 2순위 서울시, 3순위 그 외 지역.",
+   "일반공급은 제출서류에 소득·자산 자료가 없음(특별공급만 소득·자산 심사).",
+   "모든 호실이 보증금 전액에 대해 보증보험에 가입되어 있고 근저당은 0원임. 보증보험 만료일은 호실마다 다름(309호 2027-01-14 등).",
+   "보증보험 수수료는 임대사업자 75%, 임차인 25%를 부담하며, 임차인 몫은 임대료와 별도로 냄.",
+   "단지(임대사업자) 문제로 대출이 안 되면 해약금 100만원을 전액 돌려받음. 다른 사유로 해지하면 해약금 100만원이 발생함.",
+   "임대차 계약기간은 2년이며 2년 단위로 갱신할 수 있음. 분양전환 우선권은 없음.",
+   "예비자 수는 모집 호수의 100배수이고 유효기간은 6개월임. 같은 타입 안에서도 예비자 호실은 공유되지 않음.",
+   "당첨자 서류는 PDF 스캔본 하나로 묶어 inhere2022@naver.com으로 제출함. 서류는 모집공고일 이후 발급분만 인정됨.",
+   "입주지정기간은 세대별로 협의함. 문의: 입주지원센터 02-6225-8801.",
+   "공고에 없는 사항은 최초 입주자모집 공고문(2022-02-16)을 따름."
+  ]
  },
  "seq": {
   "end": {
@@ -297,5 +328,5 @@
    "s": "2026-12-01|2026-12-04|"
   }
  },
- "noticeModel": "gemini-3.5-flash-lite"
+ "noticeModel": "claude-opus-5-5"
 }

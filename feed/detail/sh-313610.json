@@ -213,5 +213,7 @@
    "s": "2027-03-25||16:00"
   }
  },
- "noticeModel": "gemini-3.5-flash-lite"
+ "noticeModel": "gemini-3.5-flash-lite",
+ "noticeTry": 1,
+ "noticeWhy": "진단용 값이 모자람"
 }

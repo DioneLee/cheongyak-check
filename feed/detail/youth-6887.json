@@ -105,16 +105,55 @@
   "exit": "3"
  },
  "notice": {
+  "id": "queensw-cheongnyangni-20261126",
   "kind": "임대",
-  "name": "퀸즈W 청량리역 청년안심주택 예비입주자 모집공고",
+  "name": "청량리역 청년안심주택 퀸즈W 청량리역 예비입주자 추가모집공고",
+  "short": "퀸즈W 청량리역",
+  "addr": "서울특별시 동대문구 전농동 127-359",
+  "city": "서울",
+  "region": "동대문구",
+  "station": "청량리역",
   "noticeDate": "2026-11-26",
-  "incomeBase": [
-   381.3363,
-   586.627,
-   816.8429,
-   880.2202,
-   932.6985
+  "url": "https://www.queensw.com",
+  "summary": "청량리역 3번 출구 역세권 청년안심주택(공공지원민간임대) 206세대 중 일부 타입 예비자 추가모집 (타입별 예비자 300명 추첨)",
+  "cite": {
+   "rules": "6-7"
+  },
+  "schedule": [
+   {
+    "key": "notice",
+    "label": "모집공고",
+    "from": "2026-11-26",
+    "to": "2026-11-26"
+   },
+   {
+    "key": "apply",
+    "label": "청약 접수",
+    "from": "2026-11-30",
+    "to": "2026-12-01"
+   },
+   {
+    "key": "announce",
+    "label": "서류심사 대상자 발표",
+    "from": "2026-12-02",
+    "to": "2026-12-02"
+   }
   ],
+  "ratios": [
+   40,
+   45,
+   50
+  ],
+  "contractPct": null,
+  "parking": null,
+  "incomeBase": [
+   381.3,
+   586.6,
+   816.8,
+   880.2,
+   932.7
+  ],
+  "incomeExtra": 57.9,
   "rules": {
    "newlywed": {
     "special": {
@@ -122,8 +161,8 @@
       19,
       39
      ],
-     "asset": 34500,
-     "car": 4542,
+     "marriageDays": null,
+     "preMarried": true,
      "homeless": "세대",
      "incomeMax": 120,
      "incomeRanks": [
@@ -131,9 +170,18 @@
       110,
       120
      ],
-     "marriageDays": 2555,
+     "asset": 34500,
+     "car": 4542
+    },
+    "general": {
+     "age": [
+      19,
+      39
+     ],
+     "marriageDays": null,
      "preMarried": true,
-     "single": false
+     "homeless": "세대",
+     "car": 4542
     }
    },
    "youth": {
@@ -142,26 +190,39 @@
       19,
       39
      ],
-     "asset": 25100,
-     "car": 4542,
-     "homeless": "본인",
+     "single": true,
+     "homeless": "세대",
      "incomeMax": 120,
      "incomeRanks": [
       100,
       110,
       120
      ],
-     "marriageDays": null,
-     "preMarried": false,
-     "single": true
+     "asset": 25100,
+     "car": 4542
+    },
+    "general": {
+     "age": [
+      19,
+      39
+     ],
+     "single": true,
+     "homeless": "세대",
+     "car": 4542
     }
    }
   },
   "types": [
    {
-    "area": 20,
-    "fee": 46,
     "id": "25A",
+    "tier": "youth",
+    "area": 20,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": null
+    },
     "prices": {
      "special": [
       [
@@ -176,44 +237,20 @@
        9200,
        38
       ]
-     ]
-    },
-    "rooms": 1,
-    "tier": "youth",
-    "units": {
-     "special": null
+     ],
+     "general": []
     }
    },
    {
-    "area": 20,
-    "fee": 46,
     "id": "35A",
-    "prices": {
-     "special": [
-      [
-       7400,
-       46
-      ],
-      [
-       8300,
-       42
-      ],
-      [
-       9200,
-       38
-      ]
-     ]
-    },
-    "rooms": 1,
     "tier": "youth",
-    "units": {
-     "special": null
-    }
-   },
-   {
     "area": 20,
-    "fee": 46,
-    "id": "35B",
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": null
+    },
     "prices": {
      "special": [
       [
@@ -228,18 +265,74 @@
        9200,
        38
       ]
+     ],
+     "general": [
+      [
+       8800,
+       54
+      ],
+      [
+       9900,
+       50
+      ],
+      [
+       11000,
+       45
+      ]
      ]
-    },
-    "rooms": 1,
+    }
+   },
+   {
+    "id": "35B",
     "tier": "youth",
+    "area": 20,
+    "rooms": null,
+    "fee": null,
     "units": {
-     "special": null
+     "special": null,
+     "general": null
+    },
+    "prices": {
+     "special": [
+      [
+       7400,
+       46
+      ],
+      [
+       8300,
+       42
+      ],
+      [
+       9200,
+       38
+      ]
+     ],
+     "general": [
+      [
+       8800,
+       54
+      ],
+      [
+       9900,
+       50
+      ],
+      [
+       11000,
+       45
+      ]
+     ]
     }
    },
    {
-    "area": 41.4,
-    "fee": 84,
     "id": "51B",
+    "tier": "newlywed",
+    "area": 41.4,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": null
+    },
     "prices": {
      "special": [
       [
@@ -254,18 +347,76 @@
        17000,
        70
       ]
-     ]
-    },
-    "rooms": 2,
-    "tier": "newlywed",
-    "units": {
-     "special": null
+     ],
+     "general": []
     }
    },
    {
+    "id": "52A",
+    "tier": "newlywed",
+    "area": 41.48,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": null
+    },
+    "prices": {
+     "special": [],
+     "general": [
+      [
+       16200,
+       100
+      ],
+      [
+       18200,
+       92
+      ],
+      [
+       20200,
+       84
+      ]
+     ]
+    }
+   },
+   {
+    "id": "53A",
+    "tier": "newlywed",
     "area": 41.12,
-    "fee": 84,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": null
+    },
+    "prices": {
+     "special": [],
+     "general": [
+      [
+       16200,
+       100
+      ],
+      [
+       18200,
+       92
+      ],
+      [
+       20200,
+       84
+      ]
+     ]
+    }
+   },
+   {
     "id": "53B",
+    "tier": "newlywed",
+    "area": 41.12,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": null
+    },
     "prices": {
      "special": [
       [
@@ -280,18 +431,20 @@
        17000,
        70
       ]
-     ]
-    },
-    "rooms": 2,
-    "tier": "newlywed",
-    "units": {
-     "special": null
+     ],
+     "general": []
     }
    },
    {
-    "area": 41.47,
-    "fee": 84,
     "id": "61A",
+    "tier": "newlywed",
+    "area": 41.47,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": null
+    },
     "prices": {
      "special": [
       [
@@ -306,18 +459,33 @@
        17000,
        70
       ]
+     ],
+     "general": [
+      [
+       16200,
+       100
+      ],
+      [
+       18200,
+       92
+      ],
+      [
+       20200,
+       84
+      ]
      ]
-    },
-    "rooms": 2,
-    "tier": "newlywed",
-    "units": {
-     "special": null
     }
    },
    {
-    "area": 41.38,
-    "fee": 84,
     "id": "61B",
+    "tier": "newlywed",
+    "area": 41.38,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": null
+    },
     "prices": {
      "special": [
       [
@@ -332,20 +500,39 @@
        17000,
        70
       ]
+     ],
+     "general": [
+      [
+       16200,
+       100
+      ],
+      [
+       18200,
+       92
+      ],
+      [
+       20200,
+       84
+      ]
      ]
-    },
-    "rooms": 2,
-    "tier": "newlywed",
-    "units": {
-     "special": null
     }
    }
   ],
-  "addr": "서울특별시 동대문구 전농동 127-359",
-  "city": "서울",
-  "region": "동대문구",
-  "station": "청량리역",
-  "url": "https://www.queensw.com/index.html?r=view&no=44962&cate=40&page=1&s=&sw="
+  "notes": [
+   "예비자 모집: 유형·타입별 300명을 무작위 추첨으로 예비순번 부여, 공실 발생 시 순번대로 개별 연락하며 예비자 유효기간은 6개월",
+   "1인 1주택형(타입)만 신청 가능, 중복 신청 시 모두 탈락. 기존 계약자는 신청 불가",
+   "신혼부부(예비 포함)는 1세대로 간주해 1명만 대표 신청 가능",
+   "청약자·계약자·입주자(전입자)가 모두 동일인이어야 하며 공동명의 계약 불가",
+   "청년/신혼부부 타입(51B·52A·53A·53B·61A·61B)은 청년도 신청 가능한 혼합 유형",
+   "소득·지역(동대문구>서울>그 외) 순위로 선정되며 청약 시 선택한 소득 순위가 서류와 다르면 당첨 취소 가능",
+   "자동차는 가액 4,542만원 이하만 소유·등록 가능, 세대당 1대",
+   "임대보증금 보증보험 전세대 전부보증 가입(2026-06-08~2027-06-07, 만료 전 갱신 예정), 보증수수료 25%는 임차인 부담",
+   "보증금 비율은 40/45/50% 중 선택하며 계약 후 변경 불가, 호실별 금액은 일부 상이할 수 있음",
+   "입주 전 계약 해지 시 해약금 100만원 발생(사업자 사유 대출 불가 시 환불)",
+   "임대차 계약기간 2년, 2년 단위 갱신 가능, 분양전환 우선권 없음",
+   "혼인기간 등 명시되지 않은 사항은 최초 입주자모집공고(2026-06-16)를 따름",
+   "청약은 네이버 폼(https://naver.me/5zUK5ugK)으로 접수, 문의 02-6213-5150"
+  ]
  },
  "seq": {
   "start": {
@@ -370,5 +557,5 @@
   "why": "gemini-3.6-flash 오늘 예산 다 씀 (18/18)",
   "at": "2026-12-01 14:44"
  },
- "noticeModel": "gemini-3.5-flash-lite"
+ "noticeModel": "claude-opus-5-5"
 }

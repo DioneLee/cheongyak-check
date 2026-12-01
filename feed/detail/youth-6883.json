@@ -223,5 +223,7 @@
   "why": "gemini-3.6-flash 오늘 예산 다 씀 (18/18)",
   "at": "2026-12-01 14:44"
  },
- "noticeModel": "gemini-3.5-flash-lite"
+ "noticeModel": "gemini-3.5-flash-lite",
+ "noticeTry": 1,
+ "noticeWhy": "진단용 값이 모자람"
 }

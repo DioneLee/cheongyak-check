@@ -136,407 +136,453 @@
  "addr": "서울특별시 금천구 시흥대로 153길 57(나동)",
  "near": null,
  "notice": {
+  "id": "geumcheon-newlywed-20261119",
   "kind": "임대",
-  "name": "2026년 하반기 금천구 신혼부부 맞춤형주택 입주자 모집",
+  "name": "2026년 하반기 금천구 신혼부부 맞춤형주택 입주자 모집 공고",
+  "short": "금천구 신혼부부 맞춤형주택(잔여세대)",
+  "addr": "서울 금천구 시흥대로 153길 57(나동, 가산동 소셜믹스형) / 시흥대로 45길 14(101·102동)·45길 10(103동)(시흥1동 도담도담)",
+  "city": "서울",
+  "region": "금천구",
+  "station": null,
   "noticeDate": "2026-11-19",
-  "incomeBase": [
-   266.9354,
-   351.9762,
-   408.4215,
-   440.1101,
-   466.3493
+  "url": null,
+  "summary": "금천구 신혼부부 맞춤형 공공임대 공실 13세대(소셜믹스형 1, 도담도담 12) 모집. 혼인 7년 이내 (예비)신혼부부, 무주택세대구성원, 소득 100% 이하가 대상이며 최대 20년 거주할 수 있습니다.",
+  "cite": {
+   "rules": "4"
+  },
+  "schedule": [
+   {
+    "key": "notice",
+    "label": "모집공고",
+    "from": "2026-11-19",
+    "to": "2026-12-07"
+   },
+   {
+    "key": "preview",
+    "label": "주택 사전공개",
+    "from": "2026-11-24",
+    "to": "2026-11-26"
+   },
+   {
+    "key": "apply",
+    "label": "신청 접수(방문·등기우편·이메일)",
+    "from": "2026-11-24",
+    "to": "2026-12-07"
+   },
+   {
+    "key": "review",
+    "label": "소득·재산 조사",
+    "from": "2026-12-14",
+    "to": "2027-02-12"
+   },
+   {
+    "key": "announce",
+    "label": "당첨자 발표",
+    "from": "2027-02-19",
+    "to": "2027-02-19"
+   },
+   {
+    "key": "draw",
+    "label": "호실추첨·공동체교육",
+    "from": "2027-02-25",
+    "to": "2027-02-25"
+   },
+   {
+    "key": "contract",
+    "label": "계약",
+    "from": "2027-03-15",
+    "to": "2027-03-16"
+   },
+   {
+    "key": "movein",
+    "label": "입주",
+    "from": "2027-03-29",
+    "to": "2027-05-28"
+   }
   ],
+  "ratios": [
+   100
+  ],
+  "contractPct": 10,
+  "parking": null,
+  "incomeBase": [
+   457.6,
+   645.3,
+   816.8,
+   880.2,
+   932.7
+  ],
+  "incomeExtra": null,
   "rules": {
    "newlywed": {
     "special": {
-     "age": [
-      19,
-      39
+     "marriageDays": 2555,
+     "preMarried": true,
+     "homeless": "세대",
+     "incomeMax": 50,
+     "incomeRanks": [
+      50
      ],
      "asset": 24500,
-     "car": 4542,
+     "car": 4542
+    },
+    "general": {
+     "marriageDays": 2555,
+     "preMarried": true,
      "homeless": "세대",
      "incomeMax": 100,
      "incomeRanks": [
-      50,
       100
      ],
-     "marriageDays": 2555,
-     "preMarried": true,
-     "single": false
+     "asset": null,
+     "car": null
     }
    },
    "youth": null
   },
   "types": [
    {
+    "id": "나동-201",
+    "tier": "newlywed",
     "area": 38.07,
+    "rooms": null,
     "fee": null,
-    "id": "나동 201호",
+    "units": {
+     "special": null,
+     "general": null
+    },
     "prices": {
-     "general": [
-      [
-       29120,
-       37.93
-      ]
-     ],
      "special": [
       [
-       17470,
+       1747,
        22.76
       ]
+     ],
+     "general": [
+      [
+       2912,
+       37.93
+      ]
      ]
-    },
-    "rooms": null,
-    "tier": "newlywed",
-    "units": {
-     "general": null,
-     "special": 1
     }
    },
    {
+    "id": "101동-203",
+    "tier": "newlywed",
     "area": 39.26,
+    "rooms": null,
     "fee": null,
-    "id": "101동 203호",
+    "units": {
+     "special": null,
+     "general": null
+    },
     "prices": {
-     "general": [
-      [
-       24610,
-       32.07
-      ]
-     ],
      "special": [
       [
-       14760,
+       1476,
        19.24
       ]
+     ],
+     "general": [
+      [
+       2461,
+       32.07
+      ]
      ]
-    },
-    "rooms": null,
-    "tier": "newlywed",
-    "units": {
-     "general": null,
-     "special": 1
     }
    },
    {
+    "id": "101동-301",
+    "tier": "newlywed",
     "area": 37.14,
+    "rooms": null,
     "fee": null,
-    "id": "101동 301호",
+    "units": {
+     "special": null,
+     "general": null
+    },
     "prices": {
-     "general": [
-      [
-       24260,
-       31.59
-      ]
-     ],
      "special": [
       [
-       14540,
+       1454,
        18.95
       ]
+     ],
+     "general": [
+      [
+       2426,
+       31.59
+      ]
      ]
-    },
-    "rooms": null,
-    "tier": "newlywed",
-    "units": {
-     "general": null,
-     "special": 1
     }
    },
    {
+    "id": "101동-302",
+    "tier": "newlywed",
     "area": 42.09,
+    "rooms": null,
     "fee": null,
-    "id": "101동 302호",
+    "units": {
+     "special": null,
+     "general": null
+    },
     "prices": {
-     "general": [
-      [
-       26940,
-       35.1
-      ]
-     ],
      "special": [
       [
-       16160,
+       1616,
        21.06
       ]
+     ],
+     "general": [
+      [
+       2694,
+       35.1
+      ]
      ]
-    },
-    "rooms": null,
-    "tier": "newlywed",
-    "units": {
-     "general": null,
-     "special": 1
     }
    },
    {
+    "id": "101동-303",
+    "tier": "newlywed",
     "area": 39.26,
+    "rooms": null,
     "fee": null,
-    "id": "101동 303호",
+    "units": {
+     "special": null,
+     "general": null
+    },
     "prices": {
-     "general": [
-      [
-       24610,
-       32.07
-      ]
-     ],
      "special": [
       [
-       14760,
+       1476,
        19.24
       ]
+     ],
+     "general": [
+      [
+       2461,
+       32.07
+      ]
      ]
-    },
-    "rooms": null,
-    "tier": "newlywed",
-    "units": {
-     "general": null,
-     "special": 1
     }
    },
    {
+    "id": "101동-502",
+    "tier": "newlywed",
     "area": 42.09,
+    "rooms": null,
     "fee": null,
-    "id": "101동 502호",
+    "units": {
+     "special": null,
+     "general": null
+    },
     "prices": {
-     "general": [
-      [
-       25870,
-       33.7
-      ]
-     ],
      "special": [
       [
-       15520,
+       1552,
        20.22
       ]
+     ],
+     "general": [
+      [
+       2587,
+       33.7
+      ]
      ]
-    },
-    "rooms": null,
-    "tier": "newlywed",
-    "units": {
-     "general": null,
-     "special": 1
     }
    },
    {
+    "id": "102동-203",
+    "tier": "newlywed",
     "area": 40.81,
+    "rooms": null,
     "fee": null,
-    "id": "102동 203호",
+    "units": {
+     "special": null,
+     "general": null
+    },
     "prices": {
-     "general": [
-      [
-       25340,
-       33.01
-      ]
-     ],
      "special": [
       [
-       15200,
+       1520,
        19.8
       ]
+     ],
+     "general": [
+      [
+       2534,
+       33.01
+      ]
      ]
-    },
-    "rooms": null,
-    "tier": "newlywed",
-    "units": {
-     "general": null,
-     "special": 1
     }
    },
    {
+    "id": "102동-501",
+    "tier": "newlywed",
     "area": 45.3,
+    "rooms": null,
     "fee": null,
-    "id": "102동 501호",
+    "units": {
+     "special": null,
+     "general": null
+    },
     "prices": {
-     "general": [
-      [
-       27530,
-       35.86
-      ]
-     ],
      "special": [
       [
-       16520,
+       1652,
        21.51
       ]
+     ],
+     "general": [
+      [
+       2753,
+       35.86
+      ]
      ]
-    },
-    "rooms": null,
-    "tier": "newlywed",
-    "units": {
-     "general": null,
-     "special": 1
     }
    },
    {
+    "id": "103동-201",
+    "tier": "newlywed",
     "area": 34.91,
+    "rooms": null,
     "fee": null,
-    "id": "103동 201호",
+    "units": {
+     "special": null,
+     "general": null
+    },
     "prices": {
-     "general": [
-      [
-       23490,
-       30.62
-      ]
-     ],
      "special": [
       [
-       14100,
+       1410,
        18.37
       ]
+     ],
+     "general": [
+      [
+       2349,
+       30.62
+      ]
      ]
-    },
-    "rooms": null,
-    "tier": "newlywed",
-    "units": {
-     "general": null,
-     "special": 1
     }
    },
    {
+    "id": "103동-303",
+    "tier": "newlywed",
     "area": 33.43,
+    "rooms": null,
     "fee": null,
-    "id": "103동 303호",
+    "units": {
+     "special": null,
+     "general": null
+    },
     "prices": {
-     "general": [
-      [
-       22070,
-       28.74
-      ]
-     ],
      "special": [
       [
-       13230,
+       1323,
        17.24
       ]
+     ],
+     "general": [
+      [
+       2207,
+       28.74
+      ]
      ]
-    },
-    "rooms": null,
-    "tier": "newlywed",
-    "units": {
-     "general": null,
-     "special": 1
     }
    },
    {
+    "id": "103동-402",
+    "tier": "newlywed",
     "area": 32.94,
+    "rooms": null,
     "fee": null,
-    "id": "103동 402호",
+    "units": {
+     "special": null,
+     "general": null
+    },
     "prices": {
-     "general": [
-      [
-       21736,
-       28.32
-      ]
-     ],
      "special": [
       [
-       13048,
+       1304.8,
        16.98
       ]
+     ],
+     "general": [
+      [
+       2173.6,
+       28.32
+      ]
      ]
-    },
-    "rooms": null,
-    "tier": "newlywed",
-    "units": {
-     "general": null,
-     "special": 1
     }
    },
    {
+    "id": "103동-403",
+    "tier": "newlywed",
     "area": 33.43,
+    "rooms": null,
     "fee": null,
-    "id": "103동 403호",
+    "units": {
+     "special": null,
+     "general": null
+    },
     "prices": {
-     "general": [
-      [
-       21631,
-       28.18
-      ]
-     ],
      "special": [
       [
-       12975,
+       1297.5,
        16.9
       ]
-     ]
-    },
-    "rooms": null,
-    "tier": "newlywed",
-    "units": {
-     "general": null,
-     "special": 1
-    }
-   },
-   {
-    "area": 33.43,
-    "fee": null,
-    "id": "103동 503호",
-    "prices": {
+     ],
      "general": [
       [
-       21191,
-       27.6
-      ]
-     ],
-     "special": [
-      [
-       12713,
-       16.56
+       2163.1,
+       28.18
       ]
      ]
-    },
-    "rooms": null,
+    }
+   },
+   {
+    "id": "103동-503",
     "tier": "newlywed",
+    "area": 33.43,
+    "rooms": null,
+    "fee": null,
     "units": {
-     "general": null,
-     "special": 1
+     "special": null,
+     "general": null
+    },
+    "prices": {
+     "special": [
+      [
+       1271.3,
+       16.56
+      ]
+     ],
+     "general": [
+      [
+       2119.1,
+       27.6
+      ]
+     ]
     }
    }
   ],
-  "addr": "서울특별시 금천구 시흥대로 153길 57 외",
-  "cite": {
-   "rules": "4"
-  },
-  "city": "서울",
-  "contractPct": 10,
-  "id": "geumcheon-2026-1913",
-  "incomeExtra": 52.7,
   "notes": [
-   "임대기간은 2년, 최대 20년 거주 가능 (2년 단위 9회 재계약)",
-   "예비신혼부부의 경우 입주일 전일까지 혼인관계증명서 제출 필수"
-  ],
-  "parking": null,
-  "ratios": [
-   100,
-   100
-  ],
-  "region": "금천구",
-  "schedule": [
-   {
-    "from": "2026-11-24",
-    "key": "apply",
-    "label": "청약 접수",
-    "to": "2026-12-07"
-   },
-   {
-    "from": "2027-02-19",
-    "key": "announce",
-    "label": "당첨자 발표",
-    "to": "2027-02-19"
-   },
-   {
-    "from": "2027-03-15",
-    "key": "contract",
-    "label": "계약",
-    "to": "2027-03-16"
-   }
-  ],
-  "short": "금천구 신혼부부 맞춤형주택",
-  "station": null,
-  "summary": "2026년 하반기 금천구 신혼부부 맞춤형주택 잔여세대 13세대 입주자 모집",
-  "url": null
+   "이 공고는 특별공급과 일반공급을 따로 나누지 않습니다. 그래서 special에는 1순위(소득 50% 이하, 자산·자동차 기준 충족) 임대조건을, general에는 2순위(소득 50% 초과~100% 이하) 임대조건을 넣었습니다. 호실별로 1세대씩이며, 공급은 총 13세대입니다.",
+   "ratios는 보증금 비율이 아니라 기본 임대조건 1가지만 있다는 뜻입니다.",
+   "2인 가구 소득기준은 10% 가산한 금액입니다. 6인 이상 기준은 공고에 없습니다.",
+   "입주자 선정 순서: ① 소득순위(1순위→2순위) ② 금천구 거주기간이 긴 순 ③ 미성년 자녀 수(태아 포함)가 많은 순 ④ 혼인기간이 짧은 순 ⑤ 서울시 거주기간이 긴 순.",
+   "모집공고일 현재 서울시에 주민등록된 무주택세대구성원이어야 합니다. 혼인신고일 기준은 2019-11-20 이후이며, 재혼은 마지막 혼인신고일로 봅니다.",
+   "예비신혼부부는 입주일 전까지 혼인신고를 마치고 혼인관계증명서를 내야 합니다.",
+   "임대기간은 2년이며, 2년 단위로 9회까지 재계약할 수 있어 최대 20년 거주할 수 있습니다. 재계약 때도 자격·소득·자산 요건을 충족해야 합니다.",
+   "월임대료의 60%까지 보증금으로 전환할 수 있습니다(전환이율 6.7%). 보증금의 60%까지 월임대료로 전환할 수 있습니다(전환이율 2.5%). 상호전환은 계약 후 연 1회 가능합니다.",
+   "도담도담주택(시흥1동)은 승강기가 없습니다.",
+   "주택은 사전공개 기간(2026-11-24~26, 10~17시)에만 방문할 수 있습니다.",
+   "호실추첨 후 공동체 활성화 교육은 의무입니다. 추첨에 참여하지 않으면 호실이 임의 배정됩니다.",
+   "접수 방법은 방문, 등기우편(일반우편 불가), 이메일(babugod369@geumcheon.go.kr, jpg 스캔)입니다. 마감은 2026-12-07 18:00 도착분까지입니다.",
+   "예비입주자는 당첨자 수의 2배수 이내로 뽑으며, 발표일로부터 1년간 유효합니다.",
+   "문의: 금천구청 복지지원과 02-2627-1981"
+  ]
  },
  "seq": {
   "start": {
@@ -556,5 +602,5 @@
    "s": "2027-03-15|2027-03-16|"
   }
  },
- "noticeModel": "gemini-3.5-flash-lite"
+ "noticeModel": "claude-opus-5-5"
 }

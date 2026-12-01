@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T15:14:34+09:00",
+ "updated": "2026-12-01T15:29:07+09:00",
  "source": "마이홈포털·LH 공식 API · SH·청년안심주택 게시판 · 롯데건설 엘리스(제목·링크)",
  "items": [
   {
@@ -86,7 +86,7 @@
    "closed": false,
    "danji": "20000597",
    "detail": true,
-   "dv": "267752a703",
+   "dv": "d330be3830",
    "ev": [
     {
      "k": "start",
@@ -173,7 +173,7 @@
    "closed": false,
    "danji": "20000571",
    "detail": true,
-   "dv": "620d9d19ca",
+   "dv": "7acbc1387b",
    "ev": [
     {
      "k": "start",
@@ -337,7 +337,7 @@
    "closed": false,
    "danji": "20000503",
    "detail": true,
-   "dv": "8412861532",
+   "dv": "8253b584ab",
    "ev": [
     {
      "k": "end",
@@ -415,7 +415,7 @@
    "closed": false,
    "danji": "20000586",
    "detail": true,
-   "dv": "82b10e98f6",
+   "dv": "8370bcda5d",
    "ev": [
     {
      "k": "end",
@@ -494,7 +494,7 @@
    "closed": false,
    "danji": "20000577",
    "detail": true,
-   "dv": "a1305a5435",
+   "dv": "9de0f7c4f4",
    "ev": [
     {
      "k": "end",
@@ -573,7 +573,7 @@
    "closed": false,
    "danji": "20000386",
    "detail": true,
-   "dv": "3721830fd1",
+   "dv": "56354fe5be",
    "ev": [
     {
      "k": "end",
@@ -596,16 +596,15 @@
     {
      "k": "docs",
      "l": "당첨자 서류 사본 제출(이메일)",
-     "d": "2026-11-17",
-     "e": "2026-11-19",
-     "q": 1
+     "d": "2026-11-19",
+     "q": 2
     },
     {
      "k": "contract",
      "l": "계약체결 및 원본서류제출",
-     "d": "2026-11-19",
-     "e": "2026-11-24",
-     "q": 1
+     "d": "2026-11-24",
+     "t": "10:00",
+     "q": 2
     }
    ],
    "cr": {
@@ -624,7 +623,7 @@
       "max": 4542
      }
     ],
-    "x": 2
+    "x": 4
    },
    "ty": [
     {
@@ -641,7 +640,7 @@
     "src": "name",
     "exit": "2"
    },
-   "lm": "2026-11-30 01:51"
+   "lm": "2026-12-01 15:29"
   },
   {
    "id": "youth-6731",
@@ -659,7 +658,7 @@
    "closed": false,
    "danji": "20000603",
    "detail": true,
-   "dv": "d2adc4a69b",
+   "dv": "c6c0f093a8",
    "ev": [
     {
      "k": "start",
@@ -680,19 +679,19 @@
     },
     {
      "k": "announce",
-     "l": "서류심사 대상자 발표",
+     "l": "서류심사 대상자(당첨자·동호수) 발표",
      "d": "2026-11-18",
      "t": "16:00"
     },
     {
      "k": "docs",
-     "l": "당첨자 서류 사본 제출",
+     "l": "당첨자 서류 사본 제출(이메일)",
      "d": "2026-11-18",
      "e": "2026-11-24"
     },
     {
      "k": "contract",
-     "l": "계약체결 및 원본서류제출",
+     "l": "계약체결 및 원본서류 제출",
      "d": "2026-11-20",
      "e": "2026-11-27"
     }
@@ -725,7 +724,7 @@
       "cond": true
      }
     ],
-    "x": 1
+    "x": 6
    },
    "ty": [
     {
@@ -796,7 +795,7 @@
     "src": "name",
     "exit": "6"
    },
-   "lm": "2026-11-30 01:52"
+   "lm": "2026-12-01 15:30"
   },
   {
    "id": "youth-6728",
@@ -814,7 +813,7 @@
    "closed": false,
    "danji": "20000560",
    "detail": true,
-   "dv": "c6b05316f3",
+   "dv": "e7f99f4ab5",
    "ev": [
     {
      "k": "start",
@@ -841,7 +840,7 @@
     },
     {
      "k": "docs",
-     "l": "당첨자 서류 사본 제출",
+     "l": "당첨자 서류 사본 제출(이메일)",
      "d": "2026-11-19",
      "e": "2026-11-20"
     },
@@ -855,11 +854,6 @@
    "cr": {
     "c": [
      {
-      "k": "age",
-      "min": 19,
-      "max": 39
-     },
-     {
       "k": "homeless",
       "scope": "세대"
      },
@@ -868,11 +862,11 @@
       "max": 4542
      }
     ],
-    "x": 1
+    "x": 5
    },
    "ty": [
     {
-     "n": "49타입 1808호",
+     "n": "청년 및 신혼 일반공급 49타입 1808호",
      "a": 38.39,
      "dep": 9800,
      "rent": 68.84
@@ -886,7 +880,7 @@
     "exit": "3",
     "alt": "숭곡초교역"
    },
-   "lm": "2026-11-30 01:52"
+   "lm": "2026-12-01 15:30"
   },
   {
    "id": "youth-6732",
@@ -904,7 +898,7 @@
    "closed": false,
    "danji": "20000611",
    "detail": true,
-   "dv": "b5c45f171d",
+   "dv": "22ac8af8de",
    "ev": [
     {
      "k": "start",
@@ -925,7 +919,7 @@
     },
     {
      "k": "announce",
-     "l": "서류심사 대상자 발표",
+     "l": "서류심사 대상자 발표(당첨자 및 동호수)",
      "d": "2026-11-19",
      "t": "17:00"
     }
@@ -950,50 +944,50 @@
       "max": 4542
      }
     ],
-    "x": 2
+    "x": 4
    },
    "ty": [
     {
      "n": "37TYPE 2008호",
      "a": 37.36,
      "dep": 12820,
-     "rent": 94
+     "rent": null
     },
     {
-     "n": "42TYPE 311호, 313호, 511호, 514호",
+     "n": "42TYPE 311호,313호,511호,514호",
      "a": 42.57,
      "dep": 14560,
-     "rent": 107
+     "rent": null
     },
     {
-     "n": "42TYPE 612호, 614호, 615호, 711호, 813호",
+     "n": "42TYPE 612호,614호,615호,711호,813호",
      "a": 42.57,
      "dep": 14560,
-     "rent": 107
+     "rent": null
     },
     {
-     "n": "42TYPE 911호, 912호, 913호, 1012호, 1013호, 1014호, 1015호, 1111호, 1112호, 1115호",
+     "n": "42TYPE 911호,912호,913호,1012호,1013호,1014호,1015호,1111호,1112호,1115호",
      "a": 42.57,
      "dep": 14560,
-     "rent": 107
+     "rent": null
     },
     {
-     "n": "42TYPE 1213호, 1315호",
+     "n": "42TYPE 1213호,1315호",
      "a": 42.57,
      "dep": 14560,
-     "rent": 107
+     "rent": null
     },
     {
-     "n": "42TYPE 1514호, 1515호, 1612호, 1614호, 1714호",
+     "n": "42TYPE 1514호,1515호,1612호,1614호,1714호",
      "a": 42.57,
      "dep": 14560,
-     "rent": 107
+     "rent": null
     },
     {
-     "n": "42TYPE 1813호, 1914호, 1915호",
+     "n": "42TYPE 1813호,1914호,1915호",
      "a": 42.57,
      "dep": 14560,
-     "rent": 107
+     "rent": null
     }
    ],
    "st": {
@@ -1003,7 +997,7 @@
     "src": "name",
     "exit": "1"
    },
-   "lm": "2026-11-30 01:52"
+   "lm": "2026-12-01 15:30"
   },
   {
    "id": "youth-6727",
@@ -1021,7 +1015,7 @@
    "closed": false,
    "danji": "20000356",
    "detail": true,
-   "dv": "66353187e0",
+   "dv": "6976322436",
    "ev": [
     {
      "k": "start",
@@ -1042,18 +1036,13 @@
     },
     {
      "k": "announce",
-     "l": "서류심사 대상자 발표",
+     "l": "서류심사 대상자 발표(당첨자 및 동호수)",
      "d": "2026-11-20",
      "t": "18:00"
     }
    ],
    "cr": {
     "c": [
-     {
-      "k": "age",
-      "min": 19,
-      "max": 39
-     },
      {
       "k": "homeless",
       "scope": "세대"
@@ -1063,38 +1052,38 @@
       "max": 4542
      }
     ],
-    "x": 2
+    "x": 3
    },
    "ty": [
     {
      "n": "30.01m2 타입 703호",
      "a": 30.01,
-     "dep": 6500,
-     "rent": 47.8
+     "dep": null,
+     "rent": null
     },
     {
      "n": "14.93m2 타입 705호",
      "a": 14.93,
-     "dep": 4950,
-     "rent": 34.4
+     "dep": null,
+     "rent": null
     },
     {
      "n": "31.42m2 타입 804호",
      "a": 31.42,
-     "dep": 8000,
-     "rent": 43.2
+     "dep": null,
+     "rent": null
     },
     {
-     "n": "14.35Am2 타입 905호",
+     "n": "14.35A m2 타입 905호",
      "a": 14.35,
-     "dep": 6500,
-     "rent": 30.5
+     "dep": null,
+     "rent": null
     },
     {
      "n": "30.03m2 타입 1103호",
      "a": 30.03,
-     "dep": 9100,
-     "rent": 43.2
+     "dep": null,
+     "rent": null
     }
    ],
    "st": {
@@ -1104,7 +1093,7 @@
     "src": "geo",
     "exit": "5"
    },
-   "lm": "2026-11-30 01:53"
+   "lm": "2026-12-01 15:30"
   },
   {
    "id": "youth-6806",
@@ -1122,7 +1111,7 @@
    "closed": false,
    "danji": "20000591",
    "detail": true,
-   "dv": "86ebe0bcd7",
+   "dv": "26c5fb50a7",
    "ev": [
     {
      "k": "end",
@@ -1205,7 +1194,7 @@
    "closed": false,
    "danji": "20000503",
    "detail": true,
-   "dv": "dda1cc69e8",
+   "dv": "a0405e90af",
    "ev": [
     {
      "k": "end",
@@ -1288,7 +1277,7 @@
    "closed": false,
    "danji": "20000366",
    "detail": true,
-   "dv": "500c319514",
+   "dv": "0813c6fb58",
    "ev": [
     {
      "k": "end",
@@ -1377,7 +1366,7 @@
    "closed": false,
    "danji": "20000599",
    "detail": true,
-   "dv": "ef4bfe2074",
+   "dv": "ad0ba557d6",
    "ev": [
     {
      "k": "end",
@@ -1461,7 +1450,7 @@
    "closed": false,
    "danji": "20000363",
    "detail": true,
-   "dv": "f060978ec3",
+   "dv": "36625a2833",
    "ev": [
     {
      "k": "end",
@@ -1551,7 +1540,7 @@
    "closed": false,
    "danji": "20000418",
    "detail": true,
-   "dv": "002bd08353",
+   "dv": "89f675c97e",
    "ev": [
     {
      "k": "end",
@@ -1646,7 +1635,7 @@
    "closed": false,
    "danji": "20000580",
    "detail": true,
-   "dv": "9fe3d63564",
+   "dv": "3cb82d1c9e",
    "ev": [
     {
      "k": "start",
@@ -1735,7 +1724,7 @@
    "closed": false,
    "danji": "20000571",
    "detail": true,
-   "dv": "bab375f8f3",
+   "dv": "4dc2b08ac3",
    "ev": [
     {
      "k": "start",
@@ -1841,7 +1830,7 @@
    "closed": false,
    "danji": "20000588",
    "detail": true,
-   "dv": "4ec7e1dfc1",
+   "dv": "5d149b7d6f",
    "ev": [
     {
      "k": "start",
@@ -1935,7 +1924,7 @@
    "closed": false,
    "danji": "20000419",
    "detail": true,
-   "dv": "68432d2018",
+   "dv": "1fc5108482",
    "ev": [
     {
      "k": "end",
@@ -2053,7 +2042,7 @@
    "closed": false,
    "danji": "20000607",
    "detail": true,
-   "dv": "bebd2d7851",
+   "dv": "52518405c1",
    "ev": [
     {
      "k": "start",
@@ -2271,7 +2260,7 @@
    "closed": false,
    "danji": "20000443",
    "detail": true,
-   "dv": "e533bab16f",
+   "dv": "a9fdb047ad",
    "ev": [
     {
      "k": "end",
@@ -2384,7 +2373,7 @@
    "closed": false,
    "danji": "20000552",
    "detail": true,
-   "dv": "4354c94e53",
+   "dv": "32ff90ea33",
    "ev": [
     {
      "k": "end",
@@ -2467,7 +2456,7 @@
    "closed": false,
    "danji": "20000580",
    "detail": true,
-   "dv": "d37998cfe8",
+   "dv": "ae84795499",
    "ev": [
     {
      "k": "start",
@@ -2580,7 +2569,7 @@
    "closed": false,
    "danji": "",
    "detail": true,
-   "dv": "78781f373d",
+   "dv": "a5b9da6cab",
    "ev": [
     {
      "k": "end",
@@ -2694,7 +2683,7 @@
    "closed": false,
    "danji": "20000564",
    "detail": true,
-   "dv": "7005df4da4",
+   "dv": "89ad096f74",
    "ev": [
     {
      "k": "end",
@@ -2812,7 +2801,7 @@
    "closed": false,
    "danji": "20000600",
    "detail": true,
-   "dv": "5dd3925fbb",
+   "dv": "119a55cfe3",
    "ev": [
     {
      "k": "start",
@@ -2966,7 +2955,7 @@
    "closed": false,
    "danji": "20000550",
    "detail": true,
-   "dv": "92a1311c72",
+   "dv": "2ea452002c",
    "ev": [
     {
      "k": "start",
@@ -3071,7 +3060,7 @@
    "closed": false,
    "danji": "20000615",
    "detail": true,
-   "dv": "8c82868cbb",
+   "dv": "88c0163cef",
    "ev": [
     {
      "k": "start",
@@ -3191,7 +3180,7 @@
    "closed": false,
    "danji": "20000573",
    "detail": true,
-   "dv": "52252fa1ef",
+   "dv": "f8537e0de9",
    "ev": [
     {
      "k": "start",
@@ -3472,7 +3461,7 @@
    "closed": false,
    "danji": "",
    "detail": true,
-   "dv": "91314115d2",
+   "dv": "42ecaac86f",
    "ev": [
     {
      "k": "start",
@@ -3644,7 +3633,7 @@
    "closed": false,
    "danji": "",
    "detail": true,
-   "dv": "d46de52c81",
+   "dv": "c21528763d",
    "ev": [
     {
      "k": "end",
@@ -3713,7 +3702,7 @@
    "closed": false,
    "danji": "",
    "detail": true,
-   "dv": "4c562a734c",
+   "dv": "8ac7258b6f",
    "ev": [
     {
      "k": "start",
@@ -3926,7 +3915,7 @@
    "closed": false,
    "danji": "",
    "detail": true,
-   "dv": "bc7ce2f895",
+   "dv": "b28df3749e",
    "ev": [
     {
      "k": "start",
@@ -4005,7 +3994,7 @@
    "closed": false,
    "danji": "",
    "detail": true,
-   "dv": "4e84d0ce23",
+   "dv": "12d88ae3ca",
    "ev": [
     {
      "k": "start",
@@ -4072,7 +4061,7 @@
    "closed": false,
    "danji": "",
    "detail": true,
-   "dv": "960c719aa6",
+   "dv": "68d26f55bb",
    "ev": [],
    "cr": {
     "c": [
@@ -4132,7 +4121,7 @@
    "closed": false,
    "danji": "",
    "detail": true,
-   "dv": "3088d05fc4",
+   "dv": "6703156758",
    "ev": [],
    "cr": {
     "c": [
@@ -4217,7 +4206,7 @@
    "closed": false,
    "danji": "",
    "detail": true,
-   "dv": "5d0281f846",
+   "dv": "2ee116917a",
    "ev": [
     {
      "k": "start",
@@ -4322,7 +4311,7 @@
    "closed": false,
    "danji": "",
    "detail": true,
-   "dv": "5c4556a4c0",
+   "dv": "c652b9f99a",
    "ev": [
     {
      "k": "start",
@@ -4451,7 +4440,7 @@
    "closed": false,
    "danji": "",
    "detail": true,
-   "dv": "5cae896045",
+   "dv": "8692cc11ce",
    "ev": [
     {
      "k": "start",
@@ -4581,7 +4570,7 @@
    "closed": false,
    "danji": "",
    "detail": true,
-   "dv": "a49f193749",
+   "dv": "cbbd84b5c4",
    "ev": [
     {
      "k": "start",
@@ -4700,7 +4689,7 @@
    "closed": false,
    "danji": "",
    "detail": true,
-   "dv": "fb21707588",
+   "dv": "39d860adf9",
    "ev": [
     {
      "k": "start",
@@ -4806,7 +4795,7 @@
    "closed": false,
    "danji": "",
    "detail": true,
-   "dv": "5b892551b0",
+   "dv": "b7771a4a57",
    "ev": [
     {
      "k": "start",
