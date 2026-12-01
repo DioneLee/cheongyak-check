@@ -42,8 +42,9 @@ export async function noticeSpec() {
   return spec = new Function(`${b.slice(b.indexOf('\n'))}\nreturn { prompt: SUB_PROMPT, schema: NOTICE_SCHEMA };`)();
 }
 // 사이트 noticeProblems 와 같은 최소 조건 (사이트가 쓰기 전에 한 번 더 검사)
-export const noticeOk = n => !!n && n.kind === '임대' && /^\d{4}-\d{2}-\d{2}$/.test(n.noticeDate || '') && Array.isArray(n.incomeBase) && n.incomeBase.length > 0 && !!n.rules
-  && Array.isArray(n.types) && n.types.length > 0 && n.types.every(x => +x?.area > 0 && (x?.prices?.special?.length || x?.prices?.general?.length));
+export const noticeMissing = n => !n ? '값 없음' : n.kind !== '임대' ? `kind=${n.kind}` : !/^\d{4}-\d{2}-\d{2}$/.test(n.noticeDate || '') ? `noticeDate=${n.noticeDate}` : !(Array.isArray(n.incomeBase) && n.incomeBase.length) ? 'incomeBase 없음' : !n.rules ? 'rules 없음'
+  : !(Array.isArray(n.types) && n.types.length) ? 'types 없음' : (n.types.map((x, i) => !(+x?.area > 0) ? `types[${i}].area=${x?.area}` : !(x?.prices?.special?.length || x?.prices?.general?.length) ? `types[${i}].prices 없음` : '').find(Boolean) || '');
+export const noticeOk = n => !noticeMissing(n);   // 모자란 칸 이름은 noticeMissing (로그용)
 // 소득 기준표를 만원으로 (AI 가 원·천원으로 읽어 오는 일이 있음 · 사이트 normNotice 의 toMan 과 같은 규칙)
 const toMan = (v, lim) => { if (!Number.isFinite(+v)) return v; v = +v; while (v >= lim) v /= 10; return +v.toFixed(4); };
 export function manUnits(n) { if (Array.isArray(n.incomeBase)) n.incomeBase = n.incomeBase.map(v => toMan(v, 2000)); if (n.incomeExtra != null) n.incomeExtra = toMan(n.incomeExtra, 200); return n; }
@@ -332,17 +333,21 @@ export async function addDetails(items, { dir = DETAIL_DIR, max = MAX_NEW, maxFr
   let madeNotice = 0;
   for (const it of items.filter(i => have.has(i.id)).sort(byDue)) {
     if (!notices || stopped || madeNotice >= maxFresh || !safeId(it.id)) continue;
-    const o = await readJson(`${dir}${it.id}.json`, null); if (!o || o.source === 'api' || (o.notice && !(claudeOn() && o.noticeModel !== CLAUDE)) || (o.noticeTry || 0) >= MAX_TRY) continue;   // Claude 가 켜져 있으면 Gemini 로 읽은 진단용 값도 다시 (Gemini 만일 땐 지금처럼 lite 한 번)
+    const o = await readJson(`${dir}${it.id}.json`, null); if (!o || o.source === 'api' || (o.notice && !(claudeOn() && o.noticeModel !== CLAUDE && !o.noticeClaudeFail)) || (o.noticeTry || 0) >= MAX_TRY) continue;   // Claude 가 켜져 있으면 Gemini 로 읽은 진단용 값도 다시 (Gemini 만일 땐 지금처럼 lite 한 번)
     try {
       const p = await findPdf(it); if (!p) continue;
-      const { data, model } = await ask(await downloadPdf(p), p.text, { models: [MODELS[1]], log, ...(await noticeSpec()) });
-      if (!noticeOk(data)) throw new Error('진단용 값이 모자람');
+      const pdf = await downloadPdf(p), sp = await noticeSpec(); let data, model, cFail = o.noticeClaudeFail || 0;
+      if (claudeOn() && !cFail) { try { ({ data, model } = await askClaude(pdf, p.text, { ...sp, log }));
+          if (!noticeOk(data)) { log(`상세 · ${it.id}: Claude 진단용 값 모자람 (${noticeMissing(data)}) → Gemini 로 · 이 공고는 다시 Claude 안 씀`); cFail = 1; data = null; } }
+        catch (e) { if (e.stop) throw e; log(`상세 · ${e.message} → Gemini 로`); } }   // 연결·사용량 실패는 다음에 다시 Claude
+      if (!data) ({ data, model } = await askGemini(pdf, p.text, { models: [MODELS[1]], ...sp }));
+      if (!noticeOk(data)) throw Object.assign(new Error(`진단용 값이 모자람 (${noticeMissing(data)})`), { cFail });
       manUnits(data);
       const { noticeTry, noticeWhy, ...rest } = o;
-      await writeFile(`${dir}${it.id}.json`, JSON.stringify({ ...rest, notice: data, noticeModel: model }, null, 1) + '\n', 'utf8'); madeNotice++; log(`상세 · ${it.id}: 진단용 값 읽음 (${model})`);
+      await writeFile(`${dir}${it.id}.json`, JSON.stringify({ ...rest, notice: data, noticeModel: model, ...(cFail ? { noticeClaudeFail: cFail } : {}) }, null, 1) + '\n', 'utf8'); madeNotice++; log(`상세 · ${it.id}: 진단용 값 읽음 (${model})`);
     } catch (e) {
       const why = scrubKey(e.message); if (e.skip || e.transient) { log(`상세 · 진단용 값은 다음 갱신에 (${why})`); break; } if (e.stop) { stopped = why; continue; }
-      await writeFile(`${dir}${it.id}.json`, JSON.stringify({ ...o, noticeTry: (o.noticeTry || 0) + 1, noticeWhy: why }, null, 1) + '\n', 'utf8'); log(`상세 · ${it.id}: 진단용 값 실패 (${why})`);
+      await writeFile(`${dir}${it.id}.json`, JSON.stringify({ ...o, noticeTry: (o.noticeTry || 0) + 1, noticeWhy: why, ...(e.cFail ? { noticeClaudeFail: e.cFail } : {}) }, null, 1) + '\n', 'utf8'); log(`상세 · ${it.id}: 진단용 값 실패 (${why})`);
     }
   }
   // 쉬운 설명: Claude 가 켜져 있을 때만 · 상세(AI 또는 API)가 있고 easy 가 없거나 상세가 바뀐 공고 · 한 번에 maxFresh 개 · 3번 실패면 그만

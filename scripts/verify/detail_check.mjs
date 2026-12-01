@@ -305,6 +305,12 @@ await t('진단용 값 검사(noticeOk): 주택형·소득 기준·가격이 있
   const d7 = await crd('youth-107'); await writeFile(cd + 'youth-107.json', JSON.stringify({ ...d7, special: [...(d7.special || []), '새 유의 사항'] })); calls.length = 0;
   await D.addDetails([yi(101), yi(107)], { dir: cd, log: () => {}, notices: false });
   await t('쉬운 설명: 상세 내용이 바뀌면 다시 씀 (그 공고만)', async () => { assert.equal(ccalls().length, 1); assert.ok(isE(ccalls()[0].o)); assert.equal((await crd('youth-107')).easy.from, D.easyFrom(await crd('youth-107'))); });
+  cla = (u, o) => isE(o) ? C(EASY, { input_tokens: 1000, output_tokens: 200 }) : isN(o) ? C({ ...NOTICE, types: [{ id: '16A', area: 0, prices: { special: [[3000, 45]] } }] }) : C({ ...FULL, target: 'Claude 대상' });
+  cl.length = 0; calls.length = 0; await D.addDetails([yi(101), yi(107), yi(108)], { dir: cd, log: m => cl.push(m), notices: true });
+  await t('Claude 진단용 값이 모자라면: 모자란 칸을 로그에 · 그 자리에서 Gemini lite · 그 공고는 다시 Claude 안 씀', async () => { const d = await crd('youth-108');
+    assert.ok(cl.some(m => m.includes('youth-108: Claude 진단용 값 모자람 (types[0].area=0) → Gemini 로')), cl.join(' | ')); assert.equal(d.noticeModel, 'gemini-3.5-flash-lite'); assert.deepEqual(d.notice, NOTICE); assert.equal(d.noticeClaudeFail, 1);
+    calls.length = 0; await D.addDetails([yi(101), yi(107), yi(108)], { dir: cd, log: () => {}, notices: true }); assert.equal(ccalls().filter(c => isN(c.o)).length, 0); });
+  assert.equal(D.noticeMissing({ ...NOTICE, kind: '분양' }), 'kind=분양'); assert.equal(D.noticeMissing(NOTICE), '');
   delete process.env.ANTHROPIC_API_KEY; await rm(cd, { recursive: true }); }
 await rm(dir, { recursive: true });
 console.log(`${ok}개 모두 OK`);
