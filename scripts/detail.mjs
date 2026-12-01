@@ -148,17 +148,28 @@ export function jsonSchema(g) {
   if (t === 'object') { o.properties = Object.fromEntries(Object.entries(g.properties || {}).map(([k, v]) => [k, jsonSchema(v)])); o.additionalProperties = false; if (g.required) o.required = g.required; }
   return g.nullable ? { anyOf: [o, { type: 'null' }] } : o;
 }
+// 고정 출력(구조화 출력) 한도: 선택 칸 24개 · null 허용(anyOf) 칸 16개 (2026-12 문서). 넘으면 형식은 지시문에 붙이고 결과는 JSON 으로 읽어 기존 검사(noticeOk 등)에 맡김
+export function schemaFits(j) {
+  let opt = 0, uni = 0;
+  const walk = x => { if (!x || typeof x !== 'object') return; if (x.anyOf) uni++;
+    if (x.type === 'object' || x.anyOf?.[0]?.type === 'object') { const ob = x.anyOf ? x.anyOf[0] : x; opt += Object.keys(ob.properties || {}).filter(k => !(ob.required || []).includes(k)).length; }
+    for (const v of Object.values(x)) if (v && typeof v === 'object') Array.isArray(v) ? v.forEach(walk) : walk(v); };
+  walk(j); return opt <= 24 && uni <= 16;
+}
+export const jsonFrom = t => { const a = t.indexOf('{'), b = t.lastIndexOf('}'); return JSON.parse(a >= 0 && b > a ? t.slice(a, b + 1) : t); };
 export async function askClaude(pdf, text = '', { prompt = DETAIL_PROMPT, schema = DETAIL_SCHEMA, log = () => {} } = {}) {
   if (!realCallAllowed()) throw Object.assign(new Error('로컬 실행: 실제 Claude 를 부르지 않음 (Actions 에서만)'), { stop: true });
   const client = new Anthropic({ apiKey: claudeKey(), maxRetries: 2, timeout: 180000, fetch: (...a) => globalThis.fetch(...a) });   // fetch 는 그때그때 (검사의 가짜 fetch)
+  const js = jsonSchema(schema), fits = schemaFits(js);
+  const ask = fits ? prompt : `${prompt}\n\n답은 아래 JSON Schema 에 맞는 JSON 객체 하나만 (설명·코드 블록 없이):\n${JSON.stringify(js)}`;
   let r;
   try {
     r = await client.beta.messages.create({ model: CLAUDE, max_tokens: 16000, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
-      output_config: { effort: 'medium', format: { type: 'json_schema', schema: jsonSchema(schema) } },
-      messages: [{ role: 'user', content: [{ type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: pdf.toString('base64') } }, { type: 'text', text: prompt + (text ? `\n\n게시판 본문:\n${text}` : '') }] }] });
+      output_config: { effort: 'medium', ...(fits ? { format: { type: 'json_schema', schema: js } } : {}) },
+      messages: [{ role: 'user', content: [{ type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: pdf.toString('base64') } }, { type: 'text', text: ask + (text ? `\n\n게시판 본문:\n${text}` : '') }] }] });
   } catch (e) {
     if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) { claudeOff = `키 오류 ${e.status}`; throw new Error(`Claude 키 오류 ${e.status}`); }
-    if (e instanceof Anthropic.APIError) throw new Error(`Claude HTTP ${e.status ?? '연결 실패'}`);
+    if (e instanceof Anthropic.APIError) throw new Error(`Claude HTTP ${e.status ?? '연결 실패'}${e.error?.error?.message ? ` (${String(e.error.error.message).slice(0, 120)})` : ''}`);
     throw new Error('Claude 연결 실패');
   }
   const u = r.usage || {}, cin = (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0), cout = u.output_tokens || 0, usd = cin * CLAUDE_PRICE.in + cout * CLAUDE_PRICE.out, m = claudeMonth();
@@ -166,7 +177,7 @@ export async function askClaude(pdf, text = '', { prompt = DETAIL_PROMPT, schema
   log(`상세 · Claude 토큰 입력 ${cin} · 출력 ${cout} · 약 $${usd.toFixed(3)} (이번 달 $${quota.claude.usd.toFixed(2)}/${CLAUDE_MONTH_USD})`);
   if (r.stop_reason !== 'end_turn') throw new Error(`Claude 멈춤 ${r.stop_reason}`);
   const t = r.content.filter(b => b.type === 'text').map(b => b.text).join('');
-  try { return { data: JSON.parse(t), model: CLAUDE }; } catch { throw new Error('Claude JSON 아님'); }
+  try { return { data: fits ? JSON.parse(t) : jsonFrom(t), model: CLAUDE }; } catch { throw new Error('Claude JSON 아님'); }
 }
 // 읽기: Claude 가 켜져 있으면 먼저 · 안 되면 Gemini(models) — Claude 실패는 로그만 남기고 Gemini 로
 async function ask(pdf, text, { models, log = () => {}, ...o }) {
