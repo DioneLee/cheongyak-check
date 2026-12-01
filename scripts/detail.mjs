@@ -47,6 +47,14 @@ export const noticeMissing = n => !n ? '값 없음' : n.kind !== '임대' ? `kin
 export const noticeOk = n => !noticeMissing(n);   // 모자란 칸 이름은 noticeMissing (로그용)
 // 소득 기준표를 만원으로 (AI 가 원·천원으로 읽어 오는 일이 있음 · 사이트 normNotice 의 toMan 과 같은 규칙)
 const toMan = (v, lim) => { if (!Number.isFinite(+v)) return v; v = +v; while (v >= lim) v /= 10; return +v.toFixed(4); };
+// 공식 소득 기준표 (2026-12-01): 공고문에 '도시근로자 월평균소득 N%'만 있고 금액표가 없으면(청년안심주택에 많음) AI 기억 대신 이 표로 채운다
+// 2025년도 도시근로자 가구원수별 가구당 월평균소득 100% (2026년 공고 적용) · 만원 · 출처 LH청약플러스 임대가이드 '입주자격' 표 (apply.lh.or.kr) · 6인부터 1인당 57.9278
+// 해마다 통계 발표(보통 3월) 뒤 공고문이 새 표를 쓰기 시작하면 바꾼다 (공고문 '1인 가구 …원' 줄과 맞는지 확인)
+export const INCOME_TABLE = { label: '2025년도 도시근로자 월평균소득 (2026년 적용, LH청약플러스)', base: [381.3363, 586.627, 816.8429, 880.2202, 932.6985], extra: 57.9278 };
+export function fillIncome(n) {
+  if (!n || (Array.isArray(n.incomeBase) && n.incomeBase.length)) return false;
+  n.incomeBase = [...INCOME_TABLE.base]; if (n.incomeExtra == null) n.incomeExtra = INCOME_TABLE.extra; return true;
+}
 export function manUnits(n) { if (Array.isArray(n.incomeBase)) n.incomeBase = n.incomeBase.map(v => toMan(v, 2000)); if (n.incomeExtra != null) n.incomeExtra = toMan(n.incomeExtra, 200); return n; }
 const S = { type: 'STRING', nullable: true }, SA = { type: 'ARRAY', items: { type: 'STRING' } };
 export const DETAIL_SCHEMA = { type: 'OBJECT', required: ['target', 'eligibility'], properties: {
@@ -338,13 +346,14 @@ export async function addDetails(items, { dir = DETAIL_DIR, max = MAX_NEW, maxFr
       const p = await findPdf(it); if (!p) continue;
       const pdf = await downloadPdf(p), sp = await noticeSpec(); let data, model, cFail = o.noticeClaudeFail || 0;
       if (claudeOn() && !cFail) { try { ({ data, model } = await askClaude(pdf, p.text, { ...sp, log }));
-          if (!noticeOk(data)) { log(`상세 · ${it.id}: Claude 진단용 값 모자람 (${noticeMissing(data)}) → Gemini 로 · 이 공고는 다시 Claude 안 씀`); cFail = 1; data = null; } }
+          fillIncome(data); if (!noticeOk(data)) { log(`상세 · ${it.id}: Claude 진단용 값 모자람 (${noticeMissing(data)}) → Gemini 로 · 이 공고는 다시 Claude 안 씀`); cFail = 1; data = null; } }
         catch (e) { if (e.stop) throw e; log(`상세 · ${e.message} → Gemini 로`); } }   // 연결·사용량 실패는 다음에 다시 Claude
       if (!data) ({ data, model } = await askGemini(pdf, p.text, { models: [MODELS[1]], ...sp }));
+      const filled = fillIncome(data);   // 금액표 없는 공고 → 공식 표
       if (!noticeOk(data)) throw Object.assign(new Error(`진단용 값이 모자람 (${noticeMissing(data)})`), { cFail });
       manUnits(data);
       const { noticeTry, noticeWhy, ...rest } = o;
-      await writeFile(`${dir}${it.id}.json`, JSON.stringify({ ...rest, notice: data, noticeModel: model, ...(cFail ? { noticeClaudeFail: cFail } : {}) }, null, 1) + '\n', 'utf8'); madeNotice++; log(`상세 · ${it.id}: 진단용 값 읽음 (${model})`);
+      await writeFile(`${dir}${it.id}.json`, JSON.stringify({ ...rest, notice: data, noticeModel: model, ...(filled || data.incomeBase.join() === INCOME_TABLE.base.join() ? { noticeIncome: INCOME_TABLE.label } : {}), ...(cFail ? { noticeClaudeFail: cFail } : {}) }, null, 1) + '\n', 'utf8'); madeNotice++; log(`상세 · ${it.id}: 진단용 값 읽음 (${model})`);
     } catch (e) {
       const why = scrubKey(e.message); if (e.skip || e.transient) { log(`상세 · 진단용 값은 다음 갱신에 (${why})`); break; } if (e.stop) { stopped = why; continue; }
       await writeFile(`${dir}${it.id}.json`, JSON.stringify({ ...o, noticeTry: (o.noticeTry || 0) + 1, noticeWhy: why, ...(e.cFail ? { noticeClaudeFail: e.cFail } : {}) }, null, 1) + '\n', 'utf8'); log(`상세 · ${it.id}: 진단용 값 실패 (${why})`);

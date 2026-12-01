@@ -286,6 +286,5 @@
   "summary": "동작구 홀몸어르신 맞춤형 공공주택 잔여세대 입주자 모집",
   "url": null
  },
- "noticeModel": "gemini-3.5-flash-lite",
- "noticeClaudeFail": 1
+ "noticeModel": "gemini-3.5-flash-lite"
 }

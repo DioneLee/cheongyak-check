@@ -311,6 +311,11 @@ await t('진단용 값 검사(noticeOk): 주택형·소득 기준·가격이 있
     assert.ok(cl.some(m => m.includes('youth-108: Claude 진단용 값 모자람 (types[0].area=0) → Gemini 로')), cl.join(' | ')); assert.equal(d.noticeModel, 'gemini-3.5-flash-lite'); assert.deepEqual(d.notice, NOTICE); assert.equal(d.noticeClaudeFail, 1);
     calls.length = 0; await D.addDetails([yi(101), yi(107), yi(108)], { dir: cd, log: () => {}, notices: true }); assert.equal(ccalls().filter(c => isN(c.o)).length, 0); });
   assert.equal(D.noticeMissing({ ...NOTICE, kind: '분양' }), 'kind=분양'); assert.equal(D.noticeMissing(NOTICE), '');
+  cla = (u, o) => isE(o) ? C(EASY, { input_tokens: 1000, output_tokens: 200 }) : isN(o) ? C({ ...NOTICE, incomeBase: [] }) : C({ ...FULL, target: 'Claude 대상' });
+  calls.length = 0; await D.addDetails([yi(101), yi(107), yi(108), yi(109)], { dir: cd, log: () => {}, notices: true });
+  await t('소득 금액표가 없는 진단용 값(청년안심 공고문에 흔함): 공식 표(2025년도·2026 적용)로 채워 Claude 결과 그대로 씀', async () => { const d = await crd('youth-109');
+    assert.equal(d.noticeModel, 'claude-opus-5-5'); assert.deepEqual(d.notice.incomeBase, [381.3363, 586.627, 816.8429, 880.2202, 932.6985]); assert.equal(d.notice.incomeExtra, 57.9278); assert.match(d.noticeIncome, /2025년도 도시근로자 월평균소득/);
+    const n = { incomeBase: [400] }; assert.equal(D.fillIncome(n), false); assert.deepEqual(n.incomeBase, [400]); });
   delete process.env.ANTHROPIC_API_KEY; await rm(cd, { recursive: true }); }
 await rm(dir, { recursive: true });
 console.log(`${ok}개 모두 OK`);
