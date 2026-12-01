@@ -25,7 +25,7 @@ src = (REPO / "index.html").read_text(encoding="utf-8")
 _site = re.search(r"const NEW_SITE = '([^']+)'", src).group(1)
 ok("새 주소는 상수 NEW_SITE 한 곳 · 공유 미리보기(og:) 두 줄도 같은 값 · 남의 주소(seoul- 없는 이름) 없음", _site == "https://seoul-cheongyak-check.pages.dev/" and f'og:url" content="{_site}"' in src and f'og:image" content="{_site}icons/' in src and not re.search(r"(?<![\w-])cheongyak-check\.pages\.dev", src), _site)
 ok("기존 저장 키(newlywed-home-v1)는 읽기만", src.count("newlywed-home-v1") == 1 and not re.search(r"(setItem|removeItem)\(\s*OLD_KEY", src) and src.count("OLD_KEY") == 2, src.count("OLD_KEY"))
-tracked = [p for p in REPO.rglob("*") if p.is_file() and ".git" not in p.parts and p.suffix in {".html", ".js", ".mjs", ".json", ".yml", ".md", ".py", ".webmanifest"}]
+tracked = [p for p in REPO.rglob("*") if p.is_file() and ".git" not in p.parts and "node_modules" not in p.parts and p.suffix in {".html", ".js", ".mjs", ".json", ".yml", ".md", ".py", ".webmanifest"}]
 _csp = subprocess.run([sys.executable, str(REPO / "scripts" / "csp.py")], capture_output=True, text=True, encoding="utf-8")
 ok("CSP: _headers 의 인라인 스크립트 해시가 지금 index.html 과 같음 (다르면 python scripts/csp.py --write)", _csp.returncode == 0, _csp.stdout.strip())
 ok("API 키(AIza…) 없음", not any("AIza" in p.read_text(encoding="utf-8", errors="ignore") for p in tracked if p.name != "check.py"))

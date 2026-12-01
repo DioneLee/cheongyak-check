@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { dirname } from 'node:path';
 import { addrFrom, nearFrom } from './enrich.mjs';
 import { polite, robotsOk } from './net.mjs';
+import Anthropic from '@anthropic-ai/sdk';
 
 export const DETAIL_DIR = fileURLToPath(new URL('../feed/detail/', import.meta.url));
 export const DEFER_LOG = process.env.DETAIL_DEFER_LOG || fileURLToPath(new URL('../docs/work/미룸.md', import.meta.url));   // 검사는 DETAIL_DEFER_LOG 로 임시 파일에   // 마감까지 계속 미뤄진 공고 (인수인계 문서에서 링크)
@@ -130,6 +131,48 @@ async function pace(m) { const w = (lastAt[m] || 0) + (GAP[m] ?? 0) - Date.now()
 // 로컬(이 Mac 등) 실행은 실제 Gemini 를 부르지 않는다: GitHub Actions(GITHUB_ACTIONS=true)나 검사(DETAIL_TEST=1, 가짜 fetch)만 부름.
 // 꼭 실제로 불러야 하면 DETAIL_ALLOW_REAL=1 — 그 호출도 addDetails 가 _quota.json 에 더하니, 끝나면 _quota.json 을 커밋·push 해서 Actions 와 맞춘다
 export const realCallAllowed = () => process.env.GITHUB_ACTIONS === 'true' || process.env.DETAIL_TEST === '1' || process.env.DETAIL_ALLOW_REAL === '1';
+// Claude (2026-12-01, docs/design/공고상세.md 'Claude'): Secrets ANTHROPIC_API_KEY 가 있고 이번 달(한국 시간) 사용액이 CLAUDE_MONTH_USD 아래면 상세·진단용 값을 Claude 로 먼저 읽는다.
+// 실패(429·5xx·시간 초과·형식 오류 등)면 그 공고는 지금 Gemini 규칙 그대로 · 키 오류면 이번 실행은 Claude 를 끔. 사용액 = 토큰 × 정가(대체 모델이 돌았어도 같은 값으로 셈 — 대략)
+export const CLAUDE = 'claude-opus-5-5', CLAUDE_MONTH_USD = Number(process.env.CLAUDE_MONTH_USD ?? 60);
+const CLAUDE_PRICE = { in: 4 / 1e6, out: 20 / 1e6 }, kstMonth = () => nowKst().slice(0, 7);
+const RANK = { [MODELS[1]]: 0, [MODELS[0]]: 1, [CLAUDE]: 2 }, rank = m => RANK[m] ?? -1;   // 다시 읽을지: 지금 쓰는 첫 모델보다 낮은 모델로 읽은 것만
+let claudeOff = '';   // 이번 실행에서 Claude 를 끈 까닭 (키 오류)
+export const claudeKey = () => (process.env.ANTHROPIC_API_KEY || '').trim();
+export const claudeMonth = () => quota.claude?.month === kstMonth() ? quota.claude : { month: kstMonth(), calls: 0, in: 0, out: 0, usd: 0 };
+export const claudeOn = () => !!claudeKey() && !claudeOff && claudeMonth().usd < CLAUDE_MONTH_USD;
+// Gemini 형식(type 'OBJECT' · nullable) → JSON Schema (구조화 출력: 모든 객체 additionalProperties false)
+export function jsonSchema(g) {
+  const t = String(g.type).toLowerCase(), o = { type: t };
+  if (g.enum) o.enum = g.enum;
+  if (t === 'array') o.items = jsonSchema(g.items);
+  if (t === 'object') { o.properties = Object.fromEntries(Object.entries(g.properties || {}).map(([k, v]) => [k, jsonSchema(v)])); o.additionalProperties = false; if (g.required) o.required = g.required; }
+  return g.nullable ? { anyOf: [o, { type: 'null' }] } : o;
+}
+export async function askClaude(pdf, text = '', { prompt = DETAIL_PROMPT, schema = DETAIL_SCHEMA, log = () => {} } = {}) {
+  if (!realCallAllowed()) throw Object.assign(new Error('로컬 실행: 실제 Claude 를 부르지 않음 (Actions 에서만)'), { stop: true });
+  const client = new Anthropic({ apiKey: claudeKey(), maxRetries: 2, timeout: 180000, fetch: (...a) => globalThis.fetch(...a) });   // fetch 는 그때그때 (검사의 가짜 fetch)
+  let r;
+  try {
+    r = await client.beta.messages.create({ model: CLAUDE, max_tokens: 16000, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
+      output_config: { effort: 'medium', format: { type: 'json_schema', schema: jsonSchema(schema) } },
+      messages: [{ role: 'user', content: [{ type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: pdf.toString('base64') } }, { type: 'text', text: prompt + (text ? `\n\n게시판 본문:\n${text}` : '') }] }] });
+  } catch (e) {
+    if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) { claudeOff = `키 오류 ${e.status}`; throw new Error(`Claude 키 오류 ${e.status}`); }
+    if (e instanceof Anthropic.APIError) throw new Error(`Claude HTTP ${e.status ?? '연결 실패'}`);
+    throw new Error('Claude 연결 실패');
+  }
+  const u = r.usage || {}, cin = (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0), cout = u.output_tokens || 0, usd = cin * CLAUDE_PRICE.in + cout * CLAUDE_PRICE.out, m = claudeMonth();
+  quota.claude = { month: m.month, calls: m.calls + 1, in: m.in + cin, out: m.out + cout, usd: +(m.usd + usd).toFixed(4) };
+  log(`상세 · Claude 토큰 입력 ${cin} · 출력 ${cout} · 약 $${usd.toFixed(3)} (이번 달 $${quota.claude.usd.toFixed(2)}/${CLAUDE_MONTH_USD})`);
+  if (r.stop_reason !== 'end_turn') throw new Error(`Claude 멈춤 ${r.stop_reason}`);
+  const t = r.content.filter(b => b.type === 'text').map(b => b.text).join('');
+  try { return { data: JSON.parse(t), model: CLAUDE }; } catch { throw new Error('Claude JSON 아님'); }
+}
+// 읽기: Claude 가 켜져 있으면 먼저 · 안 되면 Gemini(models) — Claude 실패는 로그만 남기고 Gemini 로
+async function ask(pdf, text, { models, log = () => {}, ...o }) {
+  if (claudeOn()) { try { return await askClaude(pdf, text, { ...o, log }); } catch (e) { if (e.stop) throw e; log(`상세 · ${e.message} → Gemini 로`); } }
+  return askGemini(pdf, text, { models, ...o });
+}
 export async function askGemini(pdf, text = '', { models = MODELS, prompt = DETAIL_PROMPT, schema = DETAIL_SCHEMA } = {}) {
   const key = geminiKey(); if (!key) throw Object.assign(new Error('GEMINI_API_KEY 없음'), { stop: true });
   if (!realCallAllowed()) throw Object.assign(new Error('로컬 실행: 실제 Gemini 를 부르지 않음 (Actions 에서만 · 꼭 필요하면 DETAIL_ALLOW_REAL=1 · _quota.json 커밋)'), { stop: true });
@@ -203,12 +246,13 @@ const nowKst = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16
 // · 다시 읽기는 첫 모델로만 · 첫 모델 사용량이 다 차면 다시 읽기는 건너뜀(실패로 안 셈)
 // 실패 분류: 연결 실패·시간 초과·503·429(사용량)·HTTP 5xx = 미룸 (실패로 안 셈, 횟수는 _fail.json 의 defer 와 상세 파일 defer 에) · 404·403·PDF 아님·AI 가 못 읽음 = 실패 (3번이면 그만)
 export async function addDetails(items, { dir = DETAIL_DIR, max = MAX_NEW, maxFresh = MAX_FRESH, notices = process.env.DETAIL_NOTICE !== '0', log = console.log, basics = new Map(), deferLog = DEFER_LOG } = {}) {
-  spent.clear(); for (const k in used) delete used[k]; for (const k in lastAt) delete lastAt[k];
+  spent.clear(); claudeOff = ''; for (const k in used) delete used[k]; for (const k in lastAt) delete lastAt[k];
   await mkdir(dir, { recursive: true });
-  const quotaFile = `${dir}_quota.json`, day = ptDay(); quota = await readJson(quotaFile, { day: '', used: {} }); if (quota.day !== day) quota = { day, used: {} };   // 태평양 날짜가 바뀌면 0부터
+  const quotaFile = `${dir}_quota.json`, day = ptDay(); quota = await readJson(quotaFile, { day: '', used: {} }); if (quota.day !== day) quota = { day, used: {}, ...(quota.claude ? { claude: quota.claude } : {}) };   // 태평양 날짜가 바뀌면 0부터
   const failFile = `${dir}_fail.json`, fail = await readJson(failFile, {}), have = new Set((await readdir(dir)).filter(f => /\.json$/.test(f) && !f.startsWith('_')).map(f => f.slice(0, -5)));
   const prev = new Map(); for (const id of have) prev.set(id, await readJson(`${dir}${id}.json`, {}));
-  const needs = id => { const o = prev.get(id); return !o || o.source === 'api' ? false : (o.v || 1) < DETAIL_V || o.model !== MODELS[0]; };
+  const top = () => claudeOn() ? CLAUDE : MODELS[0];   // 지금 쓸 수 있는 가장 좋은 모델 (Claude 가 꺼지거나 월 상한이면 Gemini 첫 모델)
+  const needs = id => { const o = prev.get(id); return !o || o.source === 'api' ? false : (o.v || 1) < DETAIL_V || rank(o.model) < rank(top()); };
   for (const it of items) { const b = basics.get(it.id); if (!b || !safeId(it.id)) continue;   // API 기본 정보 (AI 안 씀) · 내용이 같으면 읽은 시각도 그대로 (LAST-MODIFIED·커밋이 매번 바뀌지 않게)
     const o = prev.get(it.id), same = o?.source === 'api' && JSON.stringify({ ...o, read: 0, readAt: 0, seq: 0 }) === JSON.stringify({ ...o, ...b, read: 0, readAt: 0, seq: 0 });
     if (!same) await writeFile(`${dir}${it.id}.json`, JSON.stringify({ id: it.id, v: DETAIL_V, source: 'api', read: nowKst().slice(0, 10), readAt: nowKst(), model: null, ...b, ...(o?.seq ? { seq: o.seq } : {}) }, null, 1) + '\n', 'utf8');
@@ -233,22 +277,22 @@ export async function addDetails(items, { dir = DETAIL_DIR, max = MAX_NEW, maxFr
   for (const it of todo) {
     const re = have.has(it.id);
     if (!safeId(it.id) || stopped || (re ? madeRe >= max : madeNew >= maxFresh) || (fail[it.id]?.n || 0) >= MAX_TRY || basics.has(it.id)) continue;
-    if (re && blocked(MODELS[0])) { defer(it, spent.has(MODELS[0]) ? `${MODELS[0]} 429 사용량 다 참` : `${MODELS[0]} 오늘 예산 다 씀 (${PRIMARY_BUDGET}/${PRIMARY_BUDGET})`); continue; }
+    if (re && !claudeOn() && blocked(MODELS[0])) { defer(it, spent.has(MODELS[0]) ? `${MODELS[0]} 429 사용량 다 참` : `${MODELS[0]} 오늘 예산 다 씀 (${PRIMARY_BUDGET}/${PRIMARY_BUDGET})`); continue; }
     try {
       const p = await findPdf(it); if (!p) { fail[it.id] = { ...fail[it.id], n: MAX_TRY, why: '공고문 PDF 를 찾지 못함' }; log(`상세 · ${it.id}: PDF 없음`); continue; }
       const pdf = await downloadPdf(p), src = sourceHash(pdf, p.text), old = prev.get(it.id);
       if (attChanged.has(it.id) && old?.src === src) {   // 첨부 이름·식별자만 바뀌고 원문은 같음 → AI 없이 첨부 정보만 고침
         await writeFile(`${dir}${it.id}.json`, JSON.stringify({ ...old, att: p.att }, null, 1) + '\n', 'utf8'); log(`상세 · ${it.id}: 첨부 정보만 바뀜 (원문 같음)`); continue; }
-      const { data, model } = await askGemini(pdf, p.text, { models: re ? [MODELS[0]] : [MODELS[1]] });
+      const { data, model } = await ask(pdf, p.text, { models: re ? [MODELS[0]] : [MODELS[1]], log });
       const neu = fillFromText(cleanDetail(data), p.text); if (!neu) throw new Error('AI 가 조건을 못 읽음');
       neu.addr = addrFrom(p.text) || neu.addr;   // 본문 주소 줄이 있으면 그게 먼저
       neu.near = nearFrom(it.title, p.text);
       // 원문(PDF + 본문) 해시가 같을 때만 칸별 합치기 · 다르면(정정공고 등) 새 결과로 교체 · 예전 파일에 해시가 없으면(src 기록 전) 같은 원문으로 보고 합침 (단, 첨부가 바뀌었으면 다른 원문)
       const same = !!old && (old.src ? old.src === src : !attChanged.has(it.id));
-      if (old && !same && model !== MODELS[0]) { defer(it, `원문이 바뀌었지만 ${model} 결과라 교체 안 함 · 다음 갱신에 ${MODELS[0]}`); continue; }   // 교체는 첫 모델로만
-      if (old && old.model === MODELS[1] && model === MODELS[0]) {   // lite → 첫 모델 비교 기록
-        const c = compareDetail(old, neu); log(`상세 · ${it.id}: lite↔첫 모델 비교 · ${c.text}`);
-        await appendFile(`${dir}_compare.jsonl`, JSON.stringify({ at: nowKst(), id: it.id, same, lite: old.readAt || old.read || '', ...c, text: undefined }) + '\n', 'utf8'); }
+      if (old && !same && model === MODELS[1]) { defer(it, `원문이 바뀌었지만 ${model} 결과라 교체 안 함 · 다음 갱신에 ${MODELS[0]}`); continue; }   // 교체는 첫 모델(또는 Claude)로만
+      if (old && rank(old.model) >= 0 && rank(old.model) < rank(model)) {   // 낮은 모델 → 높은 모델 비교 기록 (lite→첫 모델 · Gemini→Claude)
+        const c = compareDetail(old, neu); log(`상세 · ${it.id}: ${old.model}↔${model} 비교 · ${c.text}`);
+        await appendFile(`${dir}_compare.jsonl`, JSON.stringify({ at: nowKst(), id: it.id, same, lite: old.readAt || old.read || '', from: old.model, to: model, ...c, text: undefined }) + '\n', 'utf8'); }
       const { d, kept } = mergeDetail(same ? { ...Object.fromEntries(LINE_KEYS.map(k => [k, old[k] || null])), ...pickLists(old) } : null, neu);
       await writeFile(`${dir}${it.id}.json`, JSON.stringify({ id: it.id, v: DETAIL_V, read: nowKst().slice(0, 10), readAt: nowKst(), model, src, att: p.att, ...d, ...(same && old?.notice ? { notice: old.notice } : {}), ...(old?.seq ? { seq: old.seq } : {}) }, null, 1) + '\n', 'utf8');
       have.add(it.id); delete fail[it.id]; made++; re ? madeRe++ : madeNew++; log(`상세 · ${it.id}: ${re ? '다시 ' : ''}읽음 (${model}${old && !same ? ' · 원문이 바뀌어 새로 교체' : ''}${kept.length ? ` · 예전 값 유지: ${kept.join(', ')}` : ''})`);
@@ -261,14 +305,14 @@ export async function addDetails(items, { dir = DETAIL_DIR, max = MAX_NEW, maxFr
   let madeNotice = 0;
   for (const it of items.filter(i => have.has(i.id)).sort(byDue)) {
     if (!notices || stopped || madeNotice >= maxFresh || !safeId(it.id)) continue;
-    const o = await readJson(`${dir}${it.id}.json`, null); if (!o || o.source === 'api' || o.notice || (o.noticeTry || 0) >= MAX_TRY) continue;
+    const o = await readJson(`${dir}${it.id}.json`, null); if (!o || o.source === 'api' || (o.notice && !(claudeOn() && o.noticeModel !== CLAUDE)) || (o.noticeTry || 0) >= MAX_TRY) continue;   // Claude 가 켜져 있으면 Gemini 로 읽은 진단용 값도 다시 (Gemini 만일 땐 지금처럼 lite 한 번)
     try {
       const p = await findPdf(it); if (!p) continue;
-      const { data } = await askGemini(await downloadPdf(p), p.text, { models: [MODELS[1]], ...(await noticeSpec()) });
+      const { data, model } = await ask(await downloadPdf(p), p.text, { models: [MODELS[1]], log, ...(await noticeSpec()) });
       if (!noticeOk(data)) throw new Error('진단용 값이 모자람');
       manUnits(data);
       const { noticeTry, noticeWhy, ...rest } = o;
-      await writeFile(`${dir}${it.id}.json`, JSON.stringify({ ...rest, notice: data }, null, 1) + '\n', 'utf8'); madeNotice++; log(`상세 · ${it.id}: 진단용 값 읽음`);
+      await writeFile(`${dir}${it.id}.json`, JSON.stringify({ ...rest, notice: data, noticeModel: model }, null, 1) + '\n', 'utf8'); madeNotice++; log(`상세 · ${it.id}: 진단용 값 읽음 (${model})`);
     } catch (e) {
       const why = scrubKey(e.message); if (e.skip || e.transient) { log(`상세 · 진단용 값은 다음 갱신에 (${why})`); break; } if (e.stop) { stopped = why; continue; }
       await writeFile(`${dir}${it.id}.json`, JSON.stringify({ ...o, noticeTry: (o.noticeTry || 0) + 1, noticeWhy: why }, null, 1) + '\n', 'utf8'); log(`상세 · ${it.id}: 진단용 값 실패 (${why})`);

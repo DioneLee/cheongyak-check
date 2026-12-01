@@ -1,5 +1,5 @@
 # 공고 피드: 마이홈포털·LH 공식 API · SH·청년안심주택 게시판 → feed/notices.json + 공고 상세 feed/detail/ (바뀌었을 때만 커밋)
-# 필요: 저장소 Settings → Secrets and variables → Actions → DATA_GO_KR_KEY (공공데이터포털 인증키) · GEMINI_API_KEY (상세 읽기)
+# 필요: 저장소 Settings → Secrets and variables → Actions → DATA_GO_KR_KEY (공공데이터포털 인증키) · GEMINI_API_KEY (상세 읽기) · ANTHROPIC_API_KEY (선택: 상세를 Claude 로)
 # 정기 실행: GitHub schedule 이 자주 늦거나 건너뛰어서(2026-11-07 4번 중 1번) 1시간마다(:17) 부르고, Cloudflare Worker(worker-cron/, cheongyak-feed-cron)가
 #            매시 :47 에 workflow_dispatch(from_cron)로 한 번 더 부른다. 둘 다 '최근 5시간 50분 안에 실제로 갱신한(공고 받기 단계 성공) 실행이 있으면 건너뜀' → 실제로는 6시간쯤마다 한 번 (하루 4번, 2026-11-09 게시판 요청 줄이기).
 #            겹치면 concurrency 로 줄 세우고 나중 것은 건너뜀.
@@ -55,6 +55,9 @@ jobs:
         if: ${{ steps.guard.outputs.skip != 'true' }}
         with:
           node-version: 22
+      - name: npm 패키지 (Claude SDK · package-lock.json 그대로)
+        if: ${{ steps.guard.outputs.skip != 'true' }}
+        run: npm ci --no-audit --no-fund
       - name: LH API 진단
         if: ${{ inputs.probe }}
         run: node scripts/verify/lh_probe.mjs
@@ -71,6 +74,7 @@ jobs:
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # 공고 상세(조건 요약) 읽기 전용 키
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # 있으면 상세·진단용 값을 Claude 로 먼저 (월 상한 CLAUDE_MONTH_USD 기본 60달러 · 없으면 Gemini 만)
       - name: 새 공고 텔레그램 알림
         if: ${{ !inputs.probe && !inputs.probe_myhome && steps.guard.outputs.skip != 'true' }}
         continue-on-error: true   # 알림이 실패해도 피드 커밋은 한다 (보낸 기록은 성공한 것만 feed/sent.json)

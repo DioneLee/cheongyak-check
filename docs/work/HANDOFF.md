@@ -4,6 +4,7 @@
 
 ## 지금 상태
 
+- 공고 상세 Claude (2026-12-01, `docs/design/공고상세.md` 'Claude 로 읽기'): Secrets `ANTHROPIC_API_KEY` 가 있으면 상세·진단용 값을 `claude-opus-5-5` 로 먼저 (없으면 Gemini 만) · 월 상한 `CLAUDE_MONTH_USD` 60달러 → 넘으면 Gemini · 사용액 `feed/detail/_quota.json` 의 `claude` · Actions 는 `npm ci`(package-lock.json) · **키는 아직 안 넣음** (예상 월 약 $25)
 - 공고별 정적 페이지 (2026-12-01, `docs/design/공고페이지.md`): 검색 노출용 `/n/{id}` · `/n/` 목록 · `sitemap.xml` · `rss.xml` = `scripts/pages.mjs` 가 feed 실행마다 다시 만듦(손으로 고치지 말 것) · 구글 서치콘솔은 첫 화면 "크롤링됨 - 색인 안 됨"이었음 → 색인 요청 다시 · 네이버 서치어드바이저 사이트맵 등록됨
 - 성장 기능 (2026-11-30, `docs/design/텔레그램_공유.md`): 새 공고 텔레그램 알림(`scripts/notify.mjs` · feed.yml '새 공고 텔레그램 알림' · 보낸 기록 `feed/sent.json`) · 공고별 주소 `#n/{id}` + 카드 '공유' 버튼 · 공고 탭 맨 위 한 줄 "… 공실 모집까지 한곳에서 · 단지 직접 공고 N건" · og:description 같은 문장
   - **텔레그램 켜는 순서 (사용자가 할 일)**:

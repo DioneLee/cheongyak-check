@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "청약 체크 Actions 스크립트용 (scripts/detail.mjs 의 Claude 호출) · 사이트는 빌드 없음",
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.10.0"
+  }
+}
