@@ -62,14 +62,14 @@
  "near": null,
  "notice": {
   "kind": "임대",
-  "name": "에어스페이스 신림4호점 입주자 추가모집",
+  "name": "에어스페이스 신림4호점 어울리 입주자 모집 공고",
   "noticeDate": "2026-11-20",
   "incomeBase": [
    457.6,
    703.9,
    980.2,
-   1056.2,
-   1119.2
+   1048,
+   1110
   ],
   "rules": {
    "newlywed": {
@@ -78,65 +78,35 @@
       19,
       39
      ],
-     "asset": 34500,
-     "car": 4542,
-     "homeless": "세대",
-     "incomeMax": 120,
-     "incomeRanks": [
-      100,
-      110,
-      120
-     ],
      "marriageDays": 2555,
      "preMarried": true,
      "single": false
     }
    },
    "youth": {
-    "general": {
-     "age": [
-      19,
-      39
-     ],
-     "asset": 25100,
-     "car": 4542,
-     "homeless": "본인",
-     "preMarried": false,
-     "single": true
-    },
     "special": {
      "age": [
       19,
       39
      ],
-     "asset": 25100,
-     "car": 4542,
-     "homeless": "본인",
-     "incomeMax": 120,
-     "incomeRanks": [
-      100,
-      110,
-      120
-     ],
-     "preMarried": false,
      "single": true
     }
    }
   },
   "types": [
    {
-    "area": 23.55,
-    "fee": 6,
+    "area": 32.64,
+    "fee": null,
     "id": "303",
     "prices": {
      "general": [
       [
-       81006,
-       394
+       73871,
+       359
       ],
       [
-       101258,
-       329
+       92339,
+       299
       ],
       [
        121510,
@@ -149,12 +119,12 @@
      ],
      "special": [
       [
-       81006,
-       394
+       73871,
+       359
       ],
       [
-       101258,
-       329
+       92339,
+       299
       ],
       [
        121510,
@@ -169,7 +139,7 @@
     "rooms": 1,
     "tier": "youth",
     "units": {
-     "general": 1,
+     "general": null,
      "special": 1
     }
    }
@@ -177,12 +147,10 @@
   "addr": "서울시 관악구 신림로23길 96",
   "city": "서울",
   "contractPct": 10,
-  "id": "airspace-sillim-4-add",
-  "incomeExtra": 63,
+  "id": "airspace-sillim-4",
   "notes": [
    "303호 원룸 1세대 추가 모집",
-   "27.2월 중순 입주 가능",
-   "관리비 원룸 월 60,000원 별도 부과"
+   "2027년 2월 중순 입주 가능"
   ],
   "parking": 6,
   "ratios": [
@@ -195,6 +163,7 @@
   "short": "에어스페이스 신림4호점",
   "station": "신림역",
   "summary": "에어스페이스 신림4호점 청년 입주자 추가 모집",
-  "url": "https://bit.ly/4iN49pH"
- }
+  "url": null
+ },
+ "noticeModel": "gemini-3.5-flash-lite"
 }

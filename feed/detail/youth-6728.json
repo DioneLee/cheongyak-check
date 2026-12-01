@@ -76,7 +76,7 @@
  },
  "notice": {
   "kind": "임대",
-  "name": "숭곡초교역 성북펠릭스 입주자 추가 모집공고",
+  "name": "숭곡초교역 청년안심주택 성북펠릭스 입주자 추가 모집공고",
   "noticeDate": "2026-11-12",
   "incomeBase": [
    381.3,
@@ -92,15 +92,11 @@
       19,
       39
      ],
-     "asset": 34500,
+     "asset": null,
      "car": 4542,
      "homeless": "세대",
-     "incomeMax": 120,
-     "incomeRanks": [
-      100,
-      110,
-      120
-     ],
+     "incomeMax": null,
+     "incomeRanks": [],
      "marriageDays": 2555,
      "preMarried": true,
      "single": false
@@ -112,15 +108,11 @@
       19,
       39
      ],
-     "asset": 25100,
+     "asset": null,
      "car": 4542,
      "homeless": "본인",
-     "incomeMax": 120,
-     "incomeRanks": [
-      100,
-      110,
-      120
-     ],
+     "incomeMax": null,
+     "incomeRanks": [],
      "marriageDays": null,
      "preMarried": false,
      "single": true
@@ -130,7 +122,7 @@
   "types": [
    {
     "area": 38.39,
-    "fee": 14.8,
+    "fee": null,
     "id": "49",
     "prices": {
      "general": [
@@ -138,25 +130,29 @@
        9800,
        68.84
       ]
-     ]
+     ],
+     "special": []
     },
     "rooms": 2,
     "tier": "youth",
     "units": {
-     "general": 1
+     "general": 1,
+     "special": null
     }
    }
   ],
   "addr": "서울특별시 성북구 하월곡동 88-222",
-  "city": "서울특별시",
-  "id": "sungbok-felix-2026-add",
+  "cite": null,
+  "city": "서울",
+  "contractPct": null,
+  "id": "sungbuk-felix-2026",
   "incomeExtra": 57.9,
   "notes": [
-   "최초 계약이 아닐 경우 기존 호실의 금액으로 계약될 수 있습니다. 계약 이후 임대보증금 비율은 변경 불가합니다."
+   "1인 1주택형(타입)에 대해서만 청약 신청 가능하며 중복 신청 시 모두 탈락 처리됨"
   ],
-  "parking": null,
+  "parking": 12,
   "ratios": [
-   100
+   30
   ],
   "region": "성북구",
   "schedule": [
@@ -165,23 +161,11 @@
     "key": "apply",
     "label": "청약 접수",
     "to": "2026-11-17"
-   },
-   {
-    "from": "2026-11-18",
-    "key": "winner",
-    "label": "서류심사 대상자 발표",
-    "to": "2026-11-18"
-   },
-   {
-    "from": "2026-11-25",
-    "key": "contract",
-    "label": "계약체결 및 원본서류제출",
-    "to": "2026-11-27"
    }
   ],
   "short": "성북펠릭스",
   "station": "미아사거리역",
-  "summary": "숭곡초교역 성북펠릭스 공공지원 민간임대주택 입주자 추가 모집",
+  "summary": "숭곡초교역(예정) 성북펠릭스 청년안심주택 공공지원민간임대 입주자 추가모집",
   "url": "https://www.felix222.com"
  },
  "seq": {
@@ -209,5 +193,6 @@
    "n": 0,
    "s": "2026-11-25|2026-11-27|"
   }
- }
+ },
+ "noticeModel": "gemini-3.5-flash-lite"
 }

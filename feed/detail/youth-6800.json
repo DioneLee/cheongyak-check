@@ -78,7 +78,7 @@
  },
  "notice": {
   "kind": "임대",
-  "name": "서초역 서초꽃마을 주얼리 청년안심주택 입주자 추가모집공고",
+  "name": "서초역 서초꽃마을 주얼리 입주자 추가 모집공고",
   "noticeDate": "2026-11-19",
   "incomeBase": [
    381.3,
@@ -88,41 +88,17 @@
    932.7
   ],
   "rules": {
-   "newlywed": {
-    "special": {
-     "age": [
-      19,
-      39
-     ],
-     "asset": 34500,
-     "car": 4542,
-     "homeless": "세대",
-     "incomeMax": 120,
-     "incomeRanks": [
-      100,
-      110,
-      120
-     ],
-     "marriageDays": 2555,
-     "preMarried": true,
-     "single": false
-    }
-   },
    "youth": {
     "special": {
      "age": [
       19,
       39
      ],
-     "asset": 25100,
+     "asset": null,
      "car": 4542,
      "homeless": "본인",
-     "incomeMax": 120,
-     "incomeRanks": [
-      100,
-      110,
-      120
-     ],
+     "incomeMax": null,
+     "incomeRanks": [],
      "marriageDays": null,
      "preMarried": false,
      "single": true
@@ -132,8 +108,8 @@
   "types": [
    {
     "area": 16.63,
-    "fee": null,
-    "id": "56",
+    "fee": 52.1,
+    "id": "506",
     "prices": {
      "general": [
       [
@@ -146,22 +122,42 @@
     "rooms": null,
     "tier": "youth",
     "units": {
-     "general": 2,
+     "general": 1,
+     "special": null
+    }
+   },
+   {
+    "area": 16.63,
+    "fee": 50.2,
+    "id": "608",
+    "prices": {
+     "general": [
+      [
+       6700,
+       50
+      ]
+     ],
+     "special": []
+    },
+    "rooms": null,
+    "tier": "youth",
+    "units": {
+     "general": 1,
      "special": null
     }
    }
   ],
   "addr": "서울특별시 서초구 반포대로27길 13",
-  "city": "서울특별시",
-  "id": "seocho-jewelry-2026-1119",
+  "city": "서울시",
+  "contractPct": 10,
+  "id": "SEOCHO-2026-0001",
   "incomeExtra": 57.9,
   "notes": [
-   "최초 모집공고(2020.12.08.)를 준용함",
    "전세대 전액 보증보험 가입 완료"
   ],
-  "parking": null,
+  "parking": 12,
   "ratios": [
-   100
+   30
   ],
   "region": "서초구",
   "schedule": [
@@ -173,7 +169,7 @@
    },
    {
     "from": "2026-11-24",
-    "key": "winner",
+    "key": "announcement",
     "label": "서류심사 대상자 발표",
     "to": "2026-11-24"
    },
@@ -192,7 +188,7 @@
   ],
   "short": "서초꽃마을 주얼리",
   "station": "서초역",
-  "summary": "서초역 서초꽃마을 주얼리 청년안심주택 공공지원민간임대 입주자 추가모집",
+  "summary": "서초구 서초꽃마을 주얼리 청년안심주택 공공지원민간임대 입주자 추가모집",
   "url": "https://seocho1502.qshop.ai"
  },
  "seq": {
@@ -216,5 +212,6 @@
    "n": 0,
    "s": "2026-11-30|2026-12-04|"
   }
- }
+ },
+ "noticeModel": "gemini-3.5-flash-lite"
 }

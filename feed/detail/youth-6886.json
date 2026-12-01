@@ -79,7 +79,7 @@
  },
  "notice": {
   "kind": "임대",
-  "name": "어반허브 서울스테이션",
+  "name": "서울역 어반허브 서울스테이션 입주자 추가 모집공고",
   "noticeDate": "2026-11-26",
   "incomeBase": [
    381.3,
@@ -105,20 +105,7 @@
      "preMarried": false,
      "single": true
     },
-    "special": {
-     "age": [
-      19,
-      39
-     ],
-     "asset": null,
-     "car": 4542,
-     "homeless": "본인",
-     "incomeMax": null,
-     "incomeRanks": [],
-     "marriageDays": null,
-     "preMarried": false,
-     "single": true
-    }
+    "special": null
    }
   },
   "types": [
@@ -147,7 +134,7 @@
     "tier": "youth",
     "units": {
      "general": 2,
-     "special": 0
+     "special": null
     }
    }
   ],
@@ -157,10 +144,11 @@
   },
   "city": "서울",
   "contractPct": null,
-  "id": "urbanhub-seoul-station-2026",
+  "id": "urbanhub-seoul-2026",
   "incomeExtra": 57.9,
   "notes": [
-   "임대보증금 비율은 40%, 45% 50% 단위로 전환 가능"
+   "청약신청: 단지 홈페이지 (https://www.urbanhub25.com)",
+   "임대보증금 비율 40%, 45%, 50% 전환 가능"
   ],
   "parking": null,
   "ratios": [
@@ -173,18 +161,18 @@
    {
     "from": "2026-12-08",
     "key": "apply",
-    "label": "청약신청",
+    "label": "청약 신청",
     "to": "2026-12-10"
    },
    {
     "from": "2026-12-14",
-    "key": "winner",
+    "key": "announcement",
     "label": "서류심사 대상자 발표",
     "to": "2026-12-14"
    },
    {
     "from": "2026-12-17",
-    "key": "doc",
+    "key": "document",
     "label": "당첨자 서류 사본 제출",
     "to": "2026-12-23"
    },
@@ -197,7 +185,7 @@
   ],
   "short": "어반허브 서울스테이션",
   "station": "서울역",
-  "summary": "서울역 청년안심주택 어반허브 서울스테이션 입주자 추가 모집",
+  "summary": "서울역 어반허브 서울스테이션 청년안심주택 공공지원 민간임대 입주자 추가모집",
   "url": "https://www.urbanhub25.com"
  },
  "seq": {
@@ -230,5 +218,6 @@
   "n": 5,
   "why": "gemini-3.6-flash 오늘 예산 다 씀 (18/18)",
   "at": "2026-12-01 14:44"
- }
+ },
+ "noticeModel": "gemini-3.5-flash-lite"
 }

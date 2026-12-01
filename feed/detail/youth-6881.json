@@ -100,6 +100,16 @@
      "preMarried": true,
      "single": false
     }
+   },
+   "youth": {
+    "special": {
+     "age": [
+      19,
+      39
+     ],
+     "preMarried": false,
+     "single": true
+    }
    }
   },
   "types": [
@@ -124,17 +134,16 @@
     "tier": "youth",
     "units": {
      "general": 2,
-     "special": null
+     "special": 0
     }
    }
   ],
   "addr": "서울시 동작구 보라매로 105",
   "city": "서울시",
-  "contractPct": null,
-  "id": "gold-tower-2026-1126",
+  "id": "gold-tower-2026-11-26",
   "incomeExtra": 57.9,
   "notes": [
-   "청약신청: 네이버폼(https://naver.me/5dho7B29)"
+   "신청 호실의 청약 세대수가 공급세대수를 초과할 경우 모집 호수의 3000%(30배수), 예비자 모집은 타입별 30명을 예비자로 선정"
   ],
   "parking": null,
   "ratios": [
@@ -150,7 +159,7 @@
    },
    {
     "from": "2026-12-02",
-    "key": "winner",
+    "key": "announcement",
     "label": "서류심사 대상자 발표",
     "to": "2026-12-02"
    },
@@ -169,8 +178,8 @@
   ],
   "short": "골드타워",
   "station": "신대방삼거리역",
-  "summary": "신대방삼거리역 골드타워 청년안심주택 추가모집공고",
-  "url": null
+  "summary": "서울시 동작구 보라매로 105 신대방삼거리역 골드타워 청년안심주택 공공지원민간임대 입주자 추가 모집",
+  "url": "https://naver.me/5dho7B29"
  },
  "seq": {
   "end": {
@@ -193,5 +202,6 @@
    "n": 0,
    "s": "2026-12-18|2026-12-19|"
   }
- }
+ },
+ "noticeModel": "gemini-3.5-flash-lite"
 }

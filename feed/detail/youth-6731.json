@@ -138,7 +138,7 @@
  },
  "notice": {
   "kind": "임대",
-  "name": "상봉역 청년안심주택 상봉생활 입주자 추가 모집공고",
+  "name": "상봉역 상봉생활 청년안심주택 입주자 추가모집공고",
   "noticeDate": "2026-11-12",
   "incomeBase": [
    381.3363,
@@ -148,30 +148,35 @@
    932.6985
   ],
   "rules": {
-   "newlywed": null,
-   "youth": {
-    "general": {
-     "age": [
-      19,
-      39
-     ],
-     "asset": 25100,
-     "car": 4542,
-     "homeless": "세대",
-     "incomeMax": null,
-     "incomeRanks": [],
-     "marriageDays": null,
-     "preMarried": false,
-     "single": true
-    },
+   "newlywed": {
     "special": {
      "age": [
       19,
       39
      ],
-     "asset": 25100,
+     "asset": 345,
      "car": 4542,
      "homeless": "세대",
+     "incomeMax": 120,
+     "incomeRanks": [
+      100,
+      110,
+      120
+     ],
+     "marriageDays": 2555,
+     "preMarried": true,
+     "single": false
+    }
+   },
+   "youth": {
+    "special": {
+     "age": [
+      19,
+      39
+     ],
+     "asset": 251,
+     "car": 4542,
+     "homeless": "본인",
      "incomeMax": 120,
      "incomeRanks": [
       100,
@@ -190,7 +195,6 @@
     "fee": 57,
     "id": "25",
     "prices": {
-     "general": [],
      "special": [
       [
        6000,
@@ -206,10 +210,9 @@
       ]
      ]
     },
-    "rooms": 1,
+    "rooms": null,
     "tier": "youth",
     "units": {
-     "general": null,
      "special": 5
     }
    },
@@ -218,7 +221,6 @@
     "fee": 90,
     "id": "54",
     "prices": {
-     "general": [],
      "special": [
       [
        10790,
@@ -234,10 +236,9 @@
       ]
      ]
     },
-    "rooms": 1,
+    "rooms": null,
     "tier": "youth",
     "units": {
-     "general": null,
      "special": 1
     }
    },
@@ -259,28 +260,22 @@
        37870,
        56
       ]
-     ],
-     "special": []
+     ]
     },
-    "rooms": 1,
+    "rooms": null,
     "tier": "youth",
     "units": {
-     "general": 5,
-     "special": null
+     "general": 5
     }
    }
   ],
   "addr": "서울특별시 중랑구 상봉동 116-49",
-  "cite": {
-   "rules": null
-  },
-  "city": "서울",
-  "contractPct": null,
+  "city": "서울특별시",
+  "contractPct": 10,
   "id": "sangbong-2026-1112",
   "incomeExtra": 57.9278,
   "notes": [
-   "청년안심주택 민간임대 추가모집",
-   "전세대 보증금 보증보험 가입 완료"
+   "최초 모집공고 내용을 따름"
   ],
   "parking": null,
   "ratios": [
@@ -309,6 +304,12 @@
     "to": "2026-11-18"
    },
    {
+    "from": "2026-11-18",
+    "key": "docSubmit",
+    "label": "당첨자 서류 사본 제출",
+    "to": "2026-11-24"
+   },
+   {
     "from": "2026-11-20",
     "key": "contract",
     "label": "계약체결 및 원본서류제출",
@@ -317,7 +318,7 @@
   ],
   "short": "상봉생활",
   "station": "상봉역",
-  "summary": "상봉역 청년안심주택(상봉생활) 공공지원 민간임대 입주자 추가 모집",
+  "summary": "상봉역 청년안심주택 공공지원민간임대 입주자 추가모집",
   "url": "https://www.sangbonglife.co.kr"
  },
  "seq": {
@@ -345,5 +346,6 @@
    "n": 0,
    "s": "2026-11-20|2026-11-27|"
   }
- }
+ },
+ "noticeModel": "gemini-3.5-flash-lite"
 }

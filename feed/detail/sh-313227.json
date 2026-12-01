@@ -142,8 +142,8 @@
   "types": [
    {
     "area": 14.44,
-    "fee": 5.73,
-    "id": "201",
+    "fee": null,
+    "id": "1",
     "prices": {
      "general": [
       [
@@ -161,8 +161,8 @@
    },
    {
     "area": 16.06,
-    "fee": 6.7,
-    "id": "302",
+    "fee": null,
+    "id": "2",
     "prices": {
      "general": [
       [
@@ -180,8 +180,8 @@
    },
    {
     "area": 15.36,
-    "fee": 10.47,
-    "id": "304",
+    "fee": null,
+    "id": "3",
     "prices": {
      "general": [
       [
@@ -193,33 +193,14 @@
     "rooms": 1,
     "tier": "youth",
     "units": {
-     "general": 1,
-     "special": null
-    }
-   },
-   {
-    "area": 15.36,
-    "fee": 10.47,
-    "id": "404",
-    "prices": {
-     "general": [
-      [
-       1255,
-       10.47
-      ]
-     ]
-    },
-    "rooms": 1,
-    "tier": "youth",
-    "units": {
-     "general": 1,
+     "general": 2,
      "special": null
     }
    },
    {
     "area": 28.86,
-    "fee": 17.09,
-    "id": "503",
+    "fee": null,
+    "id": "4",
     "prices": {
      "general": [
       [
@@ -237,8 +218,8 @@
    },
    {
     "area": 25.06,
-    "fee": 14.56,
-    "id": "501-5",
+    "fee": null,
+    "id": "5",
     "prices": {
      "general": [
       [
@@ -256,8 +237,8 @@
    },
    {
     "area": 24.15,
-    "fee": 18.15,
-    "id": "501-6",
+    "fee": null,
+    "id": "6",
     "prices": {
      "general": [
       [
@@ -274,17 +255,14 @@
     }
    }
   ],
-  "addr": "서울특별시 금천구",
-  "cite": {
-   "rules": "5"
-  },
+  "addr": "서울특별시 금천구 독산로47가길 38 등",
   "city": "서울",
   "contractPct": 10,
   "id": "geumcheon-borin-2026-h2",
   "incomeExtra": 57.9,
   "notes": [
    "만 65세 이상 기초생계·의료·주거급여 수급자 대상",
-   "거주지 동주민센터 방문 접수"
+   "금천구에 2년 이상 거주 필수"
   ],
   "parking": null,
   "ratios": [
@@ -297,10 +275,21 @@
     "key": "apply",
     "label": "청약 접수",
     "to": "2026-12-07"
+   },
+   {
+    "from": "2026-12-23",
+    "key": "winner",
+    "label": "당첨자 발표",
+    "to": "2026-12-23"
+   },
+   {
+    "from": "2027-01-18",
+    "key": "contract",
+    "label": "계약",
+    "to": "2027-01-19"
    }
   ],
-  "short": "금천구 홀몸어르신 보린주택",
-  "station": null,
+  "short": "금천구 보린주택",
   "summary": "2026년 하반기 금천구 홀몸어르신 맞춤형 보린주택 잔여세대 입주자 모집",
   "url": null
  },
@@ -321,5 +310,6 @@
    "n": 0,
    "s": "2027-01-18|2027-01-19|"
   }
- }
+ },
+ "noticeModel": "gemini-3.5-flash-lite"
 }

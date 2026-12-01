@@ -83,7 +83,7 @@
  },
  "notice": {
   "kind": "임대",
-  "name": "상봉역 J-Star상봉 청년안심주택 입주자 추가 모집공고",
+  "name": "상봉역 제이스타상봉 청년안심주택 입주자 추가모집공고",
   "noticeDate": "2026-11-19",
   "incomeBase": [
    381.3,
@@ -100,13 +100,8 @@
       19,
       39
      ],
-     "asset": null,
      "car": 4542,
-     "homeless": "세대",
-     "incomeMax": null,
-     "incomeRanks": [],
-     "marriageDays": null,
-     "preMarried": false,
+     "homeless": "본인",
      "single": true
     },
     "special": null
@@ -157,10 +152,11 @@
   "addr": "서울특별시 중랑구 상봉동 109-34번지",
   "city": "서울",
   "contractPct": null,
-  "id": "j-star-sangbong-2026-11-19",
+  "id": "jungnang-2026-j-star-sangbong",
   "incomeExtra": 57.9,
   "notes": [
-   "전세대 전액보증 가입 완료"
+   "총 77세대 중 공공지원민간임대 2세대 금회 추가모집(일반공급 2세대)",
+   "전세대 전액보증 보증보험 가입 완료"
   ],
   "parking": null,
   "ratios": [
@@ -171,13 +167,25 @@
    {
     "from": "2026-11-23",
     "key": "apply",
-    "label": "청약 접수",
+    "label": "청약 신청",
     "to": "2026-11-23"
+   },
+   {
+    "from": "2026-11-25",
+    "key": "winner",
+    "label": "서류심사 대상자 발표",
+    "to": "2026-11-25"
+   },
+   {
+    "from": "2026-12-04",
+    "key": "contract",
+    "label": "계약체결 및 원본서류제출",
+    "to": "2026-12-04"
    }
   ],
-  "short": "J-Star상봉",
-  "station": "상봉역",
-  "summary": "상봉역 J-Star상봉 청년안심주택 공공지원민간임대 입주자 추가 모집",
+  "short": "상봉역 제이스타상봉",
+  "station": "상봉역 4번 출구",
+  "summary": "상봉역 제이스타상봉 청년안심주택 공공지원민간임대 입주자 추가모집",
   "url": "https://naver.me/5WUROTTd"
  },
  "seq": {
@@ -201,5 +209,6 @@
    "n": 0,
    "s": "2026-12-04||10:00"
   }
- }
+ },
+ "noticeModel": "gemini-3.5-flash-lite"
 }

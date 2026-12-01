@@ -67,14 +67,29 @@
    932.7
   ],
   "rules": {
-   "newlywed": {
+   "youth": {
+    "general": {
+     "age": [
+      19,
+      39
+     ],
+     "car": 4542,
+     "homeless": "본인",
+     "single": true
+    },
     "special": {
      "age": [
       19,
       39
      ],
-     "marriageDays": 2555,
-     "preMarried": true,
+     "car": 4542,
+     "homeless": "본인",
+     "incomeMax": 120,
+     "incomeRanks": [
+      100,
+      110,
+      120
+     ],
      "single": true
     }
    }
@@ -82,7 +97,7 @@
   "types": [
    {
     "area": 22.96,
-    "fee": null,
+    "fee": 60.2,
     "id": "28",
     "prices": {
      "general": [
@@ -99,22 +114,65 @@
        60.2
       ]
      ],
-     "special": []
+     "special": [
+      [
+       6500,
+       70.3
+      ],
+      [
+       7600,
+       65.3
+      ],
+      [
+       8700,
+       60.2
+      ]
+     ]
     },
     "rooms": null,
     "tier": "youth",
     "units": {
      "general": null,
-     "special": null
+     "special": 28
     }
    }
   ],
   "addr": "서울특별시 관악구 신림동 1747",
-  "city": "서울특별시",
+  "cite": {
+   "rules": null
+  },
+  "city": "서울",
+  "contractPct": null,
+  "id": "center-square-snu-2026",
+  "incomeExtra": 57.9,
+  "notes": [
+   "보증금 비율 30%, 35%, 40% 단위로 전환 가능"
+  ],
+  "parking": null,
+  "ratios": [
+   30,
+   35,
+   40
+  ],
   "region": "관악구",
+  "schedule": [
+   {
+    "from": "2026-11-30",
+    "key": "apply",
+    "label": "청약신청",
+    "to": "2026-12-02"
+   },
+   {
+    "from": "2026-12-03",
+    "key": "announce",
+    "label": "서류심사 대상자 발표",
+    "to": "2026-12-03"
+   }
+  ],
+  "short": "센터스퀘어 서울대점",
   "station": "서울대벤처타운역",
-  "summary": "서울대벤처타운역 센터스퀘어 서울대점 공공지원민간임대 예비입주자 추가모집",
-  "url": "https://centersquaresnu.com/schedule[{\"from\":\"2026-11-30\",\"key\":\"apply\",\"label\":\"청약 접수\",\"to\":\"2026-12-02\"}]"
+  "summary": "서울대벤처타운역 센터스퀘어 서울대점 청년안심주택 공공지원민간임대 예비자 추가모집",
+  "url": "https://centersquaresnu.com/"
  },
  "seq": {
   "start": {
@@ -138,5 +196,6 @@
   "n": 5,
   "why": "gemini-3.6-flash 오늘 예산 다 씀 (18/18)",
   "at": "2026-12-01 14:44"
- }
+ },
+ "noticeModel": "gemini-3.5-flash-lite"
 }

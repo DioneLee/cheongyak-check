@@ -99,17 +99,6 @@
      "preMarried": true,
      "single": false
     }
-   },
-   "youth": {
-    "special": {
-     "age": [
-      19,
-      39
-     ],
-     "marriageDays": null,
-     "preMarried": false,
-     "single": true
-    }
    }
   },
   "types": [
@@ -118,9 +107,9 @@
     "fee": 8,
     "id": "101",
     "prices": {
-     "special": [
+     "general": [
       [
-       190000000,
+       19000,
        790000
       ]
      ]
@@ -128,7 +117,8 @@
     "rooms": 2,
     "tier": "newlywed",
     "units": {
-     "special": 1
+     "general": 1,
+     "special": null
     }
    },
    {
@@ -136,9 +126,9 @@
     "fee": 8,
     "id": "201",
     "prices": {
-     "special": [
+     "general": [
       [
-       194000000,
+       19400,
        810000
       ]
      ]
@@ -146,7 +136,8 @@
     "rooms": 2,
     "tier": "newlywed",
     "units": {
-     "special": 1
+     "general": 1,
+     "special": null
     }
    }
   ],
@@ -154,7 +145,6 @@
   "city": "서울",
   "region": "종로구",
   "station": "경복궁역",
-  "summary": "옥류서원 토지임대부 사회주택 입주자 모집 공고",
   "url": "www.bricksocial.co.kr"
  },
  "seq": {
@@ -166,5 +156,6 @@
    "n": 0,
    "s": "2026-11-30||"
   }
- }
+ },
+ "noticeModel": "gemini-3.5-flash-lite"
 }

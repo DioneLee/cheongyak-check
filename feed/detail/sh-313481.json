@@ -78,11 +78,11 @@
  "near": null,
  "notice": {
   "kind": "임대",
-  "name": "특화형 매입임대주택[청년] 입주자 모집공고 (서초구 양재동)",
+  "name": "특화형 매입임대주택[청년] 입주자 모집공고 ( 서초구 양재동 )",
   "noticeDate": "2026-11-23",
   "incomeBase": [
    457.6,
-   645.3,
+   645.2,
    816.8,
    880.2,
    932.7
@@ -95,8 +95,8 @@
       19,
       39
      ],
-     "asset": null,
-     "car": null,
+     "asset": 34500,
+     "car": 4542,
      "homeless": "본인",
      "incomeMax": null,
      "incomeRanks": [],
@@ -149,7 +149,7 @@
       ]
      ]
     },
-    "rooms": 2,
+    "rooms": 1.5,
     "tier": "youth",
     "units": {
      "general": 1,
@@ -191,23 +191,16 @@
    }
   ],
   "addr": "서울특별시 서초구 강남대로10길 60-13, 서울특별시 서초구 강남대로6길 82-15",
-  "cite": {
-   "rules": "3"
-  },
   "city": "서울",
   "contractPct": 10,
-  "id": "sh-seoch-youth-2026-11",
+  "id": "SH-2026-YOUTH-SEOCHO",
   "incomeExtra": 57.9,
   "notes": [
-   "상기 주택은 운영사가 임대인으로서 전대운영하는 주택으로, 시중은행의 전세자금대출 대상주택이 아님.",
-   "공용 관리비는 실비 청구됩니다."
+   "시중은행의 전세자금대출 대상주택이 아님",
+   "보증보험 가입이 불가능한 주택"
   ],
   "parking": null,
-  "ratios": [
-   30,
-   40,
-   50
-  ],
+  "ratios": [],
   "region": "서초구",
   "schedule": [
    {
@@ -217,7 +210,7 @@
     "to": "2026-11-27"
    }
   ],
-  "short": "서초구 양재동 청년 매입임대",
+  "short": "서초구 청년 매입임대",
   "station": "양재시민의숲역",
   "summary": "서초구 양재동 청년 특화형 매입임대주택 입주자 모집",
   "url": "https://mzip.kr/o/mzip#recruitments"
@@ -231,5 +224,6 @@
    "n": 0,
    "s": "2026-11-27||18:00"
   }
- }
+ },
+ "noticeModel": "gemini-3.5-flash-lite"
 }

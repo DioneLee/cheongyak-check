@@ -137,7 +137,7 @@
  "near": null,
  "notice": {
   "kind": "임대",
-  "name": "2026년 하반기 금천구 신혼부부 맞춤형주택 입주자 모집 공고",
+  "name": "2026년 하반기 금천구 신혼부부 맞춤형주택 입주자 모집",
   "noticeDate": "2026-11-19",
   "incomeBase": [
    266.9354,
@@ -148,20 +148,6 @@
   ],
   "rules": {
    "newlywed": {
-    "general": {
-     "age": [
-      19,
-      39
-     ],
-     "asset": null,
-     "car": null,
-     "homeless": "세대",
-     "incomeMax": 100,
-     "incomeRanks": [],
-     "marriageDays": 2555,
-     "preMarried": true,
-     "single": false
-    },
     "special": {
      "age": [
       19,
@@ -170,9 +156,10 @@
      "asset": 24500,
      "car": 4542,
      "homeless": "세대",
-     "incomeMax": 50,
+     "incomeMax": 100,
      "incomeRanks": [
-      50
+      50,
+      100
      ],
      "marriageDays": 2555,
      "preMarried": true,
@@ -185,343 +172,344 @@
    {
     "area": 38.07,
     "fee": null,
-    "id": "소셜믹스-201",
+    "id": "나동 201호",
     "prices": {
      "general": [
       [
        29120,
-       379.3
+       37.93
       ]
      ],
      "special": [
       [
        17470,
-       227.6
+       22.76
       ]
      ]
     },
     "rooms": null,
     "tier": "newlywed",
     "units": {
-     "general": 1,
+     "general": null,
      "special": 1
     }
    },
    {
     "area": 39.26,
     "fee": null,
-    "id": "도담도담-101-203",
+    "id": "101동 203호",
     "prices": {
      "general": [
       [
        24610,
-       320.7
+       32.07
       ]
      ],
      "special": [
       [
        14760,
-       192.4
+       19.24
       ]
      ]
     },
     "rooms": null,
     "tier": "newlywed",
     "units": {
-     "general": 1,
+     "general": null,
      "special": 1
     }
    },
    {
     "area": 37.14,
     "fee": null,
-    "id": "도담도담-101-301",
+    "id": "101동 301호",
     "prices": {
      "general": [
       [
        24260,
-       315.9
+       31.59
       ]
      ],
      "special": [
       [
        14540,
-       189.5
+       18.95
       ]
      ]
     },
     "rooms": null,
     "tier": "newlywed",
     "units": {
-     "general": 1,
+     "general": null,
      "special": 1
     }
    },
    {
     "area": 42.09,
     "fee": null,
-    "id": "도담도담-101-302",
+    "id": "101동 302호",
     "prices": {
      "general": [
       [
        26940,
-       351
+       35.1
       ]
      ],
      "special": [
       [
        16160,
-       210.6
+       21.06
       ]
      ]
     },
     "rooms": null,
     "tier": "newlywed",
     "units": {
-     "general": 1,
+     "general": null,
      "special": 1
     }
    },
    {
     "area": 39.26,
     "fee": null,
-    "id": "도담도담-101-303",
+    "id": "101동 303호",
     "prices": {
      "general": [
       [
        24610,
-       320.7
+       32.07
       ]
      ],
      "special": [
       [
        14760,
-       192.4
+       19.24
       ]
      ]
     },
     "rooms": null,
     "tier": "newlywed",
     "units": {
-     "general": 1,
+     "general": null,
      "special": 1
     }
    },
    {
     "area": 42.09,
     "fee": null,
-    "id": "도담도담-101-502",
+    "id": "101동 502호",
     "prices": {
      "general": [
       [
        25870,
-       337
+       33.7
       ]
      ],
      "special": [
       [
        15520,
-       202.2
+       20.22
       ]
      ]
     },
     "rooms": null,
     "tier": "newlywed",
     "units": {
-     "general": 1,
+     "general": null,
      "special": 1
     }
    },
    {
     "area": 40.81,
     "fee": null,
-    "id": "도담도담-102-203",
+    "id": "102동 203호",
     "prices": {
      "general": [
       [
        25340,
-       330.1
+       33.01
       ]
      ],
      "special": [
       [
        15200,
-       198
+       19.8
       ]
      ]
     },
     "rooms": null,
     "tier": "newlywed",
     "units": {
-     "general": 1,
+     "general": null,
      "special": 1
     }
    },
    {
     "area": 45.3,
     "fee": null,
-    "id": "도담도담-102-501",
+    "id": "102동 501호",
     "prices": {
      "general": [
       [
        27530,
-       358.6
+       35.86
       ]
      ],
      "special": [
       [
        16520,
-       215.1
+       21.51
       ]
      ]
     },
     "rooms": null,
     "tier": "newlywed",
     "units": {
-     "general": 1,
+     "general": null,
      "special": 1
     }
    },
    {
     "area": 34.91,
     "fee": null,
-    "id": "도담도담-103-201",
+    "id": "103동 201호",
     "prices": {
      "general": [
       [
        23490,
-       306.2
+       30.62
       ]
      ],
      "special": [
       [
        14100,
-       183.7
+       18.37
       ]
      ]
     },
     "rooms": null,
     "tier": "newlywed",
     "units": {
-     "general": 1,
+     "general": null,
      "special": 1
     }
    },
    {
     "area": 33.43,
     "fee": null,
-    "id": "도담도담-103-303",
+    "id": "103동 303호",
     "prices": {
      "general": [
       [
        22070,
-       287.4
+       28.74
       ]
      ],
      "special": [
       [
        13230,
-       172.4
+       17.24
       ]
      ]
     },
     "rooms": null,
     "tier": "newlywed",
     "units": {
-     "general": 1,
+     "general": null,
      "special": 1
     }
    },
    {
     "area": 32.94,
     "fee": null,
-    "id": "도담도담-103-402",
+    "id": "103동 402호",
     "prices": {
      "general": [
       [
        21736,
-       283.2
+       28.32
       ]
      ],
      "special": [
       [
        13048,
-       169.8
+       16.98
       ]
      ]
     },
     "rooms": null,
     "tier": "newlywed",
     "units": {
-     "general": 1,
+     "general": null,
      "special": 1
     }
    },
    {
     "area": 33.43,
     "fee": null,
-    "id": "도담도담-103-403",
+    "id": "103동 403호",
     "prices": {
      "general": [
       [
        21631,
-       281.8
+       28.18
       ]
      ],
      "special": [
       [
        12975,
-       169
+       16.9
       ]
      ]
     },
     "rooms": null,
     "tier": "newlywed",
     "units": {
-     "general": 1,
+     "general": null,
      "special": 1
     }
    },
    {
     "area": 33.43,
     "fee": null,
-    "id": "도담도담-103-503",
+    "id": "103동 503호",
     "prices": {
      "general": [
       [
        21191,
-       276
+       27.6
       ]
      ],
      "special": [
       [
        12713,
-       165.6
+       16.56
       ]
      ]
     },
     "rooms": null,
     "tier": "newlywed",
     "units": {
-     "general": 1,
+     "general": null,
      "special": 1
     }
    }
   ],
-  "addr": "서울특별시 금천구 시흥대로 153길 57 등",
+  "addr": "서울특별시 금천구 시흥대로 153길 57 외",
   "cite": {
    "rules": "4"
   },
   "city": "서울",
   "contractPct": 10,
   "id": "geumcheon-2026-1913",
-  "incomeExtra": null,
+  "incomeExtra": 52.7,
   "notes": [
-   "임대기간은 2년, 최초 임대기간 경과 후 2년 단위로 9회 재계약 가능(최대 20년 거주)",
-   "도담도담주택은 승강기가 없음"
+   "임대기간은 2년, 최대 20년 거주 가능 (2년 단위 9회 재계약)",
+   "예비신혼부부의 경우 입주일 전일까지 혼인관계증명서 제출 필수"
   ],
   "parking": null,
   "ratios": [
+   100,
    100
   ],
   "region": "금천구",
@@ -531,11 +519,23 @@
     "key": "apply",
     "label": "청약 접수",
     "to": "2026-12-07"
+   },
+   {
+    "from": "2027-02-19",
+    "key": "announce",
+    "label": "당첨자 발표",
+    "to": "2027-02-19"
+   },
+   {
+    "from": "2027-03-15",
+    "key": "contract",
+    "label": "계약",
+    "to": "2027-03-16"
    }
   ],
   "short": "금천구 신혼부부 맞춤형주택",
   "station": null,
-  "summary": "금천구 신혼부부 맞춤형 공공임대주택 잔여세대 입주자 모집",
+  "summary": "2026년 하반기 금천구 신혼부부 맞춤형주택 잔여세대 13세대 입주자 모집",
   "url": null
  },
  "seq": {
@@ -555,5 +555,6 @@
    "n": 0,
    "s": "2027-03-15|2027-03-16|"
   }
- }
+ },
+ "noticeModel": "gemini-3.5-flash-lite"
 }

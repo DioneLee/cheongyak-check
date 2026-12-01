@@ -108,49 +108,41 @@
    932.6985
   ],
   "rules": {
-   "newlywed": null,
-   "youth": {
-    "general": {
-     "age": [
-      19,
-      39
-     ],
-     "asset": 25100,
-     "car": 4542,
-     "homeless": "본인",
-     "incomeMax": null,
-     "incomeRanks": [],
-     "marriageDays": null,
-     "preMarried": false,
-     "single": true
-    },
+   "newlywed": {
     "special": {
      "age": [
       19,
       39
      ],
-     "asset": 25100,
+     "asset": 345,
      "car": 4542,
-     "homeless": "본인",
-     "incomeMax": null,
-     "incomeRanks": [],
-     "marriageDays": null,
-     "preMarried": false,
-     "single": true
+     "homeless": "세대",
+     "incomeMax": 120,
+     "incomeRanks": [
+      100,
+      110,
+      120
+     ],
+     "marriageDays": 2555,
+     "preMarried": true,
+     "single": false
     }
+   },
+   "youth": {
+    "special": null
    }
   },
   "types": [
    {
     "area": 17.94,
-    "fee": null,
+    "fee": 27.843,
     "id": "1506",
     "prices": {
      "general": [],
      "special": [
       [
-       35200,
-       278.43
+       3520,
+       27.843
       ]
      ]
     },
@@ -163,14 +155,14 @@
    },
    {
     "area": 25.65,
-    "fee": null,
+    "fee": 33.504,
     "id": "1403",
     "prices": {
      "general": [],
      "special": [
       [
-       41600,
-       335.04
+       4160,
+       33.504
       ]
      ]
     },
@@ -183,14 +175,14 @@
    },
    {
     "area": 20.06,
-    "fee": null,
+    "fee": 36.087,
     "id": "311",
     "prices": {
      "general": [],
      "special": [
       [
-       28800,
-       360.87
+       2880,
+       36.087
       ]
      ]
     },
@@ -203,13 +195,13 @@
    },
    {
     "area": 19.17,
-    "fee": null,
+    "fee": 37.972,
     "id": "1115",
     "prices": {
      "general": [
       [
-       47040,
-       379.72
+       4704,
+       37.972
       ]
      ],
      "special": []
@@ -223,13 +215,13 @@
    },
    {
     "area": 22.55,
-    "fee": null,
+    "fee": 38.242,
     "id": "309",
     "prices": {
      "general": [
       [
-       47040,
-       382.42
+       4704,
+       38.242
       ]
      ],
      "special": []
@@ -248,10 +240,10 @@
   },
   "city": "서울특별시",
   "contractPct": null,
-  "id": "KTNG-SSANGMUN-2026-02",
+  "id": "KTNG-2026-0001",
   "incomeExtra": 57.9278,
   "notes": [
-   "총 288세대 중 금회 추가모집 공공지원민간임대 5세대 (특별공급 3세대, 일반공급 2세대)"
+   "기존 계약자분들은 본 추가모집에 신청할 수 없습니다."
   ],
   "parking": null,
   "ratios": [
@@ -262,19 +254,13 @@
    {
     "from": "2026-11-25",
     "key": "apply",
-    "label": "청약 접수",
+    "label": "청약 신청",
     "to": "2026-11-25"
-   },
-   {
-    "from": "2026-11-26",
-    "key": "announce",
-    "label": "서류심사 대상자 발표",
-    "to": "2026-11-26"
    },
    {
     "from": "2026-11-30",
     "key": "document",
-    "label": "당첨자 서류 사본 제출",
+    "label": "서류사본제출",
     "to": "2026-11-30"
    },
    {
@@ -286,7 +272,7 @@
   ],
   "short": "인히어쌍문 추가모집",
   "station": "쌍문역",
-  "summary": "쌍문역 인히어쌍문 공공지원민간임대 입주자 추가 모집공고",
+  "summary": "쌍문역 청년안심주택 인히어쌍문 공공지원민간임대 입주자 추가 모집공고",
   "url": "https://naver.me/GIIBJJa4"
  },
  "seq": {
@@ -310,5 +296,6 @@
    "n": 0,
    "s": "2026-12-01|2026-12-04|"
   }
- }
+ },
+ "noticeModel": "gemini-3.5-flash-lite"
 }

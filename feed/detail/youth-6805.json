@@ -67,7 +67,7 @@
  },
  "notice": {
   "kind": "임대",
-  "name": "동묘앞역 청계로벤하임 청년안심주택 입주자 추가 모집공고",
+  "name": "동묘앞역 청계로벤하임 추가모집공고",
   "noticeDate": "2026-11-19",
   "incomeBase": [
    381.3,
@@ -112,7 +112,7 @@
      ],
      "special": []
     },
-    "rooms": null,
+    "rooms": 1,
     "tier": "youth",
     "units": {
      "general": 1,
@@ -122,14 +122,15 @@
   ],
   "addr": "서울특별시 종로구 숭인동 240-1",
   "city": "서울",
-  "contractPct": 10,
-  "id": "dongmyo-venheim-2026",
+  "contractPct": null,
+  "id": "dongmyo-youth-2026-1119",
+  "incomeExtra": 57.9,
   "notes": [
-   "총 139세대 중 금회 추가모집 공공지원민간임대 1세대 (일반공급 1세대)"
+   "신청자격은 본인 19세 이상 39세 이하 무주택 청년 또는 신혼부부 기준"
   ],
   "parking": null,
   "ratios": [
-   30
+   100
   ],
   "region": "종로구",
   "schedule": [
@@ -140,18 +141,6 @@
     "to": "2026-11-23"
    },
    {
-    "from": "2026-11-24",
-    "key": "winner",
-    "label": "서류심사 대상자 발표",
-    "to": "2026-11-24"
-   },
-   {
-    "from": "2026-11-25",
-    "key": "document",
-    "label": "당첨자 서류 제출",
-    "to": "2026-11-25"
-   },
-   {
     "from": "2026-12-03",
     "key": "contract",
     "label": "계약체결 및 원본서류제출",
@@ -160,7 +149,7 @@
   ],
   "short": "동묘앞역 청계로벤하임",
   "station": "동묘앞역",
-  "summary": "동묘앞역 청계로벤하임 청년안심주택 공공지원민간임대 입주자 추가 모집",
+  "summary": "동묘앞역 청계로벤하임 공공지원민간임대 입주자 추가 모집",
   "url": "https://lovenheim.imweb.me"
  },
  "seq": {
@@ -184,5 +173,6 @@
    "n": 0,
    "s": "2026-12-03||14:00"
   }
- }
+ },
+ "noticeModel": "gemini-3.5-flash-lite"
 }

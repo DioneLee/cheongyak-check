@@ -95,8 +95,9 @@
    932.7
   ],
   "rules": {
-   "newlywed": {
-    "special": {
+   "newlywed": null,
+   "youth": {
+    "general": {
      "age": [
       19,
       39
@@ -108,10 +109,8 @@
      "incomeRanks": [],
      "marriageDays": null,
      "preMarried": false,
-     "single": false
-    }
-   },
-   "youth": {
+     "single": true
+    },
     "special": {
      "age": [
       19,
@@ -131,10 +130,24 @@
   "types": [
    {
     "area": 31.7,
-    "fee": null,
+    "fee": 81,
     "id": "32",
     "prices": {
      "general": [
+      [
+       11200,
+       81
+      ],
+      [
+       14100,
+       68
+      ],
+      [
+       18000,
+       51
+      ]
+     ],
+     "special": [
       [
        11200,
        81
@@ -161,12 +174,10 @@
   "cite": null,
   "city": "서울",
   "contractPct": null,
-  "id": "guro-juventus240-2026",
+  "id": "juventus-240-20261119",
   "incomeExtra": 57.9,
   "notes": [
-   "구로디지털단지역 6번 출구",
-   "1인 1주택형(타입)에 대해서만 청약 신청 가능",
-   "자동차가액 4,542만원 이내"
+   "금번 모집공고 호실은 호실별로 임대보증금 보증보험 전부보증에 가입되어 있습니다."
   ],
   "parking": null,
   "ratios": [
@@ -185,7 +196,7 @@
    {
     "from": "2026-11-23",
     "key": "apply",
-    "label": "청약 신청",
+    "label": "청약신청",
     "to": "2026-11-23"
    },
    {
@@ -197,7 +208,7 @@
   ],
   "short": "유벤투스240",
   "station": "구로디지털단지역",
-  "summary": "구로디지털단지역 청년안심주택 유벤투스240 예비입주자 모집공고",
+  "summary": "구로디지털단지역 청년안심주택 유벤투스240 공공지원민간임대 예비입주자 추가모집",
   "url": "https://www.juventus240.com"
  },
  "seq": {
@@ -213,5 +224,6 @@
    "n": 0,
    "s": "2026-11-24||17:00"
   }
- }
+ },
+ "noticeModel": "gemini-3.5-flash-lite"
 }

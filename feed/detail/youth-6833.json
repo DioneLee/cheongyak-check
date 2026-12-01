@@ -162,7 +162,7 @@
    {
     "area": 18.02,
     "fee": null,
-    "id": "18.02",
+    "id": "18.02_youth",
     "prices": {
      "general": [
       [
@@ -203,7 +203,7 @@
    {
     "area": 37.66,
     "fee": null,
-    "id": "37.66",
+    "id": "37.66_newlywed",
     "prices": {
      "general": [
       [
@@ -243,14 +243,16 @@
    }
   ],
   "addr": "서울특별시 성북구 석관동 173-1 외 1필지",
-  "cite": null,
-  "city": "서울특별시",
+  "cite": {
+   "rules": "12, 16"
+  },
+  "city": "서울",
   "contractPct": 10,
-  "id": "dolgotji-2026-huarang",
+  "id": "seongbuk-hwarang-urbantrium-2026",
   "incomeExtra": 57.9278,
   "notes": [
-   "청년안심주택 공공지원민간임대",
-   "1인 1주택형(타입)에 대해서만 청약 신청 가능, 중복 신청 시 무효 처리"
+   "1인 1주택형(타입)에 대해서만 청약 신청 가능, 중복 신청 시 모두 탈락 처리",
+   "입주자격 조사결과에 따른 부적격사유에 대한 소명 의무는 전적으로 신청자에게 있음"
   ],
   "parking": 82,
   "ratios": [
@@ -268,24 +270,30 @@
    },
    {
     "from": "2026-12-09",
-    "key": "announce",
+    "key": "announcement",
     "label": "서류심사 대상자 발표",
     "to": "2026-12-09"
    },
    {
     "from": "2026-12-10",
     "key": "document",
-    "label": "당첨자 서류 제출",
+    "label": "당첨자 서류 사본 제출",
     "to": "2026-12-11"
+   },
+   {
+    "from": "2026-12-12",
+    "key": "inspection",
+    "label": "당첨자 세대 확인",
+    "to": "2026-12-14"
    },
    {
     "from": "2026-12-15",
     "key": "contract",
-    "label": "계약체결",
+    "label": "계약체결 및 원본서류제출",
     "to": "2026-12-19"
    }
   ],
-  "short": "화랑 어반트리움",
+  "short": "화랑어반트리움",
   "station": "돌곶이역",
   "summary": "돌곶이역 청년안심주택 화랑 어반트리움 공공지원민간임대 입주자 모집",
   "url": "https://hut2026.com"
@@ -320,5 +328,6 @@
   "n": 5,
   "why": "gemini-3.6-flash 오늘 예산 다 씀 (18/18)",
   "at": "2026-12-01 14:44"
- }
+ },
+ "noticeModel": "gemini-3.5-flash-lite"
 }

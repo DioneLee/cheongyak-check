@@ -75,7 +75,7 @@
  },
  "notice": {
   "kind": "임대",
-  "name": "강변역 청년안심주택 비바힐스강변 입주자 추가 모집공고",
+  "name": "비바힐스강변 청년안심주택 입주자 추가모집공고",
   "noticeDate": "2026-11-19",
   "incomeBase": [
    381.3,
@@ -92,7 +92,7 @@
       19,
       39
      ],
-     "asset": 251,
+     "asset": 25100,
      "car": 4542,
      "homeless": "본인",
      "incomeMax": null,
@@ -106,13 +106,11 @@
       19,
       39
      ],
-     "asset": 251,
+     "asset": 25100,
      "car": 4542,
      "homeless": "본인",
-     "incomeMax": 120,
-     "incomeRanks": [
-      100
-     ],
+     "incomeMax": null,
+     "incomeRanks": [],
      "marriageDays": null,
      "preMarried": false,
      "single": true
@@ -142,18 +140,20 @@
    }
   ],
   "addr": "서울특별시 광진구 구의동 593-11",
-  "cite": null,
+  "cite": {
+   "rules": "5"
+  },
   "city": "서울",
   "contractPct": 10,
   "id": "vivahillskb-2026-1119",
   "incomeExtra": 57.9,
   "notes": [
-   "금회 모집공고 호실은 미가입 호실임",
-   "최초 계약이 아닐 경우 기존 호실의 금액으로 계약될 수 있음"
+   "금회 모집공고 호실은 미가입 호실이며, 임차인이 임대보증금에 대한 보증에 가입 아니할 수 있음(임차인 동의서 제출 필수)",
+   "계약 후 미입주, 입주자의 퇴거 등으로 공실 발생 시 예비순번대로 공급하며 예비자의 유효기간은 6개월입니다."
   ],
   "parking": null,
   "ratios": [
-   100
+   50
   ],
   "region": "광진구",
   "schedule": [
@@ -171,7 +171,7 @@
    },
    {
     "from": "2026-11-25",
-    "key": "document",
+    "key": "doc",
     "label": "당첨자 서류 사본 제출",
     "to": "2026-11-26"
    },
@@ -184,8 +184,8 @@
   ],
   "short": "비바힐스강변",
   "station": "강변역",
-  "summary": "강변역 청년안심주택 비바힐스강변 공공지원민간임대 입주자 추가 모집",
-  "url": "https://naver.me/xaT4bxop"
+  "summary": "강변역 비바힐스강변 청년안심주택 공공지원민간임대 입주자 추가모집",
+  "url": "https://vivahillskb.co.kr"
  },
  "seq": {
   "end": {
@@ -208,5 +208,6 @@
    "n": 0,
    "s": "2026-12-05||10:00"
   }
- }
+ },
+ "noticeModel": "gemini-3.5-flash-lite"
 }

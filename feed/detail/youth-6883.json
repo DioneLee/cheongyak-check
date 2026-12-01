@@ -161,26 +161,24 @@
     "rooms": null,
     "tier": "youth",
     "units": {
-     "general": null,
+     "general": 25,
      "special": null
     }
    }
   ],
-  "addr": "서울특별시 성동구 마장동 836일원",
-  "cite": {
-   "rules": "3"
-  },
+  "addr": "서울특별시 성동구 마장동 836 일원",
   "city": "서울",
   "contractPct": null,
   "id": "labomseongdong-2026-1126",
   "incomeExtra": 57.9,
   "notes": [
-   "당첨자 미계약 또는 계약취소, 계약 후 미입주, 입주자의 퇴거 등으로 공실 발생 시 예비 순번대로 공급하며, 예비자의 유효기간은 3개월입니다.",
-   "모든 계층의 신청자 및 입주 예정 세대원 전부는 무주택요건 및 자동차가액 4,542만원 이내 기준을 충족해야 합니다."
+   "전세대 전액 보증보험 가입 완료 (전세대 전부보증 상품)"
   ],
   "parking": null,
   "ratios": [
-   100
+   30,
+   40,
+   50
   ],
   "region": "성동구",
   "schedule": [
@@ -197,9 +195,9 @@
     "to": "2026-12-02"
    }
   ],
-  "short": "라봄성동",
+  "short": "왕십리역 라봄성동",
   "station": "왕십리역, 마장역",
-  "summary": "왕십리역 청년안심주택 라봄성동 공공지원 민간임대 예비입주자 추가모집",
+  "summary": "왕십리역 라봄성동 청년안심주택 공공지원 민간임대 예비입주자 추가모집",
   "url": "https://labomseongdong.com"
  },
  "seq": {
@@ -224,5 +222,6 @@
   "n": 6,
   "why": "gemini-3.6-flash 오늘 예산 다 씀 (18/18)",
   "at": "2026-12-01 14:44"
- }
+ },
+ "noticeModel": "gemini-3.5-flash-lite"
 }

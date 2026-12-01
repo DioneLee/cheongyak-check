@@ -74,29 +74,14 @@
   "name": "장한평역 청년안심주택 UNIT125 추가 모집공고",
   "noticeDate": "2026-11-19",
   "incomeBase": [
-   381.3363,
-   586.627,
-   816.8429,
-   880.2202,
-   932.6985
+   381.3,
+   586.6,
+   816.8,
+   880.2,
+   932.7
   ],
   "rules": {
-   "newlywed": null,
    "youth": {
-    "general": {
-     "age": [
-      19,
-      39
-     ],
-     "asset": 25100,
-     "car": 4542,
-     "homeless": "본인",
-     "incomeMax": null,
-     "incomeRanks": [],
-     "marriageDays": null,
-     "preMarried": false,
-     "single": true
-    },
     "special": {
      "age": [
       19,
@@ -111,8 +96,6 @@
       110,
       120
      ],
-     "marriageDays": null,
-     "preMarried": false,
      "single": true
     }
    }
@@ -123,7 +106,6 @@
     "fee": null,
     "id": "18A1",
     "prices": {
-     "general": [],
      "special": [
       [
        5570,
@@ -142,23 +124,18 @@
     "rooms": null,
     "tier": "youth",
     "units": {
-     "general": null,
      "special": 1
     }
    }
   ],
   "addr": "서울특별시 동대문구 장안동 418-1번지",
-  "cite": {
-   "rules": null
-  },
   "city": "서울특별시",
-  "contractPct": null,
-  "id": "UNIT125-2026-01",
-  "incomeExtra": 57.9278,
+  "id": "unit125-2026-1119",
+  "incomeExtra": 57.9,
   "notes": [
-   "청년안심주택 민간임대 입주자 추가모집공고"
+   "임대보증금 보증보험 가입 완료 (전세대 전액보증)"
   ],
-  "parking": null,
+  "parking": 12,
   "ratios": [
    30,
    40,
@@ -171,6 +148,18 @@
     "key": "apply",
     "label": "청약 접수",
     "to": "2026-11-24"
+   },
+   {
+    "from": "2026-11-25",
+    "key": "winner",
+    "label": "서류심사 대상자 발표",
+    "to": "2026-11-25"
+   },
+   {
+    "from": "2026-11-25",
+    "key": "doc",
+    "label": "당첨자 서류 사본 제출",
+    "to": "2026-11-26"
    }
   ],
   "short": "장한평역 UNIT125",
@@ -204,5 +193,6 @@
   "n": 6,
   "why": "gemini-3.6-flash 오늘 예산 다 씀 (18/18)",
   "at": "2026-12-01 14:44"
- }
+ },
+ "noticeModel": "gemini-3.5-flash-lite"
 }
