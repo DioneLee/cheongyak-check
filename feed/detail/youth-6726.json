@@ -80,7 +80,7 @@
  },
  "notice": {
   "kind": "임대",
-  "name": "라온프라이빗 종암 청년안심주택 입주자 추가모집공고",
+  "name": "라온프라이빗 종암 추가모집공고",
   "noticeDate": "2026-11-12",
   "incomeBase": [
    381.3,
@@ -96,13 +96,9 @@
       19,
       39
      ],
-     "asset": null,
      "car": 4542,
      "homeless": "세대",
-     "incomeMax": null,
-     "incomeRanks": [],
-     "marriageDays": null,
-     "preMarried": false,
+     "preMarried": true,
      "single": false
     },
     "special": {
@@ -110,13 +106,17 @@
       19,
       39
      ],
-     "asset": null,
+     "asset": 34500,
      "car": 4542,
      "homeless": "세대",
-     "incomeMax": null,
-     "incomeRanks": [],
-     "marriageDays": null,
-     "preMarried": false,
+     "incomeMax": 120,
+     "incomeRanks": [
+      100,
+      110,
+      120
+     ],
+     "marriageDays": 2555,
+     "preMarried": true,
      "single": false
     }
    },
@@ -126,12 +126,8 @@
       19,
       39
      ],
-     "asset": null,
      "car": 4542,
      "homeless": "본인",
-     "incomeMax": null,
-     "incomeRanks": [],
-     "marriageDays": null,
      "preMarried": false,
      "single": true
     },
@@ -140,12 +136,15 @@
       19,
       39
      ],
-     "asset": null,
+     "asset": 25100,
      "car": 4542,
      "homeless": "본인",
-     "incomeMax": null,
-     "incomeRanks": [],
-     "marriageDays": null,
+     "incomeMax": 120,
+     "incomeRanks": [
+      100,
+      110,
+      120
+     ],
      "preMarried": false,
      "single": true
     }
@@ -174,13 +173,14 @@
    }
   ],
   "addr": "서울특별시 성북구 종암동 83-3",
-  "city": "서울시",
-  "id": "raon-jongam-2026",
+  "city": "서울특별시",
+  "contractPct": 10,
+  "id": "jongam-raon-2026",
   "incomeExtra": 57.9,
   "notes": [
-   "금회 공급은 청년 또는 신혼부부 일반공급 1세대입니다."
+   "청년 또는 신혼부부 대상 공급"
   ],
-  "parking": null,
+  "parking": 12,
   "ratios": [
    100
   ],
@@ -189,25 +189,25 @@
    {
     "from": "2026-11-16",
     "key": "apply",
-    "label": "청약 신청",
+    "label": "청약 접수",
     "to": "2026-11-16"
    },
    {
     "from": "2026-11-18",
-    "key": "doc",
-    "label": "서류 제출",
+    "key": "document",
+    "label": "서류 원본 제출",
     "to": "2026-11-20"
    },
    {
     "from": "2026-11-25",
     "key": "contract",
-    "label": "계약체결",
+    "label": "계약 체결",
     "to": "2026-11-27"
    }
   ],
   "short": "라온프라이빗 종암",
   "station": "종암경찰서역",
-  "summary": "서울특별시 성북구 종암동 라온프라이빗 종암 공공지원민간임대주택 입주자 추가모집",
+  "summary": "종암경찰서역 라온프라이빗 종암 청년안심주택 공공지원민간임대 입주자 추가모집",
   "url": "https://라온프라이빗종암.com"
  },
  "seq": {
@@ -233,6 +233,16 @@
   }
  },
  "noticeModel": "gemini-3.5-flash-lite",
- "noticeTry": 1,
- "noticeWhy": "진단용 값이 모자람"
+ "noticeClaudeFail": 1,
+ "easy": {
+  "summary": "서울 성북구 종암동 청년안심주택(민간) 1세대 추가모집 공고예요.",
+  "who": "19~39세 무주택 청년이나 신혼부부(예비 포함)이고, 세대원 모두 집이 없는 분께 맞아 보여요.",
+  "watch": [
+   "신청은 11월 16일 하루, 오전 10시~오후 4시뿐이니 시간을 꼭 확인해 보세요.",
+   "자동차가액 4,542만원 이하(이륜차 포함)이고, 세대당 1대만 등록할 수 있어요.",
+   "계약 전 전세자금 대출 가능 여부를 은행에 꼭 확인해 보세요. 입주 전 해지하면 해약금 100만 원이 있어요."
+  ],
+  "from": "feb757498c20",
+  "model": "claude-opus-5-5"
+ }
 }

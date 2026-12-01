@@ -92,60 +92,40 @@
   ],
   "rules": {
    "newlywed": {
-    "general": {
-     "age": [
-      19,
-      39
-     ],
-     "asset": null,
-     "car": 4542,
-     "homeless": "세대",
-     "incomeMax": null,
-     "incomeRanks": [],
-     "marriageDays": 2555,
-     "preMarried": true,
-     "single": false
-    },
     "special": {
      "age": [
       19,
       39
      ],
-     "asset": null,
+     "asset": 34500,
      "car": 4542,
      "homeless": "세대",
-     "incomeMax": null,
-     "incomeRanks": [],
+     "incomeMax": 120,
+     "incomeRanks": [
+      100,
+      110,
+      120
+     ],
      "marriageDays": 2555,
      "preMarried": true,
      "single": false
     }
    },
    "youth": {
-    "general": {
-     "age": [
-      19,
-      39
-     ],
-     "asset": null,
-     "car": 4542,
-     "homeless": "본인",
-     "incomeMax": null,
-     "incomeRanks": [],
-     "marriageDays": null,
-     "preMarried": false,
-     "single": true
-    },
     "special": {
      "age": [
       19,
       39
      ],
-     "asset": null,
+     "asset": 25100,
      "car": 4542,
      "homeless": "본인",
-     "incomeMax": null,
-     "incomeRanks": [],
+     "incomeMax": 120,
+     "incomeRanks": [
+      100,
+      110,
+      120
+     ],
      "marriageDays": null,
      "preMarried": false,
      "single": true
@@ -155,23 +135,23 @@
   "types": [
    {
     "area": 33,
-    "fee": null,
-    "id": "33",
+    "fee": 253.2,
+    "id": "301",
     "prices": {
      "general": [
       [
-       201700,
-       253.2
+       20170,
+       25.32
       ]
      ],
      "special": [
       [
-       201700,
-       253.2
+       20170,
+       25.32
       ]
      ]
     },
-    "rooms": null,
+    "rooms": 1,
     "tier": "newlywed",
     "units": {
      "general": 1,
@@ -180,36 +160,38 @@
    }
   ],
   "addr": "서울특별시 종로구 숭인동 240-1",
-  "cite": null,
+  "cite": {
+   "rules": "1"
+  },
   "city": "서울",
-  "contractPct": null,
-  "id": "dongmyo-2026-1112",
+  "contractPct": 10,
+  "id": "dongmyo-2026-1",
   "incomeExtra": 57.9,
   "notes": [
-   "최초 계약이 아닐 경우 기존 호실의 금액으로 계약될 수 있음. 계약 이후 임대보증금 비율은 변경 불가합니다."
+   "금회 추가모집 공공지원민간임대 1세대 (일반공급 1세대) 공급"
   ],
-  "parking": null,
+  "parking": 12,
   "ratios": [
-   30
+   100
   ],
   "region": "종로구",
   "schedule": [
    {
     "from": "2026-11-16",
     "key": "apply",
-    "label": "청약 신청",
+    "label": "청약 접수",
     "to": "2026-11-16"
    },
    {
     "from": "2026-11-17",
-    "key": "winner",
+    "key": "announcement",
     "label": "서류심사 대상자 발표",
     "to": "2026-11-17"
    },
    {
     "from": "2026-11-18",
     "key": "document",
-    "label": "당첨자 서류 사본 제출",
+    "label": "서류사본 제출",
     "to": "2026-11-18"
    },
    {
@@ -221,7 +203,7 @@
   ],
   "short": "청계로벤하임",
   "station": "동묘앞역",
-  "summary": "동묘앞역 청계로벤하임 공공지원 민간임대 추가 입주자 모집",
+  "summary": "동묘앞역 청계로벤하임 추가모집공고",
   "url": "https://lovenheim.imweb.me"
  },
  "seq": {
@@ -247,6 +229,16 @@
   }
  },
  "noticeModel": "gemini-3.5-flash-lite",
- "noticeTry": 1,
- "noticeWhy": "진단용 값이 모자람"
+ "noticeClaudeFail": 1,
+ "easy": {
+  "summary": "서울 종로구 동묘앞역 청계로벤하임 청년안심주택(민간) 1세대 추가모집 공고예요.",
+  "who": "2026.11.12. 기준 19~39세이고 세대원 모두 무주택인 청년이나 (예비)신혼부부께 맞아 보여요.",
+  "watch": [
+   "청약신청은 11.16.(월) 하루뿐이에요. 1인 1주택형만, 신혼부부는 1명만 신청하세요.",
+   "자동차(이륜차 포함) 가액 4,542만원 이내, 세대당 1대인지 확인해 보세요.",
+   "근저당 3,156만원이 있어요. 계약 전 등기부등본과 대출 가능 여부를 꼭 확인하세요."
+  ],
+  "from": "3c641736eb28",
+  "model": "claude-opus-5-5"
+ }
 }

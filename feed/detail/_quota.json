@@ -2,13 +2,13 @@
  "day": "2026-11-30",
  "used": {
   "gemini-3.6-flash": 18,
-  "gemini-3.5-flash-lite": 47
+  "gemini-3.5-flash-lite": 67
  },
  "claude": {
   "month": "2026-12",
-  "calls": 53,
-  "in": 1625154,
-  "out": 133416,
-  "usd": 9.1689
+  "calls": 120,
+  "in": 2332210,
+  "out": 209912,
+  "usd": 13.5271
  }
 }

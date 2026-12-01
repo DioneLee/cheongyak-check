@@ -96,11 +96,15 @@
       19,
       39
      ],
-     "asset": null,
+     "asset": 34500,
      "car": 4542,
      "homeless": "세대",
-     "incomeMax": null,
-     "incomeRanks": [],
+     "incomeMax": 120,
+     "incomeRanks": [
+      100,
+      110,
+      120
+     ],
      "marriageDays": 2555,
      "preMarried": true,
      "single": false
@@ -112,11 +116,15 @@
       19,
       39
      ],
-     "asset": null,
+     "asset": 25100,
      "car": 4542,
      "homeless": "본인",
-     "incomeMax": null,
-     "incomeRanks": [],
+     "incomeMax": 120,
+     "incomeRanks": [
+      100,
+      110,
+      120
+     ],
      "marriageDays": null,
      "preMarried": false,
      "single": true
@@ -124,6 +132,26 @@
    }
   },
   "types": [
+   {
+    "area": 38.39,
+    "fee": null,
+    "id": "49",
+    "prices": {
+     "general": [
+      [
+       9800,
+       68.84
+      ]
+     ],
+     "special": []
+    },
+    "rooms": 2,
+    "tier": "newlywed",
+    "units": {
+     "general": 1,
+     "special": null
+    }
+   },
    {
     "area": 38.39,
     "fee": null,
@@ -148,15 +176,15 @@
   "addr": "서울특별시 성북구 하월곡동 88-222",
   "cite": null,
   "city": "서울",
-  "contractPct": null,
-  "id": "sungbuk-felix-2026",
+  "contractPct": 10,
+  "id": "sungbuk-felix-2026-1112",
   "incomeExtra": 57.9,
   "notes": [
-   "1인 1주택형(타입)에 대해서만 청약 신청 가능하며 중복 신청 시 모두 탈락 처리됨"
+   "1인 1주택형(타입)에 대해서만 청약 신청이 가능하며, 중복 신청할 경우 청약이 모두 탈락 처리됩니다."
   ],
   "parking": 12,
   "ratios": [
-   30
+   100
   ],
   "region": "성북구",
   "schedule": [
@@ -169,7 +197,7 @@
   ],
   "short": "성북펠릭스",
   "station": "미아사거리역",
-  "summary": "숭곡초교역(예정) 성북펠릭스 청년안심주택 공공지원민간임대 입주자 추가모집",
+  "summary": "성북펠릭스 청년안심주택 공공지원 민간임대 입주자 추가모집",
   "url": "https://www.felix222.com"
  },
  "seq": {
@@ -198,6 +226,17 @@
    "s": "2026-11-25|2026-11-27|"
   }
  },
- "noticeTry": 1,
- "noticeWhy": "진단용 값이 모자람"
+ "noticeModel": "gemini-3.5-flash-lite",
+ "noticeClaudeFail": 1,
+ "easy": {
+  "summary": "서울 성북구 성북펠릭스 청년안심주택(민간) 청년·신혼부부 추가모집 공고예요.",
+  "who": "모집공고일 기준 19~39세이고, 본인과 세대원 모두 무주택인 청년이나 신혼부부(예비 포함)분께 맞아 보여요.",
+  "watch": [
+   "소득·자산은 최초 공고 기준에 최신 기준을 적용하니, 해당하는지 확인해 보세요.",
+   "해당 호실에 근저당 2억4,300만원이 있어요. 계약 전 은행에 대출 가능 여부를 꼭 확인해 보세요.",
+   "청약신청은 11.16~11.17 네이버 폼으로 해요. 1인 1타입만 신청하고, 중복 신청하면 모두 탈락해요."
+  ],
+  "from": "b116aadbe735",
+  "model": "claude-opus-5-5"
+ }
 }

@@ -132,7 +132,7 @@
  },
  "notice": {
   "kind": "임대",
-  "name": "동작구 홀몸어르신 맞춤형 공공주택 입주자 모집공고",
+  "name": "동작구 홀몸어르신 맞춤형 공공주택 입주자 모집",
   "noticeDate": "2026-11-16",
   "incomeBase": [
    381.3,
@@ -149,11 +149,11 @@
    {
     "area": 25.85,
     "fee": null,
-    "id": "1",
+    "id": "daebang-401",
     "prices": {
      "general": [
       [
-       23940,
+       2394,
        12.3
       ]
      ],
@@ -169,11 +169,11 @@
    {
     "area": 26.78,
     "fee": null,
-    "id": "2",
+    "id": "sadang-305",
     "prices": {
      "general": [
       [
-       25390,
+       2539,
        26.16
       ]
      ],
@@ -189,11 +189,11 @@
    {
     "area": 28.32,
     "fee": null,
-    "id": "3",
+    "id": "sangdo-303",
     "prices": {
      "general": [
       [
-       12090,
+       1209,
        15.76
       ]
      ],
@@ -209,11 +209,11 @@
    {
     "area": 29.7,
     "fee": null,
-    "id": "4",
+    "id": "sangdo-401",
     "prices": {
      "general": [
       [
-       12550,
+       1255,
        16.34
       ]
      ],
@@ -229,11 +229,11 @@
    {
     "area": 26.45,
     "fee": null,
-    "id": "5",
+    "id": "sangdo-504",
     "prices": {
      "general": [
       [
-       11490,
+       1149,
        14.97
       ]
      ],
@@ -250,17 +250,15 @@
   "addr": "서울특별시 동작구",
   "city": "서울",
   "contractPct": 10,
-  "id": "dongjak-2026-1887",
+  "id": "dongjak-senior-2026",
   "incomeExtra": 57.9,
   "notes": [
-   "동작구 홀몸어르신 맞춤형 공공주택 잔여세대 입주자 모집공고",
-   "만 65세 이상 1인가구 대상"
+   "만 65세 이상 1인가구 대상",
+   "동작구 주민등록 거주자 대상"
   ],
-  "parking": null,
+  "parking": 23,
   "ratios": [
-   30,
-   40,
-   50
+   100
   ],
   "region": "동작구",
   "schedule": [
@@ -272,8 +270,8 @@
    },
    {
     "from": "2027-01-18",
-    "key": "winner",
-    "label": "대상자 발표",
+    "key": "announce",
+    "label": "당첨자 발표",
     "to": "2027-01-18"
    },
    {
@@ -281,18 +279,13 @@
     "key": "contract",
     "label": "계약",
     "to": "2027-02-16"
-   },
-   {
-    "from": "2027-03-01",
-    "key": "moveIn",
-    "label": "입주",
-    "to": "2027-04-30"
    }
   ],
-  "short": "동작구 홀몸어르신 맞춤형 공공주택",
-  "summary": "동작구 홀몸어르신 맞춤형 공공주택 잔여세대 7세대 입주자 모집",
+  "short": "동작구 홀몸어르신 주택",
+  "station": null,
+  "summary": "동작구 홀몸어르신 맞춤형 공공주택 잔여세대 입주자 모집",
   "url": null
  },
- "noticeTry": 1,
- "noticeWhy": "진단용 값이 모자람"
+ "noticeModel": "gemini-3.5-flash-lite",
+ "noticeClaudeFail": 1
 }

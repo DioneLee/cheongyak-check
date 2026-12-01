@@ -126,78 +126,498 @@
  "addr": "서울시 강남구 개포로 109길5(개포동12)",
  "near": null,
  "notice": {
+  "id": "sh-permanent-2026",
   "kind": "임대",
   "name": "2026년 서울주택도시개발공사 영구임대주택 예비입주자 모집공고",
+  "short": "SH 영구임대 예비입주자 2026",
+  "addr": null,
+  "city": "서울",
+  "region": null,
+  "station": null,
   "noticeDate": "2026-11-19",
-  "incomeBase": [
-   381.3363,
-   586.627,
-   816.8429,
-   880.2202,
-   932.6985
+  "url": "https://www.i-sh.co.kr",
+  "summary": "서울 강남·강서·노원·서초·중랑 17개 주택형의 영구임대주택 예비입주자 1,200호를 모집하며, 거주지 동 주민센터에서 현장 접수합니다.",
+  "cite": {
+   "rules": "9-14"
+  },
+  "schedule": [
+   {
+    "key": "apply",
+    "label": "신청 접수(거주지 동 주민센터 현장접수)",
+    "from": "2026-11-30",
+    "to": "2026-12-04"
+   },
+   {
+    "key": "announce",
+    "label": "예비입주자 선정 발표(16시)",
+    "from": "2027-03-25",
+    "to": "2027-03-25"
+   },
+   {
+    "key": "assign",
+    "label": "1차 동호배정 예정",
+    "from": "2027-04-30",
+    "to": "2027-04-30"
+   }
   ],
+  "contractPct": 20,
+  "parking": null,
+  "incomeBase": [
+   381.3,
+   586.6,
+   816.8,
+   880.2,
+   932.7
+  ],
+  "incomeExtra": 57.9,
   "rules": {
    "newlywed": null,
    "youth": null
   },
   "types": [
    {
-    "area": 25,
-    "fee": null,
     "id": "대치1-25",
+    "tier": "youth",
+    "area": 25,
+    "rooms": 2,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 155
+    },
     "prices": {
-     "general": [
-      [
-       5120,
-       7
-      ]
-     ],
      "special": [
       [
        170,
-       4
+       4.19
+      ]
+     ],
+     "general": [
+      [
+       512,
+       7.07
       ]
      ]
-    },
-    "rooms": null,
+    }
+   },
+   {
+    "id": "대치1-33",
     "tier": "youth",
+    "area": 33,
+    "rooms": 2,
+    "fee": null,
     "units": {
-     "general": 150,
-     "special": 5
+     "special": null,
+     "general": 30
+    },
+    "prices": {
+     "special": [
+      [
+       223,
+       5.47
+      ]
+     ],
+     "general": [
+      [
+       667,
+       9.22
+      ]
+     ]
+    }
+   },
+   {
+    "id": "세곡2-3-49",
+    "tier": "youth",
+    "area": 49,
+    "rooms": 2,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 10
+    },
+    "prices": {
+     "special": [
+      [
+       460,
+       9.17
+      ]
+     ],
+     "general": [
+      [
+       3745,
+       27.16
+      ]
+     ]
+    }
+   },
+   {
+    "id": "세곡2-4-49",
+    "tier": "youth",
+    "area": 49,
+    "rooms": 2,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 10
+    },
+    "prices": {
+     "special": [
+      [
+       460,
+       9.17
+      ]
+     ],
+     "general": [
+      [
+       3728,
+       26.73
+      ]
+     ]
+    }
+   },
+   {
+    "id": "수서1-25",
+    "tier": "youth",
+    "area": 25,
+    "rooms": 2,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 85
+    },
+    "prices": {
+     "special": [
+      [
+       171,
+       4.22
+      ]
+     ],
+     "general": [
+      [
+       514,
+       7.11
+      ]
+     ]
+    }
+   },
+   {
+    "id": "수서1-33",
+    "tier": "youth",
+    "area": 33,
+    "rooms": 2,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 35
+    },
+    "prices": {
+     "special": [
+      [
+       228,
+       5.62
+      ]
+     ],
+     "general": [
+      [
+       682,
+       9.43
+      ]
+     ]
+    }
+   },
+   {
+    "id": "수서6-23",
+    "tier": "youth",
+    "area": 23,
+    "rooms": 2,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 155
+    },
+    "prices": {
+     "special": [
+      [
+       161,
+       3.97
+      ]
+     ],
+     "general": [
+      [
+       477,
+       6.61
+      ]
+     ]
+    }
+   },
+   {
+    "id": "가양4-24",
+    "tier": "youth",
+    "area": 24,
+    "rooms": 2,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 100
+    },
+    "prices": {
+     "special": [
+      [
+       165,
+       4.09
+      ]
+     ],
+     "general": [
+      [
+       492,
+       6.89
+      ]
+     ]
+    }
+   },
+   {
+    "id": "방화2-1-24",
+    "tier": "youth",
+    "area": 24,
+    "rooms": 2,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 155
+    },
+    "prices": {
+     "special": [
+      [
+       167,
+       3.97
+      ]
+     ],
+     "general": [
+      [
+       501,
+       6.68
+      ]
+     ]
+    }
+   },
+   {
+    "id": "방화2-1-30",
+    "tier": "youth",
+    "area": 30,
+    "rooms": 2,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 10
+    },
+    "prices": {
+     "special": [
+      [
+       214,
+       5.09
+      ]
+     ],
+     "general": [
+      [
+       639,
+       8.53
+      ]
+     ]
+    }
+   },
+   {
+    "id": "방화6-24",
+    "tier": "youth",
+    "area": 24,
+    "rooms": 2,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 25
+    },
+    "prices": {
+     "special": [
+      [
+       167,
+       3.97
+      ]
+     ],
+     "general": [
+      [
+       501,
+       6.68
+      ]
+     ]
+    }
+   },
+   {
+    "id": "방화11-24",
+    "tier": "youth",
+    "area": 24,
+    "rooms": 2,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 110
+    },
+    "prices": {
+     "special": [
+      [
+       169,
+       4.03
+      ]
+     ],
+     "general": [
+      [
+       509,
+       6.78
+      ]
+     ]
+    }
+   },
+   {
+    "id": "월계사슴1-24",
+    "tier": "youth",
+    "area": 24,
+    "rooms": 2,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 150
+    },
+    "prices": {
+     "special": [
+      [
+       174,
+       3.9
+      ]
+     ],
+     "general": [
+      [
+       519,
+       6.56
+      ]
+     ]
+    }
+   },
+   {
+    "id": "중계3-25",
+    "tier": "youth",
+    "area": 25,
+    "rooms": 2,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 20
+    },
+    "prices": {
+     "special": [
+      [
+       164,
+       4.05
+      ]
+     ],
+     "general": [
+      [
+       491,
+       6.83
+      ]
+     ]
+    }
+   },
+   {
+    "id": "서초포레스타6-39",
+    "tier": "youth",
+    "area": 39,
+    "rooms": 1,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 10
+    },
+    "prices": {
+     "special": [
+      [
+       380,
+       7.57
+      ]
+     ],
+     "general": [
+      [
+       3557,
+       22.96
+      ]
+     ]
+    }
+   },
+   {
+    "id": "면목-25",
+    "tier": "youth",
+    "area": 25,
+    "rooms": 2,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 30
+    },
+    "prices": {
+     "special": [
+      [
+       166,
+       4.12
+      ]
+     ],
+     "general": [
+      [
+       496,
+       6.94
+      ]
+     ]
+    }
+   },
+   {
+    "id": "신내10-24",
+    "tier": "youth",
+    "area": 24,
+    "rooms": 2,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 110
+    },
+    "prices": {
+     "special": [
+      [
+       184,
+       3.85
+      ]
+     ],
+     "general": [
+      [
+       551,
+       6.47
+      ]
+     ]
     }
    }
   ],
-  "addr": null,
-  "cite": null,
-  "city": "서울",
-  "contractPct": 20,
-  "id": "2026-sh-permanent-rental",
-  "incomeExtra": 98.0629,
   "notes": [
-   "동일한 유형(영구↔영구)의 입주자 모집 신청은 가능하나 신청 후 예비입주자로 선정되면 종전 선정된 예비입주자로서의 지위는 자동 탈락 처리됩니다.",
-   "신청접수는 거주지 동 주민센터 방문 접수만 가능합니다."
-  ],
-  "parking": null,
-  "ratios": [],
-  "region": null,
-  "schedule": [
-   {
-    "from": "2026-11-30",
-    "key": "apply",
-    "label": "청약 접수",
-    "to": "2026-12-04"
-   },
-   {
-    "from": "2027-03-25",
-    "key": "announcement",
-    "label": "예비입주자선정 발표",
-    "to": "2027-03-25"
-   }
-  ],
-  "short": "2026년 영구임대주택 예비입주자 모집",
-  "station": null,
-  "summary": "2026년 서울주택도시개발공사 영구임대주택 예비입주자 모집공고",
-  "url": null
+   "[데이터 해석 주의] 이 공고는 신혼부부·청년 공고가 아니라 영구임대주택 공고입니다. types의 tier 값 \"youth\"는 스키마상 필수라서 넣은 자리표시값일 뿐, 청년 대상이라는 뜻이 아닙니다. 같은 이유로 rules.newlywed와 rules.youth는 null로 두었습니다.",
+   "[데이터 해석 주의] prices.special은 특별공급이 아니라 '생계·의료급여 수급자 등' 임대조건이고, prices.general은 '일반 등' 임대조건입니다. 보증금 비율 선택은 없습니다.",
+   "[데이터 해석 주의] units.general은 무장애·고령자 물량을 포함한 모집호수 합계입니다. 전체 1,200호이며, 이 중 일반 1,115호, 무장애·고령자 85호입니다.",
+   "신청자격: 모집공고일(2026-11-19) 현재 서울에 거주하는 성년 무주택세대구성원이어야 합니다. 대상은 생계·의료급여 수급자, 일본군위안부 피해자, 지원대상 한부모가족, 65세 이상 수급권자·차상위계층 등입니다.",
+   "국가유공자, 북한이탈주민, 장애인, 아동복지시설퇴소자는 월평균소득 70% 이하(1인 90%, 2인 80%) 기준을 적용합니다. 이들은 총자산 24,500만원 이하, 개별 자동차가액 4,542만원 이하 기준도 함께 충족해야 합니다.",
+   "출생자녀 가산이 있습니다. 2023-03-28 이후 출생자녀(태아·입양 포함)가 1명이면 소득·자산 기준이 10%p, 2명 이상이면 20%p 올라갑니다. 자산 상한은 각각 27,000만원·29,400만원, 자동차 상한은 각각 4,996만원·5,451만원입니다.",
+   "선정 방식: 배점 합산 순으로 선정합니다(서울 거주기간 30점, 연령 25점, 세대원수 30점, 가점 15점). 동점이면 서울 전입일이 오래된 사람, 신청자 연령이 높은 사람, 추첨 순으로 정합니다.",
+   "중복신청 제한: 1세대 1개 단지 1개 평형만 신청할 수 있습니다. LH·SH 영구임대 공고를 통틀어 1호만 신청 가능하며, 중복신청하면 모두 무효 처리됩니다.",
+   "입주 순번은 기존 대기자 다음으로 정해지며, 공가가 생길 때 계약하므로 실제 입주까지 1년 이상 걸릴 수 있습니다.",
+   "계약 조건: 계약금은 임대보증금의 20%, 잔금은 80%입니다. 임대차 계약기간은 2년이며 갱신할 수 있습니다.",
+   "주택 구조: 서초포레스타6단지 39㎡는 방이 1개입니다. 나머지 대부분 단지는 미닫이 방을 포함해 방 2개입니다.",
+   "무장애주택은 모두 1층이며 1순위는 장애인 또는 65세 이상입니다. 중계3단지는 무장애 물량만 있습니다.",
+   "고령자주택(세곡2-3, 세곡2-4)은 1~2층이며 1순위는 65세 이상입니다.",
+   "제출서류: 세대구성원 전원의 개인정보 동의서와 금융정보 제공 동의서를 반드시 제출해야 합니다. 모든 서류는 2026-11-19 이후 발급분이어야 합니다.",
+   "게시판 본문에는 신청기간 종료일이 '2025.12.04'로 적혀 있으나 오기로 보입니다. 공고문 PDF 기준인 2026-12-04를 적용했습니다."
+  ]
  },
  "seq": {
   "start": {
@@ -213,7 +633,5 @@
    "s": "2027-03-25||16:00"
   }
  },
- "noticeModel": "gemini-3.5-flash-lite",
- "noticeTry": 1,
- "noticeWhy": "진단용 값이 모자람"
+ "noticeModel": "claude-opus-5-5"
 }

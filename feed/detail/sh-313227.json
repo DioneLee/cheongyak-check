@@ -148,9 +148,10 @@
      "general": [
       [
        1026,
-       5.73
+       6
       ]
-     ]
+     ],
+     "special": []
     },
     "rooms": 1,
     "tier": "youth",
@@ -167,9 +168,10 @@
      "general": [
       [
        1201,
-       6.7
+       7
       ]
-     ]
+     ],
+     "special": []
     },
     "rooms": 1,
     "tier": "youth",
@@ -186,28 +188,50 @@
      "general": [
       [
        1255,
-       10.47
+       10
       ]
-     ]
+     ],
+     "special": []
     },
     "rooms": 1,
     "tier": "youth",
     "units": {
-     "general": 2,
+     "general": 1,
+     "special": null
+    }
+   },
+   {
+    "area": 15.36,
+    "fee": null,
+    "id": "4",
+    "prices": {
+     "general": [
+      [
+       1255,
+       10
+      ]
+     ],
+     "special": []
+    },
+    "rooms": 1,
+    "tier": "youth",
+    "units": {
+     "general": 1,
      "special": null
     }
    },
    {
     "area": 28.86,
     "fee": null,
-    "id": "4",
+    "id": "5",
     "prices": {
      "general": [
       [
        1312,
-       17.09
+       17
       ]
-     ]
+     ],
+     "special": []
     },
     "rooms": 1,
     "tier": "youth",
@@ -219,14 +243,15 @@
    {
     "area": 25.06,
     "fee": null,
-    "id": "5",
+    "id": "6",
     "prices": {
      "general": [
       [
        1119,
-       14.56
+       15
       ]
-     ]
+     ],
+     "special": []
     },
     "rooms": 1,
     "tier": "youth",
@@ -238,14 +263,15 @@
    {
     "area": 24.15,
     "fee": null,
-    "id": "6",
+    "id": "7",
     "prices": {
      "general": [
       [
        1393,
-       18.15
+       18
       ]
-     ]
+     ],
+     "special": []
     },
     "rooms": 1,
     "tier": "youth",
@@ -255,14 +281,14 @@
     }
    }
   ],
-  "addr": "서울특별시 금천구 독산로47가길 38 등",
+  "addr": "서울특별시 금천구",
   "city": "서울",
   "contractPct": 10,
-  "id": "geumcheon-borin-2026-h2",
+  "id": "geumcheon-borin-2026-2",
   "incomeExtra": 57.9,
   "notes": [
-   "만 65세 이상 기초생계·의료·주거급여 수급자 대상",
-   "금천구에 2년 이상 거주 필수"
+   "금천구에 2년 이상 거주하는 만 65세 이상 무주택 세대주",
+   "기초생계·의료·주거급여 수급자"
   ],
   "parking": null,
   "ratios": [
@@ -278,7 +304,7 @@
    },
    {
     "from": "2026-12-23",
-    "key": "winner",
+    "key": "announcement",
     "label": "당첨자 발표",
     "to": "2026-12-23"
    },
@@ -290,6 +316,7 @@
    }
   ],
   "short": "금천구 보린주택",
+  "station": null,
   "summary": "2026년 하반기 금천구 홀몸어르신 맞춤형 보린주택 잔여세대 입주자 모집",
   "url": null
  },
@@ -312,6 +339,16 @@
   }
  },
  "noticeModel": "gemini-3.5-flash-lite",
- "noticeTry": 1,
- "noticeWhy": "진단용 값이 모자람"
+ "noticeClaudeFail": 1,
+ "easy": {
+  "summary": "서울 금천구 홀몸어르신 전용 임대주택(보린주택) 잔여 7세대 입주자 모집 공고예요.",
+  "who": "금천구에 2년 이상 산 만 65세 이상 무주택 1인 세대주로, 기초생계·의료·주거급여 수급자인 분께 맞아 보여요.",
+  "watch": [
+   "주민등록상 따로 사는 배우자가 있으면 1인 가구로 인정되지 않으니 확인해 보세요.",
+   "신청 시 금천치매안심센터에 예약 후 방문해 치매 검사를 받아야 해요.",
+   "접수는 2026.12.7.까지 동주민센터 방문이고, 공동요금·관리비는 따로 내야 해요."
+  ],
+  "from": "31620cb420e7",
+  "model": "claude-opus-5-5"
+ }
 }
