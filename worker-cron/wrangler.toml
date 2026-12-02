@@ -5,6 +5,7 @@
 name = "cheongyak-feed-cron"
 main = "src/index.js"
 compatibility_date = "2026-10-01"
+preview_urls = false   # 버전별 미리보기 주소는 안 씀
 workers_dev = true   # 맞춤 알림 텔레그램 웹훅 /tg 를 받는다 (비밀 헤더 TG_HOOK_SECRET 가 맞을 때만 · 그 밖은 404)
 
 [triggers]
