@@ -130,6 +130,14 @@ ${items.map(i => `<item><title>${esc(i.title)}</title><link>${SITE}n/${i.id}</li
 `;
 }
 
+// 첫 화면(index.html) 맨 아래 검색엔진용 링크: 최근 공고 HOME_N 개 (자바스크립트 없이 보이는 <a href="/n/{id}">) · 표시 사이 내용만 바꿈
+export const HOME_N = 20, HOME_A = '<!-- 공고 링크 시작', HOME_B = '<!-- 공고 링크 끝 -->';
+export function homeLinks(html, items) {
+  const a = html.indexOf(HOME_A), b = html.indexOf(HOME_B); if (a < 0 || b < a) return html;
+  const head = html.slice(0, html.indexOf('\n', a) + 1);
+  return `${head}<ul>${items.slice(0, HOME_N).map(i => `<li><a href="/n/${i.id}">${esc(i.title)}</a></li>`).join('')}</ul>\n${html.slice(b)}`;
+}
+
 // root: 저장소 폴더 (검사는 임시 폴더에 feed/ 를 두고 부름)
 export function build(root) {
   const feed = JSON.parse(readFileSync(join(root, 'feed/notices.json'), 'utf8'));
@@ -143,6 +151,7 @@ export function build(root) {
   writeFileSync(join(dir, 'index.html'), indexPage(items));
   writeFileSync(join(root, 'sitemap.xml'), sitemap(items, details));
   writeFileSync(join(root, 'rss.xml'), rss(items, details));
+  const ip = join(root, 'index.html'); if (existsSync(ip)) { const h = readFileSync(ip, 'utf8'), n = homeLinks(h, items); if (n !== h) writeFileSync(ip, n); }
   return { pages: items.length, details: Object.keys(details).length };
 }
 

@@ -4,6 +4,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, exist
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { build } from '../pages.mjs';
+import * as D from '../pages.mjs';
 import { SITE } from '../notify.mjs';
 let ok = 0; const t = (n, f) => { f(); ok++; console.log('OK', n); };
 const root = mkdtempSync(join(tmpdir(), 'pages-')); mkdirSync(join(root, 'feed/detail'), { recursive: true }); mkdirSync(join(root, 'n'));
@@ -31,7 +32,12 @@ t('sitemap: 리다이렉트 안 되는 주소 · 공고마다 lastmod', () => { 
 t('rss: 최신 공고 먼저 · 링크 · 날짜', () => { const s = read('rss.xml');
   assert.ok(s.indexOf('/n/b<') < s.indexOf('/n/a<') && s.includes('<pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>')); });
 t('같은 피드로 다시 만들면 파일이 같음 (날짜만으로 커밋 안 생김)', () => { const before = read('n/a.html') + read('sitemap.xml') + read('rss.xml'); build(root); assert.equal(read('n/a.html') + read('sitemap.xml') + read('rss.xml'), before); });
+t('첫 화면 맨 아래 검색엔진용 링크: 표시 사이만 최근 공고로 (이스케이프 · 최대 20개 · 다른 곳은 그대로)', () => {
+  const NL = String.fromCharCode(10), H = ['<p>앞</p>', '<' + '!-- 공고 링크 시작: x -->', '<ul><li>옛것</li></ul>', '<' + '!-- 공고 링크 끝 -->', '<p>뒤</p>'].join(NL);
+  writeFileSync(join(root, 'index.html'), H); build(root); const h = read('index.html'), L = h.split(NL);
+  assert.equal(L[0], '<p>앞</p>'); assert.ok(L[2].startsWith('<ul><li><a href="/n/b">[어바니엘] 공실 &amp; 모집</a></li><li><a href="/n/a">')); assert.equal(L.at(-1), '<p>뒤</p>'); assert.ok(!h.includes('옛것'));
+  const many = Array.from({ length: 25 }, (_, k) => ({ id: `x${k}`, title: `t${k}` })); assert.equal(D.homeLinks(H, many).split('href="/n/').length - 1, 20); assert.equal(D.homeLinks('표시 없음', many), '표시 없음'); });
 t('공고가 빠지면 그 페이지도 지움', () => { feed([it('b')]); build(root); assert.ok(!existsSync(join(root, 'n/a.html')) && !read('sitemap.xml').includes('n/a<')); });
 
 rmSync(root, { recursive: true, force: true });
-console.log(`pages_check ${ok}/10`);
+console.log(`pages_check ${ok}/11`);

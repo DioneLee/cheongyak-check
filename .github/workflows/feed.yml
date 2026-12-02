@@ -85,15 +85,15 @@ jobs:
       - name: 공고 페이지 만들기
         if: ${{ !inputs.probe && !inputs.probe_myhome && steps.guard.outputs.skip != 'true' }}
         run: |
-          node scripts/pages.mjs            # n/{id}.html · n/index.html · sitemap.xml · rss.xml (검색 노출용, docs/design/공고페이지.md)
+          node scripts/pages.mjs            # n/{id}.html · n/index.html · sitemap.xml · rss.xml · index.html 맨 아래 최근 공고 링크 (검색 노출용, docs/design/공고페이지.md)
           node scripts/compare_report.mjs   # docs/work/대조.md (다른 모델로 다시 읽었을 때 금액·목록 차이, AI 안 씀)
       - name: 바뀌었으면 커밋
         if: ${{ !inputs.probe && !inputs.probe_myhome && steps.guard.outputs.skip != 'true' }}
         run: |
-          [ -z "$(git status --porcelain -- feed docs/work/미룸.md docs/work/대조.md n sitemap.xml rss.xml)" ] && { echo "바뀐 것 없음"; exit 0; }
+          [ -z "$(git status --porcelain -- feed docs/work/미룸.md docs/work/대조.md n sitemap.xml rss.xml index.html)" ] && { echo "바뀐 것 없음"; exit 0; }
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A feed docs/work/미룸.md docs/work/대조.md n sitemap.xml rss.xml   # 미룸.md: 마감까지 상세를 못 읽은 공고 기록
+          git add -A feed docs/work/미룸.md docs/work/대조.md n sitemap.xml rss.xml index.html   # 미룸.md: 마감까지 상세를 못 읽은 공고 기록
           git commit -m "chore: 공고 피드 갱신 $(TZ=Asia/Seoul date +%F)"
           git pull --rebase origin main   # 그사이 사람이 push 했어도 거절되지 않게
           git push
