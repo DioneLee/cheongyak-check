@@ -11,8 +11,22 @@ export async function dispatch(env, fetchFn = fetch) {
   const detail = (await r.text()).slice(0, 200).split(env.GH_TOKEN).join('***');
   return { ok: false, status: r.status, why: why(r.status), detail };
 }
+import { onUpdate, runAlerts, telegram } from './alerts.js';
+// 맞춤 알림 켜짐 = 비밀값 TELEGRAM_BOT_TOKEN · TG_HOOK_SECRET + KV SUBS 가 다 있을 때 (없으면 예전처럼 피드 실행 요청만)
+const alertsOn = env => !!(env.TELEGRAM_BOT_TOKEN && env.TG_HOOK_SECRET && env.SUBS && env.HOOK_URL);
+async function ensureHook(env, tg) {   // 웹훅 주소가 바뀌었을 때만 텔레그램에 한 번 등록 (토큰을 손으로 명령줄에 넣지 않게)
+  const want = `${env.HOOK_URL}|${env.TG_HOOK_SECRET.length}`; if (await env.SUBS.get('hook') === want) return;
+  const r = await tg.call('setWebhook', { url: env.HOOK_URL, secret_token: env.TG_HOOK_SECRET, allowed_updates: ['message', 'callback_query'] });
+  if (r.ok) { await env.SUBS.put('hook', want); console.log('맞춤 알림 · 웹훅 등록함'); } else console.error(`맞춤 알림 · 웹훅 등록 실패 ${r.status}`);
+}
 export default {
+  async fetch(req, env) {   // 텔레그램 웹훅만 받는다 (비밀 헤더가 맞을 때만)
+    if (!alertsOn(env) || req.method !== 'POST' || new URL(req.url).pathname !== '/tg' || req.headers.get('X-Telegram-Bot-Api-Secret-Token') !== env.TG_HOOK_SECRET) return new Response('not found', { status: 404 });
+    try { await onUpdate(await req.json(), env, telegram(env)); } catch (e) { console.error(`맞춤 알림 · 메시지 처리 실패 ${e.name}`); }
+    return new Response('ok');   // 실패해도 200 (텔레그램이 같은 메시지를 계속 다시 보내지 않게)
+  },
   async scheduled(event, env) {
+    if (alertsOn(env)) { const tg = telegram(env); try { await ensureHook(env, tg); await runAlerts(env, { send: tg.send }); } catch (e) { console.error(`맞춤 알림 실패 ${e.name}: ${e.message}`.split(env.TELEGRAM_BOT_TOKEN).join('***')); } }
     const res = await dispatch(env);
     if (res.ok) { console.log(`공고 피드 실행 요청함 (${event.cron})`); return; }
     console.error(`공고 피드 실행 요청 실패: ${res.status} ${res.why}${res.detail ? ` · ${res.detail}` : ''}`);

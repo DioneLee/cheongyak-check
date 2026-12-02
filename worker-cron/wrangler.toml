@@ -5,7 +5,7 @@
 name = "cheongyak-feed-cron"
 main = "src/index.js"
 compatibility_date = "2026-10-01"
-workers_dev = false   # 주소로 부를 일 없음 (Cron 으로만 돈다)
+workers_dev = true   # 맞춤 알림 텔레그램 웹훅 /tg 를 받는다 (비밀 헤더 TG_HOOK_SECRET 가 맞을 때만 · 그 밖은 404)
 
 [triggers]
 crons = ["47 * * * *"]   # UTC 매시 47분 · GitHub schedule(:17) 30분 뒤
@@ -14,6 +14,13 @@ crons = ["47 * * * *"]   # UTC 매시 47분 · GitHub schedule(:17) 30분 뒤
 REPO = "DioneLee/cheongyak-check"
 WORKFLOW = "feed.yml"
 REF = "main"
+HOOK_URL = "https://cheongyak-feed-cron.demolee.workers.dev/tg"   # 맞춤 알림 웹훅 (docs/design/맞춤알림.md)
+
+# 맞춤 알림 저장소: 대화 ID → 알림 코드 · 본 공고 목록(seen) · 보낼 큐(queue) · 웹훅 등록 표시(hook)
+# 비밀값: npx wrangler secret put TELEGRAM_BOT_TOKEN · npx wrangler secret put TG_HOOK_SECRET (아무 긴 영문·숫자)
+[[kv_namespaces]]
+binding = "SUBS"
+id = "fac9b5f279a74546953d4affac125d69"   # npx wrangler kv namespace create SUBS (2026-12-02)
 
 # 로그: Cron 실행·오류(토큰 만료/권한 오류 등)를 Cloudflare 대시보드 Workers → cheongyak-feed-cron → Observability → Logs 에서 본다
 [observability]

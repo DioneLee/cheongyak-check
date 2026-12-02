@@ -6,7 +6,7 @@
 - 판정·계산 코드는 SUITABLE HOME(../sjcu)과 같아야 한다 → 고치면 `python scripts/verify/check.py` 의 판정 동등성까지 통과
 - SUITABLE HOME 저장 키 `newlywed-home-v1` 은 읽기만 (check.py 정적 검사가 막음). 테스트는 임시 Chrome 프로필 + localhost 에서만
 - API 키를 코드·로그에 넣지 않는다 (공공데이터 키는 GitHub Secrets `DATA_GO_KR_KEY`). 예외: 네이버 지도 Client ID 는 `index.html` 의 `NAVER_ID` 한 곳 (공개 값 · 네이버 콘솔에 등록한 주소에서만 동작 · 2026-11-15 사용자 결정). Client Secret 은 절대 넣지 않는다 (check.py 가 확인)
-- 회원가입·서버 저장은 넣지 않는다. 방문 수는 쿠키 없는 Cloudflare Web Analytics 만 — 그 밖의 분석·추적 도구 금지 (check.py 가 확인)
+- 회원가입·서버 저장은 넣지 않는다. 예외 하나: 맞춤 알림(2026-12-02 사용자 결정, `docs/design/맞춤알림.md`) — 사용자가 봇에서 '알림 켜기'를 누른 경우에만 KV 에 대화 ID + 알림 코드(유형·출생연도·월 소득 10만 원 버림·가구원 수)만 · /stop 이면 삭제 (`alerts_check.mjs` 가 확인). 방문 수는 쿠키 없는 Cloudflare Web Analytics 만 — 그 밖의 분석·추적 도구 금지 (check.py 가 확인)
 - 인라인 `<script>` 를 고치면 `python scripts/csp.py --write`. 새 외부 주소는 `csp.py` 의 `SCRIPT_HOSTS`/`CONNECT` 목록에 (check.py 가 해시 확인)
 - `terms.html` 을 바꾸면 index.html 의 `TERMS_V` 도 바꾼다 → 사용자가 다시 확인 (check.py 가 확인)
 - 판정 문구는 단정하지 않는다: "… 보여요" + 예비 판정 줄 (판정 자체는 `elig()` 그대로)
@@ -15,7 +15,7 @@
 - index.html·아이콘·예시를 바꾸면 `sw.js` 의 VERSION 도 바꾼다 (check.py 가 알려 줌)
 - `lib/` 를 바꾸면 VERSION 과 index.html 의 `lib/feed-tools.js?v=` 를 같은 값으로 (check.py 가 확인)
 - 로컬에서는 실제 Gemini 를 부르지 않는다 (`scripts/detail.mjs` 가 막음 · 검사는 가짜 응답). 꼭 부르면 `DETAIL_ALLOW_REAL=1` + `_quota.json` 커밋
-- 사용자 입력(생년월일·소득·자산·관심 공고)은 브라우저에만. Actions 는 공고 공개 정보만 계산
+- 사용자 입력(생년월일·소득·자산·관심 공고)은 브라우저에만 (맞춤 알림 코드 예외는 위). Actions 는 공고 공개 정보만 계산
 - 검사: `CHECK_PORT=8792 python3 scripts/verify/check.py` · `node scripts/verify/{tools,detail,feed,cron}_check.mjs` — 검사는 저장소 파일에 쓰지 않게 (임시 폴더)
 - `git add -A` 전에 `git status -s` 확인 (`.playwright-mcp/` 같은 임시 파일)
 - **push 전에 항상 `git pull --rebase origin main`** (Actions 가 공고 피드 커밋을 올림)

@@ -199,8 +199,9 @@ ok('자동차 없음(기본값)을 확인하지 않았으면 확인 필요', q('
 fw.eval(`state.subs.seen = { hasCar: true }; render()`); await W(50);
 ok('공고 목록 위에 "캘린더 구독" 링크·구독 안내 없음 (관심 공고 캘린더로 받기만)', !q('#subFeed .facts a') && !q('#subFeed .fcalnote') && !!q('#subFeed [data-starics]') && !q('#subFeed').textContent.includes('캘린더 구독'));
 fw.eval(`state.subs.me.a.birth = '1997-03-01'; state.subs.wizard.done = false; render()`); await W(50);
-ok('진단 전이면 배지 대신 안내 한 줄', !q('#subFeed .jb') && q('#subFeed .fhint')?.textContent.includes('내 조건 넣고 가능 여부 보기'));
+ok('진단 전이면 배지 대신 안내 한 줄 · 맞춤 알림 버튼 숨김', !q('#subFeed .jb') && q('#subFeed .fhint')?.textContent.includes('내 조건 넣고 가능 여부 보기') && q('#tgMine').hidden);
 fw.eval(`state.subs.wizard.done = true; render()`); await W(50);
+ok('맞춤 알림 버튼: 진단 끝 → 봇 시작 값(청년·1997·월 300만·1인) · 새 창 (진단 전에는 숨김은 위 render 에서)', !q('#tgMine').hidden && q('#tgMine').href === 'https://t.me/seoul_cheongyak_check_bot?start=y1997i300h1' && q('#tgMine').target === '_blank', q('#tgMine').href);
 ok('캘린더: 일정 있는 공고는 버튼 · 없는 공고는 "일정은 공고 원문에서" ', !!q('#subFeed [data-ics="youth-6720"]') && q('#subFeed [data-fid="lh-77"] .nocal')?.textContent === '일정은 공고 원문에서');
 { let blob = null, name = ''; const ou = fw.URL.createObjectURL, oc = fw.HTMLAnchorElement.prototype.click; fw.URL.createObjectURL = b => { blob = b; return 'blob:x'; }; fw.HTMLAnchorElement.prototype.click = function () { name = this.download; };
   const rf2 = fw.fetch; fw.fetch = async (u, o) => String(u).includes('feed/detail/youth-6720.json') ? new fw.Response(JSON.stringify({ apply: '인터넷 신청: https://naver.me/GUTJuhOO', supply: [{ type: '25A 1510호' }, { type: '25B 529호' }, { type: '52A 2007호' }] })) : rf2(u, o);
