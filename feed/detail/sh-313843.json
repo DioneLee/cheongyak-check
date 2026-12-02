@@ -130,7 +130,7 @@
    "s": "2028-03-17||"
   }
  },
- "noticeTry": 1,
+ "noticeTry": 2,
  "noticeWhy": "진단용 값이 모자람 (types 없음)",
  "noticeClaudeFail": 1,
  "easy": {
