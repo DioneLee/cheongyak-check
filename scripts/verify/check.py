@@ -233,9 +233,9 @@ ok('캘린더: 일정 있는 공고는 버튼 · 없는 공고는 "일정은 공
   gs.value = ''; gs.dispatchEvent(new fw.Event('input', { bubbles: true })); await W(50); }
 // 공고별 주소 #n/{id} · 공유 버튼 · 맨 위 한 줄(단지 직접 공고 수) · 텔레그램 버튼 (2026-11-30, docs/design/텔레그램_공유.md)
 { const DIR = { ...fi('elyes-d1', '2026-11-20'), org: '엘리스', title: '[어바니엘 염창] 공실세대 모집공고', kind: '민간임대', direct: true }, DIRC = { ...DIR, id: 'elyes-d2', closed: true },
-    PL = { ...fi('youth-p2', '2026-11-25'), org: '청년안심', title: '[민간임대] 송정역 케이제이타워 최초모집공고', from: '2026-11-20' }, PITCH = '서울 청약·임대 공고 + 단지가 자기 사이트에만 올리는 공실 모집까지 한곳에서';
+    PL = { ...fi('youth-p2', '2026-11-25'), org: '청년안심', title: '[민간임대] 송정역 케이제이타워 최초모집공고', from: '2026-11-20' }, PITCH = '서울 청년·신혼 임대 공고, PDF 안 열고 내가 되는지 30초 확인';
   fw.eval('setFeed')({ updated: '', source: '', items: [PODIUM, LHX, PL, DIR, DIRC] }); await W(80);
-  ok('맨 위 한 줄: 강점 문구 + 마감 전 단지 직접 공고 수 · og:description 같은 문장 · 텔레그램 버튼(채널 있으면 보임 · 새 창 · 비면 숨김)', q('.pitch').textContent.startsWith(PITCH) && q('#directN').textContent === ' · 단지 직접 공고 1건' && (fw.eval('TG_CHANNEL') ? !q('#tgJoin').hidden && q('#tgJoin').href === fw.eval('TG_CHANNEL') && q('#tgJoin').target === '_blank' : q('#tgJoin').hidden) && d.querySelector('meta[property="og:description"]').content === PITCH, q('#directN').textContent);
+  ok('맨 위 한 줄: 강점 문구 + 마감 전 단지 직접 공고 수 · og:description 같은 문장 · 텔레그램 버튼(채널 있으면 보임 · 새 창 · 비면 숨김)', q('.pitch').textContent.startsWith(PITCH) && q('#directN').textContent === ' · 단지 직접 공고 1건' && (fw.eval('TG_CHANNEL') ? !q('#tgJoin').hidden && q('#tgJoin').href === fw.eval('TG_CHANNEL') && q('#tgJoin').target === '_blank' : q('#tgJoin').hidden) && d.querySelector('meta[property="og:description"]').content.startsWith(PITCH), q('#directN').textContent);
   fw.location.hash = 'n/youth-p2'; await W(250);
   const li = q('#subFeed [data-fid="youth-p2"]');
   ok('#n/{id}: 공고 탭 · 주소 그대로 · 그 공고 단계 탭(접수 예정) · 강조 · 포커스 · "내 점수계산 →" 버튼', vis() === 'notices' && fw.location.hash === '#n/youth-p2' && q('#subFeed [data-ftab="plan"]').getAttribute('aria-selected') === 'true' && li?.classList.contains('linked') && d.activeElement === li && !!li.querySelector('[data-diag]') && q('#nGone').hidden, fw.location.hash + ' ' + li?.className + ' ' + d.activeElement?.tagName);

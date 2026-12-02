@@ -37,7 +37,14 @@ t('첫 화면 맨 아래 검색엔진용 링크: 표시 사이만 최근 공고�
   writeFileSync(join(root, 'index.html'), H); build(root); const h = read('index.html'), L = h.split(NL);
   assert.equal(L[0], '<p>앞</p>'); assert.ok(L[2].startsWith('<ul><li><a href="/n/b">[어바니엘] 공실 &amp; 모집</a></li><li><a href="/n/a">')); assert.equal(L.at(-1), '<p>뒤</p>'); assert.ok(!h.includes('옛것'));
   const many = Array.from({ length: 25 }, (_, k) => ({ id: `x${k}`, title: `t${k}` })); assert.equal(D.homeLinks(H, many).split('href="/n/').length - 1, 20); assert.equal(D.homeLinks('표시 없음', many), '표시 없음'); });
+t('소득 금액 한 줄: 퍼센트만 → 소득표 계산(퍼센트마다) · 공고 금액(cr.amt) 있으면 그 값 · 퍼센트·도시근로자 없거나 중위소득이면 없음', () => {
+  const L = D.incomeLine, I = it('i');
+  const calc = L(I, { income: '도시근로자 월평균소득 100%(1순위)·120%(3순위)' });
+  assert.ok(calc.includes('100% → 1인 약 월 381만 원 · 2인 약 월 587만 원 이하') && calc.includes('120% → 1인 약 월 458만 원 · 2인 약 월 704만 원 이하') && calc.includes('2025년도') && calc.includes('공고 원문이 우선'), calc);
+  const st = L({ ...I, cr: { c: [{ k: 'income', pct: 100, amt: { 1: 458, 2: 645, 3: 817 } }] } }, { income: '도시근로자 월평균소득 100% 이하 (1인 4,576,036원)' });
+  assert.ok(st.includes('공고 기준 1인 약 월 458만 원 · 2인 약 월 645만 원 이하') && !st.includes('381') && !st.includes('3인'), st);
+  for (const income of ['최초 모집공고 따름', '도시근로자 월평균소득 기준', '기준중위소득 50% 이하 (도시근로자 아님)', '수급자 또는 차상위계층', null]) assert.equal(L(I, { income }), '', String(income)); });
 t('공고가 빠지면 그 페이지도 지움', () => { feed([it('b')]); build(root); assert.ok(!existsSync(join(root, 'n/a.html')) && !read('sitemap.xml').includes('n/a<')); });
 
 rmSync(root, { recursive: true, force: true });
-console.log(`pages_check ${ok}/11`);
+console.log(`pages_check ${ok}/12`);

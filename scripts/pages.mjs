@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE } from './notify.mjs';
+import { INCOME_TABLE } from './detail.mjs';
 
 const ORG = { 청년안심: '청년안심주택' };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -15,6 +16,17 @@ const org = i => i.direct ? `${i.org} (단지 직접 모집)` : ORG[i.org] || i.
 const desc = (i, d) => (d?.easy ? `${d.easy.summary} ${d.easy.who}` : `${i.region} ${i.kind} · 접수 ${period(i)} · ${d?.target || org(i)}`).slice(0, 160);
 const list = a => a?.length ? `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
 const row = (k, v) => v ? `<tr><th>${k}</th><td>${esc(v)}</td></tr>` : '';
+
+// 소득 금액 한 줄 (2026-12-02, docs/design/공고페이지.md): 도시근로자 퍼센트가 있을 때만 · 공고에 적힌 금액(판정이 쓰는 cr.amt)이 있으면 그 값, 없으면 INCOME_TABLE × 퍼센트
+const man = v => `약 월 ${Math.round(v).toLocaleString('ko-KR')}만 원`;
+export function incomeLine(i, d) {
+  const t = d?.income || ''; if (!/도시근로자/.test(t) || /중위/.test(t)) return '';
+  const pcts = [...new Set([...t.matchAll(/(\d{2,3})\s*%/g)].map(m => +m[1]).filter(p => p >= 30 && p <= 200))].sort((a, b) => a - b).slice(0, 3);
+  if (!pcts.length) return '';
+  const amt = i.cr?.c?.find(c => c.k === 'income')?.amt;
+  if (amt && Object.keys(amt).length) return `<p>공고 기준 ${Object.keys(amt).sort().slice(0, 2).map(k => `${k}인 ${man(amt[k])}`).join(' · ')} 이하</p><p class="muted">공고문에 적힌 금액을 만 원 단위로 반올림했어요.</p>`;
+  return `<p>${pcts.map(p => `${p}% → 1인 ${man(INCOME_TABLE.base[0] * p / 100)} · 2인 ${man(INCOME_TABLE.base[1] * p / 100)} 이하`).join('<br>')}</p><p class="muted">${esc(INCOME_TABLE.label)} 기준으로 계산했어요. 1·2인 가구 가산 등은 공고 원문이 우선이에요.</p>`;
+}
 
 // 앱(index.html '안내서' 테마)과 같은 색·글꼴 → 공고 페이지에서 앱으로 넘어가도 같은 사이트로 보이게
 const STYLE = `:root { --bg: #eceee9; --paper: #f7f8f4; --ink: #141a16; --muted: #4b564f; --line: #cbd1c8; --accent: #24412f; --apricot: #e8a865; --r2: 4px;
@@ -71,7 +83,7 @@ export function noticePage(i, d) {
   const sections = d ? [
     d.target && `<h2>신청 대상</h2><p>${esc(d.target)}</p>`,
     d.eligibility?.length && `<h2>자격 요건</h2>${list(d.eligibility)}`,
-    (d.income || d.asset || d.car) && `<h2>소득·자산 기준</h2><table>${row('소득', d.income)}${row('자산', d.asset)}${row('자동차', d.car)}</table>`,
+    (d.income || d.asset || d.car) && `<h2>소득·자산 기준</h2><table>${row('소득', d.income)}${row('자산', d.asset)}${row('자동차', d.car)}</table>${incomeLine(i, d)}`,
     supply.length && cols.length && `<h2>공급 내용</h2><div class="scroll"><table><tr>${cols.map(([, l]) => `<th>${l}</th>`).join('')}</tr>${supply.map(s => `<tr>${cols.map(([k]) => `<td>${esc(s[k])}</td>`).join('')}</tr>`).join('')}</table></div>`,
     d.schedule?.length && `<h2>일정</h2><table>${d.schedule.map(s => row(esc(s.label), s.date)).join('')}</table>`,
     d.apply && `<h2>신청 방법</h2><p>${esc(d.apply)}</p>`,
@@ -95,10 +107,10 @@ ${sections || '<p>세부 조건은 아직 정리하지 못했어요. 아래 공�
 
 export function indexPage(items) {
   return page({
-    title: '서울 청약·임대 공고 모아보기 | 청약 체크', path: 'n/',
-    description: '서울 청약홈·마이홈·LH·SH·청년안심주택 공고와 단지가 직접 올리는 공실 모집을 한곳에. 공고마다 신청 대상·소득·자산 기준·일정 정리.',
+    title: '서울 청년·신혼 임대 공고, PDF 안 열고 내가 되는지 30초 확인 | 청약 체크', path: 'n/',
+    description: '큰 청약 사이트에 잘 안 뜨는 청년안심주택·민간 단지 모집 공고까지. 공고마다 신청 대상·소득·자산 기준을 정리하고, 내 조건으로 되는지 바로 예비 판정.',
     body: `<a href="/">← 청약 체크</a>
-<h1>서울 청약·임대 공고 모아보기</h1>
+<h1>서울 청년·신혼 임대 공고, PDF 안 열고 내가 되는지 30초 확인</h1>
 <p class="muted">LH·SH·청년안심주택·마이홈 공고와 단지가 자기 사이트에만 올리는 공실 모집 · ${items.length}건</p>
 <a class="cta" href="/#notices">내 조건으로 신청 가능한 공고 찾기 →</a>
 <div class="card"><ul class="items">${items.map(i => `<li><a href="/n/${i.id}">${esc(i.title)}</a><br><span class="muted">${esc(i.region)} · ${esc(i.kind)} · 접수 ${esc(period(i))} · ${esc(org(i))}</span></li>`).join('')}</ul></div>`,
