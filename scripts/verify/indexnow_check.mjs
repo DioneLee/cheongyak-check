@@ -9,7 +9,7 @@ const fake = (live = () => true) => { const posts = [], gets = []; return { post
 
 await t('plan: 새·바뀐·지운 공고 + 홈 + /n/ · n/index.html·다른 파일 빼고 · 200 확인은 새 페이지 · 100개까지', async () => {
   const p = plan(L);
-  assert.deepEqual(p.urls, [SITE, SITE + 'n/', SITE + 'n/old', SITE + 'n/new', SITE + 'n/gone']); assert.equal(p.probe, SITE + 'n/new');
+  assert.deepEqual(p.urls, ['https://seoul-cheongyak-check.pages.dev', SITE + 'n/', SITE + 'n/old', SITE + 'n/new', SITE + 'n/gone']); assert.equal(p.probe, SITE + 'n/new');
   assert.equal(plan('D\tn/gone.html').probe, null); assert.equal(plan('M\tn/index.html\nM\trss.xml'), null); assert.equal(plan(''), null);
   assert.equal(plan(Array.from({ length: 150 }, (_, k) => `A\tn/x${k}.html`).join('\n')).urls.length, 100); });
 await t('run: 키 파일·새 주소가 200 되면 두 곳에 같은 본문 POST · 응답 코드 로그', async () => {

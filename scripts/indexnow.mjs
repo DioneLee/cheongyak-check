@@ -10,13 +10,13 @@ export const SITE = 'https://seoul-cheongyak-check.pages.dev/';
 export const ENDPOINTS = ['https://api.indexnow.org/indexnow', 'https://searchadvisor.naver.com/indexnow'];
 const MAX = 100;
 
-// 목록 줄 → { urls: 알릴 주소(최대 100), probe: 200 확인할 주소 } · 바뀐 공고 페이지가 없으면 null
+// 목록 줄 → 홈은 끝 슬래시 없이(네이버가 '…pages.dev/' 를 422 로 거절, 2026-12-03) · { urls: 알릴 주소(최대 100), probe: 200 확인할 주소 } · 바뀐 공고 페이지가 없으면 null
 export function plan(text) {
   const rows = text.split('\n').map(l => l.trim().split(/\s+/)).filter(([s, p]) => /^[AMD]$/.test(s) && /^n\/[^/]+\.html$/.test(p || '') && p !== 'n/index.html');
   if (!rows.length) return null;
   const url = p => SITE + p.replace(/\.html$/, ''), live = rows.filter(r => r[0] !== 'D');
   const first = live.find(r => r[0] === 'A') || live[0];
-  return { urls: [...new Set([SITE, SITE + 'n/', ...rows.map(r => url(r[1]))])].slice(0, MAX), probe: first ? url(first[1]) : null };
+  return { urls: [...new Set([SITE.slice(0, -1), SITE + 'n/', ...rows.map(r => url(r[1]))])].slice(0, MAX), probe: first ? url(first[1]) : null };
 }
 
 export async function run({ list, key, keyFile, fetchFn = fetch, sleep = ms => new Promise(r => setTimeout(r, ms)), log = console.log, tries = 20 }) {

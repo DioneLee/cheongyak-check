@@ -19,6 +19,6 @@ flowchart TD
 ```
 
 - 키: GitHub 저장소 **Variables** `INDEXNOW_KEY` (비밀값 아님) · 저장소 루트 `{키}.txt` 내용과 같아야 보냄 · 코드에는 키 없음
-- 본문: `{ host, key, keyLocation, urlList }`, 두 곳에 같은 본문
+- 본문: `{ host, key, keyLocation, urlList }`, 두 곳에 같은 본문 · 홈은 끝 슬래시 없이 (네이버가 `…pages.dev/` 를 422 로 거절, 2026-12-03 · 고친 뒤 수동 전송 두 곳 다 200)
 - 검사: `node scripts/verify/indexnow_check.mjs` (가짜 fetch)
 - 손으로 보내기: `INDEXNOW_KEY=<키> node scripts/indexnow.mjs <목록 파일>` (목록 줄 `M<tab>n/아이디.html`)
