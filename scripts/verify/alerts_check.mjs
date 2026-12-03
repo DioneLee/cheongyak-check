@@ -38,7 +38,8 @@ await t('Cron: 첫 실행은 표시만 · 새 공고 중 어려움 아닌 것만
   assert.deepEqual(b.out.map(x => x.chat), ['1', '2']);
   assert.match(b.out[0].text, /맞춤 새 공고 2건\n✅ 공고 b → https:\/\/seoul-cheongyak-check\.pages\.dev\/#n\/b\n❔ 공고 c/);
   assert.match(b.out[1].text, /맞춤 새 공고 1건\n❔ 공고 c/); assert.ok(!env.SUBS.m.has('s:3'));
-  assert.match(b.out[0].text, /\n✅ 나이·소득은 통과 · ❔ 나이·소득 기준이 아직 정리 안 됨\n무주택·자산 조건은 링크를 눌러 확인하세요$/);
+  assert.match(b.out[0].text, /\n✅ 내 나이·소득으로 신청할 수 있는 공고예요\. 무주택·자산 조건은 링크에서 확인해 주세요\.\n❔ 공고에서 나이·소득 기준을 찾지 못했어요\. 링크에서 확인해 주세요\.$/);
+  assert.ok(!b.out[1].text.includes('✅ 내 나이'), '❔ 만 있는 메시지에는 ✅ 설명 없음');
   await run(items); assert.equal(b.out.length, 2);
   await run([...items, N('f', { cr: { c: [{ k: 'homeless' }, { k: 'car', max: 4542 }] } })]); assert.match(b.out[2].text, /❔ 공고 f/);   // 나이·소득 없이 다른 기준만 → ✅ 아님
   await env.SUBS.put('queue', JSON.stringify([{ chat: '9', text: 'x' }])); await run(items); assert.equal(b.out.length, 4); assert.deepEqual(await env.SUBS.get('queue', 'json'), []); });   // 큐에 있는 동안 /stop 한 사람에게는 안 보냄

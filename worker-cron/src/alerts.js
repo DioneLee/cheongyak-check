@@ -47,7 +47,7 @@ export async function runAlerts(env, { fetchFn = fetch, send, today = kst(), log
         const code = k.metadata?.c, hit = fresh.map(i => [i, FT.subJudge(code, i.cr, today)]).filter(([, st]) => st !== 'no');
         if (!hit.length) continue;
         const lines = hit.slice(0, MAX_LINES).map(([i, st]) => `${st === 'ok' ? '✅' : '❔'} ${i.title} → ${SITE}#n/${i.id}`);
-        queue.push({ chat: k.name.slice(2), text: `🏠 내 조건 맞춤 새 공고 ${hit.length}건\n${lines.join('\n')}${hit.length > MAX_LINES ? `\n… 외 ${hit.length - MAX_LINES}건 → ${SITE}#notices` : ''}\n✅ 나이·소득은 통과 · ❔ 나이·소득 기준이 아직 정리 안 됨\n무주택·자산 조건은 링크를 눌러 확인하세요` });
+        queue.push({ chat: k.name.slice(2), text: `🏠 내 조건 맞춤 새 공고 ${hit.length}건\n${lines.join('\n')}${hit.length > MAX_LINES ? `\n… 외 ${hit.length - MAX_LINES}건 → ${SITE}#notices` : ''}${hit.some(([, st]) => st === 'ok') ? '\n✅ 내 나이·소득으로 신청할 수 있는 공고예요. 무주택·자산 조건은 링크에서 확인해 주세요.' : ''}${hit.some(([, st]) => st !== 'ok') ? '\n❔ 공고에서 나이·소득 기준을 찾지 못했어요. 링크에서 확인해 주세요.' : ''}` });   // 메시지에 있는 표시만 설명
       }
     } while (cursor);
   }
