@@ -46,8 +46,8 @@ export async function runAlerts(env, { fetchFn = fetch, send, today = kst(), log
       for (const k of l.keys) {
         const code = k.metadata?.c, hit = fresh.map(i => [i, FT.subJudge(code, i.cr, today)]).filter(([, st]) => st !== 'no');
         if (!hit.length) continue;
-        const lines = hit.slice(0, MAX_LINES).map(([i, st]) => `${i.cr?.c?.length ? '✅' : '❔'} ${i.title} → ${SITE}#n/${i.id}`);
-        queue.push({ chat: k.name.slice(2), text: `🏠 내 조건 맞춤 새 공고 ${hit.length}건\n${lines.join('\n')}${hit.length > MAX_LINES ? `\n… 외 ${hit.length - MAX_LINES}건 → ${SITE}#notices` : ''}\n✅ 나이·소득 기준에 걸리지 않음 · ❔ 자격 기준은 공고 원문에서 · 무주택·자산은 판정하러 가서 확인` });
+        const lines = hit.slice(0, MAX_LINES).map(([i, st]) => `${st === 'ok' ? '✅' : '❔'} ${i.title} → ${SITE}#n/${i.id}`);
+        queue.push({ chat: k.name.slice(2), text: `🏠 내 조건 맞춤 새 공고 ${hit.length}건\n${lines.join('\n')}${hit.length > MAX_LINES ? `\n… 외 ${hit.length - MAX_LINES}건 → ${SITE}#notices` : ''}\n✅ 나이·소득은 통과 · ❔ 나이·소득 기준이 아직 정리 안 됨\n무주택·자산 조건은 링크를 눌러 확인하세요` });
       }
     } while (cursor);
   }

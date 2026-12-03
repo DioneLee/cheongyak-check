@@ -38,8 +38,10 @@ await t('Cron: 첫 실행은 표시만 · 새 공고 중 어려움 아닌 것만
   assert.deepEqual(b.out.map(x => x.chat), ['1', '2']);
   assert.match(b.out[0].text, /맞춤 새 공고 2건\n✅ 공고 b → https:\/\/seoul-cheongyak-check\.pages\.dev\/#n\/b\n❔ 공고 c/);
   assert.match(b.out[1].text, /맞춤 새 공고 1건\n❔ 공고 c/); assert.ok(!env.SUBS.m.has('s:3'));
+  assert.match(b.out[0].text, /\n✅ 나이·소득은 통과 · ❔ 나이·소득 기준이 아직 정리 안 됨\n무주택·자산 조건은 링크를 눌러 확인하세요$/);
   await run(items); assert.equal(b.out.length, 2);
-  await env.SUBS.put('queue', JSON.stringify([{ chat: '9', text: 'x' }])); await run(items); assert.equal(b.out.length, 2); assert.deepEqual(await env.SUBS.get('queue', 'json'), []); });   // 큐에 있는 동안 /stop 한 사람에게는 안 보냄
+  await run([...items, N('f', { cr: { c: [{ k: 'homeless' }, { k: 'car', max: 4542 }] } })]); assert.match(b.out[2].text, /❔ 공고 f/);   // 나이·소득 없이 다른 기준만 → ✅ 아님
+  await env.SUBS.put('queue', JSON.stringify([{ chat: '9', text: 'x' }])); await run(items); assert.equal(b.out.length, 4); assert.deepEqual(await env.SUBS.get('queue', 'json'), []); });   // 큐에 있는 동안 /stop 한 사람에게는 안 보냄
 await t('Cron: 한 번에 40통 · 실패한 것과 남은 것은 다음 실행에', async () => {
   const env = { SUBS: kv() }, b = box(); for (let k = 0; k < 45; k++) await env.SUBS.put(`s:${k}`, '', { metadata: { c: 'y1996i310h1' } });
   await env.SUBS.put('seen', '[]'); let fail = true;
