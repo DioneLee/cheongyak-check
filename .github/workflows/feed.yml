@@ -94,6 +94,13 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A feed docs/work/미룸.md docs/work/대조.md n sitemap.xml rss.xml index.html   # 미룸.md: 마감까지 상세를 못 읽은 공고 기록
+          git diff --cached --no-renames --name-status -- n > "$RUNNER_TEMP/indexnow.txt"   # 새·바뀐·지운 공고 페이지 → 다음 단계 IndexNow
           git commit -m "chore: 공고 피드 갱신 $(TZ=Asia/Seoul date +%F)"
           git pull --rebase origin main   # 그사이 사람이 push 했어도 거절되지 않게
           git push
+      - name: IndexNow 알림 (빙·네이버 등)
+        if: ${{ !inputs.probe && !inputs.probe_myhome && steps.guard.outputs.skip != 'true' }}
+        continue-on-error: true   # 실패해도 피드는 이미 커밋됨 · 응답 코드만 로그 (docs/design/IndexNow.md)
+        run: node scripts/indexnow.mjs "$RUNNER_TEMP/indexnow.txt"   # 바뀐 공고 페이지가 없거나 Variables INDEXNOW_KEY 가 없으면 아무것도 안 함
+        env:
+          INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY }}
