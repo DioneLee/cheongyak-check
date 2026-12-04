@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T11:49:12+09:00",
+ "updated": "2026-12-04T17:49:13+09:00",
  "source": "마이홈포털·LH 공식 API · SH·청년안심주택 게시판 · 롯데건설 엘리스(제목·링크)",
  "items": [
   {
@@ -1035,40 +1035,6 @@
    "lm": ""
   },
   {
-   "id": "elyes-Dae9Qq2R1a_AVP3CD5vXww",
-   "org": "엘리스",
-   "title": "[어바니엘 가산] 공실세대 모집공고 (접수기간: 11/27~11/29)",
-   "region": "서울 금천구",
-   "kind": "민간임대",
-   "posted": "2026-11-27",
-   "from": "2026-11-27",
-   "to": "2026-11-29",
-   "url": "https://www.elyes.co.kr/post/recruit/detail?i_sNtCode=BHCT&nt_idx=Dae9Qq2R1a%2FAVP3CD5vXww%3D%3D",
-   "time": "",
-   "startOnly": false,
-   "direct": true,
-   "closed": false,
-   "danji": "x-elyes-gasan",
-   "detail": false,
-   "dv": "",
-   "ev": [
-    {
-     "k": "start",
-     "l": "청약 시작",
-     "d": "2026-11-27"
-    },
-    {
-     "k": "end",
-     "l": "청약 마감",
-     "d": "2026-11-29"
-    }
-   ],
-   "cr": null,
-   "ty": [],
-   "st": null,
-   "lm": ""
-  },
-  {
    "id": "youth-6889",
    "org": "청년안심",
    "title": "[민간임대] 회기역 하트리움 추가모집공고",
@@ -1866,6 +1832,74 @@
      "k": "end",
      "l": "청약 마감",
      "d": "2026-12-04"
+    }
+   ],
+   "cr": null,
+   "ty": [],
+   "st": null,
+   "lm": ""
+  },
+  {
+   "id": "elyes-nTBE63aTqmV0E0vC_wTgKw",
+   "org": "엘리스",
+   "title": "[어바니엘 천호] 공실세대 모집공고 (접수기간: 12/4~12/6)",
+   "region": "서울 강동구",
+   "kind": "민간임대",
+   "posted": "2026-12-04",
+   "from": "2026-12-04",
+   "to": "2026-12-06",
+   "url": "https://www.elyes.co.kr/post/recruit/detail?i_sNtCode=BHCT&nt_idx=nTBE63aTqmV0E0vC%2FwTgKw%3D%3D",
+   "time": "",
+   "startOnly": false,
+   "direct": true,
+   "closed": false,
+   "danji": "x-elyes-cheonho",
+   "detail": false,
+   "dv": "",
+   "ev": [
+    {
+     "k": "start",
+     "l": "청약 시작",
+     "d": "2026-12-04"
+    },
+    {
+     "k": "end",
+     "l": "청약 마감",
+     "d": "2026-12-06"
+    }
+   ],
+   "cr": null,
+   "ty": [],
+   "st": null,
+   "lm": ""
+  },
+  {
+   "id": "elyes-nc9yKGTHTbXq2oTaI_z_lw",
+   "org": "엘리스",
+   "title": "[어바니엘 가산] 공실세대 모집공고 (접수기간: 12/4~12/6)",
+   "region": "서울 금천구",
+   "kind": "민간임대",
+   "posted": "2026-12-04",
+   "from": "2026-12-04",
+   "to": "2026-12-06",
+   "url": "https://www.elyes.co.kr/post/recruit/detail?i_sNtCode=BHCT&nt_idx=nc9yKGTHTbXq2oTaI%2Fz%2Flw%3D%3D",
+   "time": "",
+   "startOnly": false,
+   "direct": true,
+   "closed": false,
+   "danji": "x-elyes-gasan",
+   "detail": false,
+   "dv": "",
+   "ev": [
+    {
+     "k": "start",
+     "l": "청약 시작",
+     "d": "2026-12-04"
+    },
+    {
+     "k": "end",
+     "l": "청약 마감",
+     "d": "2026-12-06"
     }
    ],
    "cr": null,
@@ -3697,6 +3731,80 @@
    "lm": "2026-12-04 11:51"
   },
   {
+   "id": "elyes-9dE19Z6VlXY_9opsZAzSiw",
+   "org": "엘리스",
+   "title": "[문래 롯데캐슬] 재임대 모집공고(공고일 26.12.04)",
+   "region": "서울 영등포구",
+   "kind": "민간임대",
+   "posted": "2026-12-04",
+   "from": "",
+   "to": "",
+   "url": "https://www.elyes.co.kr/post/recruit/detail?i_sNtCode=BHCT&nt_idx=9dE19Z6VlXY%2F9opsZAzSiw%3D%3D",
+   "time": "",
+   "startOnly": false,
+   "direct": true,
+   "closed": false,
+   "danji": "x-elyes-mullae",
+   "detail": false,
+   "dv": "",
+   "ev": [],
+   "cr": null,
+   "ty": [],
+   "st": null,
+   "lm": ""
+  },
+  {
+   "id": "elyes-bdHwWsB2fYCYGlaV-SPSsg",
+   "org": "엘리스",
+   "title": "[남영역 롯데캐슬] 공실세대 모집공고 (공고일:'26.12.04)",
+   "region": "서울 용산구",
+   "kind": "청년안심주택(민간)",
+   "posted": "2026-12-04",
+   "from": "",
+   "to": "",
+   "url": "https://www.elyes.co.kr/post/recruit/detail?i_sNtCode=BHCT&nt_idx=bdHwWsB2fYCYGlaV%2BSPSsg%3D%3D",
+   "time": "",
+   "startOnly": false,
+   "direct": true,
+   "closed": false,
+   "danji": "20000574",
+   "detail": false,
+   "dv": "",
+   "ev": [],
+   "cr": null,
+   "ty": [],
+   "st": {
+    "n": "남영역",
+    "m": null,
+    "w": null,
+    "src": "name"
+   },
+   "lm": ""
+  },
+  {
+   "id": "elyes-FclwNcEwTApzr0K1IKhdDQ",
+   "org": "엘리스",
+   "title": "[어바니엘 충정로] 공실세대 모집공고 (공고일:'26.12.04)",
+   "region": "서울 서대문구",
+   "kind": "청년안심주택(민간)",
+   "posted": "2026-12-04",
+   "from": "",
+   "to": "",
+   "url": "https://www.elyes.co.kr/post/recruit/detail?i_sNtCode=BHCT&nt_idx=FclwNcEwTApzr0K1IKhdDQ%3D%3D",
+   "time": "",
+   "startOnly": false,
+   "direct": true,
+   "closed": false,
+   "danji": "20000352",
+   "detail": false,
+   "dv": "",
+   "ev": [],
+   "cr": null,
+   "ty": [],
+   "st": null,
+   "lm": ""
+  },
+  {
    "id": "sh-314244",
    "org": "SH",
    "title": "[토지임대부 사회주택] 옥류서원 입주자 모집 공고문",
@@ -4152,34 +4260,6 @@
    ],
    "st": null,
    "lm": "2026-12-02 11:52"
-  },
-  {
-   "id": "elyes-LL0GAZ_7zu49-Kdhk7WQEg",
-   "org": "엘리스",
-   "title": "[남영역 롯데캐슬] 공실세대 모집공고 (공고일:'26.11.27)",
-   "region": "서울 용산구",
-   "kind": "청년안심주택(민간)",
-   "posted": "2026-11-27",
-   "from": "",
-   "to": "",
-   "url": "https://www.elyes.co.kr/post/recruit/detail?i_sNtCode=BHCT&nt_idx=LL0GAZ%2F7zu49%2BKdhk7WQEg%3D%3D",
-   "time": "",
-   "startOnly": false,
-   "direct": true,
-   "closed": false,
-   "danji": "20000574",
-   "detail": false,
-   "dv": "",
-   "ev": [],
-   "cr": null,
-   "ty": [],
-   "st": {
-    "n": "남영역",
-    "m": null,
-    "w": null,
-    "src": "name"
-   },
-   "lm": ""
   },
   {
    "id": "sh-313843",
@@ -5003,112 +5083,6 @@
      "a": 29.94,
      "dep": null,
      "rent": 31.15
-    }
-   ],
-   "st": null,
-   "lm": "2026-12-02 23:52"
-  },
-  {
-   "id": "sh-313268",
-   "org": "SH",
-   "title": "동작구 홀몸어르신(수요자맞춤형)주택 잔여세대 입주자 모집 공고",
-   "region": "서울 동작구",
-   "kind": "임대",
-   "posted": "2026-11-16",
-   "from": "",
-   "to": "",
-   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=313268",
-   "time": "",
-   "startOnly": false,
-   "direct": false,
-   "closed": false,
-   "danji": "",
-   "detail": true,
-   "dv": "dde1177354",
-   "ev": [
-    {
-     "k": "start",
-     "l": "신청접수",
-     "d": "2026-11-23",
-     "t": "09:00",
-     "q": 1
-    },
-    {
-     "k": "end",
-     "l": "신청접수",
-     "d": "2026-12-04",
-     "t": "18:00",
-     "q": 1
-    },
-    {
-     "k": "announce",
-     "l": "대상자 발표",
-     "d": "2027-01-18",
-     "t": "17:00"
-    },
-    {
-     "k": "contract",
-     "l": "계약",
-     "d": "2027-02-15",
-     "e": "2027-02-16"
-    }
-   ],
-   "cr": {
-    "c": [
-     {
-      "k": "age",
-      "min": 65,
-      "max": null
-     },
-     {
-      "k": "homeless",
-      "scope": "본인"
-     }
-    ],
-    "x": 6
-   },
-   "ty": [
-    {
-     "n": "대방동 미소주택 401호",
-     "a": 25.85,
-     "dep": 2394,
-     "rent": 12.3
-    },
-    {
-     "n": "사당4동 미소주택 305호",
-     "a": 26.78,
-     "dep": 2539,
-     "rent": 26.16
-    },
-    {
-     "n": "사당4동 미소주택 401호",
-     "a": 26.78,
-     "dep": 2539,
-     "rent": 26.16
-    },
-    {
-     "n": "상도4동 미소주택 303호",
-     "a": 28.32,
-     "dep": 1209,
-     "rent": 15.76
-    },
-    {
-     "n": "상도4동 미소주택 304호",
-     "a": 28.32,
-     "dep": 1209,
-     "rent": 15.76
-    },
-    {
-     "n": "상도4동 미소주택 401호",
-     "a": 29.7,
-     "dep": 1255,
-     "rent": 16.34
-    },
-    {
-     "n": "상도4동 미소주택 504호",
-     "a": 26.45,
-     "dep": 1149,
-     "rent": 14.97
     }
    ],
    "st": null,
