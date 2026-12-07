@@ -44,10 +44,11 @@ export async function runAlerts(env, { fetchFn = fetch, send, today = kst(), log
     let cursor; do {
       const l = await env.SUBS.list({ prefix: 's:', cursor }); cursor = l.list_complete ? null : l.cursor;
       for (const k of l.keys) {
-        const code = k.metadata?.c, hit = fresh.map(i => [i, FT.subJudge(code, i.cr, today)]).filter(([, st]) => st !== 'no');
+        // ✅ = 공고에 나이·소득 기준이 있고 걸리지 않음 · ❔ = 공고에 나이·소득 기준이 없음 (subJudge 는 무주택·자동차를 몰라 거의 늘 unk 라 표시 기준으로 못 씀)
+        const code = k.metadata?.c, hit = fresh.filter(i => FT.subJudge(code, i.cr, today) !== 'no').map(i => [i, i.cr?.c?.some(c => c.k === 'age' || c.k === 'income')]);
         if (!hit.length) continue;
-        const lines = hit.slice(0, MAX_LINES).map(([i, st]) => `${st === 'ok' ? '✅' : '❔'} ${i.title} → ${SITE}#n/${i.id}`);
-        queue.push({ chat: k.name.slice(2), text: `🏠 내 조건 맞춤 새 공고 ${hit.length}건\n${lines.join('\n')}${hit.length > MAX_LINES ? `\n… 외 ${hit.length - MAX_LINES}건 → ${SITE}#notices` : ''}${hit.some(([, st]) => st === 'ok') ? '\n✅ 내 나이·소득으로 신청할 수 있는 공고예요. 무주택·자산 조건은 링크에서 확인해 주세요.' : ''}${hit.some(([, st]) => st !== 'ok') ? '\n❔ 공고에서 나이·소득 기준을 찾지 못했어요. 링크에서 확인해 주세요.' : ''}` });   // 메시지에 있는 표시만 설명
+        const lines = hit.slice(0, MAX_LINES).map(([i, ai]) => `${ai ? '✅' : '❔'} ${i.title} → ${SITE}#n/${i.id}`);
+        queue.push({ chat: k.name.slice(2), text: `🏠 내 조건 맞춤 새 공고 ${hit.length}건\n${lines.join('\n')}${hit.length > MAX_LINES ? `\n… 외 ${hit.length - MAX_LINES}건 → ${SITE}#notices` : ''}${hit.some(([, ai]) => ai) ? '\n✅ 내 나이·소득으로 신청할 수 있는 공고예요. 무주택·자산 조건은 링크에서 확인해 주세요.' : ''}${hit.some(([, ai]) => !ai) ? '\n❔ 공고에서 나이·소득 기준을 찾지 못했어요. 링크에서 확인해 주세요.' : ''}` });   // 메시지에 있는 표시만 설명
       }
     } while (cursor);
   }

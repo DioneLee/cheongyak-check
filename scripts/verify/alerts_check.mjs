@@ -42,7 +42,8 @@ await t('Cron: 첫 실행은 표시만 · 새 공고 중 어려움 아닌 것만
   assert.ok(!b.out[1].text.includes('✅ 내 나이'), '❔ 만 있는 메시지에는 ✅ 설명 없음');
   await run(items); assert.equal(b.out.length, 2);
   await run([...items, N('f', { cr: { c: [{ k: 'homeless' }, { k: 'car', max: 4542 }] } })]); assert.match(b.out[2].text, /❔ 공고 f/);   // 나이·소득 없이 다른 기준만 → ✅ 아님
-  await env.SUBS.put('queue', JSON.stringify([{ chat: '9', text: 'x' }])); await run(items); assert.equal(b.out.length, 4); assert.deepEqual(await env.SUBS.get('queue', 'json'), []); });   // 큐에 있는 동안 /stop 한 사람에게는 안 보냄
+  await run([...items, N('g', { cr: { c: [{ k: 'age', min: 19, max: 39 }, { k: 'homeless', scope: '세대' }] } })]); assert.match(b.out[4].text, /✅ 공고 g/); assert.equal(b.out.length, 5);   // 실제 공고처럼 무주택이 섞여 subJudge 가 unk 여도 나이 기준이 있으면 ✅
+  await env.SUBS.put('queue', JSON.stringify([{ chat: '9', text: 'x' }])); await run(items); assert.equal(b.out.length, 5); assert.deepEqual(await env.SUBS.get('queue', 'json'), []); });   // 큐에 있는 동안 /stop 한 사람에게는 안 보냄
 await t('Cron: 한 번에 40통 · 실패한 것과 남은 것은 다음 실행에', async () => {
   const env = { SUBS: kv() }, b = box(); for (let k = 0; k < 45; k++) await env.SUBS.put(`s:${k}`, '', { metadata: { c: 'y1996i310h1' } });
   await env.SUBS.put('seen', '[]'); let fail = true;
