@@ -1,0 +1,58 @@
+{
+ "id": "myhome-21628",
+ "v": 5,
+ "source": "api",
+ "read": "2026-12-09",
+ "readAt": "2026-12-09 23:49",
+ "model": null,
+ "target": null,
+ "eligibility": [],
+ "income": null,
+ "asset": null,
+ "car": null,
+ "supply": [
+  {
+   "type": "서울가좌역",
+   "area": "아파트",
+   "units": "총 362세대",
+   "price": "보증금 3,740만원 · 계약금 187만원 · 월 15.6만원",
+   "movein": null
+  },
+  {
+   "type": "서울휘경",
+   "area": "아파트",
+   "units": "총 200세대",
+   "price": "보증금 3,604만원 · 계약금 180.2만원 · 월 15만원",
+   "movein": null
+  }
+ ],
+ "schedule": [
+  {
+   "label": "접수",
+   "date": "2026.12.14 ~ 2026.12.15"
+  },
+  {
+   "label": "당첨자 발표",
+   "date": "2027.03.31"
+  }
+ ],
+ "apply": "공급기관 공고: https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021145&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+ "costs": [],
+ "special": [],
+ "contact": "LH 콜센터 : 1600-1004 (평일 : 09:00 ~ 18:00)",
+ "addr": "서울특별시 마포구 성암로 28",
+ "seq": {
+  "start": {
+   "n": 0,
+   "s": "2026-12-14||"
+  },
+  "end": {
+   "n": 0,
+   "s": "2026-12-15||"
+  },
+  "announce": {
+   "n": 0,
+   "s": "2027-03-31||"
+  }
+ }
+}

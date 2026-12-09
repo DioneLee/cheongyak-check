@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T17:49:22+09:00",
+ "updated": "2026-12-09T23:49:20+09:00",
  "source": "마이홈포털·LH 공식 API · SH·청년안심주택 게시판 · 롯데건설 엘리스(제목·링크)",
  "items": [
   {
@@ -1590,35 +1590,6 @@
    "lm": "2026-12-02 05:51"
   },
   {
-   "id": "lh-2015122300021131",
-   "org": "LH",
-   "title": "[정정공고]서울삼전,강동천호,LH수서1,LH수서2 행복주택 예비입주자 모집공고",
-   "region": "서울",
-   "kind": "행복주택",
-   "posted": "2026-11-23",
-   "from": "",
-   "to": "2026-12-01",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021131&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
-   "time": "",
-   "startOnly": false,
-   "direct": false,
-   "closed": false,
-   "danji": "",
-   "detail": false,
-   "dv": "",
-   "ev": [
-    {
-     "k": "end",
-     "l": "청약 마감",
-     "d": "2026-12-01"
-    }
-   ],
-   "cr": null,
-   "ty": [],
-   "st": null,
-   "lm": ""
-  },
-  {
    "id": "youth-6885",
    "org": "청년안심",
    "title": "[민간임대] 서울대벤처타운역 센터스퀘어 서울대점 추가모집공고",
@@ -1683,35 +1654,6 @@
    ],
    "st": null,
    "lm": "2026-12-02 05:51"
-  },
-  {
-   "id": "lh-2015122300021109",
-   "org": "LH",
-   "title": "2026년 서울특별시 영구임대주택 예비입주자 모집",
-   "region": "서울",
-   "kind": "영구임대",
-   "posted": "2026-11-19",
-   "from": "",
-   "to": "2026-12-04",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021109&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
-   "time": "",
-   "startOnly": false,
-   "direct": false,
-   "closed": false,
-   "danji": "",
-   "detail": false,
-   "dv": "",
-   "ev": [
-    {
-     "k": "end",
-     "l": "청약 마감",
-     "d": "2026-12-04"
-    }
-   ],
-   "cr": null,
-   "ty": [],
-   "st": null,
-   "lm": ""
   },
   {
    "id": "elyes-nTBE63aTqmV0E0vC_wTgKw",
@@ -3211,7 +3153,7 @@
    "lm": "2026-12-01 17:25"
   },
   {
-   "id": "lh-2015122300021145",
+   "id": "myhome-21628",
    "org": "LH",
    "title": "서울가좌,휘경 행복주택 예비입주자 모집공고(2026.11.30)",
    "region": "서울 마포구 외 1곳",
@@ -3219,14 +3161,14 @@
    "posted": "2026-11-30",
    "from": "2026-12-14",
    "to": "2026-12-15",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021145&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+   "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21628&houseSn=1",
    "time": "",
    "startOnly": false,
    "direct": false,
    "closed": false,
    "danji": "",
-   "detail": false,
-   "dv": "",
+   "detail": true,
+   "dv": "446242e65a",
    "ev": [
     {
      "k": "start",
@@ -3237,15 +3179,38 @@
      "k": "end",
      "l": "청약 마감",
      "d": "2026-12-15"
+    },
+    {
+     "k": "announce",
+     "l": "당첨자 발표",
+     "d": "2027-03-31"
     }
    ],
    "cr": null,
-   "ty": [],
-   "st": null,
-   "lm": ""
+   "ty": [
+    {
+     "n": "서울가좌역",
+     "a": null,
+     "dep": 3740,
+     "rent": 15.6
+    },
+    {
+     "n": "서울휘경",
+     "a": null,
+     "dep": 3604,
+     "rent": 15
+    }
+   ],
+   "st": {
+    "n": "마포구청역",
+    "m": 1074,
+    "w": 21,
+    "src": "geo"
+   },
+   "lm": "2026-12-09 23:49"
   },
   {
-   "id": "lh-2015122300021160",
+   "id": "myhome-21637",
    "org": "LH",
    "title": "[서울지역본부] 26년 4차 청년 매입임대주택 예비입주자 모집공고",
    "region": "서울 금천구 외 19곳",
@@ -3253,14 +3218,14 @@
    "posted": "2026-12-03",
    "from": "2026-12-14",
    "to": "2026-12-16",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21637",
    "time": "",
    "startOnly": false,
    "direct": false,
    "closed": false,
    "danji": "",
-   "detail": false,
-   "dv": "",
+   "detail": true,
+   "dv": "b753139300",
    "ev": [
     {
      "k": "start",
@@ -3271,49 +3236,81 @@
      "k": "end",
      "l": "청약 마감",
      "d": "2026-12-16"
-    }
-   ],
-   "cr": null,
-   "ty": [],
-   "st": null,
-   "lm": ""
-  },
-  {
-   "id": "lh-2015122300021156",
-   "org": "LH",
-   "title": "[서울지역본부] 26년 4차 신혼·신생아 매입임대Ⅰ 예비입주자 모집공고",
-   "region": "서울 중랑구 외 17곳",
-   "kind": "매입임대",
-   "posted": "2026-12-03",
-   "from": "2026-12-14",
-   "to": "2026-12-16",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021156&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-   "time": "",
-   "startOnly": false,
-   "direct": false,
-   "closed": false,
-   "danji": "",
-   "detail": false,
-   "dv": "",
-   "ev": [
-    {
-     "k": "start",
-     "l": "청약 시작",
-     "d": "2026-12-14"
     },
     {
-     "k": "end",
-     "l": "청약 마감",
-     "d": "2026-12-16"
+     "k": "announce",
+     "l": "당첨자 발표",
+     "d": "2027-04-14"
     }
    ],
    "cr": null,
-   "ty": [],
+   "ty": [
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    }
+   ],
    "st": null,
-   "lm": ""
+   "lm": "2026-12-09 23:49"
   },
   {
-   "id": "lh-2015122300021163",
+   "id": "myhome-21636",
    "org": "LH",
    "title": "[서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고",
    "region": "서울 동대문구 외 8곳",
@@ -3321,14 +3318,14 @@
    "posted": "2026-12-03",
    "from": "2026-12-14",
    "to": "2026-12-16",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021163&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21636",
    "time": "",
    "startOnly": false,
    "direct": false,
    "closed": false,
    "danji": "",
-   "detail": false,
-   "dv": "",
+   "detail": true,
+   "dv": "33afbb461f",
    "ev": [
     {
      "k": "start",
@@ -3339,15 +3336,175 @@
      "k": "end",
      "l": "청약 마감",
      "d": "2026-12-16"
+    },
+    {
+     "k": "announce",
+     "l": "당첨자 발표",
+     "d": "2027-02-26"
     }
    ],
    "cr": null,
-   "ty": [],
+   "ty": [
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    }
+   ],
    "st": null,
-   "lm": ""
+   "lm": "2026-12-09 23:49"
   },
   {
-   "id": "lh-2015122300021157",
+   "id": "myhome-21635",
+   "org": "LH",
+   "title": "[서울지역본부] 26년 4차 신혼·신생아 매입임대Ⅰ 예비입주자 모집공고",
+   "region": "서울 중랑구 외 17곳",
+   "kind": "매입임대",
+   "posted": "2026-12-03",
+   "from": "2026-12-14",
+   "to": "2026-12-16",
+   "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21635",
+   "time": "",
+   "startOnly": false,
+   "direct": false,
+   "closed": false,
+   "danji": "",
+   "detail": true,
+   "dv": "26964b6764",
+   "ev": [
+    {
+     "k": "start",
+     "l": "청약 시작",
+     "d": "2026-12-14"
+    },
+    {
+     "k": "end",
+     "l": "청약 마감",
+     "d": "2026-12-16"
+    },
+    {
+     "k": "announce",
+     "l": "당첨자 발표",
+     "d": "2027-04-14"
+    }
+   ],
+   "cr": null,
+   "ty": [
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    }
+   ],
+   "st": null,
+   "lm": "2026-12-09 23:49"
+  },
+  {
+   "id": "myhome-21634",
    "org": "LH",
    "title": "[서울지역본부] 26년 4차 신혼·신생아매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
    "region": "서울 중랑구 외 15곳",
@@ -3355,14 +3512,14 @@
    "posted": "2026-12-03",
    "from": "2026-12-14",
    "to": "2026-12-16",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021157&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21634",
    "time": "",
    "startOnly": false,
    "direct": false,
    "closed": false,
    "danji": "",
-   "detail": false,
-   "dv": "",
+   "detail": true,
+   "dv": "34fcbaf450",
    "ev": [
     {
      "k": "start",
@@ -3373,12 +3530,78 @@
      "k": "end",
      "l": "청약 마감",
      "d": "2026-12-16"
+    },
+    {
+     "k": "announce",
+     "l": "당첨자 발표",
+     "d": "2027-04-14"
     }
    ],
    "cr": null,
-   "ty": [],
+   "ty": [
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    }
+   ],
    "st": null,
-   "lm": ""
+   "lm": "2026-12-09 23:49"
   },
   {
    "id": "youth-6930",
