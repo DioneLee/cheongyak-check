@@ -46,3 +46,18 @@ def test_same_as_node():
     js = json.loads(subprocess.run(['node', '--input-type=module', '-e', "import { plan } from './scripts/indexnow.mjs'; import { readFileSync } from 'node:fs'; console.log(JSON.stringify(JSON.parse(readFileSync(0, 'utf8')).map(plan)))"],
                                    input=json.dumps(cases), capture_output=True, text=True, encoding='utf-8', cwd=ROOT, check=True).stdout)
     assert [plan(c) for c in cases] == js
+
+def test_urllib_calls_send_user_agent(monkeypatch):   # urllib 기본 User-Agent(Python-urllib/…)는 Cloudflare 가 403 → 사이트 반영 확인이 늘 실패했음 (2026-12-11 실행 48716506668)
+    import urllib.request, net, notify, indexnow
+    seen = []
+    class R:
+        status = 200
+        def __enter__(s): return s
+        def __exit__(s, *a): return False
+        def read(s): return b''
+        def geturl(s): return 'https://x/'
+        headers = {}
+    monkeypatch.setattr(urllib.request, 'urlopen', lambda req, timeout=None: seen.append(req.get_header('User-agent')) or R())
+    indexnow.http('https://x/a'); indexnow.http('https://x/b', {'a': 1}); notify.post_json('https://x/c', {'a': 1})
+    net.fetch('https://x/d'); net.fetch('https://x/e', headers={'User-Agent': 'Mozilla/5.0 (cheongyak-check feed)'})
+    assert seen == ['node', 'node', 'node', 'node', 'Mozilla/5.0 (cheongyak-check feed)'], seen

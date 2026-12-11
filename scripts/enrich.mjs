@@ -120,7 +120,8 @@ export function nearFrom(title, text, stations = stationsOf()) {
 
 // ---------- 주소 → 좌표 → 가까운 역 ----------
 export const addrFrom = text => { const l = String(text || '').split('\n').map(x => x.match(/(?:주택\s*위치|소재지|위\s*치|주\s*소)\s*[:：]\s*(.+)/)?.[1]).find(Boolean); if (!l) return null;
-  const a = l.replace(/\(.*?\)/g, '').replace(/\s+외\s*\d+\s*필지.*/, '').trim(); return /서울/.test(a) && a.length >= 8 ? a.slice(0, 80) : null; };
+  let b = l; for (let p; (p = b.replace(/\([^()]*\)/g, '')) !== b;) b = p;   // 괄호는 안쪽부터 (겹친 괄호 '(총신대입구(이수)역 1번 출구)' 가 반만 지워지던 것, 2026-12-11)
+  const a = b.replace(/\s+외\s*\d+\s*필지.*/, '').trim(); return /서울/.test(a) && a.length >= 8 ? a.slice(0, 80) : null; };
 const R = 6371000, rad = x => x * Math.PI / 180;
 export const meters = (a, b) => { const dLat = rad(b[0] - a[0]), dLon = rad(b[1] - a[1]), h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(dLon / 2) ** 2; return Math.round(2 * R * Math.asin(Math.sqrt(h))); };
 export function nearest(pt, stations) { let best = null; for (const [n, p] of Object.entries(stations)) { const m = meters(pt, p); if (!best || m < best.m) best = { n, m }; } return best && { ...best, w: Math.max(1, Math.round(best.m / 67 * 1.3)) }; }   // 도보 분 ≈ 직선거리 ÷ 67m/분 × 1.3 (약)

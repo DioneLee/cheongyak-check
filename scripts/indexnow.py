@@ -23,7 +23,7 @@ def plan(text):
 
 def http(url, body=None):   # → 상태 번호 · 연결 실패는 예외
     req = urllib.request.Request(url, json.dumps(body).encode() if body is not None else None,
-                                 {'Content-Type': 'application/json; charset=utf-8'} if body is not None else {'Cache-Control': 'no-store'})
+                                 {'User-Agent': 'node', **({'Content-Type': 'application/json; charset=utf-8'} if body is not None else {'Cache-Control': 'no-store'})})   # User-Agent: Node fetch 와 같은 값 (urllib 기본값은 Cloudflare 가 403 → 사이트 반영 확인이 늘 실패, 2026-12-11)
     try:
         with urllib.request.urlopen(req, timeout=30) as r: return r.status
     except urllib.error.HTTPError as e: return e.code

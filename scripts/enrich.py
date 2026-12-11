@@ -174,10 +174,13 @@ def near_from(title, text, stations=None):
     return {**main, **({'alt': alt['n']} if alt else {})}
 
 # ---------- 주소 → 좌표 → 가까운 역 ----------
+def _unparen(s):   # 괄호는 안쪽부터 반복해서 지움 (겹친 괄호 '(총신대입구(이수)역 1번 출구)' 가 반만 지워지던 것, 2026-12-11)
+    while (t := re.sub(r'\([^()]*\)', '', s)) != s: s = t
+    return s
 def addr_from(text):
     l = next((m[1] for m in (re.search(rf'(?:주택\s*위치|소재지|위\s*치|주\s*소)\s*[:：]\s*({DOT}+)', x) for x in (js_str(text) if text else '').split('\n')) if m and m[1]), None)
     if not l: return None
-    a = js_trim(re.sub(rf'\s+외\s*[0-9]+\s*필지{DOT}*', '', re.sub(rf'\({DOT}*?\)', '', l), count=1))
+    a = js_trim(re.sub(rf'\s+외\s*[0-9]+\s*필지{DOT}*', '', _unparen(l), count=1))
     return slice16(a, 80) if '서울' in a and len(a.encode('utf-16-le')) // 2 >= 8 else None
 R = 6371000
 def meters(a, b):

@@ -24,6 +24,7 @@ def fetch(url, method='GET', data=None, headers=None, timeout=60):
         from urllib.parse import urlencode; data = urlencode(data)
     if isinstance(data, str): data = data.encode('utf-8')
     h = dict(headers or {})
+    if not any(k.lower() == 'user-agent' for k in h): h['User-Agent'] = 'node'   # Node fetch 와 같은 값 (urllib 기본값 Python-urllib/… 은 Cloudflare 가 403 · 2026-12-11)
     if data is not None and method == 'POST' and not any(k.lower() == 'content-type' for k in h): h['Content-Type'] = 'application/x-www-form-urlencoded;charset=UTF-8'
     req = urllib.request.Request(url, data, h, method=method)
     try:

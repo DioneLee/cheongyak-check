@@ -31,7 +31,7 @@ def line(i, t):
 def due_line(i): return f"⏰ 오늘 마감 · {i['title']} · 판정하러 가기 → {SITE}#n/{i['id']}"
 
 def post_json(url, body):   # → 상태 번호 · 연결 실패는 예외
-    req = urllib.request.Request(url, json.dumps(body).encode(), {'Content-Type': 'application/json'})
+    req = urllib.request.Request(url, json.dumps(body).encode(), {'Content-Type': 'application/json', 'User-Agent': 'node'})   # User-Agent: Node fetch 와 같은 값 (urllib 기본값은 막는 곳이 있음)
     try:
         with urllib.request.urlopen(req, timeout=30) as r: return r.status
     except urllib.error.HTTPError as e: return e.code
