@@ -78,7 +78,7 @@ jobs:
       - name: 새 공고 텔레그램 알림
         if: ${{ !inputs.probe && !inputs.probe_myhome && steps.guard.outputs.skip != 'true' }}
         continue-on-error: true   # 알림이 실패해도 피드 커밋은 한다 (보낸 기록은 성공한 것만 feed/sent.json)
-        run: node scripts/notify.mjs   # Secrets 가 없으면 아무것도 안 함
+        run: python3 scripts/notify.py   # Secrets 가 없으면 아무것도 안 함
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -101,6 +101,6 @@ jobs:
       - name: IndexNow 알림 (빙·네이버 등)
         if: ${{ !inputs.probe && !inputs.probe_myhome && steps.guard.outputs.skip != 'true' }}
         continue-on-error: true   # 실패해도 피드는 이미 커밋됨 · 응답 코드만 로그 (docs/design/IndexNow.md)
-        run: node scripts/indexnow.mjs "$RUNNER_TEMP/indexnow.txt"   # 바뀐 공고 페이지가 없거나 Variables INDEXNOW_KEY 가 없으면 아무것도 안 함
+        run: python3 scripts/indexnow.py "$RUNNER_TEMP/indexnow.txt"   # 바뀐 공고 페이지가 없거나 Variables INDEXNOW_KEY 가 없으면 아무것도 안 함
         env:
           INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY }}
