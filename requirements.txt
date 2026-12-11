@@ -1,0 +1,1 @@
+anthropic==0.122.0   # scripts/detail.py (Claude) 만 씀 · 나머지 수집 스크립트는 표준 라이브러리만

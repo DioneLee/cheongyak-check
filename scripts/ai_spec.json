@@ -1,0 +1,394 @@
+{
+ "_": "index.html AI_SPEC 블록(SUB_PROMPT·NOTICE_SCHEMA)에서 만든 파일 — 손으로 고치지 말 것 · 블록을 고치면 node scripts/ai_spec.mjs",
+ "prompt": "첨부한 임대주택 입주자 모집공고문을 읽고, 아래 형식의 JSON 하나만 돌려줘. 설명 문장 없이 JSON만.\n- 금액은 모두 만원 단위 숫자, 날짜는 'YYYY-MM-DD', 모르는 값은 null.\n- kind 는 항상 \"임대\". tier 는 신혼부부면 \"newlywed\", 청년이면 \"youth\".\n- prices 는 보증금 비율(ratios 순서)마다 [보증금, 월임대료] 짝. special = 특별공급, general = 일반공급.\n- incomeBase 는 공고의 도시근로자 가구원수별 월평균소득 100% 금액(1인~5인), incomeExtra 는 6인 이상 1인당 더하는 금액.\n- rules 의 incomeMax·incomeRanks 는 % 숫자, asset·car 는 만원, marriageDays 는 혼인 기간 일수(7년이면 2555), homeless 는 \"세대\" 또는 \"본인\".\n{\"id\":\"영문-숫자-아이디\",\"kind\":\"임대\",\"name\":\"공고 이름\",\"short\":\"짧은 이름\",\"addr\":\"주소\",\"city\":\"서울\",\"region\":\"용산구\",\"station\":\"가까운 역\",\"noticeDate\":\"2026-11-03\",\"url\":\"공고 사이트\",\n \"summary\":\"한 줄 요약\",\"cite\":{\"rules\":\"신청자격 쪽 번호\"},\n \"schedule\":[{\"key\":\"apply\",\"label\":\"청약 접수\",\"from\":\"2026-11-12\",\"to\":\"2026-11-15\"}],\n \"ratios\":[30,40,50],\"contractPct\":10,\"parking\":12,\"incomeBase\":[381.3,586.6,816.8,880.2,932.7],\"incomeExtra\":57.9,\n \"rules\":{\"newlywed\":{\"special\":{\"age\":[19,39],\"marriageDays\":2555,\"preMarried\":true,\"homeless\":\"세대\",\"incomeMax\":120,\"incomeRanks\":[100,110,120],\"asset\":34500,\"car\":4542},\"general\":{\"age\":[19,39],\"marriageDays\":2555,\"preMarried\":true,\"homeless\":\"세대\",\"car\":4542}},\n  \"youth\":{\"special\":{\"age\":[19,39],\"single\":true,\"homeless\":\"본인\",\"incomeMax\":120,\"incomeRanks\":[100,110,120],\"asset\":25100,\"car\":4542},\"general\":{\"age\":[19,39],\"single\":true,\"homeless\":\"본인\",\"car\":4542}}},\n \"types\":[{\"id\":\"56\",\"tier\":\"newlywed\",\"area\":47.37,\"rooms\":2,\"fee\":14.8,\"units\":{\"special\":69,\"general\":273},\"prices\":{\"special\":[[12000,102],[16000,88],[20000,73]],\"general\":[[14300,121],[19000,104],[23800,86]]}}],\n \"notes\":[\"알아 둘 점\"]}",
+ "schema": {
+  "type": "OBJECT",
+  "required": [
+   "kind",
+   "name",
+   "noticeDate",
+   "incomeBase",
+   "rules",
+   "types"
+  ],
+  "properties": {
+   "id": {
+    "type": "STRING"
+   },
+   "kind": {
+    "type": "STRING",
+    "enum": [
+     "임대"
+    ]
+   },
+   "name": {
+    "type": "STRING"
+   },
+   "short": {
+    "type": "STRING",
+    "nullable": true
+   },
+   "addr": {
+    "type": "STRING",
+    "nullable": true
+   },
+   "city": {
+    "type": "STRING",
+    "nullable": true
+   },
+   "region": {
+    "type": "STRING",
+    "nullable": true
+   },
+   "station": {
+    "type": "STRING",
+    "nullable": true
+   },
+   "noticeDate": {
+    "type": "STRING"
+   },
+   "url": {
+    "type": "STRING",
+    "nullable": true
+   },
+   "summary": {
+    "type": "STRING",
+    "nullable": true
+   },
+   "cite": {
+    "type": "OBJECT",
+    "nullable": true,
+    "properties": {
+     "rules": {
+      "type": "STRING",
+      "nullable": true
+     }
+    }
+   },
+   "schedule": {
+    "type": "ARRAY",
+    "items": {
+     "type": "OBJECT",
+     "properties": {
+      "key": {
+       "type": "STRING"
+      },
+      "label": {
+       "type": "STRING"
+      },
+      "from": {
+       "type": "STRING"
+      },
+      "to": {
+       "type": "STRING"
+      }
+     }
+    }
+   },
+   "ratios": {
+    "type": "ARRAY",
+    "items": {
+     "type": "NUMBER"
+    }
+   },
+   "contractPct": {
+    "type": "NUMBER",
+    "nullable": true
+   },
+   "parking": {
+    "type": "NUMBER",
+    "nullable": true
+   },
+   "incomeBase": {
+    "type": "ARRAY",
+    "items": {
+     "type": "NUMBER"
+    }
+   },
+   "incomeExtra": {
+    "type": "NUMBER",
+    "nullable": true
+   },
+   "rules": {
+    "type": "OBJECT",
+    "properties": {
+     "newlywed": {
+      "type": "OBJECT",
+      "nullable": true,
+      "properties": {
+       "special": {
+        "type": "OBJECT",
+        "nullable": true,
+        "properties": {
+         "age": {
+          "type": "ARRAY",
+          "items": {
+           "type": "NUMBER"
+          }
+         },
+         "marriageDays": {
+          "type": "NUMBER",
+          "nullable": true
+         },
+         "preMarried": {
+          "type": "BOOLEAN"
+         },
+         "single": {
+          "type": "BOOLEAN"
+         },
+         "homeless": {
+          "type": "STRING",
+          "nullable": true,
+          "enum": [
+           "세대",
+           "본인"
+          ]
+         },
+         "incomeMax": {
+          "type": "NUMBER",
+          "nullable": true
+         },
+         "incomeRanks": {
+          "type": "ARRAY",
+          "items": {
+           "type": "NUMBER"
+          }
+         },
+         "asset": {
+          "type": "NUMBER",
+          "nullable": true
+         },
+         "car": {
+          "type": "NUMBER",
+          "nullable": true
+         }
+        }
+       },
+       "general": {
+        "type": "OBJECT",
+        "nullable": true,
+        "properties": {
+         "age": {
+          "type": "ARRAY",
+          "items": {
+           "type": "NUMBER"
+          }
+         },
+         "marriageDays": {
+          "type": "NUMBER",
+          "nullable": true
+         },
+         "preMarried": {
+          "type": "BOOLEAN"
+         },
+         "single": {
+          "type": "BOOLEAN"
+         },
+         "homeless": {
+          "type": "STRING",
+          "nullable": true,
+          "enum": [
+           "세대",
+           "본인"
+          ]
+         },
+         "incomeMax": {
+          "type": "NUMBER",
+          "nullable": true
+         },
+         "incomeRanks": {
+          "type": "ARRAY",
+          "items": {
+           "type": "NUMBER"
+          }
+         },
+         "asset": {
+          "type": "NUMBER",
+          "nullable": true
+         },
+         "car": {
+          "type": "NUMBER",
+          "nullable": true
+         }
+        }
+       }
+      }
+     },
+     "youth": {
+      "type": "OBJECT",
+      "nullable": true,
+      "properties": {
+       "special": {
+        "type": "OBJECT",
+        "nullable": true,
+        "properties": {
+         "age": {
+          "type": "ARRAY",
+          "items": {
+           "type": "NUMBER"
+          }
+         },
+         "marriageDays": {
+          "type": "NUMBER",
+          "nullable": true
+         },
+         "preMarried": {
+          "type": "BOOLEAN"
+         },
+         "single": {
+          "type": "BOOLEAN"
+         },
+         "homeless": {
+          "type": "STRING",
+          "nullable": true,
+          "enum": [
+           "세대",
+           "본인"
+          ]
+         },
+         "incomeMax": {
+          "type": "NUMBER",
+          "nullable": true
+         },
+         "incomeRanks": {
+          "type": "ARRAY",
+          "items": {
+           "type": "NUMBER"
+          }
+         },
+         "asset": {
+          "type": "NUMBER",
+          "nullable": true
+         },
+         "car": {
+          "type": "NUMBER",
+          "nullable": true
+         }
+        }
+       },
+       "general": {
+        "type": "OBJECT",
+        "nullable": true,
+        "properties": {
+         "age": {
+          "type": "ARRAY",
+          "items": {
+           "type": "NUMBER"
+          }
+         },
+         "marriageDays": {
+          "type": "NUMBER",
+          "nullable": true
+         },
+         "preMarried": {
+          "type": "BOOLEAN"
+         },
+         "single": {
+          "type": "BOOLEAN"
+         },
+         "homeless": {
+          "type": "STRING",
+          "nullable": true,
+          "enum": [
+           "세대",
+           "본인"
+          ]
+         },
+         "incomeMax": {
+          "type": "NUMBER",
+          "nullable": true
+         },
+         "incomeRanks": {
+          "type": "ARRAY",
+          "items": {
+           "type": "NUMBER"
+          }
+         },
+         "asset": {
+          "type": "NUMBER",
+          "nullable": true
+         },
+         "car": {
+          "type": "NUMBER",
+          "nullable": true
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "types": {
+    "type": "ARRAY",
+    "items": {
+     "type": "OBJECT",
+     "properties": {
+      "id": {
+       "type": "STRING"
+      },
+      "tier": {
+       "type": "STRING",
+       "enum": [
+        "newlywed",
+        "youth"
+       ]
+      },
+      "area": {
+       "type": "NUMBER"
+      },
+      "rooms": {
+       "type": "NUMBER",
+       "nullable": true
+      },
+      "fee": {
+       "type": "NUMBER",
+       "nullable": true
+      },
+      "units": {
+       "type": "OBJECT",
+       "properties": {
+        "special": {
+         "type": "NUMBER",
+         "nullable": true
+        },
+        "general": {
+         "type": "NUMBER",
+         "nullable": true
+        }
+       }
+      },
+      "prices": {
+       "type": "OBJECT",
+       "properties": {
+        "special": {
+         "type": "ARRAY",
+         "items": {
+          "type": "ARRAY",
+          "items": {
+           "type": "NUMBER"
+          }
+         }
+        },
+        "general": {
+         "type": "ARRAY",
+         "items": {
+          "type": "ARRAY",
+          "items": {
+           "type": "NUMBER"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "notes": {
+    "type": "ARRAY",
+    "items": {
+     "type": "STRING"
+    }
+   }
+  }
+ }
+}

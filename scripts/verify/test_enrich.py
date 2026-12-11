@@ -1,0 +1,63 @@
+# 일정·기준·주택형·역·캘린더 검사 (인터넷 없이 · 임시 폴더에만 씀): python -m pytest scripts/verify/test_enrich.py -q
+# Node 판(enrich.mjs · lib/feed-tools.js 의 ics·calName)과 같은 입력 → 같은 결과인지 (Node 판을 지우면 *_same_as_node 도 지운다 · ics 비교는 화면이 JS 를 계속 쓰므로 남긴다)
+import json, os, random, shutil, subprocess, sys
+from datetime import datetime, timezone
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'scripts'))
+os.environ['GEO_GAP_MS'] = '0'
+import enrich as E
+import feedtools as FT
+from jsfmt import js_json
+
+def node(code, data):
+    out = subprocess.run(['node', '--input-type=module', '-e', "import { readFileSync } from 'node:fs'; const D = JSON.parse(readFileSync(0, 'utf8'));" + code],
+                         input=json.dumps(data, ensure_ascii=False), capture_output=True, text=True, encoding='utf-8', cwd=ROOT, env={**os.environ, 'GEO_GAP_MS': '0'})
+    assert out.returncode == 0, out.stderr[-2000:]
+    return json.loads(out.stdout)
+
+def test_text_parsers_same_as_node():
+    rnd = random.Random(21)
+    money = ['2억 5,100만원', '251백만원', '3,813,363원', '4,542만원 이하', '1억2천만', '3천5백만원', '25,100만원', '2억5,1000만', '500만', '1.2.3만', '7백', '월 45만원', '보증금 3,450만원 / 월 임대료 21만원', '']
+    whens = ['2026.11.09.(월) ~ 2026.11.10.(화) 00:00~23:00', '2026. 11. 2. ~ 11. 12. 18시', '11월 10일 ~ 11월 17일', '2026.11.11.(수) 17:00 예정', '오전 10시 ~ 오후 17시', "‘26. 12. 30 ~ 1. 2", '2/31', '13/1', '12.28~1.3 오후 3시', '']
+    ws = [rnd.choice(whens) + rnd.choice(['', ' 2026-12-01', ' 24:00']) for _ in range(200)]
+    js = node("import { man, parseWhen } from './scripts/enrich.mjs'; console.log(JSON.stringify({ m: D.m.map(man), w: D.w.map(x => parseWhen(x, 2026)) }))", {'m': money, 'w': ws})
+    assert json.loads(js_json([E.man(x) for x in money])) == js['m'] and [E.parse_when(x, 2026) for x in ws] == js['w']
+
+def test_addr_from_same_as_node():   # 게시판 본문 주소 줄 (12/11 '.' 을 공백 못 넘게 옮긴 버그 → 실제 피드엔 이 줄이 없어 real_feed 비교로는 못 잡음)
+    ts = ['■주택위치 : 서울특별시 마포구 월드컵로 1 (망원동)', '소재지: 서울 강서구 화곡동 123-4 외 2필지 일대', '위 치 ： 경기도 성남시 분당구 1', '주 소 : 서울 중구', '주소 : 서울특별시 종로구 1',
+          '설명\n  주택 위치 :  서울특별시 노원구 상계로 (상계동) 12 (A동)  \n주소: 서울 두번째 줄 무시', '', '주소 :', '■ 주택위치 : ' + '서울특별시 강남구 ' * 10]
+    assert [E.addr_from(t) for t in ts] == node("import { addrFrom } from './scripts/enrich.mjs'; console.log(JSON.stringify(D.map(addrFrom)))", ts)
+
+def test_ics_same_as_node():   # 화면도 lib/feed-tools.js 를 쓰므로 두 판이 계속 같아야 함
+    items = json.loads((ROOT / 'feed/notices.json').read_text('utf-8'))['items']
+    ns = [{'id': i['id'], 'lm': i.get('lm'), 'name': FT.cal_name(i.get('title'), bool(i.get('direct'))), 'url': i.get('url'), 'ev': i.get('ev')} for i in items]
+    ns.append({'id': 'x', 'title': '긴 이름 ' * 30, 'url': 'https://a/b;c,d', 'apply': 'x', 'ev': [{'k': 'end', 'l': '접수', 'd': '2026-02-31', 't': '24:00', 'q': 2}, {'k': 'start', 'l': 'a', 'd': '2026-02-20'}, {'k': 'announce', 'l': '당첨자 발표', 'd': '2026-03-05', 'e': '2026-03-06'}, {'k': 'docs', 'l': '서류', 'd': '2026-03-07', 't': '10:00'}]})
+    titles = [i.get('title') for i in items] + ["[A] 신혼부부 추가 입주자 모집공고 (공고일 '26.11.1)", '[A][B] (2026) 모집 공고문 안내', '']
+    js = node("import { createRequire } from 'node:module'; const FT = createRequire(import.meta.url)('./lib/feed-tools.js');"
+              "console.log(JSON.stringify({ ics: FT.ics(D.ns, { calName: '청약 체크 · 서울 진행중 공고', kinds: ['start', 'end', 'announce'], refresh: 'PT3H', dtstamp: () => '20261211T000000Z' }), n: D.t.flatMap(t => [FT.calName(t), FT.calName(t, true)]) }))", {'ns': ns, 't': titles})
+    assert FT.ics(ns, cal='청약 체크 · 서울 진행중 공고', kinds=['start', 'end', 'announce'], refresh='PT3H', dtstamp=lambda n, e: '20261211T000000Z') == js['ics']
+    assert [x for t in titles for x in (FT.cal_name(t), FT.cal_name(t, True))] == js['n']
+
+def test_real_feed_same_as_node(tmp_path):   # 지금 저장소의 진짜 공고·상세로 enrich + 캘린더를 두 판으로 돌려 결과 비교 (좌표 찾기는 가짜 실패 응답)
+    items = json.loads((ROOT / 'feed/notices.json').read_text('utf-8'))['items']
+    for k, it in enumerate(items):   # 일정 SEQUENCE 가 바뀌는 경로도 타게 몇 개는 날짜를 바꿔 넣음
+        if k % 7 == 0 and it.get('to'): it['to'] = '2026-12-31'
+    now = '2026-12-11T03:45:00.000Z'; out = {}
+    for lang in ('node', 'py'):
+        r = tmp_path / lang; shutil.copytree(ROOT / 'feed/detail', r / 'detail', ignore=shutil.ignore_patterns('*.DOCX', '*.docx'))
+        for f in ('geo.json', 'stations.json'): shutil.copy(ROOT / 'feed' / f, r / f)
+        (r / 'geo.json').write_text(json.dumps({'서울특별시 없는구 1번지': {'fail': '2026-01-01', 'why': 'x'}, **json.loads((r / 'geo.json').read_text('utf-8'))}, ensure_ascii=False), 'utf-8')
+        its = json.loads(json.dumps(items))
+        if lang == 'node':
+            res = node(f"import {{ enrich, writeCalendar }} from './scripts/enrich.mjs'; const r = {json.dumps(str(r).replace(chr(92), '/') + '/')}; const logs = [];"
+                       f"const it = await enrich(D, {{ dir: r + 'detail/', geoFile: r + 'geo.json', stationsFile: r + 'stations.json', fetchFn: async () => ({{ ok: false, json: async () => [] }}), log: s => logs.push(s) }});"
+                       f"await writeCalendar(it, r + 'calendar.ics', new Date('{now}')); console.log(JSON.stringify({{ it: JSON.stringify(it), logs }}))", its)
+            out[lang] = {'it': res['it'], 'logs': res['logs']}
+        else:
+            logs = []; it = E.enrich(its, r / 'detail', r / 'geo.json', r / 'stations.json', lambda u: (500, []), logs.append)
+            E.write_calendar(it, r / 'calendar.ics', datetime(2026, 12, 11, 3, 45, tzinfo=timezone.utc))
+            out[lang] = {'it': js_json(it), 'logs': logs}
+        out[lang]['files'] = {p.name: p.read_bytes() for p in [*(r / 'detail').glob('*.json'), r / 'geo.json', r / 'calendar.ics']}
+    assert out['py']['it'] == out['node']['it'] and out['py']['logs'] == out['node']['logs']
+    diff = [k for k in out['node']['files'] if out['py']['files'].get(k) != out['node']['files'][k]]; assert not diff, diff[:5]
+    assert '"q":' in out['py']['it'] and len(out['py']['files']) > 40   # SEQUENCE 바뀐 경로까지 비교됨
