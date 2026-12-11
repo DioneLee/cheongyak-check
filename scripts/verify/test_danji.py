@@ -99,3 +99,11 @@ def test_refresh_same_as_node(tmp_path, monkeypatch):   # 하루 1번 갱신 전
 def test_match_rules():   # 4글자보다 짧은 이름은 안 맞춤 · 가장 긴 이름 · 'OO역 ' 뺀 이름도 (danji_check.mjs 와 같은 규칙)
     L = [{'id': 'a', 'name': 'ABC'}, {'id': 'b', 'name': '가나다라'}, {'id': 'c', 'name': '가나다라마'}, {'id': 'd', 'name': '강남역 바사아자차'}]
     assert D.match_danji('xABCx', L) is None and D.match_danji('[모집] 가나다라마 추가', L)['id'] == 'c' and D.match_danji('바사아자차 공고', L)['id'] == 'd'
+
+def test_station_typo_fixed():   # 원본 사이트 오타 '중정로역' → 충정로역 (역 이름·sub 칸 모두 · Node 판과 같게)
+    data = {'resultList': [{'homeCode': 20000352, 'homeName': '충정로역 어바니엘 위드 더 스타일 충정로', 'adresGu': '서대문구', 'optionSubway': '2호선, 5호선 중정로역 8번 출구 70m'},
+                           {'homeCode': 1, 'homeName': '아무 단지', 'adresGu': '중구', 'optionSubway': None}]}
+    js = json.loads(subprocess.run(['node', '--input-type=module', '-e', "import { readFileSync } from 'node:fs'; import * as M from './scripts/danji.mjs'; console.log(JSON.stringify(M.parseList(JSON.parse(readFileSync(0, 'utf8')))))"],
+                                   input=json.dumps(data, ensure_ascii=False), capture_output=True, text=True, encoding='utf-8', cwd=ROOT, check=True).stdout)
+    py = json.loads(D.js_json(D.parse_list(data)))
+    assert py == js and py[0]['station'] == '충정로역' and py[0]['sub'] == '2호선, 5호선 충정로역 8번 출구 70m' and '중정로' not in json.dumps(py, ensure_ascii=False)

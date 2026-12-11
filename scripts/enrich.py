@@ -215,26 +215,32 @@ def geocode(addr, cache, fetch=nominatim, now=None):
 def dump(f, obj): Path(f).write_bytes((js_json(obj, 1) + '\n').encode('utf-8'))
 
 # ---------- 모두 붙이기 + 구독 캘린더 ----------
-def enrich(items, dir=DETAIL_DIR, geo_file=GEO_FILE, stations_file=STATIONS_FILE, fetch=nominatim, log=print):
+def enrich(items, dir=DETAIL_DIR, geo_file=GEO_FILE, stations_file=STATIONS_FILE, fetch=nominatim, log=print, danji=None):   # danji: feed/danji.json 내용 (공고의 danji 칸 → 단지 좌표·역 이름, docs/design/역_정보.md)
     dir = Path(dir); geo = read_json(geo_file, {}); stations = read_json(stations_file, {}).get('stations') or {}
     geo_new = geo_fail = 0; used_addr = set(); seq_file = dir / '_seq.json'; seq_all = read_json(seq_file, {})
+    def st_key(n):   # 역 목록 이름 ('총신대입구(이수)역' → 총신대입구역)
+        b = re.sub(r'\([^()]*\)', '', js_str(n)); return n if n in stations else b if b in stations else None
+    djs = {x.get('id'): x for x in [*((danji or {}).get('danji') or []), *((danji or {}).get('other') or [])]}
     for it in items:
         f = dir / f"{it['id']}.json"; d = read_json(f, None) if truthy(it.get('detail')) else None
         it['ev'] = events_for(it, d); it.pop('sch', None); it['cr'] = crits_of(d); it['ty'] = types_of(d)
         ra = (d or {}).get('readAt') or ''; it['lm'] = ra if re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}', js_str(ra)) else ''
         # 역: 본문에 거리가 있으면 그 값 → 없으면 번지까지 찾은 좌표의 직선거리(본문 역이 있으면 그 역까지) → 그것도 없으면 역 이름만
-        near = (d or {}).get('near') or near_from(it.get('title'), ''); addr = (d or {}).get('addr') or None; ll = None
+        dj = djs.get(it['danji']) if it.get('danji') else None   # 연결된 단지 (단지 표)
+        near = (d or {}).get('near') or near_from(it.get('title'), '') or ({'n': dj['station']} if dj and dj.get('station') else None); addr = (d or {}).get('addr') or None; ll = None
         if addr: used_addr.add(addr)
         if addr and stations:
             had = bool(geo.get(addr)); ll = geocode(addr, geo, fetch)
             if not had:
                 if ll: geo_new += 1
                 else: geo_fail += 1
+        elif not addr and dj and isinstance(dj.get('ll'), list) and stations: ll = dj['ll']   # 상세 주소가 없으면 단지 표 좌표
         tag = {**({'pre': True} if near.get('pre') else {}), **({'exit': near['exit']} if near.get('exit') else {}), **({'alt': near['alt']} if near.get('alt') else {})} if near else {}
         if near and (near.get('w') or near.get('m')):
             it['st'] = {'n': near['n'], 'm': near.get('m'), 'w': near['w'] if near.get('w') is not None else walk(near['m']), 'src': 'text', **tag}
+        elif ll and near and not st_key(near.get('n')): it['st'] = {'n': near['n'], 'm': None, 'w': None, 'src': 'name', **tag}   # 아는 역이 역 목록에 없음 → 이름만 (신림선 등)
         elif ll:
-            to = {'n': near['n'], 'm': meters(ll, stations[near['n']])} if near and near.get('n') in stations else nearest(ll, stations)
+            to = {'n': near['n'], 'm': meters(ll, stations[st_key(near['n'])])} if near and st_key(near.get('n')) else nearest(ll, stations)
             it['st'] = {'n': to['n'], 'm': to['m'], 'w': walk(to['m']), 'src': 'geo', **(tag if near and near.get('n') == to['n'] else {})}
         else: it['st'] = {'n': near['n'], 'm': None, 'w': None, 'src': 'name', **tag} if near else None
         # SEQUENCE: 일정(종류별 번호)마다 날짜·시각이 바뀌면 +1 — 상세 파일 seq 에(없으면 _seq.json)

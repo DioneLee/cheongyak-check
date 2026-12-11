@@ -24,6 +24,9 @@ export function money(s) {
   return n(/(\d+)억/) * 10000 + n(/(\d+)천/) * 1000 + n(/(\d+)백/) * 100 + n(/(\d+)만$/);
 }
 // '6호선 화랑대역 6번출구 146m, 도보 2분' → { line: '6호선', station: '화랑대역', walk: 2, m: 146 } · 역 이름이 없으면 단지 이름 앞 'OO역' (parseList)
+// 원본(청년안심주택 사이트) 역 이름 오타 바로잡기 — 단지 정보는 매일 다시 받으므로 데이터가 아니라 여기서 (2026-12-11 '중정로역' → 충정로역)
+export const STATION_FIX = [['중정로역', '충정로역']];
+export const fixStation = s => STATION_FIX.reduce((a, [x, y]) => a.split(x).join(y), String(s ?? ''));
 export function subway(s) {
   const t = String(s ?? '').trim(), st = t.match(/(\S+?역)(?:\(예정\))?(?=\s|$|,)/)?.[1] || '';
   const line = ((st ? t.split(st)[0] : t.split(/\d+번\s*출구/)[0]) || '').match(/[\w가-힣-]+선/g)?.join(', ') || '', w = t.match(/도보\s*(\d+)\s*분/), m = t.match(/(\d[\d,]*)\s*m(?![a-z])/);
@@ -32,10 +35,10 @@ export function subway(s) {
 export function parseList(data) {
   // 목록에 단지가 아닌 글('2026년 2차 공공임대 모집공고' — 구·역 없음)이 섞여 있어 뺀다
   return (data?.resultList ?? []).filter(r => r?.homeCode && r.homeName && !/모집\s*공고/.test(r.homeName)).map(r => {
-    const s = subway(r.optionSubway); if (!s.station) s.station = String(r.homeName).match(/^(\S+역)(?:\(예정\))?\s/)?.[1] || '';
+    const s = subway(fixStation(r.optionSubway)); if (!s.station) s.station = String(r.homeName).match(/^(\S+역)(?:\(예정\))?\s/)?.[1] || '';
     const lo = r.moneyDepositLow > 0 ? Math.round(r.moneyDepositLow / 10000) : money(r.fnMoneyDepositLow);
     const rlo = r.moneyRentalLow > 0 ? Math.round(r.moneyRentalLow / 10000) : money(r.fnMoneyRentalLow);
-    return { id: String(r.homeCode), gu: String(r.adresGu || ''), name: unHtml(r.homeName).trim(), ...s, sub: String(r.optionSubway || '').slice(0, 80),
+    return { id: String(r.homeCode), gu: String(r.adresGu || ''), name: unHtml(r.homeName).trim(), ...s, sub: fixStation(r.optionSubway || '').slice(0, 80),
       dep: [lo, money(r.fnMoneyDepositHigh) ?? lo], rent: [rlo, money(r.fnMoneyRentalHigh) ?? rlo] };
   });
 }

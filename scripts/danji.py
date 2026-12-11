@@ -29,6 +29,11 @@ def money(s):
     def n(rx): m = re.search(rx, t); return js_num(m[1]) if m else 0
     return n('([0-9]+)억') * 10000 + n('([0-9]+)천') * 1000 + n('([0-9]+)백') * 100 + n(r'([0-9]+)만\Z')
 # '6호선 화랑대역 6번출구 146m, 도보 2분' → { line, station, walk, m } · 역 이름이 없으면 단지 이름 앞 'OO역' (parse_list)
+STATION_FIX = [('중정로역', '충정로역')]   # 원본(청년안심주택 사이트) 역 이름 오타 바로잡기 — 단지 정보는 매일 다시 받으므로 데이터가 아니라 여기서 (2026-12-11)
+def fix_station(s):
+    s = js_str(s)
+    for x, y in STATION_FIX: s = s.replace(x, y)
+    return s
 def subway(s):
     t = js_trim(s); m = re.search(r'(\S+?역)(?:\(예정\))?(?=\s|\Z|,)', t); st = m[1] if m else ''
     head = t.split(st)[0] if st else re.split(r'[0-9]+번\s*출구', t)[0]
@@ -41,12 +46,12 @@ def parse_list(data):
     out = []
     for r in ((data or {}).get('resultList') or [] if isinstance(data, dict) else []):
         if not isinstance(r, dict) or not r.get('homeCode') or not r.get('homeName') or re.search(r'모집\s*공고', js_str(r['homeName'])): continue   # 단지가 아닌 글(구·역 없음)은 뺀다
-        s = subway(r.get('optionSubway'))
+        s = subway(fix_station(r.get('optionSubway')))
         if not s['station']: m = re.match(r'(\S+역)(?:\(예정\))?\s', js_str(r['homeName'])); s['station'] = m[1] if m else ''
         lo = js_round(js_num(r['moneyDepositLow']) / 10000) if _gt0(r.get('moneyDepositLow')) else money(r.get('fnMoneyDepositLow'))
         rlo = js_round(js_num(r['moneyRentalLow']) / 10000) if _gt0(r.get('moneyRentalLow')) else money(r.get('fnMoneyRentalLow'))
         hi, rhi = money(r.get('fnMoneyDepositHigh')), money(r.get('fnMoneyRentalHigh'))
-        out.append({'id': js_str(r['homeCode']), 'gu': js_str(r.get('adresGu') or ''), 'name': js_trim(un_html(r['homeName'])), **s, 'sub': slice16(js_str(r.get('optionSubway') or ''), 80),
+        out.append({'id': js_str(r['homeCode']), 'gu': js_str(r.get('adresGu') or ''), 'name': js_trim(un_html(r['homeName'])), **s, 'sub': slice16(fix_station(r.get('optionSubway') or ''), 80),
                     'dep': [lo, lo if hi is None else hi], 'rent': [rlo, rlo if rhi is None else rhi]})
     return out
 # 서울 안 좌표만 (위도 37.41~37.72 · 경도 126.76~127.19) → [위도, 경도] 소수 5자리 · 아니면 None

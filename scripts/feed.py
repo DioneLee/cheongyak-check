@@ -302,7 +302,7 @@ def main():
     if len(bad) == 4 + len(SOURCES): print('모든 출처가 실패해서 피드를 그대로 둡니다.', file=sys.stderr); sys.exit(1)
     # 게시판(SH·청년안심) 공고도 상세(공고문 PDF → AI 요약)를 만든다 · 엘리스는 공고문 경로 없음
     feed = build_feed(raw); det = add_details([i for i in feed['items'] if not i['id'].startswith('elyes-')], basics={r['feedId']: r['basic'] for r in raw if truthy(r.get('basic'))})
-    enrich(feed['items']); write_calendar(feed['items']); wrote = write_feed(feed)   # 일정·자격 기준·주택형·역 거리 + 구독 캘린더
+    enrich(feed['items'], danji=dj); write_calendar(feed['items']); wrote = write_feed(feed)   # 일정·자격 기준·주택형·역 거리 + 구독 캘린더
     # 단지 정보는 하루 1번 (지금 접수 중인 공고가 있는 단지 = 청약중) · 실패해도 공고 피드는 그대로
     try: print('단지 ·', refresh_danji(open_ids={i['danji'] for i in feed['items'] if i['danji'] and not i['closed'] and i['to'] and i['to'] >= today_kst()})['note'])
     except Exception as e: print('단지 · 실패 (이전 것 그대로):', scrub(str(e)), file=sys.stderr)

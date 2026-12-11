@@ -52,14 +52,40 @@ def test_real_feed_same_as_node(tmp_path):   # 지금 저장소의 진짜 공고
         its = json.loads(json.dumps(items))
         if lang == 'node':
             res = node(f"import {{ enrich, writeCalendar }} from './scripts/enrich.mjs'; const r = {json.dumps(str(r).replace(chr(92), '/') + '/')}; const logs = [];"
-                       f"const it = await enrich(D, {{ dir: r + 'detail/', geoFile: r + 'geo.json', stationsFile: r + 'stations.json', fetchFn: async () => ({{ ok: false, json: async () => [] }}), log: s => logs.push(s) }});"
+                       f"const it = await enrich(D, {{ dir: r + 'detail/', geoFile: r + 'geo.json', stationsFile: r + 'stations.json', fetchFn: async () => ({{ ok: false, json: async () => [] }}), log: s => logs.push(s), danji: JSON.parse(readFileSync('feed/danji.json', 'utf8')) }});"
                        f"await writeCalendar(it, r + 'calendar.ics', new Date('{now}')); console.log(JSON.stringify({{ it: JSON.stringify(it), logs }}))", its)
             out[lang] = {'it': res['it'], 'logs': res['logs']}
         else:
-            logs = []; it = E.enrich(its, r / 'detail', r / 'geo.json', r / 'stations.json', lambda u: (500, []), logs.append)
+            logs = []; it = E.enrich(its, r / 'detail', r / 'geo.json', r / 'stations.json', lambda u: (500, []), logs.append, danji=json.loads((ROOT / 'feed/danji.json').read_text('utf-8')))
             E.write_calendar(it, r / 'calendar.ics', datetime(2026, 12, 11, 3, 45, tzinfo=timezone.utc))
             out[lang] = {'it': js_json(it), 'logs': logs}
         out[lang]['files'] = {p.name: p.read_bytes() for p in [*(r / 'detail').glob('*.json'), r / 'geo.json', r / 'calendar.ics']}
     assert out['py']['it'] == out['node']['it'] and out['py']['logs'] == out['node']['logs']
     diff = [k for k in out['node']['files'] if out['py']['files'].get(k) != out['node']['files'][k]]; assert not diff, diff[:5]
     assert '"q":' in out['py']['it'] and len(out['py']['files']) > 40   # SEQUENCE 바뀐 경로까지 비교됨
+    st = {i['id']: i['st'] for i in json.loads(out['node']['it'])}   # 단지 좌표·단지 역 이름 (docs/design/역_정보.md)
+    assert st['elyes-Uz0OVNftpzcyCz_mgKQqmg'] == {'n': '노량진역', 'm': 454, 'w': 9, 'src': 'geo'}   # 어바니엘 한강: 상세 주소 없음 → 단지 좌표
+    assert st['youth-6885'] == {'n': '서울대벤처타운역', 'm': None, 'w': None, 'src': 'name'}   # 아는 역이 역 목록에 없음(신림선) → 봉천역을 고르지 않고 이름만
+
+def test_station_from_danji_same_as_node(tmp_path):   # 단지 좌표·단지 역 이름 경우별 (docs/design/역_정보.md) · Node 판과 같게
+    base = {'org': '엘리스', 'region': '서울', 'kind': '민간임대', 'posted': '2026-12-01', 'from': '', 'to': '', 'url': '', 'time': '', 'startOnly': False, 'direct': True, 'closed': False,
+            'sch': [], 'detail': False, 'dv': '', 'ev': [], 'cr': None, 'ty': [], 'st': None}
+    items = [{**base, 'id': 'a', 'title': '공실 모집', 'danji': 'd1'}, {**base, 'id': 'b', 'title': '공실 모집', 'danji': 'd2'}, {**base, 'id': 'c', 'title': '공실 모집', 'danji': 'd3'},
+             {**base, 'id': 'd', 'title': '[민간임대] 이수역 근처 모집', 'danji': 'd3'}, {**base, 'id': 'e', 'title': '공실 모집', 'danji': 'nope'}, {**base, 'id': 'youth-6903', 'title': '공실 모집', 'danji': 'd3', 'detail': True}]
+    dj = {'danji': [{'id': 'd1', 'll': [37.4865, 126.9819], 'station': '총신대입구(이수)역'}, {'id': 'd2', 'll': [37.4812, 126.9527], 'station': '서울대벤처타운역'}], 'other': [{'id': 'd3', 'll': [37.5131, 126.947]}]}
+    out = {}
+    for lang in ('node', 'py'):
+        r = tmp_path / lang; r.mkdir(); shutil.copy(ROOT / 'feed/stations.json', r / 'stations.json'); (r / 'detail').mkdir()
+        (r / 'detail/youth-6903.json').write_text(json.dumps({'id': 'youth-6903', 'addr': '서울특별시 없는구 1번지'}, ensure_ascii=False), 'utf-8')   # 상세 주소가 있으면 단지 좌표를 안 씀 (좌표 못 찾음 → 좌표 없음)
+        its = json.loads(json.dumps(items))
+        if lang == 'node':
+            res = node(f"import {{ enrich }} from './scripts/enrich.mjs'; const r = {json.dumps(str(r).replace(chr(92), '/') + '/')};"
+                       f"const it = await enrich(D.items, {{ dir: r + 'detail/', geoFile: r + 'geo.json', stationsFile: r + 'stations.json', fetchFn: async () => ({{ ok: false, json: async () => [] }}), log: () => {{}}, danji: D.dj }});"
+                       "console.log(JSON.stringify(it.map(i => i.st)))", {'items': its, 'dj': dj})
+            out[lang] = res
+        else: out[lang] = json.loads(js_json([i['st'] for i in E.enrich(its, r / 'detail', r / 'geo.json', r / 'stations.json', lambda u: (500, []), lambda s: None, danji=dj)]))
+    n = out['node']; assert out['py'] == n
+    assert n[0]['n'] == '총신대입구(이수)역' and n[0]['src'] == 'geo' and n[0]['w']   # 괄호 표기 → 목록의 총신대입구역까지 거리 · 이름은 그대로
+    assert n[1] == {'n': '서울대벤처타운역', 'm': None, 'w': None, 'src': 'name'}   # 목록에 없는 역 → 다른 역을 고르지 않고 이름만
+    assert n[2]['n'] == '노량진역' and n[2]['src'] == 'geo' and n[3]['n'] == '이수역' and n[3]['src'] == 'geo'   # 역 이름 없음 → 가장 가까운 역 · 제목의 역이 있으면 그 역까지
+    assert n[4] is None and n[5] is None   # 단지 없음 · 상세 주소가 있는데 좌표를 못 찾으면 단지 좌표로 대신하지 않음

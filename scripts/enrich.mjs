@@ -139,19 +139,24 @@ export async function geocode(addr, cache, { fetchFn = fetch, now = Date.now() }
 }
 
 // ---------- 모두 붙이기 + 구독 캘린더 ----------
-export async function enrich(items, { dir = DETAIL_DIR, geoFile = GEO_FILE, stationsFile = STATIONS_FILE, fetchFn = fetch, log = console.log } = {}) {
+export async function enrich(items, { dir = DETAIL_DIR, geoFile = GEO_FILE, stationsFile = STATIONS_FILE, fetchFn = fetch, log = console.log, danji = null } = {}) {   // danji: feed/danji.json 내용 (공고의 danji 칸 → 단지 좌표·역 이름, docs/design/역_정보.md)
   const geo = await readJson(geoFile, {}), stations = (await readJson(stationsFile, {})).stations || {};
+  const key = n => stations[n] ? n : stations[String(n).replace(/\([^()]*\)/g, '')] ? String(n).replace(/\([^()]*\)/g, '') : null;   // 역 목록 이름 ('총신대입구(이수)역' → 총신대입구역)
+  const djs = new Map([...(danji?.danji ?? []), ...(danji?.other ?? [])].map(x => [x.id, x]));
   let geoNew = 0, geoFail = 0; const usedAddr = new Set();
   const seqFile = `${dir}_seq.json`, seqAll = await readJson(seqFile, {});
   for (const it of items) {
     const f = `${dir}${it.id}.json`, d = it.detail ? await readJson(f, null) : null;
     it.ev = eventsFor(it, d); delete it.sch; it.cr = critsOf(d); it.ty = typesOf(d); it.lm = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(d?.readAt || '') ? d.readAt : '';
     // 역: 본문에 거리가 있으면 그 값 → 없으면 번지까지 찾은 좌표의 직선거리(본문 역이 있으면 그 역까지) → 그것도 없으면 역 이름만
-    const near = d?.near || nearFrom(it.title, ''), addr = d?.addr || null; let ll = null; if (addr) usedAddr.add(addr);
+    const dj = it.danji ? djs.get(it.danji) : null;   // 연결된 단지 (단지 표)
+    const near = d?.near || nearFrom(it.title, '') || (dj?.station ? { n: dj.station } : null), addr = d?.addr || null; let ll = null; if (addr) usedAddr.add(addr);
     if (addr && Object.keys(stations).length) { const had = !!geo[addr]; ll = await geocode(addr, geo, { fetchFn }); if (!had) ll ? geoNew++ : geoFail++; }
+    else if (!addr && Array.isArray(dj?.ll) && Object.keys(stations).length) ll = dj.ll;   // 상세 주소가 없으면 단지 표 좌표
     const tag = near ? { ...(near.pre ? { pre: true } : {}), ...(near.exit ? { exit: near.exit } : {}), ...(near.alt ? { alt: near.alt } : {}) } : {};
     if (near && (near.w || near.m)) it.st = { n: near.n, m: near.m ?? null, w: near.w ?? Math.max(1, Math.round(near.m / 67 * 1.3)), src: 'text', ...tag };
-    else if (ll) { const to = near && stations[near.n] ? { n: near.n, m: meters(ll, stations[near.n]) } : nearest(ll, stations); it.st = { n: to.n, m: to.m, w: Math.max(1, Math.round(to.m / 67 * 1.3)), src: 'geo', ...(near?.n === to.n ? tag : {}) }; }
+    else if (ll && near && !key(near.n)) it.st = { n: near.n, m: null, w: null, src: 'name', ...tag };   // 아는 역이 역 목록에 없음 → 다른 역을 고르지 않고 이름만 (신림선 등)
+    else if (ll) { const to = near && key(near.n) ? { n: near.n, m: meters(ll, stations[key(near.n)]) } : nearest(ll, stations); it.st = { n: to.n, m: to.m, w: Math.max(1, Math.round(to.m / 67 * 1.3)), src: 'geo', ...(near?.n === to.n ? tag : {}) }; }
     else it.st = near ? { n: near.n, m: null, w: null, src: 'name', ...tag } : null;
     // SEQUENCE: 일정(종류별 번호)마다 날짜·시각이 바뀌면 +1 — 상세 파일 seq 에(없으면 _seq.json)
     const box = d ? (d.seq ??= {}) : (seqAll[it.id] ??= {}), cnt = {}; let changed = false;
