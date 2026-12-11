@@ -72,7 +72,7 @@ def test_station_from_danji_same_as_node(tmp_path):   # 단지 좌표·단지 �
             'sch': [], 'detail': False, 'dv': '', 'ev': [], 'cr': None, 'ty': [], 'st': None}
     items = [{**base, 'id': 'a', 'title': '공실 모집', 'danji': 'd1'}, {**base, 'id': 'b', 'title': '공실 모집', 'danji': 'd2'}, {**base, 'id': 'c', 'title': '공실 모집', 'danji': 'd3'},
              {**base, 'id': 'd', 'title': '[민간임대] 이수역 근처 모집', 'danji': 'd3'}, {**base, 'id': 'e', 'title': '공실 모집', 'danji': 'nope'}, {**base, 'id': 'youth-6903', 'title': '공실 모집', 'danji': 'd3', 'detail': True}]
-    dj = {'danji': [{'id': 'd1', 'll': [37.4865, 126.9819], 'station': '총신대입구(이수)역'}, {'id': 'd2', 'll': [37.4812, 126.9527], 'station': '서울대벤처타운역'}], 'other': [{'id': 'd3', 'll': [37.5131, 126.947]}]}
+    dj = {'danji': [{'id': 'd1', 'll': [37.4865, 126.9819], 'station': '총신대입구(이수)역'}, {'id': 'd2', 'll': [37.6009, 127.0312], 'station': '숭곡초교역'}], 'other': [{'id': 'd3', 'll': [37.5131, 126.947]}]}
     out = {}
     for lang in ('node', 'py'):
         r = tmp_path / lang; r.mkdir(); shutil.copy(ROOT / 'feed/stations.json', r / 'stations.json'); (r / 'detail').mkdir()
@@ -86,6 +86,6 @@ def test_station_from_danji_same_as_node(tmp_path):   # 단지 좌표·단지 �
         else: out[lang] = json.loads(js_json([i['st'] for i in E.enrich(its, r / 'detail', r / 'geo.json', r / 'stations.json', lambda u: (500, []), lambda s: None, danji=dj)]))
     n = out['node']; assert out['py'] == n
     assert n[0]['n'] == '총신대입구(이수)역' and n[0]['src'] == 'geo' and n[0]['w']   # 괄호 표기 → 목록의 총신대입구역까지 거리 · 이름은 그대로
-    assert n[1] == {'n': '서울대벤처타운역', 'm': None, 'w': None, 'src': 'name'}   # 목록에 없는 역 → 다른 역을 고르지 않고 이름만
+    assert n[1] == {'n': '숭곡초교역', 'm': None, 'w': None, 'src': 'name'}   # 목록에 없는 역(개통 예정) → 다른 역을 고르지 않고 이름만
     assert n[2]['n'] == '노량진역' and n[2]['src'] == 'geo' and n[3]['n'] == '이수역' and n[3]['src'] == 'geo'   # 역 이름 없음 → 가장 가까운 역 · 제목의 역이 있으면 그 역까지
     assert n[4] is None and n[5] is None   # 단지 없음 · 상세 주소가 있는데 좌표를 못 찾으면 단지 좌표로 대신하지 않음
