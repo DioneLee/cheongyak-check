@@ -33,6 +33,9 @@ const until = async (f, ms = 15000) => { for (let i = 0; i < ms / 200; i++) { if
     ok(`${w} ${eng}: '지도' → 목록 숨김 · 지도 보임 · 구별 동그라미 숫자 합 = 지금 탭 공고 중 구를 아는 것 ${withGu}건`, loaded && q('#subFeed #feedBody').hidden && !q('#feedMap').hidden && num('#feedMap .mgu') === withGu,
       `${qa('#feedMap .mgu').map(e => e.textContent).join(' / ')}`);
     ok(`${w} ${eng}: 안내 = '${fw.eval('feedTab')}' 공고 ${L0.length}건 · 확대하면 건물 위치 · 진단 안 했으면 진단 링크`, q('#feedMap .mapnote').textContent.includes(`공고 ${L0.length}건`) && /확대하면 건물 위치/.test(q('#feedMap .mapnote').textContent) && !!q('#subFeed .mapbar a[href="#diag"]'), q('#feedMap .mapnote').textContent);
+    { // 클릭 없이 지도 위 휠 = 확대·축소 (2026-12-11 사용자: 클릭해야 켜져서 페이지가 스크롤됨) · 하네스에선 가짜 휠로 확대가 안 돌아 설정값을 본다 · 실제 휠은 브라우저에서 확인함
+      const on = eng === 'naver' ? m.raw.getOptions('scrollWheel') : m.raw.scrollWheelZoom.enabled();
+      ok(`${w} ${eng}: 클릭 없이도 지도 위 휠 확대가 켜져 있음`, on === true, String(on)); }
     // 동그라미 → 확대 → 역 핀 → 이름 → 목록
     const big = qa('#feedMap .mgu').sort((a, b) => +b.textContent.match(/\d+$/)[0] - +a.textContent.match(/\d+$/)[0])[0];
     big.click(); await W(1200);
