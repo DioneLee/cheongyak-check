@@ -1,41 +1,7 @@
 {
- "updated": "2026-12-11T13:54:43+09:00",
+ "updated": "2026-12-11T19:49:22+09:00",
  "source": "마이홈포털·LH 공식 API · SH·청년안심주택 게시판 · 롯데건설 엘리스(제목·링크)",
  "items": [
-  {
-   "id": "elyes-U_apRuBYIx2idgz5WK-VoA",
-   "org": "엘리스",
-   "title": "[어바니엘 염창] 공실세대 모집공고 (접수기간: 11/13~11/15)",
-   "region": "서울 강서구",
-   "kind": "민간임대",
-   "posted": "2026-11-13",
-   "from": "2026-11-13",
-   "to": "2026-11-15",
-   "url": "https://www.elyes.co.kr/post/recruit/detail?i_sNtCode=BHCT&nt_idx=U%2FapRuBYIx2idgz5WK%2BVoA%3D%3D",
-   "time": "",
-   "startOnly": false,
-   "direct": true,
-   "closed": false,
-   "danji": "x-elyes-yeomchang",
-   "detail": false,
-   "dv": "",
-   "ev": [
-    {
-     "k": "start",
-     "l": "청약 시작",
-     "d": "2026-11-13"
-    },
-    {
-     "k": "end",
-     "l": "청약 마감",
-     "d": "2026-11-15"
-    }
-   ],
-   "cr": null,
-   "ty": [],
-   "st": null,
-   "lm": ""
-  },
   {
    "id": "youth-6806",
    "org": "청년안심",
@@ -385,40 +351,6 @@
     "exit": "3"
    },
    "lm": "2026-12-01 17:24"
-  },
-  {
-   "id": "elyes-TvIrkTqC5BufN4Rkjm9Iig",
-   "org": "엘리스",
-   "title": "[어바니엘 염창] 공실세대 모집공고 (접수기간: 11/27~11/29)",
-   "region": "서울 강서구",
-   "kind": "민간임대",
-   "posted": "2026-11-27",
-   "from": "2026-11-27",
-   "to": "2026-11-29",
-   "url": "https://www.elyes.co.kr/post/recruit/detail?i_sNtCode=BHCT&nt_idx=TvIrkTqC5BufN4Rkjm9Iig%3D%3D",
-   "time": "",
-   "startOnly": false,
-   "direct": true,
-   "closed": false,
-   "danji": "x-elyes-yeomchang",
-   "detail": false,
-   "dv": "",
-   "ev": [
-    {
-     "k": "start",
-     "l": "청약 시작",
-     "d": "2026-11-27"
-    },
-    {
-     "k": "end",
-     "l": "청약 마감",
-     "d": "2026-11-29"
-    }
-   ],
-   "cr": null,
-   "ty": [],
-   "st": null,
-   "lm": ""
   },
   {
    "id": "youth-6889",
@@ -1112,7 +1044,7 @@
    "closed": false,
    "danji": "20000550",
    "detail": true,
-   "dv": "72a9115570",
+   "dv": "9e4b731346",
    "ev": [
     {
      "k": "start",
@@ -1159,7 +1091,13 @@
      "rent": 70.3
     }
    ],
-   "st": null,
+   "st": {
+    "n": "서울대벤처타운역",
+    "m": null,
+    "w": null,
+    "src": "name",
+    "exit": "2"
+   },
    "lm": "2026-12-02 05:51"
   },
   {
@@ -1184,40 +1122,6 @@
      "k": "end",
      "l": "청약 마감",
      "d": "2026-12-04"
-    }
-   ],
-   "cr": null,
-   "ty": [],
-   "st": null,
-   "lm": ""
-  },
-  {
-   "id": "elyes-rtTDV1wsFNP0Rp1LEb1mLg",
-   "org": "엘리스",
-   "title": "[어바니엘 염창] 공실세대 모집공고 (접수기간: 12/4~12/6)",
-   "region": "서울 강서구",
-   "kind": "민간임대",
-   "posted": "2026-12-03",
-   "from": "2026-12-04",
-   "to": "2026-12-06",
-   "url": "https://www.elyes.co.kr/post/recruit/detail?i_sNtCode=BHCT&nt_idx=rtTDV1wsFNP0Rp1LEb1mLg%3D%3D",
-   "time": "",
-   "startOnly": false,
-   "direct": true,
-   "closed": false,
-   "danji": "x-elyes-yeomchang",
-   "detail": false,
-   "dv": "",
-   "ev": [
-    {
-     "k": "start",
-     "l": "청약 시작",
-     "d": "2026-12-04"
-    },
-    {
-     "k": "end",
-     "l": "청약 마감",
-     "d": "2026-12-06"
     }
    ],
    "cr": null,
@@ -1891,7 +1795,12 @@
    ],
    "cr": null,
    "ty": [],
-   "st": null,
+   "st": {
+    "n": "남영역",
+    "m": 195,
+    "w": 4,
+    "src": "geo"
+   },
    "lm": ""
   },
   {
@@ -2434,6 +2343,45 @@
    "lm": "2026-12-02 05:52"
   },
   {
+   "id": "elyes-OK9S36Mftv9Oq78rHIFpTw",
+   "org": "엘리스",
+   "title": "[어바니엘 염창] 공실세대 모집공고 (접수기간: 12/11~12/13)",
+   "region": "서울 강서구",
+   "kind": "민간임대",
+   "posted": "2026-12-11",
+   "from": "2026-12-11",
+   "to": "2026-12-13",
+   "url": "https://www.elyes.co.kr/post/recruit/detail?i_sNtCode=BHCT&nt_idx=OK9S36Mftv9Oq78rHIFpTw%3D%3D",
+   "time": "",
+   "startOnly": false,
+   "direct": true,
+   "closed": false,
+   "danji": "x-elyes-yeomchang",
+   "detail": false,
+   "dv": "",
+   "ev": [
+    {
+     "k": "start",
+     "l": "청약 시작",
+     "d": "2026-12-11"
+    },
+    {
+     "k": "end",
+     "l": "청약 마감",
+     "d": "2026-12-13"
+    }
+   ],
+   "cr": null,
+   "ty": [],
+   "st": {
+    "n": "염창역",
+    "m": 93,
+    "w": 2,
+    "src": "geo"
+   },
+   "lm": ""
+  },
+  {
    "id": "elyes-Gan2zQ1aaWovSJGrgEQ0iQ",
    "org": "엘리스",
    "title": "[어바니엘 천호] 공실세대 모집공고 (접수기간: 12/11~12/13)",
@@ -2464,7 +2412,12 @@
    ],
    "cr": null,
    "ty": [],
-   "st": null,
+   "st": {
+    "n": "강동역",
+    "m": 412,
+    "w": 8,
+    "src": "geo"
+   },
    "lm": ""
   },
   {
@@ -2498,7 +2451,12 @@
    ],
    "cr": null,
    "ty": [],
-   "st": null,
+   "st": {
+    "n": "노량진역",
+    "m": 454,
+    "w": 9,
+    "src": "geo"
+   },
    "lm": ""
   },
   {
@@ -2517,7 +2475,7 @@
    "closed": false,
    "danji": "20000618",
    "detail": true,
-   "dv": "892690e50e",
+   "dv": "3262bfb7cd",
    "ev": [
     {
      "k": "start",
@@ -2642,7 +2600,12 @@
      "rent": 99
     }
    ],
-   "st": null,
+   "st": {
+    "n": "총신대입구(이수)역",
+    "m": null,
+    "w": null,
+    "src": "name"
+   },
    "lm": "2026-12-01 17:25"
   },
   {
@@ -2871,7 +2834,12 @@
    ],
    "cr": null,
    "ty": [],
-   "st": null,
+   "st": {
+    "n": "남영역",
+    "m": 195,
+    "w": 4,
+    "src": "geo"
+   },
    "lm": ""
   },
   {
@@ -3454,9 +3422,9 @@
    "ty": [],
    "st": {
     "n": "독산역",
-    "m": null,
-    "w": null,
-    "src": "name"
+    "m": 332,
+    "w": 6,
+    "src": "geo"
    },
    "lm": ""
   },
@@ -3769,9 +3737,9 @@
    "ty": [],
    "st": {
     "n": "남영역",
-    "m": null,
-    "w": null,
-    "src": "name"
+    "m": 98,
+    "w": 2,
+    "src": "geo"
    },
    "lm": ""
   },
@@ -3795,7 +3763,12 @@
    "ev": [],
    "cr": null,
    "ty": [],
-   "st": null,
+   "st": {
+    "n": "충정로역",
+    "m": 201,
+    "w": 4,
+    "src": "geo"
+   },
    "lm": ""
   },
   {
@@ -4077,7 +4050,12 @@
    "ev": [],
    "cr": null,
    "ty": [],
-   "st": null,
+   "st": {
+    "n": "도림천역",
+    "m": 485,
+    "w": 9,
+    "src": "geo"
+   },
    "lm": ""
   },
   {
@@ -4100,7 +4078,12 @@
    "ev": [],
    "cr": null,
    "ty": [],
-   "st": null,
+   "st": {
+    "n": "충정로역",
+    "m": 201,
+    "w": 4,
+    "src": "geo"
+   },
    "lm": ""
   },
   {
@@ -4840,7 +4823,12 @@
    "ev": [],
    "cr": null,
    "ty": [],
-   "st": null,
+   "st": {
+    "n": "충정로역",
+    "m": 201,
+    "w": 4,
+    "src": "geo"
+   },
    "lm": ""
   }
  ]
