@@ -10,7 +10,7 @@
 - 인라인 `<script>` 를 고치면 `python scripts/csp.py --write`. 새 외부 주소는 `csp.py` 의 `SCRIPT_HOSTS`/`CONNECT` 목록에 (check.py 가 해시 확인)
 - `terms.html` 을 바꾸면 index.html 의 `TERMS_V` 도 바꾼다 → 사용자가 다시 확인 (check.py 가 확인)
 - 판정 문구는 단정하지 않는다: "… 보여요" + 예비 판정 줄 (판정 자체는 `elig()` 그대로)
-- 피드 흐름: Actions 하루 약 4번 `feed.mjs` → `detail.mjs`(상세) → `enrich.mjs`(일정·기준) → `danji.mjs`(단지) → `notify.py`(텔레그램) → `feed/` 커밋 → `indexnow.py` · 수집은 Python 으로 옮기는 중(`docs/design/Python이전.md`, 옮긴 것: notify·indexnow)
+- 피드 흐름: Actions 하루 약 4번 `feed.mjs` → `detail.mjs`(상세) → `enrich.mjs`(일정·기준) → `danji.mjs`(단지) → `notify.py`(텔레그램) → `feed/` 커밋 → `indexnow.py` · 수집은 Python 으로 옮기는 중(`docs/design/Python이전.md`, 옮긴 것: notify·indexnow·pages·compare_report)
 - 배포 전 점검은 `.claude/skills/release-check` ("배포 전 점검")
 - index.html·아이콘·예시를 바꾸면 `sw.js` 의 VERSION 도 바꾼다 (check.py 가 알려 줌)
 - `lib/` 를 바꾸면 VERSION 과 index.html 의 `lib/feed-tools.js?v=` 를 같은 값으로 (check.py 가 확인)

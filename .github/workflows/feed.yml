@@ -55,6 +55,10 @@ jobs:
         if: ${{ steps.guard.outputs.skip != 'true' }}
         with:
           node-version: 22
+      - uses: actions/setup-python@v7
+        if: ${{ steps.guard.outputs.skip != 'true' }}
+        with:
+          python-version: '3.12'   # 이 PC 와 같은 판 (scripts/*.py · 검사 python -m pytest scripts/verify)
       - name: npm 패키지 (Claude SDK · package-lock.json 그대로)
         if: ${{ steps.guard.outputs.skip != 'true' }}
         run: npm ci --no-audit --no-fund
@@ -70,8 +74,11 @@ jobs:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
       - name: 공고 받기
         if: ${{ !inputs.probe && !inputs.probe_myhome && steps.guard.outputs.skip != 'true' }}
-        run: node scripts/feed.mjs
+        run: |
+          cp feed/danji.json "$RUNNER_TEMP/danji_before.json"   # 다음 '비교만' 단계용 (실행 중 단지 갱신 전 상태)
+          node --import ./scripts/verify/record.mjs scripts/feed.mjs   # record.mjs: 출처 응답만 RUNNER_TEMP 에 녹화 (키 지움 · PDF·AI 요청 제외)
         env:
+          RECORD_FILE: ${{ runner.temp }}/feed_rec.jsonl
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # 공고 상세(조건 요약) 읽기 전용 키
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # 있으면 상세·진단용 값을 Claude 로 먼저 (월 상한 CLAUDE_MONTH_USD 기본 60달러 · 없으면 Gemini 만)
@@ -84,9 +91,9 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       - name: 공고 페이지 만들기
         if: ${{ !inputs.probe && !inputs.probe_myhome && steps.guard.outputs.skip != 'true' }}
-        run: |
-          node scripts/pages.mjs            # n/{id}.html · n/index.html · sitemap.xml · rss.xml · index.html 맨 아래 최근 공고 링크 (검색 노출용, docs/design/공고페이지.md)
-          node scripts/compare_report.mjs   # docs/work/대조.md (다른 모델로 다시 읽었을 때 금액·목록 차이, AI 안 씀)
+        run: |   # Python 이전 확인 기간: Python 판이 실패하면 Node 판으로 (경고로 로그에 남김 · .mjs 는 이 기간 지우지 않음)
+          python3 scripts/pages.py || { echo "::warning::pages.py 실패 → pages.mjs 사용"; node scripts/pages.mjs; }   # n/{id}.html · n/index.html · sitemap.xml · rss.xml · index.html 맨 아래 최근 공고 링크 (docs/design/공고페이지.md)
+          python3 scripts/compare_report.py || { echo "::warning::compare_report.py 실패 → compare_report.mjs 사용"; node scripts/compare_report.mjs; }   # docs/work/대조.md (AI 안 씀)
       - name: 바뀌었으면 커밋
         if: ${{ !inputs.probe && !inputs.probe_myhome && steps.guard.outputs.skip != 'true' }}
         run: |
@@ -104,3 +111,10 @@ jobs:
         run: python3 scripts/indexnow.py "$RUNNER_TEMP/indexnow.txt"   # 바뀐 공고 페이지가 없거나 Variables INDEXNOW_KEY 가 없으면 아무것도 안 함
         env:
           INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY }}
+      - name: Python 판 비교만 (녹화 응답 재생 · 파일 안 씀)
+        if: ${{ !inputs.probe && !inputs.probe_myhome && steps.guard.outputs.skip != 'true' }}
+        continue-on-error: true   # Python 이전 확인 기간만 (docs/design/Python이전.md) · 커밋·IndexNow 가 끝난 뒤라 결과와 상관없이 피드는 이미 반영됨 · 사이트·AI 에 새 요청 없음
+        timeout-minutes: 5
+        run: python3 scripts/verify/compare_live.py "$RUNNER_TEMP/feed_rec.jsonl" feed/notices.json "$RUNNER_TEMP/danji_before.json"
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}   # 키 모양을 로그에서 *** 로 지우는 데만 씀 (요청은 녹화 재생이라 안 보냄)
