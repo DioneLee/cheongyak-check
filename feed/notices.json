@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T11:49:16+09:00",
+ "updated": "2026-12-11T13:54:43+09:00",
  "source": "마이홈포털·LH 공식 API · SH·청년안심주택 게시판 · 롯데건설 엘리스(제목·링크)",
  "items": [
   {
@@ -1184,40 +1184,6 @@
      "k": "end",
      "l": "청약 마감",
      "d": "2026-12-04"
-    }
-   ],
-   "cr": null,
-   "ty": [],
-   "st": null,
-   "lm": ""
-  },
-  {
-   "id": "elyes-nc9yKGTHTbXq2oTaI_z_lw",
-   "org": "엘리스",
-   "title": "[어바니엘 가산] 공실세대 모집공고 (접수기간: 12/4~12/6)",
-   "region": "서울 금천구",
-   "kind": "민간임대",
-   "posted": "2026-12-04",
-   "from": "2026-12-04",
-   "to": "2026-12-06",
-   "url": "https://www.elyes.co.kr/post/recruit/detail?i_sNtCode=BHCT&nt_idx=nc9yKGTHTbXq2oTaI%2Fz%2Flw%3D%3D",
-   "time": "",
-   "startOnly": false,
-   "direct": true,
-   "closed": false,
-   "danji": "x-elyes-gasan",
-   "detail": false,
-   "dv": "",
-   "ev": [
-    {
-     "k": "start",
-     "l": "청약 시작",
-     "d": "2026-12-04"
-    },
-    {
-     "k": "end",
-     "l": "청약 마감",
-     "d": "2026-12-06"
     }
    ],
    "cr": null,
@@ -2466,6 +2432,40 @@
     "exit": "15"
    },
    "lm": "2026-12-02 05:52"
+  },
+  {
+   "id": "elyes-Gan2zQ1aaWovSJGrgEQ0iQ",
+   "org": "엘리스",
+   "title": "[어바니엘 천호] 공실세대 모집공고 (접수기간: 12/11~12/13)",
+   "region": "서울 강동구",
+   "kind": "민간임대",
+   "posted": "2026-12-11",
+   "from": "2026-12-11",
+   "to": "2026-12-13",
+   "url": "https://www.elyes.co.kr/post/recruit/detail?i_sNtCode=BHCT&nt_idx=Gan2zQ1aaWovSJGrgEQ0iQ%3D%3D",
+   "time": "",
+   "startOnly": false,
+   "direct": true,
+   "closed": false,
+   "danji": "x-elyes-cheonho",
+   "detail": false,
+   "dv": "",
+   "ev": [
+    {
+     "k": "start",
+     "l": "청약 시작",
+     "d": "2026-12-11"
+    },
+    {
+     "k": "end",
+     "l": "청약 마감",
+     "d": "2026-12-13"
+    }
+   ],
+   "cr": null,
+   "ty": [],
+   "st": null,
+   "lm": ""
   },
   {
    "id": "elyes-Uz0OVNftpzcyCz_mgKQqmg",
@@ -3746,6 +3746,34 @@
    ],
    "st": null,
    "lm": "2026-11-25 13:49"
+  },
+  {
+   "id": "elyes-fnJ-ytrUTlMKGdSaFrZWrw",
+   "org": "엘리스",
+   "title": "[남영역 롯데캐슬] 공실세대 모집공고 (공고일:'26.12.11)",
+   "region": "서울 용산구",
+   "kind": "청년안심주택(민간)",
+   "posted": "2026-12-11",
+   "from": "",
+   "to": "",
+   "url": "https://www.elyes.co.kr/post/recruit/detail?i_sNtCode=BHCT&nt_idx=fnJ%2BytrUTlMKGdSaFrZWrw%3D%3D",
+   "time": "",
+   "startOnly": false,
+   "direct": true,
+   "closed": false,
+   "danji": "20000574",
+   "detail": false,
+   "dv": "",
+   "ev": [],
+   "cr": null,
+   "ty": [],
+   "st": {
+    "n": "남영역",
+    "m": null,
+    "w": null,
+    "src": "name"
+   },
+   "lm": ""
   },
   {
    "id": "elyes-LxKaVSlLU4vQHpMRWrwD-A",
