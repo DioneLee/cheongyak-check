@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T01:49:12+09:00",
+ "updated": "2026-12-14T13:49:21+09:00",
  "source": "마이홈포털·LH 공식 API · SH·청년안심주택 게시판 · 롯데건설 엘리스(제목·링크)",
  "items": [
   {
@@ -3714,6 +3714,67 @@
    ],
    "st": null,
    "lm": "2026-11-25 13:49"
+  },
+  {
+   "id": "sh-314674",
+   "org": "SH",
+   "title": "[청년형] 특화형 매입임대주택(서초구) 입주자 모집 공고(운영기관 : 한지붕 협동조합)",
+   "region": "서울 서초구",
+   "kind": "매입임대",
+   "posted": "2026-12-14",
+   "from": "",
+   "to": "",
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=314674",
+   "time": "",
+   "startOnly": false,
+   "direct": false,
+   "closed": false,
+   "danji": "",
+   "detail": true,
+   "dv": "1bf85a4548",
+   "ev": [],
+   "cr": {
+    "c": [
+     {
+      "k": "age",
+      "min": 19,
+      "max": 39
+     },
+     {
+      "k": "homeless",
+      "scope": "본인"
+     },
+     {
+      "k": "single"
+     },
+     {
+      "k": "car",
+      "max": 4542
+     },
+     {
+      "k": "asset",
+      "max": 34500
+     },
+     {
+      "k": "income",
+      "pct": 100,
+      "amt": {
+       "1": 458
+      }
+     }
+    ],
+    "x": 3
+   },
+   "ty": [
+    {
+     "n": "501호 (방 0개)",
+     "a": 25.83,
+     "dep": 5500,
+     "rent": 51.1
+    }
+   ],
+   "st": null,
+   "lm": "2026-12-14 13:51"
   },
   {
    "id": "elyes-fnJ-ytrUTlMKGdSaFrZWrw",
