@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "source": "서울시 청년안심주택 단지 정보 · 모집공고 게시판 (soco.seoul.go.kr)",
  "danji": [
   {
@@ -2102,7 +2102,7 @@
    "ll": null,
    "viewAt": "2026-12-09",
    "base": "",
-   "status": "청약중",
+   "status": "",
    "first": "2026-12-01",
    "bbs": 1,
    "extra": 0,
