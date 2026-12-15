@@ -262,10 +262,10 @@ ok('캘린더: 일정 있는 공고는 버튼 · 없는 공고는 "일정은 공
   q('#subFeed [data-ftab="now"]').click(); await W(50);
   let copied = ''; Object.defineProperty(fw.navigator, 'clipboard', { configurable: true, value: { writeText: async s => { copied = s; } } });
   const sb = q('#subFeed [data-share="youth-6720"]'); sb.click(); await W(50);
-  ok('공유(PC): 링크 복사 · "{공고명} · 마감 {날짜} · 신청 가능한지 3분 판정" + 새 주소 #n/{id} · 버튼 "복사했어요"', copied === '건대입구역 더포디엄830 · 마감 2026.11.10 · 신청 가능한지 3분 판정\nhttps://seoul-cheongyak-check.pages.dev/#n/youth-6720' && sb.textContent === '복사했어요', copied);
+  ok('공유(PC): 주소만 복사 (#n/{id}) · 버튼 "복사했어요"', copied === 'https://seoul-cheongyak-check.pages.dev/#n/youth-6720' && sb.textContent === '복사했어요', copied);
   let shared = null; const mm = fw.matchMedia; fw.navigator.share = async o => { shared = o; }; fw.matchMedia = s => s === '(pointer: coarse)' ? { matches: true } : mm.call(fw, s);
   q('#subFeed [data-share="elyes-d1"]').click(); await W(50); fw.matchMedia = mm; delete fw.navigator.share;
-  ok('공유(휴대폰): 공유 창 · 제목 · 주소', shared?.url === 'https://seoul-cheongyak-check.pages.dev/#n/elyes-d1' && shared.title.startsWith('어바니엘 염창') && shared.text.endsWith('· 마감 2026.11.20 · 신청 가능한지 3분 판정'), JSON.stringify(shared)); }
+  ok('공유(휴대폰): 공유 창에 주소만 (제목·글 없음)', JSON.stringify(shared) === JSON.stringify({ url: 'https://seoul-cheongyak-check.pages.dev/#n/elyes-d1' }), JSON.stringify(shared)); }
 delete fw.__today;
 { const yn = fw.eval('state.subs.notices[0]');
   fw.eval('setFeed')({ updated: '', source: '', items: [{ ...fi('m1', '2099-01-01'), title: '[정정공고] ' + yn.name, posted: '2026-11-05' }, { ...fi('x1', '2099-01-02'), title: '[SH] 아무개 행복주택 입주자모집공고', url: 'https://www.i-sh.co.kr/x?seq=1', cr: { c: [{ k: 'age', min: 19, max: 39 }, { k: 'homeless', scope: '세대' }], x: 1 } }, { ...fi('x2', '2099-01-03'), title: '[LH] 기준 없는 공고' }] }); await W(80);

@@ -40,7 +40,7 @@ const until = async (f, ms = 15000) => { for (let i = 0; i < ms / 200; i++) { if
       ok(`${w} ${eng}: 지도 위 안내 = 지도에 ${withGu}건 · ${gone}건은 위치(구)를 몰라 빠짐 (없으면 숨김)`, s.nextElementSibling === q('#feedMap .gmap') && (gone ? s.textContent.startsWith(`지도에 ${withGu}건`) && s.textContent.includes(`${gone}건은 위치(구)를 몰라`) && !q('#feedMap .mapnote').textContent.includes('구를 모르는') : s.textContent === ''), s.textContent); }
     // 동그라미 → 확대 → 역 핀 → 이름 → 목록
     const big = qa('#feedMap .mgu').sort((a, b) => +b.textContent.match(/\d+$/)[0] - +a.textContent.match(/\d+$/)[0])[0];
-    big.click(); await W(1200);
+    big.click(); await until(() => m.zoom() >= 13 && qa('#feedMap .mbld, #feedMap .mpin').length > 0, 5000);   // 고정 대기는 가끔 모자람 (2026-12-15)
     ok(`${w} ${eng}: 동그라미 누름 → 확대(13 이상) · 건물 점 또는 역 핀`, m.zoom() >= 13 && qa('#feedMap .mbld, #feedMap .mpin').length > 0, `zoom ${m.zoom()} · 점 ${qa('#feedMap .mbld').length} · 역 ${qa('#feedMap .mpin').map(e => e.textContent).join(' / ')}`);
     qa('#feedMap .mbld, #feedMap .mpin')[0].click(); await W(600);
     const btn = q('#feedMap .mpop [data-mapgo]'), id = btn?.dataset.mapgo;
@@ -73,7 +73,7 @@ const until = async (f, ms = 15000) => { for (let i = 0; i < ms / 200; i++) { if
     ok(`${w} ${eng}: 구 동그라미 ${boxes.length}개가 서로 덮지 않음`, boxes.length > 10 && !hit.length, hit.join(' '));
     // 건물 점 = 단지 좌표 그대로 (서울시·엘리스 단지 화면 지도 값)
     const withLl = fw.eval('[...danji.danji, ...danji.other].filter(d => d.ll).map(d => ({ id: d.id, ll: d.ll }))'), pick = withLl.find(x => x.id.startsWith('x-')) || withLl[0];
-    dm.view(pick.ll, 16); await W(1000);
+    dm.view(pick.ll, 16); await until(() => dm.marks.some(k => k.cls === 'mbld') && qa('#danjiMap .mbld em').length > 0, 5000);
     const at = dm.marks.filter(k => k.cls === 'mbld').map(k => k.ll), same = at.some(p => Math.abs(p[0] - pick.ll[0]) < 1e-9 && Math.abs(p[1] - pick.ll[1]) < 1e-9);
     ok(`${w} ${eng}: 단지 ${withLl.length}/${dAll}곳 건물 좌표 · 확대하면 '${pick.id}' 자리에 건물 점 · 이름 붙음(15 이상)`, withLl.length >= dAll - 10 && same && qa('#danjiMap .mbld em').length > 0, `${pick.id} ${pick.ll} · 점 ${at.length}`);
     dm.view([37.5565, 126.978], 11); await W(600);

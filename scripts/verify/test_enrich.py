@@ -76,7 +76,7 @@ def test_real_feed_same_as_node(tmp_path):   # 지금 저장소의 진짜 공고
     assert now_r['sh-313843'] == '서울' and now_r['sh-314150'] == '서울'   # 보증금지원형 = SH 본사 주소라 안 씀 · 자립준비청년 = '6개 자치구'
     st = {i['id']: i['st'] for i in json.loads(out['node']['it'])}   # 단지 좌표·단지 역 이름 (docs/design/역_정보.md)
     assert st['elyes-Uz0OVNftpzcyCz_mgKQqmg'] == {'n': '노량진역', 'm': 454, 'w': 9, 'src': 'geo'}   # 어바니엘 한강: 상세 주소 없음 → 단지 좌표
-    assert st['youth-6885'] == {'n': '서울대벤처타운역', 'm': None, 'w': None, 'src': 'name'}   # 아는 역이 역 목록에 없음(신림선) → 봉천역을 고르지 않고 이름만
+    assert st['youth-6885'] == {'n': '서울대벤처타운역', 'exit': '2', 'm': None, 'w': None, 'src': 'name'}   # 아는 역이 역 목록에 없음(신림선) → 봉천역을 고르지 않고 이름만 · 출구는 단지 표 '2번 출구'(2026-12-15 단지 갱신부터)
 
 def test_station_from_danji_same_as_node(tmp_path):   # 단지 좌표·단지 역 이름 경우별 (docs/design/역_정보.md) · Node 판과 같게
     base = {'org': '엘리스', 'region': '서울', 'kind': '민간임대', 'posted': '2026-12-01', 'from': '', 'to': '', 'url': '', 'time': '', 'startOnly': False, 'direct': True, 'closed': False,
