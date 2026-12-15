@@ -24,6 +24,8 @@
 <link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5.3.1/500.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5.3.1/700.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/jua@5.3.1/400.css" rel="stylesheet">
+<script>try { const t = localStorage.getItem('cheongyak-theme') ?? 'peach'; if (t !== 'forest') document.documentElement.dataset.theme = t; } catch (e) { document.documentElement.dataset.theme = 'peach'; }</script>
 <style>
 /* 청약 체크 디자인 토큰 — 쿨 그레이 · 블루 핀테크 (2026-11-10). 여기 없는 색을 새로 쓰지 않는다.
    --*-ink: 상태색을 글자로 쓸 때 (밝은 배경 위 대비 4.5:1 이상이 되게 먹색과 섞은 값). 면·점·막대는 원래 색 그대로 */
@@ -93,7 +95,7 @@ input:focus, select:focus, textarea:focus { outline: none; background: var(--pap
 .app-header .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--s2); }
 .brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font: 800 18px/1 var(--sans); letter-spacing: -0.03em; flex: none; }
 .brand img { width: 28px; height: 28px; border-radius: 8px; }
-.chips { display: flex; gap: 2px; padding: 4px; border-radius: var(--pill); background: var(--subtle); overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.chips { margin-left: auto; display: flex; gap: 2px; padding: 4px; border-radius: var(--pill); background: var(--subtle); overflow-x: auto; scrollbar-width: none; min-width: 0; }
 .chips::-webkit-scrollbar { display: none; }
 .chips button { min-height: 36px; padding: 0 12px; border-radius: var(--pill); font-size: 14px; white-space: nowrap; }
 /* 높이는 40px (36 이 아니라 — 터치 높이 40px 이상은 check.py 가 확인) */
@@ -166,6 +168,7 @@ input:focus, select:focus, textarea:focus { outline: none; background: var(--pap
 .fdet .dtgt { font-weight: 700; color: var(--accent-ink); }
 .fdet dl { display: grid; gap: 10px; margin: 8px 0 0; } .fdet dt { font: 700 13px/1.4 var(--sans); } .fdet dd { margin: 2px 0 0; }
 .sub-feed .fdet ul { margin: 0; padding-left: 18px; list-style: disc; } .sub-feed .fdet li + li { border-top: 0; } .fdet .dnote { margin-top: 10px; font-size: 12px; }
+.fdet .mycash { font-weight: 700; } .fdet .mycash.ok { color: var(--pass-ink); } .fdet .mycash.short { color: var(--fail-ink); }
 .sub-feed .ftools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 0 0 12px; border-bottom: 1px solid var(--line); }   /* 목록/지도 · 관심 공고 캘린더 한 줄 */
 .sub-feed .ftools .vtoggle { margin-bottom: 0; }
 /* 공고 세부 탭 (진행 중 · 예정 · 완료) — 맨 위 메뉴(.chips)와 같은 모양 · 검색 칸은 단지 탭(.dj-tools)과 같은 모양 */
@@ -222,7 +225,7 @@ input:focus, select:focus, textarea:focus { outline: none; background: var(--pap
 /* 네이버 지도 이름 목록 칸 (Leaflet 은 .leaflet-popup 이 감쌈) */
 .gmap .mpop.nv { position: relative; min-width: 200px; max-width: 260px; padding: 12px 34px 8px 14px; border-radius: 12px; background: var(--paper); color: var(--ink); box-shadow: 0 6px 20px rgba(0, 27, 55, 0.18); }
 .gmap .mpop .mx { position: absolute; top: 4px; right: 4px; width: 30px; height: 30px; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); font-size: 20px; line-height: 1; box-shadow: none; cursor: pointer; }
-.flist li.flash, .flist li.linked { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: var(--r1); }
+.flist li.flash { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: var(--r1); }
 .pitch { margin: 4px 0 var(--s2); color: var(--muted); font-size: 15px; line-height: 1.5; } .pitch b { color: var(--accent-deep); }
 .pitch .linkbtn { margin-left: 6px; white-space: nowrap; }
 .dj-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 16px 0 12px; border-bottom: 1px solid var(--line); }
@@ -504,7 +507,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent-deep); bo
 .sub-feed .foot { font-family: var(--mono); border-top-color: var(--rule); }
 .calask, .sub-feed .calask { border-radius: 0; background: var(--accent-soft); }
 .dj-tools { border-bottom-color: var(--line); }
-.flist li.flash, .flist li.linked { outline-color: var(--apricot); border-radius: 0; }
+.flist li.flash { outline-color: var(--apricot); border-radius: 0; }
 
 /* 띠·알림: 각 없이 연한 면 */
 .subs-next, .backup-tip, .moved, .dj-new, .import-banner, .ai-send, .demo-banner, .me-bar { border-radius: 0; box-shadow: none; }
@@ -554,6 +557,87 @@ table.rank th { font-family: var(--mono); font-weight: 700; letter-spacing: 0.04
 
 footer { border-top: 1px solid var(--rule); font-family: var(--mono); letter-spacing: 0.02em; }
 
+/* ===== 고를 수 있는 테마 (2026-12-15 사용자: 귀엽게 · 색은 연하게 · 여러 개 중 고르기) =====
+   html[data-theme] 가 있으면 아래가 '안내서(숲)' 테마를 덮어씀 · 없으면 숲 그대로. 고른 값은 localStorage 'cheongyak-theme'.
+   연한 파스텔: 띠·선택 알약은 연한 면 + 먹색 글자(대비 충분) · 진한 색(--accent-ink)은 글자에만. 제목은 Jua(둥근 글꼴). */
+:root[data-theme="peach"] { --bg: #FFF8F3; --subtle: #FDEEE6; --line: #F3E1D7; --rule: #EBD3C6; --hdr: #FFE9DF; --sel: #FFD3C2; --accent: #FFB59E; --accent-soft: #FFF0E9; --accent-deep: #B5533A; --accent-ink: #9E4630; --apricot: #FFE08A; --sage: #F08A6C; }
+:root[data-theme="sky"] { --bg: #F5FAFF; --subtle: #E6F1FC; --line: #DCE9F6; --rule: #C9DCEF; --hdr: #E3F0FD; --sel: #C7E1FB; --accent: #9CCBF7; --accent-soft: #EAF4FE; --accent-deep: #2F6EA8; --accent-ink: #275D8F; --apricot: #FFE08A; --sage: #5FA3E6; }
+:root[data-theme="lav"] { --bg: #F9F7FF; --subtle: #EFEAFC; --line: #E5DFF6; --rule: #D6CCF0; --hdr: #ECE6FD; --sel: #DCD0FA; --accent: #C3B1F5; --accent-soft: #F3EFFE; --accent-deep: #6A4FB8; --accent-ink: #5A42A0; --apricot: #FFD6E7; --sage: #9B82E6; }
+:root[data-theme] {
+  --paper: #FFFFFF; --ink: #2B2623; --muted: #6A615C; --on-accent: #2B2623;
+  --pass: #2FA97E; --warn: #E9A23B; --fail: #E0584F;
+  --r1: 16px; --r2: 22px;
+  --shadow: 0 4px 16px rgba(60, 40, 30, 0.06); --shadow-up: 0 10px 24px rgba(60, 40, 30, 0.10);
+  --serif: "Jua", "Pretendard", sans-serif;
+}
+:root[data-theme] body { font-synthesis: none; }   /* Jua 는 굵기 하나 → 가짜 굵게 안 함 */
+:root[data-theme] :is(.brand, .links-sec h1, .sec-title, .src-grid a b, .sub-feed .nm, .card h2, .tool h3, .wiz-step legend, .wiz-pick button b, .sub-head h3, .sig, .fit-home h4, details.tool.fold > summary b) { font-weight: 400; letter-spacing: 0; }
+
+/* 머리: 연한 띠 · 먹색 글자 */
+:root[data-theme] .app-header { background: var(--hdr); border-bottom: 1px solid var(--line); }
+:root[data-theme] .brand { color: var(--ink); font-size: 21px; }
+:root[data-theme] .chips a { color: var(--muted); }
+:root[data-theme] .chips a[aria-current="page"] { background: var(--paper); color: var(--ink); box-shadow: var(--shadow); }
+@media (hover: hover) { :root[data-theme] .chips a:not([aria-current="page"]):hover { color: var(--ink); } }
+
+/* 선택된 알약·탭: 진한 면 대신 연한 면 + 먹색 */
+:root[data-theme] :is(.sub-feed .ftabs button[aria-selected="true"], .vtoggle button[aria-pressed="true"], .sub-tabs [role="tab"][aria-selected="true"], .sub-feed .dbtn[aria-expanded="true"], .qm[open] summary, .sub-kind) { background: var(--sel); color: var(--ink); box-shadow: none; }
+:root[data-theme] :is(button.primary, .btn.primary, .filebtn:not(.ghost)) { background: var(--accent); color: var(--ink); }
+@media (hover: hover) { :root[data-theme] :is(button.primary, .btn.primary, .filebtn:not(.ghost)):hover { background: var(--sel); } }
+:root[data-theme] .sub-feed .dd.urgent { background: color-mix(in srgb, var(--fail) 16%, var(--paper)); color: var(--fail-ink); }   /* 마감 임박: 진한 빨강 면 대신 연한 면 + 진한 글자 */
+.src-grid a { position: relative; }
+.src-grid a::after { position: absolute; top: 14px; right: 14px; margin: 0; }
+
+/* 카드: 둥근 흰 카드 + 옅은 그림자 */
+:root[data-theme] :is(.card, .tool, .easy-card) { background: var(--paper); border-radius: var(--r2); border-top-color: transparent; box-shadow: var(--shadow); }
+:root[data-theme] :is(.links-sec, .danji-sec) .sub-feed { border-top-color: transparent; background: var(--paper); border-radius: var(--r2); box-shadow: var(--shadow); }
+:root[data-theme] .src-grid a { border-radius: var(--r1); background: var(--paper); border-top-color: transparent; box-shadow: var(--shadow); }
+@media (hover: hover) { :root[data-theme] .src-grid a:hover { transform: translateY(-2px); box-shadow: var(--shadow-up); } }
+:root[data-theme] :is(.sub-feed .fgroup, .sub-head, footer) { border-color: var(--rule); border-top-style: dotted; }
+:root[data-theme] .sub-head { border-top-color: transparent; border-bottom-style: dotted; border-bottom-color: var(--rule); }
+:root[data-theme] .sub-feed .org { color: var(--accent-ink); background: var(--accent-soft); }
+:root[data-theme] .sub-feed .fbtns [data-diag] { background: var(--apricot); }
+@media (hover: hover) { :root[data-theme] .sub-feed .fbtns [data-diag]:hover { background: var(--sel); } }
+
+/* 상세·이유: 둥근 연한 칸 */
+:root[data-theme] :is(.fdet, .fwhy) { background: color-mix(in srgb, var(--accent-soft) 45%, var(--paper)); border-radius: var(--r1); border-left-color: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+:root[data-theme] :is(.qm span, .calask, .sub-feed .calask, .flist li.flash, .subs-next, .backup-tip, .moved, .dj-new, .import-banner, .ai-send, .demo-banner, .me-bar, .stale-bar) { border-radius: var(--r1); }
+:root[data-theme] .qm span { border-left-color: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+:root[data-theme] .me-bar { border-top-color: transparent; box-shadow: var(--shadow); }
+
+/* 내 점수계산 */
+:root[data-theme] .wiz-bar { border-radius: var(--pill); background: var(--subtle); }
+:root[data-theme] .wiz-bar i { border-radius: var(--pill); background: var(--sage); }
+:root[data-theme] .easy-card { border-top-color: transparent; }
+:root[data-theme] :is(.fit-home, .sub-judge > div) { border-radius: var(--r1); border-top-color: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+:root[data-theme] .loan { border-radius: var(--r1); border-top-color: transparent; }
+:root[data-theme] .loan-bar { border-radius: var(--pill); }
+:root[data-theme] .gmap { border-radius: var(--r2); }
+
+/* 카드 크기는 테마와 상관없이 같게 (2026-12-15 사용자: 테마 바꾸면 카드 크기가 달라짐) — 테마는 색·모서리·그림자만 바꾼다 */
+.card, .tool, .easy-card { padding-left: var(--s2); padding-right: var(--s2); }
+.links-sec .sub-feed, .danji-sec .sub-feed { padding: 20px 16px 4px; }
+.src-grid a { padding: 14px 40px 14px 16px; margin-bottom: 10px; }
+.fit-home, .sub-judge > div { padding: var(--s2); }
+.wiz-bar { height: 8px; } .loan-bar { height: 12px; }
+.src-grid a b, .sub-feed .nm { font-family: var(--sans); font-weight: 700; letter-spacing: -0.01em; }   /* 카드 안 이름은 모든 테마 같은 글꼴 (글꼴 폭이 달라 줄바꿈·카드 높이가 달라졌음) · 큰 제목만 테마 글꼴 */
+/* 테마 고르기 (머리 오른쪽 동그라미 → 4개) */
+.theme-pick { position: relative; flex: none; }
+.theme-pick > summary { list-style: none; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; border-radius: 50%; }
+.theme-pick > summary::-webkit-details-marker { display: none; }
+.theme-pick > summary i { width: 22px; height: 22px; border-radius: 50%; background: conic-gradient(#FFB59E 0 25%, #9CCBF7 0 50%, #C3B1F5 0 75%, #5c7a66 0); box-shadow: 0 0 0 2px var(--paper); }
+.theme-pick ul { position: absolute; right: 0; top: 48px; margin: 0; padding: 8px; list-style: none; background: var(--paper); border-radius: 16px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14); display: grid; gap: 4px; min-width: 132px; z-index: 40; }
+.theme-pick li button { width: 100%; justify-content: flex-start; gap: 10px; background: transparent; color: var(--ink); font-weight: 500; border-radius: 12px; }
+.theme-pick li button[aria-pressed="true"] { background: var(--subtle); font-weight: 700; }
+.theme-pick li b { width: 18px; height: 18px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1); }
+
+/* 새 창 링크 표시: 화살표 대신 웃는 집 (2026-12-15 사용자: 화살표 딱딱함) · 색은 테마 따라 */
+a[target="_blank"]:not(.gmap a)::after, [data-kakao]::after { content: ""; display: inline-block; width: 1.05em; height: 1.05em; margin-left: 4px; vertical-align: -0.17em; background: var(--ext, var(--apricot)); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2.5c.5 0 1 .2 1.4.5l8 6.6c.9.8.4 2.2-.8 2.2H20v7.7A2.5 2.5 0 0 1 17.5 22h-11A2.5 2.5 0 0 1 4 19.5v-7.7H3.4c-1.2 0-1.7-1.4-.8-2.2l8-6.6c.4-.3.9-.5 1.4-.5zM9 13.2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm6 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm-5 4.3a.7.7 0 0 0-.5 1.2 4 4 0 0 0 5 0 .7.7 0 1 0-.9-1.1 2.6 2.6 0 0 1-3.2 0 .7.7 0 0 0-.4-.1z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2.5c.5 0 1 .2 1.4.5l8 6.6c.9.8.4 2.2-.8 2.2H20v7.7A2.5 2.5 0 0 1 17.5 22h-11A2.5 2.5 0 0 1 4 19.5v-7.7H3.4c-1.2 0-1.7-1.4-.8-2.2l8-6.6c.4-.3.9-.5 1.4-.5zM9 13.2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm6 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm-5 4.3a.7.7 0 0 0-.5 1.2 4 4 0 0 0 5 0 .7.7 0 1 0-.9-1.1 2.6 2.6 0 0 1-3.2 0 .7.7 0 0 0-.4-.1z'/%3E%3C/svg%3E") center / contain no-repeat; }
+:root[data-theme] { --ext: var(--sage); }
+/* 텔레그램 받기 링크는 소개글 아래 제 줄 (2026-12-15 사용자: 옆 글자와 붙어 보임) */
+.pitch .linkbtn { display: flex; width: fit-content; margin: 8px 0 0; }
+.flist li[tabindex="-1"]:focus { outline: none; }   /* 공유·지도에서 온 공고 줄: 초점은 옮기되(화면 읽기) 테두리는 안 그림 (2026-12-15 사용자) */
+
 /* 숫자 칸 맞춤 (고정폭 글꼴 대신) */
 .sub-feed .dd, .sub-feed .ftabs .n, .fit-home dd, .wiz-count { font-variant-numeric: tabular-nums; }
 /* ===== 마우스를 올렸을 때 (PC 만 · hover 가 되는 기기) — 움직임 줄이기 설정이면 맨 위 규칙이 전환을 끔 ===== */
@@ -592,10 +676,11 @@ footer { border-top: 1px solid var(--rule); font-family: var(--mono); letter-spa
   <nav class="chips" aria-label="메뉴">
     <a href="#notices" data-tab-link="notices danji">청약 공고</a><a href="#diag" data-tab-link="diag">내 점수계산</a>
   </nav>
+  <details class="theme-pick"><summary aria-label="화면 테마 고르기"><i></i></summary><ul id="themeList"></ul></details>
 </div></header>
 <main id="top">
   <div class="wrap"><section class="moved" id="movedBar" aria-labelledby="h-moved" hidden>
-    <p><b id="h-moved">주소가 바뀌었어요</b> · <a id="movedGo" href="#">새 주소 열기 ↗</a></p>
+    <p><b id="h-moved">주소가 바뀌었어요</b> · <a id="movedGo" href="#">새 주소 열기</a></p>
     <p>내 조건·공고·★는 이 주소에만 저장돼 있어요. <button type="button" class="ghost" id="movedExport">내 조건 옮기기</button> 로 받은 파일을 새 주소 맨 아래 '데이터 백업·옮기기' → JSON 파일 불러오기로 넣어 주세요.</p>
     <p>캘린더 구독도 새 주소로 다시 해 주세요</p><p class="msg" id="movedMsg" role="status"></p>
   </section></div>
@@ -605,12 +690,12 @@ footer { border-top: 1px solid var(--rule); font-family: var(--mono); letter-spa
     <p class="backup-tip" data-backup-tip="notices" hidden><span>가끔 백업해 두세요</span><button type="button" class="primary" data-backup-go>백업 받기</button><button type="button" class="ghost" data-backup-no>닫기</button><span class="msg" role="status"></span></p>
     <section class="dj-new" id="danjiNew" aria-labelledby="h-djnew" hidden><h2 id="h-djnew">관심 단지 새 공고</h2><ul></ul></section>
     <h1 id="h-links" class="tab-title" tabindex="-1">서울 진행중 공고</h1>
-    <p class="pitch">서울 청년·신혼 임대 공고, PDF 안 열고 내가 되는지 30초 확인<br>큰 청약 사이트에 잘 안 뜨는 청년안심주택·민간 단지 모집 공고까지<span id="directN"></span><a class="linkbtn" id="tgJoin" target="_blank" rel="noopener noreferrer" hidden>새 공고 텔레그램으로 받기 ↗</a><a class="linkbtn" id="tgMine" target="_blank" rel="noopener noreferrer" hidden>내 조건 맞춤 알림 받기 ↗</a></p>
+    <p class="pitch">서울 청년·신혼 임대 공고, PDF 안 열고 내가 되는지 30초 확인<br>큰 청약 사이트에 잘 안 뜨는 청년안심주택·민간 단지 모집 공고까지<span id="directN"></span><a class="linkbtn" id="tgJoin" target="_blank" rel="noopener noreferrer" hidden>새 공고 텔레그램으로 받기</a><a class="linkbtn" id="tgMine" target="_blank" rel="noopener noreferrer" hidden>내 조건 맞춤 알림 받기</a></p>
     <ul class="src-grid" aria-label="공고 원문 사이트">
-      <li><a href="https://apply.lh.or.kr" target="_blank" rel="noopener noreferrer"><b>LH 청약플러스 ↗</b><span>LH 임대·분양</span></a></li>
-      <li><a href="https://www.i-sh.co.kr" target="_blank" rel="noopener noreferrer"><b>SH 인터넷청약 ↗</b><span>서울 공공주택</span></a></li>
-      <li><a href="https://soco.seoul.go.kr/youth/main/main.do" target="_blank" rel="noopener noreferrer"><b>청년안심주택 ↗</b><span>서울 청년·신혼 임대</span></a></li>
-      <li><a href="https://www.myhome.go.kr" target="_blank" rel="noopener noreferrer"><b>마이홈포털 ↗</b><span>공공주택 모아보기</span></a></li>
+      <li><a href="https://apply.lh.or.kr" target="_blank" rel="noopener noreferrer"><b>LH 청약플러스</b><span>LH 임대·분양</span></a></li>
+      <li><a href="https://www.i-sh.co.kr" target="_blank" rel="noopener noreferrer"><b>SH 인터넷청약</b><span>서울 공공주택</span></a></li>
+      <li><a href="https://soco.seoul.go.kr/youth/main/main.do" target="_blank" rel="noopener noreferrer"><b>청년안심주택</b><span>서울 청년·신혼 임대</span></a></li>
+      <li><a href="https://www.myhome.go.kr" target="_blank" rel="noopener noreferrer"><b>마이홈포털</b><span>공공주택 모아보기</span></a></li>
     </ul>
     <p class="hint" id="nGone" role="status" hidden>공유받은 공고는 목록에서 빠졌어요. 마감 후 30일이 지나면 빠져요.</p>
     <section class="card sub-feed" id="subFeed" hidden></section>
@@ -637,7 +722,7 @@ footer { border-top: 1px solid var(--rule); font-family: var(--mono); letter-spa
         <p><b data-from-name></b> <span class="df-due" data-from-due></span></p>
         <div class="df-judge" data-from-judge></div>
         <p class="df-next">순위·점수·월 부담까지 보려면 이 공고문 PDF를 올려 주세요</p>
-        <div class="row" style="margin:0"><label class="filebtn" for="subPdf">PDF 올리기</label><a class="btn ghost small" target="_blank" rel="noopener noreferrer" data-from-url>공고문 원문 ↗</a></div></div>
+        <div class="row" style="margin:0"><label class="filebtn" for="subPdf">PDF 올리기</label><a class="btn ghost small" target="_blank" rel="noopener noreferrer" data-from-url>공고문 원문</a></div></div>
       <a class="subs-next" id="subsNext" href="#subJudge" hidden></a>
       <div class="tool sub-add" id="subAdd">
         <div class="ai-row" id="subAiRow"><label class="filebtn">공고문 PDF 올리기<input type="file" id="subPdf" accept="application/pdf,.pdf"></label>
@@ -648,7 +733,7 @@ footer { border-top: 1px solid var(--rule); font-family: var(--mono); letter-spa
           <div class="row"><button type="button" class="primary" data-go>AI로 읽기</button><button type="button" class="ghost" data-stop hidden>취소</button><span class="msg" data-msg role="status"></span></div></div>
         <ol class="sub-steps" id="subSteps">
           <li><b>공고문 PDF를 받아요.</b>
-            <span class="links"><a href="https://soco.seoul.go.kr/youth/main/main.do" target="_blank" rel="noopener noreferrer">청년안심주택 ↗</a><a href="https://www.i-sh.co.kr" target="_blank" rel="noopener noreferrer">SH 서울주택도시공사 ↗</a><a href="https://apply.lh.or.kr" target="_blank" rel="noopener noreferrer">LH 청약플러스 ↗</a></span></li>
+            <span class="links"><a href="https://soco.seoul.go.kr/youth/main/main.do" target="_blank" rel="noopener noreferrer">청년안심주택</a><a href="https://www.i-sh.co.kr" target="_blank" rel="noopener noreferrer">SH 서울주택도시공사</a><a href="https://apply.lh.or.kr" target="_blank" rel="noopener noreferrer">LH 청약플러스</a></span></li>
           <li><b>아래 문장을 복사해서 Claude나 Gemini에 PDF와 함께 붙여넣어요.</b>
             <textarea id="subPrompt" class="sub-prompt" readonly rows="5" aria-label="AI에 붙여넣을 문장"></textarea>
             <button type="button" class="ghost" id="subCopy">문장 복사하기</button></li>
@@ -743,7 +828,7 @@ footer { border-top: 1px solid var(--rule); font-family: var(--mono); letter-spa
       <p class="hint">공고 PDF 읽기에 Google Gemini를 써요. AI는 읽기만 하고, 자격 판정은 이 앱의 규칙이, 저장은 내가 해요.</p>
       <p class="hint" id="aiState"></p>
       <form class="ai-key" id="aiKeyForm"><label>내 Gemini 키 <span class="unit">(선택 · 이 기기에만 저장 · 내보내기 파일에 안 들어가요)</span><input id="aiKey" type="password" autocomplete="off" spellcheck="false" maxlength="100"></label>
-        <div class="row"><button class="primary" id="aiKeySave">키 저장</button><button type="button" class="ghost" id="aiKeyDel">키 지우기</button><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">키 받기 ↗</a><span class="msg" id="aiKeyMsg" role="status"></span></div></form>
+        <div class="row"><button class="primary" id="aiKeySave">키 저장</button><button type="button" class="ghost" id="aiKeyDel">키 지우기</button><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">키 받기</a><span class="msg" id="aiKeyMsg" role="status"></span></div></form>
     </details>
       <details class="tool fold sub-adv" id="subAdv"><summary><b>공고 JSON 직접 고치기</b> <span class="hint">공고 원문 JSON</span></summary>
         <div class="io-row"><label class="filebtn ghost">공고 JSON 파일 불러오기<input type="file" id="subFile" accept="application/json,.json"></label></div>
@@ -753,10 +838,10 @@ footer { border-top: 1px solid var(--rule); font-family: var(--mono); letter-spa
   </section>
       <template id="subQm"><i data-qm="sp"><details class="qm"><summary aria-label="특별공급 설명">?</summary><span>신혼부부·청년처럼 조건이 맞는 사람만 따로 뽑는 몫이에요. 소득·자산 기준이 있고 순위대로 뽑아요.</span></details></i><i data-qm="ge"><details class="qm"><summary aria-label="일반공급 설명">?</summary><span>조건(나이·무주택 등)만 맞으면 누구나 신청하는 몫이에요. 추첨으로 뽑아요.</span></details></i><i data-qm="hl"><details class="qm"><summary aria-label="무주택세대구성원 설명">?</summary><span>주민등록등본에 같이 올라 있는 가족 모두가 집이 없다는 뜻이에요.</span></details></i><i data-qm="hh"><details class="qm"><summary aria-label="가구원 수 설명">?</summary><span>등본에 같이 올라 있는 사람 수예요. 부부 2명에 자녀·태아를 더해요.</span></details></i><i data-qm="ri"><details class="qm"><summary aria-label="소득 순위 설명">?</summary><span>특별공급에서 소득이 낮을수록 먼저 뽑혀요. 기준의 100% 이하 1순위, 110% 이하 2순위, 120% 이하 3순위예요.</span></details></i><i data-qm="rr"><details class="qm"><summary aria-label="지역 순위 설명">?</summary><span>사는 곳이나 직장이 그 단지가 있는 구면 1순위, 서울이면 2순위, 그 밖이면 3순위예요.</span></details></i></template>
 </main>
-<script src="lib/feed-tools.js?v=2026-12-15c"></script><!-- ?v 는 sw.js VERSION 과 같게: 예전 서비스 워커의 저장본(옛 lib)을 쓰지 않게 · check.py 가 확인 -->
+<script src="lib/feed-tools.js?v=2026-12-15e"></script><!-- ?v 는 sw.js VERSION 과 같게: 예전 서비스 워커의 저장본(옛 lib)을 쓰지 않게 · check.py 가 확인 -->
 <footer><div class="wrap">
   <p>계산은 이 브라우저 안에서만 해요. 입력한 내 상황(생년월일·소득·자산)과 공고는 이 기기에만 저장되고, 회원가입·서버 저장은 하지 않아요. 방문 수만 쿠키 없는 Cloudflare Web Analytics로 세요. 통근 길찾기를 누를 때만 단지·회사 주소를 OpenStreetMap 위치 검색에 보내요. '지도'를 누를 때만 네이버 지도를 불러와요(내 조건은 보내지 않아요). AI 읽기를 쓸 때만 공고문을 Google Gemini로 보내요. 캘린더 파일은 브라우저에서 만들어져요. 관심 공고(★)·'신청 가능' 판정도 이 기기에서만 저장·계산하고 서버로 보내지 않아요. 구독 캘린더(webcal)에는 공고 공개 일정만 들어 있어요.</p>
-  <p>공고 출처: 마이홈포털·LH 공공데이터 API, SH·서울 청년안심주택(원문 링크), 롯데건설 엘리스(제목·링크) · 지금은 서울 공고만 보여 줘요 · <a href="terms.html">이용약관</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="#settings">데이터 백업·옮기기</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLSe8gYFNOHT7pgHEUZB-1p3AeTqBryBEqUjRCeIbij1mcSL7RQ/viewform" target="_blank" rel="noopener noreferrer">의견 보내기 ↗</a></p>
+  <p>공고 출처: 마이홈포털·LH 공공데이터 API, SH·서울 청년안심주택(원문 링크), 롯데건설 엘리스(제목·링크) · 지금은 서울 공고만 보여 줘요 · <a href="terms.html">이용약관</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="#settings">데이터 백업·옮기기</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLSe8gYFNOHT7pgHEUZB-1p3AeTqBryBEqUjRCeIbij1mcSL7RQ/viewform" target="_blank" rel="noopener noreferrer">의견 보내기</a></p>
   <nav id="seoLinks" class="seo-links" aria-label="공고 페이지"><p><a href="/n/">서울 청약·임대 공고 전체 보기</a></p><details><summary>최근 공고</summary>
 <!-- 공고 링크 시작: scripts/pages.mjs 가 피드마다 채움 (손으로 고치지 않기) -->
 <ul><li><a href="/n/sh-314905">[청년형] 특화형 매입임대주택 입주자 모집 공고(운영기관 : 백암복지재단)</a></li><li><a href="/n/sh-314674">[청년형] 특화형 매입임대주택(서초구) 입주자 모집 공고(운영기관 : 한지붕 협동조합)</a></li><li><a href="/n/sh-314821">동작구 신혼부부(수요자맞춤형)주택 잔여세대 입주자 모집 공고</a></li><li><a href="/n/elyes-fnJ-ytrUTlMKGdSaFrZWrw">[남영역 롯데캐슬] 공실세대 모집공고 (공고일:&#39;26.12.11)</a></li><li><a href="/n/elyes-Gan2zQ1aaWovSJGrgEQ0iQ">[어바니엘 천호] 공실세대 모집공고 (접수기간: 12/11~12/13)</a></li><li><a href="/n/elyes-LxKaVSlLU4vQHpMRWrwD-A">[어바니엘 충정로] 공실세대 모집공고 (공고일:&#39;26.12.11)</a></li><li><a href="/n/elyes-mmMV_Pdw-BE2tMGrgzrQuw">[독산역 롯데캐슬] 59타입 재임대 모집공고(접수일시: &#39;26. 12.18(금) 10시~15시)</a></li><li><a href="/n/elyes-OK9S36Mftv9Oq78rHIFpTw">[어바니엘 염창] 공실세대 모집공고 (접수기간: 12/11~12/13)</a></li><li><a href="/n/elyes-Uz0OVNftpzcyCz_mgKQqmg">[어바니엘 한강] 공실세대 모집공고 (접수기간: 12/11~12/13)</a></li><li><a href="/n/elyes-YsfZy9Do8biFc4sSsSBqTA">[용산원효루미니] 추가모집공고(접수일 &#39;26.12.15)</a></li><li><a href="/n/youth-6931">[민간임대] 마장역 한영스테이 추가모집공고</a></li><li><a href="/n/youth-6932">[민간임대] 대흥역 리마크빌 마포 추가모집공고</a></li><li><a href="/n/youth-6933">[민간임대] 홍대입구역 맹그로브창천 추가모집공고</a></li><li><a href="/n/youth-6934">[민간임대] 청량리역 퀸즈W 청량리역 추가모집공고</a></li><li><a href="/n/youth-6935">[민간임대] 태릉입구역 와이엔타워 추가모집공고</a></li><li><a href="/n/sh-314619">[토지임대부 사회주택] 옥류서원 입주자 모집 공고문</a></li><li><a href="/n/youth-6930">[민간임대] 교대역 도무스서초 최초모집공고</a></li><li><a href="/n/sh-314237">마곡 이음스테이(도전숙) 입주자 모집 공고</a></li><li><a href="/n/elyes-9dE19Z6VlXY_9opsZAzSiw">[문래 롯데캐슬] 재임대 모집공고(공고일 26.12.04)</a></li><li><a href="/n/elyes-FclwNcEwTApzr0K1IKhdDQ">[어바니엘 충정로] 공실세대 모집공고 (공고일:&#39;26.12.04)</a></li></ul>
@@ -1090,7 +1175,7 @@ const termsOk = () => { if (termsMem === TERMS_V) return true; try { return loca
 const TERMS_CARD = `<div class="easy-card terms-card"><p class="terms-h">결과를 보기 전에 한 번 확인해 주세요</p>
   <ul><li>무료로 제공하는 참고용 예비 판정이에요. 모집공고문 원문이 우선이에요.</li><li>내가 넣은 값이나 AI가 읽은 공고 값이 틀리면 결과도 틀릴 수 있어요.</li>
   <li>최종 자격·순위는 사업 주체의 심사로 정해져요. 고의나 중대한 과실이 아닌 손해는 책임지지 않아요.</li><li>입력한 내용은 이 기기에만 저장돼요.</li></ul>
-  <div class="row"><button type="button" class="primary" data-terms-ok>확인했어요</button><a href="terms.html" target="_blank" rel="noopener noreferrer">이용약관 전체 보기 ↗</a></div></div>`;
+  <div class="row"><button type="button" class="primary" data-terms-ok>확인했어요</button><a href="terms.html" target="_blank" rel="noopener noreferrer">이용약관 전체 보기</a></div></div>`;
 // 피드 공고 ↔ 내 공고: 이름(정정·괄호·공고 글자 뺀 것)이 겹치거나, 원문 주소(물음표가 있는 글 주소)가 같으면 같은 공고로 본다
 const nmKey = s => String(s || '').replace(/\[[^\]]*\]|\([^)]*\)/g, '').replace(/정정|변경|재공고|입주자|모집|공고문?|추가|최초|[\s·.,\-_&]/g, '');
 const sameName = (a, b) => { const x = nmKey(a), y = nmKey(b); return x.length >= 3 && y.length >= 3 && (x.includes(y) || y.includes(x)); };
@@ -1111,7 +1196,7 @@ function renderSubs() {
       : `<div class="sub-card"><h4>${esc(n.name)}</h4><p class="hint">${esc(n.kind)} · 공고일 ${md2(n.noticeDate)} (자격 판단 기준일) · ${esc(n.addr)}${n.cite.date ? ` · 근거 ${esc(n.cite.date)}` : ''}</p><p>${esc(n.summary)}</p>
           <ul class="notes">${n.notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
           <div class="row" style="align-items:end">
-            ${safeUrl(n.url) ? `<a class="btn ghost small" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener noreferrer">공고 사이트 ↗</a>` : ''}
+            ${safeUrl(n.url) ? `<a class="btn ghost small" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener noreferrer">공고 사이트</a>` : ''}
             <button type="button" class="small ghost" data-nics="${n.id}">일정 .ics 내려받기</button><button type="button" class="small ghost" data-nedit="${n.id}">공고 JSON 고치기</button><button type="button" class="small danger" data-ndel="${n.id}">공고 지우기</button></div></div>`).join('')
       || '<p class="hint" style="margin-top:12px">아직 넣은 공고가 없어요.</p>';
   }
@@ -1163,15 +1248,15 @@ function renderSubs() {
         ${over.map(t => `<p class="over">${t}</p>`).join('')}
         <details class="easy-more" data-glid="sub-loan|${key}"${glOpen.has(`sub-loan|${key}`) ? ' open' : ''}><summary>보증금 대출 · 내 돈 계산기 열기</summary>${loanBox(`sub|${key}|${o.supply}|${o.i}`, o.deposit, false)}</details>
         ${subDemo ? '' : `<div class="commute-find"><label>회사 주소 <span class="unit">한 번 넣으면 기억해요</span><input data-workaddr maxlength="80" placeholder="예: 서울 영등포구 여의대로 108" value="${esc(S.workAddr ?? '')}"></label>
-             <button type="button" class="ghost" data-kakao="${esc(n.addr)}" ${S.workAddr ? '' : 'disabled'}>카카오맵에서 통근 시간 보기 ↗</button><span class="hint" data-kakaomsg role="status"></span>
+             <button type="button" class="ghost" data-kakao="${esc(n.addr)}" ${S.workAddr ? '' : 'disabled'}>카카오맵에서 통근 시간 보기</button><span class="hint" data-kakaomsg role="status"></span>
              <p class="hint">출발은 이 단지 주소, 도착은 회사 주소로 대중교통 길찾기가 열려요.</p></div>`}
-        <div class="act"><a class="btn" href="${SUITABLE}" target="_blank" rel="noopener noreferrer">SUITABLE HOME에서 다른 집과 비교하기 ↗</a></div></div>`; })();
+        <div class="act"><a class="btn" href="${SUITABLE}" target="_blank" rel="noopener noreferrer">SUITABLE HOME에서 다른 집과 비교하기</a></div></div>`; })();
     const nx = n.schedule.filter(e => e.to >= t).sort((a, b) => a.from.localeCompare(b.from))[0], dd = nx && ddayOf(nx, t);
     const next = nx ? `<div class="next-do"><span class="dd ${dd.soon ? 'soon' : ''}">${dd.txt}</span><span>다음 할 일: ${mdLong(nx.from)}${nx.from !== nx.to ? '부터' : ''} ${esc(nx.label.replace(/\s*\(.*\)$/, ''))}</span><button type="button" class="small ghost" data-nics="${n.id}">캘린더에 저장</button></div>` : '';
     metas.push({ n, sig });
-    const page = (n.cite.rules || '').match(/p\.?\s*(\d+)/i)?.[1], fx = fixOf(n), src = safeUrl(n.url) ? `<a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener noreferrer">공고문 원문 ↗</a>` : '';
+    const page = (n.cite.rules || '').match(/p\.?\s*(\d+)/i)?.[1], fx = fixOf(n), src = safeUrl(n.url) ? `<a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener noreferrer">공고문 원문</a>` : '';
     return `<div class="easy-card sub-card">${headOf(n)}
-      ${fx ? `<p class="fixnote">판정 기준일 이후 정정공고가 있어요 · ${safeUrl(fx.url) ? `<a href="${esc(safeUrl(fx.url))}" target="_blank" rel="noopener noreferrer">원문 확인 ↗</a>` : '원문 확인'}</p>` : ''}
+      ${fx ? `<p class="fixnote">판정 기준일 이후 정정공고가 있어요 · ${safeUrl(fx.url) ? `<a href="${esc(safeUrl(fx.url))}" target="_blank" rel="noopener noreferrer">원문 확인</a>` : '원문 확인'}</p>` : ''}
       <p class="sig ${sig[0]}" role="status">${sig[1]}</p>
       <p class="basis">예비 판정 · ${esc(n.short)} 공고문 ${page ? `p.${page} ` : ''}기준 · 최종 자격은 사업 주체 심사로 정해져요${src ? ` · ${src}` : ''}</p>
       ${n.src === 'ai' ? '<p class="basis ai">AI가 공고문을 읽어 만든 값이에요. 소득·자산 기준은 원문과 맞춰 보세요.</p>' : ''}
@@ -1319,9 +1404,9 @@ function feedRow(i, t, done, ph = phaseOf(i, t)) {
   const start = i.startOnly ? i.to : i.from, tag = ph === 'done' ? '<span class="dd mute">마감됨</span>' : ph === 'plan' ? `<span class="dd">접수 D-${daysBetween(t, start)}</span>` : i.to === t ? '<span class="dd urgent">오늘 마감</span>' : range ? `<span class="dd${daysBetween(t, i.to) <= 3 ? ' urgent' : ''}">${range}</span>` : dd && !dd.past ? `<span class="dd${ph !== 'plan' && daysBetween(t, i.to) <= 3 ? ' urgent' : ''}">${dd.txt}</span>` : isNew ? '<span class="dd new">새 공고</span>' : '';
   let org = ORG_KO[i.org] || i.org, kind = i.kind.startsWith(org) ? i.kind.slice(org.length).replace(/^\((.*)\)$/, '$1') : i.kind;   // 청년안심주택(민간) → 민간
   if (i.direct) { org = `단지 직접 · ${org}${i.kind === '민간임대' ? ' · 민간임대' : ''}`; if (i.kind === '민간임대') kind = ''; }   // 단지 운영사 사이트에만 올라온 공고
-  const st = feedTitle(i), nm = safeUrl(i.url) ? `<a class="nm" href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener noreferrer" title="${esc(i.title)}">${esc(st)} ↗</a>` : `<span class="nm" title="${esc(i.title)}">${esc(st)}</span>`;
+  const st = feedTitle(i), nm = safeUrl(i.url) ? `<a class="nm" href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener noreferrer" title="${esc(i.title)}">${esc(st)}</a>` : `<span class="nm" title="${esc(i.title)}">${esc(st)}</span>`;
   const star = `<button type="button" class="star" data-star="${esc(i.id)}" aria-pressed="${stars.has(i.id)}" aria-label="관심 공고${stars.has(i.id) ? ' 빼기' : '로 표시'}">${stars.has(i.id) ? '★' : '☆'}</button>`;
-  const open = detOpen.has(i.id), btn = i.detail ? `<button type="button" class="dbtn" data-detail="${esc(i.id)}" aria-expanded="${open}">상세보기</button>` : safeUrl(i.url) ? `<a class="dbtn dlink" href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener noreferrer">공고 원문 보기 ↗</a>` : '';
+  const open = detOpen.has(i.id), btn = i.detail ? `<button type="button" class="dbtn" data-detail="${esc(i.id)}" aria-expanded="${open}">상세보기</button>` : safeUrl(i.url) ? `<a class="dbtn dlink" href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener noreferrer">공고 원문 보기</a>` : '';
   const fix = /정정|변경|재공고/.test(i.title) ? '<span class="dd fix">정정공고</span>' : '';   // 예전 공고는 피드 만들 때 숨김 (scripts/feed.mjs buildFeed)
   const jr = done && window.FeedTools ? FeedTools.judge(state.subs.me, i.cr, { tier: state.subs.tab, today: t, seen: state.subs.seen || {} }) : null, wo = whyOpen.has(i.id);
   const jb = jr ? `<button type="button" class="jb ${JB[jr.st][0]}" data-why="${esc(i.id)}" aria-expanded="${wo}">${JB[jr.st][1]}</button>` : '';
@@ -1377,7 +1462,7 @@ function normDet(x) {
     notice: x?.notice && typeof x.notice === 'object' && !Array.isArray(x.notice) ? x.notice : null };   // 자동 갱신이 미리 읽은 진단용 값 (사이트 PDF 올리기와 같은 형식 · 쓰기 전에 noticeProblems)
 }
 // 글 속 http(s) 주소만 링크로 (나머지는 글자 그대로)
-const linkify = v => String(v || '').split(/(https?:\/\/[^\s<>"'),]+)/).map((p, k) => k % 2 && safeUrl(p) ? `<a href="${esc(safeUrl(p))}" target="_blank" rel="noopener noreferrer">${esc(p)} ↗</a>` : esc(p)).join('');
+const linkify = v => String(v || '').split(/(https?:\/\/[^\s<>"'),]+)/).map((p, k) => k % 2 && safeUrl(p) ? `<a href="${esc(safeUrl(p))}" target="_blank" rel="noopener noreferrer">${esc(p)}</a>` : esc(p)).join('');
 // ---------- 공고 상세 · 보증금 대출 계산 (참고용 · docs/design/대출계산.md) ----------
 // 금리는 Worker /rates 가 그때그때 금감원 API 에서 받아 준다 (약관: 저장 금지 → 이 화면 메모리에만)
 const RATE_URL = 'https://cheongyak-feed-cron.demolee.workers.dev/rates';
@@ -1397,11 +1482,15 @@ function loanBlock(i) {
   const ty = (i.ty || []).filter(t => t.dep > 0); if (!ty.length) return '';
   if (rates === undefined) { rates = 0; fetch(RATE_URL).then(r => r.ok ? r.json() : null).catch(() => null).then(j => { rates = j?.ok && j.items?.length ? j : null; paintRates(); }); }
   const g = new Map(); for (const t of ty) g.set(t.dep, [...(g.get(t.dep) || []), t.n]);   // 같은 보증금은 한 줄
-  const youth = /청년안심/.test(i.kind);
-  return `<ul>${[...g].map(([dep, ns]) => { const loan = Math.round(dep * 0.8);
-    return `<li><b>${esc(ns[0] || '보증금')}${ns.length > 1 ? ` 외 ${ns.length - 1}` : ''}</b> 보증금 ${won(dep)} → 대출 최대 ${won(loan)} · <b>내 돈 최소 ${won(dep - loan)}</b><br><span class="unit" data-rate="${loan}">${esc(rateTxt(loan))}</span>`
+  const youth = /청년안심/.test(i.kind), cash = state.settings.myCash || 0;   // 가진 돈 = 돈 조건 '지금 가진 돈' (docs/design/대출계산.md)
+  return `<ul>${[...g].map(([dep, ns]) => { const loan = Math.round(dep * 0.8), use = dep - cash;   // use: 가진 돈을 다 넣고 빌릴 돈
+    const mine = use <= 0 ? '<span class="mycash ok">가진 돈으로 보증금 전부 낼 수 있어요 (대출 없이)</span>'
+      : use <= loan ? `<span class="mycash ok">가진 돈으로는 대출 ${won(use)}만 받으면 돼요</span><br><span class="unit" data-rate="${use}">${esc(rateTxt(use))}</span>`
+      : `<span class="mycash short">가진 돈보다 ${won(use - loan)} 부족해요${youth ? ' · 아래 서울시 지원을 함께 보세요' : ''}</span><br><span class="unit" data-rate="${loan}">${esc(rateTxt(loan))}</span>`;
+    return `<li><b>${esc(ns[0] || '보증금')}${ns.length > 1 ? ` 외 ${ns.length - 1}` : ''}</b> 보증금 ${won(dep)} → 대출 최대 ${won(loan)} · 내 돈 최소 ${won(dep - loan)}<br>${mine}`
       + (youth ? `<br><span class="unit">서울시 청년 보증금 무이자 지원을 받으면 ${won(Math.min(dep * (dep <= 10000 ? 0.5 : 0.3), 4500))} 지원 (소득·자산 조건 · 한도 확인 필요)</span>` : '') + '</li>'; }).join('')}</ul>
     <details class="rlist"${rates ? '' : ' hidden'}><summary>은행별 전세대출 금리 보기</summary><ul data-ratelist>${rateList()}</ul></details>
+    <p class="hint">가진 돈 ${won(cash)} 기준 · <a href="#moneySet">바꾸기</a></p>
     <p class="hint">은행 전세대출은 보통 보증금의 80%까지라 그 기준으로 계산했어요. 실제 한도·금리는 소득·신용·보증기관 심사에 따라 달라요. 참고용이에요.</p>`;
 }
 function detBody(i) {
@@ -1411,7 +1500,7 @@ function detBody(i) {
     ${row('주택형·가격', d.supply.length ? `<ul>${d.supply.map((r, k) => `<li>${r.type ? `<b>${esc(r.type)}</b> ` : ''}${[r.area, /^\d+$/.test(r.units) ? `${r.units}세대` : r.units, r.price, r.movein && `입주 ${r.movein}`].filter(Boolean).map(esc).join(' · ')}</li>`).join('')}</ul>` : '')}
     ${row('보증금·대출', loanBlock(i))}
     ${row('일정', ul(d.schedule.map(r => esc([r.label, r.date].filter(Boolean).join(' ')))))}${row('주소', esc(d.addr))}${row('신청 방법', linkify(d.apply))}${row('내가 낼 비용', ul(d.costs.map(esc)))}${row('특이사항', ul(d.special.map(esc)))}${row('문의', esc(d.contact))}</dl>
-    <p class="hint dnote">${d.api ? '마이홈포털 공공데이터의 기본 정보예요. 신청 자격·소득 기준은' : `AI가 공고문에서 읽은 내용이에요${d.read ? ` (${esc(md2(d.read))} 읽음)` : ''}. 틀릴 수 있으니 신청 전에`} ${safeUrl(i.url) ? `<a href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener noreferrer">공고 원문 ↗</a>` : '공고 원문'}${d.api ? '에서 확인하세요.' : '을 꼭 확인하세요.'}</p>`;
+    <p class="hint dnote">${d.api ? '마이홈포털 공공데이터의 기본 정보예요. 신청 자격·소득 기준은' : `AI가 공고문에서 읽은 내용이에요${d.read ? ` (${esc(md2(d.read))} 읽음)` : ''}. 틀릴 수 있으니 신청 전에`} ${safeUrl(i.url) ? `<a href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener noreferrer">공고 원문</a>` : '공고 원문'}${d.api ? '에서 확인하세요.' : '을 꼭 확인하세요.'}</p>`;
 }
 async function getDet(i) {   // 상세 파일 (캐시) — 상세보기 · 캘린더의 신청 링크에 씀
   const ck = i.id + '@' + i.dv;   // 상세가 바뀌면 dv(내용 해시)가 바뀌어 주소가 달라진다 → 브라우저·서비스 워커에 남은 예전 상세를 쓰지 않음
@@ -1486,7 +1575,7 @@ function danjiCard(d, t) {
   const money = [range(d.dep, fmtMan) && `보증금 ${range(d.dep, fmtMan)}`, range(d.rent, v => `${v}만`) && `월세 ${range(d.rent, v => `${v}만`)}`].filter(Boolean).join(' · ');
   const st = dStatus(d, t), badges = [st ? `<span class="dd ${st === '청약중' ? 'on' : ''}">${st}</span>` : '', d.other ? `<span class="org">민간임대 · ${esc(d.dev || '엘리스')}</span>` : '',
     !d.other && selfOnly(d, t) ? '<span class="dd">자체 사이트에서만 공고</span>' : '', !d.other && d.bbs ? `<span>서울시 공고 ${d.bbs}건${d.extra ? ` · 추가모집 ${d.extra}번 (최근 ${(d.lastExtra || d.first).slice(2).replace(/-/g, '.')})` : ''}</span>` : ''].filter(Boolean).join('');
-  const links = [safeUrl(d.home) && `<a href="${esc(safeUrl(d.home))}" target="_blank" rel="noopener noreferrer">홈페이지 ↗</a>`, d.tel && `<a href="tel:${esc(d.tel)}">${esc(d.tel)}</a>`, ...opens.map(i => safeUrl(i.url) ? `<a href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener noreferrer">공고 보기${open > 1 && i.to ? ` (${md2(i.to)} 마감)` : ''} ↗</a>` : '<a href="#notices">공고 보기</a>')].filter(Boolean).join('');   // 그 단지의 접수 중 공고 원문으로 (주소 없으면 공고 탭)
+  const links = [safeUrl(d.home) && `<a href="${esc(safeUrl(d.home))}" target="_blank" rel="noopener noreferrer">홈페이지</a>`, d.tel && `<a href="tel:${esc(d.tel)}">${esc(d.tel)}</a>`, ...opens.map(i => safeUrl(i.url) ? `<a href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener noreferrer">공고 보기${open > 1 && i.to ? ` (${md2(i.to)} 마감)` : ''}</a>` : '<a href="#notices">공고 보기</a>')].filter(Boolean).join('');   // 그 단지의 접수 중 공고 원문으로 (주소 없으면 공고 탭)
   return `<li data-did="${esc(d.id)}"><div class="frow"><span class="nmrow"><span class="nm">${esc(d.name)}</span>${star}</span><span class="sub"><span class="finfo">${badges}<span>${[d.gu, stn, money].filter(Boolean).map(esc).join(' · ')}</span></span></span>
     ${d.other ? '<p class="dj-other">청년안심주택이 아니라 자격이 다를 수 있어요 · 공고문 확인</p>' : ''}${links ? `<div class="dj-links">${links}</div>` : ''}</div></li>`;
 }
@@ -1517,7 +1606,7 @@ function danjiNew() { const t = todayYmd(); return (subFeed?.items || []).filter
 const danjiName = id => [...(danji?.danji || []), ...(danji?.other || [])].find(d => d.id === id)?.name || '';
 function renderDanjiNew() {
   const box = $('#danjiNew'), L = danjiNew(); box.hidden = !L.length; if (!L.length) return;
-  box.querySelector('ul').innerHTML = L.map(i => `<li>${safeUrl(i.url) ? `<a href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener noreferrer">${esc(feedTitle(i))} ↗</a>` : `<span>${esc(feedTitle(i))}</span>`}
+  box.querySelector('ul').innerHTML = L.map(i => `<li>${safeUrl(i.url) ? `<a href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener noreferrer">${esc(feedTitle(i))}</a>` : `<span>${esc(feedTitle(i))}</span>`}
     ${stars.has(i.id) ? '<span class="hint">마감 알림 받는 중 ★</span>' : `<button type="button" class="primary" data-dnstar="${esc(i.id)}">이 공고 마감 알림도 받기</button>`}<button type="button" class="ghost" data-dnseen="${esc(i.id)}">확인</button></li>`).join('');
   dispatchEvent(new CustomEvent('cc-danji-new', { detail: L.map(i => ({ id: i.id, title: feedTitle(i), danji: danjiName(i.danji), starred: stars.has(i.id) })) }));
 }
@@ -2034,7 +2123,7 @@ $('#moneySet').addEventListener('input', e => {
 });
 // ---------- 탭 4개: #notices · #danji · #diag · #settings (메뉴는 '청약 공고'(#notices·#danji — 안쪽 탭 '공고 / 민간 임대') · '내 점수계산') (주소로 나눠서 뒤로가기·공유가 된다) ----------
 // 화면은 숨기기만 하고 다시 그리지 않는다 → 질문 진행·입력값·필터가 그대로 남는다
-const TABS = ['notices', 'danji', 'diag', 'settings'], INNER = { subJudge: 'diag', aiSet: 'settings', ioSet: 'settings' };   // #settings 는 메뉴에 없음 (맨 아래 '데이터 백업·옮기기' · 바로 연결 링크로만)
+const TABS = ['notices', 'danji', 'diag', 'settings'], INNER = { subJudge: 'diag', moneySet: 'diag', aiSet: 'settings', ioSet: 'settings' };   // #settings 는 메뉴에 없음 (맨 아래 '데이터 백업·옮기기' · 바로 연결 링크로만)
 let diagFrom = null;   // 피드에서 '진단 →' 을 눌렀는데 내 공고에 없던 공고(피드 항목) → 진단 탭 맨 위 카드 · 그동안 이전 진단 결과는 숨김 (지우지 않음: 내 공고에서 고르면 다시 보임)
 function route(focus = true) {
   let h = location.hash.slice(1), inner = INNER[h] && document.getElementById(h);   // 탭 안 칸으로 가는 링크 (#subJudge · #aiSet · #ioSet)
@@ -2061,6 +2150,13 @@ function renderDiagFrom() {
     : !i.cr ? '<span>이 공고는 기본 조건 정보가 없어 예비 판정을 못 해요.</span>' : '<span>내 조건을 입력하면 기본 조건이 맞아 보이는지 먼저 볼 수 있어요.</span>';
   const a = q('[data-from-url]'); a.hidden = !safeUrl(i.url); if (!a.hidden) a.href = safeUrl(i.url);
 }
+// 화면 테마 (2026-12-15) — 머리 동그라미 → 4개 · 고른 값은 localStorage (내 조건 저장과 따로) · 처음은 복숭아
+const THEMES = [['peach', '복숭아', '#FFB59E'], ['sky', '하늘', '#9CCBF7'], ['lav', '라벤더', '#C3B1F5'], ['forest', '숲', '#5c7a66']];
+function paintThemes() { const cur = document.documentElement.dataset.theme || 'forest'; $('#themeList').innerHTML = THEMES.map(([k, n, c]) => `<li><button type="button" data-theme-set="${k}" aria-pressed="${k === cur}"><b style="background:${c}"></b>${n}</button></li>`).join(''); }
+$('#themeList').addEventListener('click', e => { const b = e.target.closest('[data-theme-set]'); if (!b) return; const k = b.dataset.themeSet;
+  if (k === 'forest') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = k;
+  b.closest('details').open = false; try { localStorage.setItem('cheongyak-theme', k); } catch (e) {} paintThemes(); });
+paintThemes();
 addEventListener('hashchange', () => route());
 // 왼쪽 위 '청약 체크' = 처음 화면: 공고 탭 · 진행 중 · 목록 · 검색·펼친 상세 지움 · 맨 위 (이미 #notices 면 hashchange 가 안 나서 직접 route)
 document.querySelector('.brand').addEventListener('click', e => {

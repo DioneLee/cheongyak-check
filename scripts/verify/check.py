@@ -33,7 +33,7 @@ ok("API 키(AIza…) 없음", not any("AIza" in p.read_text(encoding="utf-8", er
 ok("네이버 지도 Client ID 는 index.html 한 곳 · Client Secret 없음", src.count("d0ypffc1md") == 1 and not any(re.search(r"ncpKeySecret|ncpClientSecret|X-NCP-APIGW-API-KEY(?!-ID)|client_secret", p.read_text(encoding="utf-8", errors="ignore"), re.I) for p in tracked if p.name != "check.py"))
 _swv = re.search(r"VERSION = 'cheongyak-check-([\w-]+)'", (REPO / "sw.js").read_text(encoding="utf-8")).group(1)
 ok("lib/feed-tools.js?v= 가 sw.js VERSION 과 같음 (배포 직후 옛 lib 가 섞이지 않게)", f'lib/feed-tools.js?v={_swv}"' in src, _swv)
-ok("맨 아래 '의견 보내기 ↗' = Google 설문지 (새 창) · 개인정보처리방침에 같은 설명", re.search(r'<a href="https://docs\.google\.com/forms/d/e/[\w-]+/viewform" target="_blank" rel="noopener noreferrer">의견 보내기 ↗</a>', src) is not None and "의견 보내기" in (REPO / "privacy.html").read_text(encoding="utf-8"))
+ok("맨 아래 '의견 보내기 ↗' = Google 설문지 (새 창) · 개인정보처리방침에 같은 설명", re.search(r'<a href="https://docs\.google\.com/forms/d/e/[\w-]+/viewform" target="_blank" rel="noopener noreferrer">의견 보내기</a>', src) is not None and "의견 보내기" in (REPO / "privacy.html").read_text(encoding="utf-8"))
 ok("광고·외부 추적 코드 없음 (Cloudflare 방문 수 제외)", not re.search(r"googletagmanager|gtag\(|google-analytics|clarity\.ms|hotjar|mixpanel|amplitude|plausible", src))
 try:
     changed = subprocess.run(["git", "-C", str(REPO), "diff", "--name-only", "HEAD"], capture_output=True, text=True).stdout.split()
@@ -133,7 +133,7 @@ q('#subJudge [data-terms-ok]').click(); await W(150);
 ok('약관: "확인했어요" → 결과 · 이 기기에 기억 (판정 데이터와 다른 키)', !q('.terms-card') && !!q('#subJudge .sub-main .sig') && fw.localStorage.getItem('cheongyak-check-terms') === '2026-11-09' && !('terms' in JSON.parse(fw.localStorage.getItem('cheongyak-check-v1'))));
 { const m = q('#subJudge .sub-main'), sg = m.querySelector('.sig').textContent, bs = m.querySelector('.basis');
   ok('문구: 신호등은 "입력한 조건으로는 …" (단정 안 함)', /^입력한 조건(으로는 신청 가능해 보여요|만으로는 아직 판단하기 어려워요|으로는 어려워 보여요)/.test(sg), sg);
-  ok('문구: 신호등 바로 아래 "예비 판정 · {공고명} 공고문 p.{쪽} 기준 · 최종 자격은 사업 주체 심사로 정해져요" + 원문 링크', m.querySelector('.sig').nextElementSibling === bs && /^예비 판정 · .+ 공고문 p\.10 기준 · 최종 자격은 사업 주체 심사로 정해져요 · 공고문 원문 ↗$/.test(bs.textContent) && bs.querySelector('a[target="_blank"]')?.href === 'https://soco.seoul.go.kr/youth/main/main.do', bs.textContent);
+  ok('문구: 신호등 바로 아래 "예비 판정 · {공고명} 공고문 p.{쪽} 기준 · 최종 자격은 사업 주체 심사로 정해져요" + 원문 링크', m.querySelector('.sig').nextElementSibling === bs && /^예비 판정 · .+ 공고문 p\.10 기준 · 최종 자격은 사업 주체 심사로 정해져요 · 공고문 원문$/.test(bs.textContent) && bs.querySelector('a[target="_blank"]')?.href === 'https://soco.seoul.go.kr/youth/main/main.do', bs.textContent);
   ok('문구: 손으로 넣은 공고는 AI 안내 없음', !m.querySelector('.basis.ai')); }
 fw.eval(`state.subs.me.hasCar = true; state.subs.me.car = 99999; render()`); await W(80);
 { const m = q('#subJudge .sub-main'), co = m.querySelector('.callout');
@@ -174,7 +174,10 @@ const r2 = qa('#subFeed .flist > li').map(li => li.textContent.replace(/\s+/g, '
 ok('진행 중: D-n 대신 접수 기간 날짜 (11.7 → "접수 11.7(토)~11.10(화) 23:00" · D-3 없음 · 같은 날짜 두 번 안 씀)', r2.length === 1 && r2[0].includes('접수 11.7(토)~11.10(화) 23:00') && !r2[0].includes('D-3') && !r2[0].includes('23:00 마감'), r2.join(' / '));
 { const lb = fw.eval('loanBlock')({ kind: '청년안심주택(민간)', ty: [{ n: '25B 404호', dep: 11400 }, { n: '25B 604호', dep: 11400 }, { n: '18A', dep: 5000 }, { n: '보증금 없음', dep: null }] }), lt = lb.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
   ok('대출 계산: 같은 보증금은 한 줄(외 1) · 80% 대출 · 내 돈 최소 · 청년안심은 서울시 지원(1억 초과 30%, 이하 50%) · 보증금 없는 타입 뺌', (lb.match(/<li>/g) || []).length === 2 && lt.includes('25B 404호 외 1 보증금 1억 1,400만원 → 대출 최대 9,120만원 · 내 돈 최소 2,280만원') && lt.includes('18A 보증금 5,000만원 → 대출 최대 4,000만원 · 내 돈 최소 1,000만원') && lt.includes('3,420만원 지원') && lt.includes('2,500만원 지원'), lt.slice(0, 300));
-  ok('대출 계산: 보증금 없으면 안 보임 · 청년안심 아니면 서울시 지원 줄 없음', fw.eval('loanBlock')({ kind: '매입임대', ty: [] }) === '' && !fw.eval('loanBlock')({ kind: '매입임대', ty: [{ n: 'x', dep: 2000 }] }).includes('서울시')); }
+  ok('대출 계산: 보증금 없으면 안 보임 · 청년안심 아니면 서울시 지원 줄 없음', fw.eval('loanBlock')({ kind: '매입임대', ty: [] }) === '' && !fw.eval('loanBlock')({ kind: '매입임대', ty: [{ n: 'x', dep: 2000 }] }).includes('서울시'));
+  const c0 = fw.eval('state.settings.myCash'), at = c => { fw.eval(`state.settings.myCash = ${c}`); return fw.eval('loanBlock')({ kind: '청년안심주택(민간)', ty: [{ n: 'A', dep: 11400 }] }).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '); };
+  const [a, b2, c] = [at(5000), at(12000), at(1000)]; fw.eval(`state.settings.myCash = ${c0}`);
+  ok('내 돈 비교: 가진 돈 5,000 → 대출 6,400만 · 12,000 → 대출 없이 · 1,000 → 1,280만 부족 + 서울시 지원 안내 · 가진 돈 기준·바꾸기 링크', a.includes('가진 돈으로는 대출 6,400만원만 받으면 돼요') && a.includes('가진 돈 5,000만원 기준 · 바꾸기') && b2.includes('가진 돈으로 보증금 전부 낼 수 있어요') && c.includes('가진 돈보다 1,280만원 부족해요 · 아래 서울시 지원을 함께 보세요'), [a, b2, c].map(s => s.slice(0, 160)).join(' / ')); }
 q('#subFeed [data-ftab="plan"]').click(); await W(50); const r3 = qa('#subFeed .flist > li').map(li => li.textContent.replace(/\s+/g, ' '));
 ok('예정 탭: 시작 전 공고 · "접수 D-5" · 마감일 모르면 시작일 표시', r3.length === 1 && r3[0].includes('접수 D-5') && r3[0].includes('청약신청일 11.12(목) · 마감일은 공고 원문에서'), r3.join(' / '));
 q('#subFeed [data-ftab="now"]').click(); await W(50);
@@ -245,6 +248,15 @@ ok('캘린더: 일정 있는 공고는 버튼 · 없는 공고는 "일정은 공
   ok('#n/{id}: 공고 탭 · 주소 그대로 · 그 공고 단계 탭(접수 예정) · 강조 · 포커스 · "내 점수계산 →" 버튼', vis() === 'notices' && fw.location.hash === '#n/youth-p2' && q('#subFeed [data-ftab="plan"]').getAttribute('aria-selected') === 'true' && li?.classList.contains('linked') && d.activeElement === li && !!li.querySelector('[data-diag]') && q('#nGone').hidden, fw.location.hash + ' ' + li?.className + ' ' + d.activeElement?.tagName);
   fw.location.hash = 'n/youth-6720'; await W(250);
   ok('#n/{id}: 상세 있는 공고는 상세가 펼쳐짐 (진행 중 탭)', q('#subFeed [data-ftab="now"]').getAttribute('aria-selected') === 'true' && !q('#subFeed [data-det="youth-6720"]').hidden && q('#subFeed [data-fid="youth-6720"]').classList.contains('linked'));
+  ok('공유로 들어온 공고: 테두리 없음 (2026-12-15 사용자)', fw.getComputedStyle(q('#subFeed [data-fid="youth-6720"]')).outlineStyle === 'none', fw.getComputedStyle(q('#subFeed [data-fid="youth-6720"]')).outlineStyle);
+  { const de = d.documentElement, t0 = de.dataset.theme;
+    const sz = () => ['.src-grid a', '#subFeed li[data-fid]', '#subFeed [data-det]:not([hidden])', '.links-sec .sub-feed'].map(s => { const e = q(s), r = e?.getBoundingClientRect(); return r ? Math.round(r.width) + 'x' + Math.round(r.height) : '-'; }).join(' '), szP = sz();
+    q('[data-theme-set="forest"]').click(); const szF = sz();
+    ok('테마 바꿔도 카드 크기 같음 (사이트 카드 · 공고 줄 · 펼친 상세 · 공고 칸) — 2026-12-15 사용자', szP === szF && !szP.includes('-'), szP + ' / ' + szF);
+    q('[data-theme-set="sky"]').click(); const sky = de.dataset.theme === 'sky' && fw.localStorage.getItem('cheongyak-theme') === 'sky' && q('[data-theme-set="sky"]').getAttribute('aria-pressed') === 'true';
+    q('[data-theme-set="forest"]').click(); const forest = !('theme' in de.dataset) && fw.localStorage.getItem('cheongyak-theme') === 'forest';
+    ok('화면 테마: 처음은 복숭아 · 하늘 고르면 data-theme=sky·저장 · 숲은 속성 없음', t0 === 'peach' && sky && forest, `${t0} ${sky} ${forest}`);
+    fw.localStorage.removeItem('cheongyak-theme'); de.dataset.theme = 'peach'; fw.eval('paintThemes()'); }
   fw.location.hash = 'n/elyes-d2'; await W(250);
   ok('#n/{id}: 완료 공고 → 완료 탭', q('#subFeed [data-ftab="done"]').getAttribute('aria-selected') === 'true' && q('#subFeed [data-fid="elyes-d2"]').classList.contains('linked'));
   fw.location.hash = 'n/nope-1'; await W(250);
@@ -356,9 +368,9 @@ ok('단지 탭에만 정확히 "' + APP + '" (설정에서는 뺌)', [...q('#dan
   add('youth-zz1', '2099-01-02', 'https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=991'); fw.eval('renderDanji()'); await W(60);
   const ln = () => [...q(`#danjiList li[data-did="${did}"] .dj-links`).querySelectorAll('a')].filter(a => a.textContent.startsWith('공고 보기'));
   const one = ln();
-  ok('단지 카드 "공고 보기": 그 단지의 접수 중 공고 원문으로 (새 창) · 공고 탭으로 안 감', one.length === 1 && one[0].href === 'https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=991' && one[0].target === '_blank' && one[0].textContent === '공고 보기 ↗', one.map(a => a.href + ' ' + a.textContent).join(' | '));
+  ok('단지 카드 "공고 보기": 그 단지의 접수 중 공고 원문으로 (새 창) · 공고 탭으로 안 감', one.length === 1 && one[0].href === 'https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=991' && one[0].target === '_blank' && one[0].textContent === '공고 보기', one.map(a => a.href + ' ' + a.textContent).join(' | '));
   add('youth-zz2', '2099-01-05', 'https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=992'); fw.eval('renderDanji()'); await W(60);
-  ok('단지 카드 "공고 보기": 접수 중 공고가 여럿이면 하나씩 · 마감일 붙임', ln().length === 2 && ln().every(a => / 마감\) ↗$/.test(a.textContent)), ln().map(a => a.textContent).join(' | '));
+  ok('단지 카드 "공고 보기": 접수 중 공고가 여럿이면 하나씩 · 마감일 붙임', ln().length === 2 && ln().every(a => / 마감\)$/.test(a.textContent)), ln().map(a => a.textContent).join(' | '));
   fw.eval("subFeed.items = subFeed.items.filter(i => !/^youth-zz/.test(i.id)); renderDanji()"); await W(60); }
 ok("단지 카드: '자체 사이트에서만 공고' 배지 (1년 넘음 · 추가모집 0번 단지에만)", qa('#danjiList .dd').some(b => b.textContent === '자체 사이트에서만 공고') && fw.eval(`danji.danji.filter(x => selfOnly(x, todayYmd())).every(x => x.extra === 0 && x.first)`), qa('#danjiList .dd').filter(b => b.textContent === '자체 사이트에서만 공고').length);
 { const rk = li => { const b = [...li.querySelectorAll('.dd')].map(x => x.textContent); return b.includes('청약중') ? 0 : b.includes('청약예정') ? 1 : li.querySelector('[data-dstar]').getAttribute('aria-pressed') === 'true' ? 2 : 3; };
