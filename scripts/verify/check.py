@@ -248,6 +248,8 @@ ok('캘린더: 일정 있는 공고는 버튼 · 없는 공고는 "일정은 공
   ok('#n/{id}: 공고 탭 · 주소 그대로 · 그 공고 단계 탭(접수 예정) · 강조 · 포커스 · "내 점수계산 →" 버튼', vis() === 'notices' && fw.location.hash === '#n/youth-p2' && q('#subFeed [data-ftab="plan"]').getAttribute('aria-selected') === 'true' && li?.classList.contains('linked') && d.activeElement === li && !!li.querySelector('[data-diag]') && q('#nGone').hidden, fw.location.hash + ' ' + li?.className + ' ' + d.activeElement?.tagName);
   fw.location.hash = 'n/youth-6720'; await W(250);
   ok('#n/{id}: 상세 있는 공고는 상세가 펼쳐짐 (진행 중 탭)', q('#subFeed [data-ftab="now"]').getAttribute('aria-selected') === 'true' && !q('#subFeed [data-det="youth-6720"]').hidden && q('#subFeed [data-fid="youth-6720"]').classList.contains('linked'));
+  { const li = q('#subFeed [data-fid="youth-6720"]'), dt = li.querySelector('[data-det]'), gap = li.getBoundingClientRect().bottom - dt.getBoundingClientRect().bottom;
+    ok('펼친 상세 아래 여백이 줄 안에 있음 → 마우스 올렸을 때 카드(아래 8px 안쪽)가 상세 끝까지 덮음 (2026-12-15 사용자: 상세 아래 잘려 보임)', gap >= 10, gap); }
   ok('공유로 들어온 공고: 테두리 없음 (2026-12-15 사용자)', fw.getComputedStyle(q('#subFeed [data-fid="youth-6720"]')).outlineStyle === 'none', fw.getComputedStyle(q('#subFeed [data-fid="youth-6720"]')).outlineStyle);
   { const de = d.documentElement, t0 = de.dataset.theme;
     const sz = () => ['.src-grid a', '#subFeed li[data-fid]', '#subFeed [data-det]:not([hidden])', '.links-sec .sub-feed'].map(s => { const e = q(s), r = e?.getBoundingClientRect(); return r ? Math.round(r.width) + 'x' + Math.round(r.height) : '-'; }).join(' '), szP = sz();
