@@ -23,7 +23,7 @@ def test_first_run_marks_only():
 def test_one_new():
     k = Fake(); s = go(FEED2, S1, post=k)
     assert len(k.calls) == 1 and k.calls[0]['body']['chat_id'] == CHAT and k.calls[0]['u'] == f'https://api.telegram.org/bot{TOKEN}/sendMessage'
-    assert k.calls[0]['body']['text'] == f'🏠 [어바니엘 염창] 공실세대 모집공고 · 강서구·민간임대 · 접수 11.25~12.05 D-5 · 출처 단지 직접 · 판정하러 가기 → {SITE}#n/d' and s['new']['d'] == T
+    assert k.calls[0]['body']['text'] == f'🏠 [어바니엘 염창] 공실세대 모집공고 · 강서구·민간임대 · 접수 11.25~12.05 · 출처 단지 직접 · 판정하러 가기 → {SITE}#n/d' and s['new']['d'] == T
 def test_no_resend():
     k = Fake(); go(FEED2, S2, post=k); assert not k.calls
 def test_closed_new_not_sent():
@@ -36,8 +36,8 @@ def test_new_due_today_one_message():
     k = Fake(); s = go({'items': [*FEED2['items'], it('e', to=T)]}, S2, post=k)
     assert len(k.calls) == 1 and '오늘 마감 · 출처 SH' in k.calls[0]['body']['text'] and s['due']['e'] == T
 def test_lines():
-    assert '접수 12.03~12.10 접수 시작 D-3 · ' in line(it('p', **{'from': '2026-12-03', 'to': '2026-12-10'}), T)
-    assert '접수 청약신청일 12.02 접수 시작 D-2 · 출처 청년안심주택' in line(it('y', org='청년안심', startOnly=True, **{'from': '', 'to': '2026-12-02'}), T)
+    assert '접수 12.03~12.10 · 출처' in line(it('p', **{'from': '2026-12-03', 'to': '2026-12-10'}), T)
+    assert '접수 청약신청일 12.02 · 출처 청년안심주택' in line(it('y', org='청년안심', startOnly=True, **{'from': '', 'to': '2026-12-02'}), T)
 def test_failed_not_recorded():
     k = Fake(500); s = go(FEED2, S1, post=k); assert len(k.calls) == 1 and 'd' not in s['new']
     k2 = Fake(); go(FEED2, s, post=k2); assert len(k2.calls) == 1

@@ -15,9 +15,9 @@ const phase = (i, t) => i.closed || (i.to && !i.startOnly && i.to < t) ? 'done' 
 const dueToday = (i, t) => !i.startOnly && i.to === t && phase(i, t) !== 'done';
 
 export function line(i, t) {
-  const gu = i.region.match(/서울\S*\s+(\S+구)/)?.[1] || '', start = i.startOnly ? i.to : i.from;
+  const gu = i.region.match(/서울\S*\s+(\S+구)/)?.[1] || '';
   const period = i.startOnly ? `청약신청일 ${md(i.to)}` : i.from && i.to ? `${md(i.from)}~${md(i.to)}` : i.to ? `~${md(i.to)}` : '일정은 공고 원문에서';
-  const d = start && start > t ? `접수 시작 D-${days(t, start)}` : i.to && !i.startOnly ? (i.to === t ? '오늘 마감' : `D-${days(t, i.to)}`) : '';
+  const d = i.to === t && !i.startOnly ? '오늘 마감' : '';   // D-n 은 안 씀 (접수 날짜가 이미 있음 · 2026-12-15)
   return `🏠 ${i.title} · ${[gu, i.kind].filter(Boolean).join('·')} · 접수 ${period}${d ? ` ${d}` : ''} · 출처 ${i.direct ? '단지 직접' : ORG[i.org] || i.org} · 판정하러 가기 → ${SITE}#n/${i.id}`;
 }
 export const dueLine = i => `⏰ 오늘 마감 · ${i.title} · 판정하러 가기 → ${SITE}#n/${i.id}`;

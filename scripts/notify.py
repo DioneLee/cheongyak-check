@@ -22,9 +22,9 @@ def due_today(i, t): return not i.get('startOnly') and i.get('to') == t and phas
 
 def line(i, t):
     m = re.search(r'서울\S*\s+(\S+구)', i.get('region', '')); gu = m.group(1) if m else ''
-    fr, to, so = i.get('from'), i.get('to'), i.get('startOnly'); start = to if so else fr
+    fr, to, so = i.get('from'), i.get('to'), i.get('startOnly')
     period = f'청약신청일 {md(to)}' if so else f'{md(fr)}~{md(to)}' if fr and to else f'~{md(to)}' if to else '일정은 공고 원문에서'
-    d = f'접수 시작 D-{days(t, start)}' if start and start > t else ('오늘 마감' if to == t else f'D-{days(t, to)}') if to and not so else ''
+    d = '오늘 마감' if to == t and not so else ''   # D-n 은 안 씀 (접수 날짜가 이미 있음 · 2026-12-15)
     kind = '·'.join(x for x in (gu, i.get('kind')) if x)
     src = '단지 직접' if i.get('direct') else ORG.get(i['org'], i['org'])
     return f"🏠 {i['title']} · {kind} · 접수 {period}{' ' + d if d else ''} · 출처 {src} · 판정하러 가기 → {SITE}#n/{i['id']}"

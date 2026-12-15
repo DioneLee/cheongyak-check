@@ -271,7 +271,7 @@ delete fw.__today;
   ok('진단 탭에 이전 진단 결과가 보이는 상태', !q('#subJudge').hidden && !!q('#subJudge .sub-main'));
   fw.location.hash = 'notices'; await W(120); const badge = q('#subFeed [data-fid="x1"] .jb')?.textContent, whyN = qa('#subFeed [data-whyp="x1"] li').length; (q('#subFeed [data-diag="x1"]') ?? (() => { throw new Error('x1 진단 버튼 없음: ' + qa('#subFeed [data-diag]').map(b => b.dataset.diag).join() + ' / ' + q('#subFeed [data-ftab][aria-selected="true"], #subFeed [data-ftab][aria-pressed="true"]')?.textContent); })()).click(); await W(200);
   const df = q('#diagFrom'), dq = s => df.querySelector(s);
-  ok('공고 목록 "진단 →" (내 공고에 없는 공고) → 진단 탭 맨 위 카드: 공고 이름 · 마감 · 원문 링크 · 이전 결과는 숨김', fw.location.hash === '#diag' && !df.hidden && dq('[data-from-name]').textContent === '아무개 행복주택' && /^2099\.01\.02 마감 · D-\d+$/.test(dq('[data-from-due]').textContent)
+  ok('공고 목록 "진단 →" (내 공고에 없는 공고) → 진단 탭 맨 위 카드: 공고 이름 · 마감 · 원문 링크 · 이전 결과는 숨김', fw.location.hash === '#diag' && !df.hidden && dq('[data-from-name]').textContent === '아무개 행복주택' && /^2099\.01\.02 마감$/.test(dq('[data-from-due]').textContent)
     && dq('[data-from-url]').href === 'https://www.i-sh.co.kr/x?seq=1' && q('#subJudge').hidden && df.compareDocumentPosition(q('#subAdd')) === 4, df.textContent);
   ok('예비 판정: 공고 목록 배지와 같은 기본 조건(cr) · 같은 판정 함수 · 조건별 ✔/✘/?', !!badge && dq('.jb')?.textContent === badge && /예비 판정/.test(dq('[data-from-judge]').textContent) && df.querySelectorAll('.fwhy li').length === whyN && whyN > 0, `${badge} / ${dq('.jb')?.textContent} · 사유 ${df.querySelectorAll('.fwhy li').length}/${whyN}`);
   ok('"순위·점수·월 부담까지 보려면 이 공고문 PDF를 올려 주세요 [PDF 올리기]"', dq('.df-next').textContent === '순위·점수·월 부담까지 보려면 이 공고문 PDF를 올려 주세요' && dq('label[for="subPdf"]')?.textContent === 'PDF 올리기', dq('.df-next').textContent);
@@ -560,6 +560,7 @@ def wording_new(r):
     if not r: return r
     r = dict(r); r["sig"] = [SIG_NEW.get(s, s) for s in r["sig"]]
     if "badges" in r: r["badges"] = [BADGE_NEW.get(s, s) for s in r["badges"]]
+    if "next" in r: r["next"] = [re.sub(r"^D-\d+$", "예정", s.replace("D-day", "오늘")) for s in r["next"]]   # 2026-12-15 일정 배지 D-n → 예정
     if "why" in r: r["why"] = [re.sub(r"어려워요\.$", "어려워 보여요.", re.sub(r"신청할 수 있어요\.", "신청 가능해 보여요.", s.replace("특별공급을 신청할 수 있어요.", "특별공급은 신청 가능해 보여요."))) for s in r["why"]]
     return r
 

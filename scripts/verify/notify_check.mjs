@@ -18,7 +18,7 @@ let s2; const feed2 = { items: [...base.items, it('d', { direct: true, org: '엘
 await t('새 공고 1건만 1통 · 형식 · 채널 ID · 공유 링크', async () => {
   const k = fake(); s2 = await run({ token: TOKEN, chat: CHAT, feed: feed2, sent: s1, today: T, fetch: k.f, log() {} });
   assert.equal(k.calls.length, 1); assert.equal(k.calls[0].body.chat_id, CHAT); assert.equal(k.calls[0].u, `https://api.telegram.org/bot${TOKEN}/sendMessage`);
-  assert.equal(k.calls[0].body.text, `🏠 [어바니엘 염창] 공실세대 모집공고 · 강서구·민간임대 · 접수 11.25~12.05 D-5 · 출처 단지 직접 · 판정하러 가기 → ${SITE}#n/d`); assert.equal(s2.new.d, T); });
+  assert.equal(k.calls[0].body.text, `🏠 [어바니엘 염창] 공실세대 모집공고 · 강서구·민간임대 · 접수 11.25~12.05 · 출처 단지 직접 · 판정하러 가기 → ${SITE}#n/d`); assert.equal(s2.new.d, T); });
 await t('다시 돌려도 또 안 보냄', async () => { const k = fake(); await run({ token: TOKEN, chat: CHAT, feed: feed2, sent: s2, today: T, fetch: k.f, log() {} }); assert.equal(k.calls.length, 0); });
 await t('마감 지난 새 공고는 안 보냄', async () => { const k = fake(); await run({ token: TOKEN, chat: CHAT, feed: { items: [...feed2.items, it('old', { to: '2026-11-01' })] }, sent: s2, today: T, fetch: k.f, log() {} }); assert.equal(k.calls.length, 0); });
 await t('오늘 마감: ⏰ 한 통 · 다음 실행엔 안 보냄', async () => {
@@ -28,8 +28,8 @@ await t('오늘 마감: ⏰ 한 통 · 다음 실행엔 안 보냄', async () =>
 await t('오늘 마감인 새 공고는 새 공고 한 통만 (글에 오늘 마감)', async () => {
   const k = fake(), s = await run({ token: TOKEN, chat: CHAT, feed: { items: [...feed2.items, it('e', { to: T })] }, sent: s2, today: T, fetch: k.f, log() {} });
   assert.equal(k.calls.length, 1); assert.match(k.calls[0].body.text, /오늘 마감 · 출처 SH/); assert.equal(s.due.e, T); });
-await t('접수 전 공고: 접수 시작 D-n', async () => assert.match(line(it('p', { from: '2026-12-03', to: '2026-12-10' }), T), /접수 12\.03~12\.10 접수 시작 D-3 · /));
-await t('청약신청일만 아는 공고(startOnly)', async () => assert.match(line(it('y', { org: '청년안심', startOnly: true, from: '', to: '2026-12-02' }), T), /접수 청약신청일 12\.02 접수 시작 D-2 · 출처 청년안심주택/));
+await t('접수 전 공고: D-n 없이 날짜만', async () => assert.match(line(it('p', { from: '2026-12-03', to: '2026-12-10' }), T), /접수 12\.03~12\.10 · 출처/));
+await t('청약신청일만 아는 공고(startOnly)', async () => assert.match(line(it('y', { org: '청년안심', startOnly: true, from: '', to: '2026-12-02' }), T), /접수 청약신청일 12\.02 · 출처 청년안심주택/));
 await t('보내기 실패한 공고는 기록 안 함 → 다음에 다시', async () => {
   const k = fake(500), s = await run({ token: TOKEN, chat: CHAT, feed: feed2, sent: s1, today: T, fetch: k.f, log() {} }); assert.equal(k.calls.length, 1); assert.equal(s.new.d, undefined);
   const k2 = fake(); await run({ token: TOKEN, chat: CHAT, feed: feed2, sent: s, today: T, fetch: k2.f, log() {} }); assert.equal(k2.calls.length, 1); });
