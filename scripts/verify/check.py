@@ -253,6 +253,12 @@ ok('캘린더: 일정 있는 공고는 버튼 · 없는 공고는 "일정은 공
   ok('뒤로가기 → 이전 공고 주소로', fw.location.hash === '#n/elyes-d2' && q('#subFeed [data-fid="elyes-d2"]')?.classList.contains('linked') && q('#nGone').hidden, fw.location.hash);
   fw.location.hash = 'notices'; await W(150);
   ok('다른 주소로 가면 강조·안내 사라짐', q('#nGone').hidden && !q('.flist li.linked'));
+  fw.location.hash = 'n/youth-6720'; await W(250);
+  q('.brand').click(); await W(250);
+  ok('왼쪽 위 "청약 체크" → 처음 화면 (#notices · 진행 중 탭 · 펼친 상세 닫힘)', fw.location.hash === '#notices' && vis() === 'notices' && q('#subFeed [data-ftab="now"]').getAttribute('aria-selected') === 'true' && !q('#subFeed [data-det]:not([hidden])'), fw.location.hash);
+  { const inp = q('#subFeed input[data-fq="q"]'); inp.value = '건대'; inp.dispatchEvent(new Event('input', { bubbles: true })); q('#subFeed [data-ftab="plan"]').click(); fw.scrollTo(0, 500); await W(100);
+    q('.brand').click(); await W(250);
+    ok('이미 #notices 여도 "청약 체크" 누르면 검색 지움 · 진행 중 탭 · 맨 위', q('#subFeed input[data-fq="q"]').value === '' && q('#subFeed [data-ftab="now"]').getAttribute('aria-selected') === 'true' && fw.scrollY === 0, q('#subFeed input[data-fq="q"]').value + ' ' + fw.scrollY); }
   q('#subFeed [data-ftab="now"]').click(); await W(50);
   let copied = ''; Object.defineProperty(fw.navigator, 'clipboard', { configurable: true, value: { writeText: async s => { copied = s; } } });
   const sb = q('#subFeed [data-share="youth-6720"]'); sb.click(); await W(50);
