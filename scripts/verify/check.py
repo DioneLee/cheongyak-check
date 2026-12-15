@@ -179,7 +179,7 @@ ok('진행 중: D-n 대신 접수 기간 날짜 (11.7 → "접수 11.7(토)~11.1
   const [a, b2, c] = [at(5000), at(12000), at(1000)]; fw.eval(`state.settings.myCash = ${c0}`);
   ok('내 돈 비교: 가진 돈 5,000 → 대출 6,400만 · 12,000 → 대출 없이 · 1,000 → 1,280만 부족 + 서울시 지원 안내 · 가진 돈 기준·바꾸기 링크', a.includes('가진 돈으로는 대출 6,400만원만 받으면 돼요') && a.includes('가진 돈 5,000만원 기준 · 바꾸기') && b2.includes('가진 돈으로 보증금 전부 낼 수 있어요') && c.includes('가진 돈보다 1,280만원 부족해요 · 아래 서울시 지원을 함께 보세요'), [a, b2, c].map(s => s.slice(0, 160)).join(' / ')); }
 q('#subFeed [data-ftab="plan"]').click(); await W(50); const r3 = qa('#subFeed .flist > li').map(li => li.textContent.replace(/\s+/g, ' '));
-ok('예정 탭: 시작 전 공고 · "접수 D-5" · 마감일 모르면 시작일 표시', r3.length === 1 && r3[0].includes('접수 D-5') && r3[0].includes('청약신청일 11.12(목) · 마감일은 공고 원문에서'), r3.join(' / '));
+ok('예정 탭: 시작 전 공고 · D-n 대신 날짜 "청약신청일 11.12(목)" · 마감일 모르면 원문 안내 (2026-12-15)', r3.length === 1 && r3[0].includes('청약신청일 11.12(목)') && r3[0].includes('마감일은 공고 원문에서') && !/D-\d/.test(r3[0]) && r3[0].split('11.12(목)').length === 2, r3.join(' / '));
 q('#subFeed [data-ftab="now"]').click(); await W(50);
 fw.eval('setFeed')({ updated: '', source: '', items: [{ ...fi('sh-f1', '2099-01-01'), org: 'SH', title: '[정정] 고덕강일 3단지 입주자모집공고' }] }); await W(50);
 ok('정정공고는 배지', q('#subFeed .dd.fix')?.textContent === '정정공고' && q('#subFeed .nm').textContent.startsWith('고덕강일 3단지'));
@@ -226,7 +226,7 @@ ok('캘린더: 일정 있는 공고는 버튼 · 없는 공고는 "일정은 공
   const tabs = () => qa('#subFeed [data-ftab]').map(b => b.textContent + (b.getAttribute('aria-selected') === 'true' ? '*' : '')).join(), ids = () => qa('#subFeed .flist > li').map(l => l.dataset.fid).join();
   ok('세부 탭 3개 · 개수 · 처음은 진행 중 · 예전 필터 없음', tabs() === '진행 중2*,접수 예정1,완료2' && ids() === 'youth-6720,lh-77' && !q('#subFeed .ffilter') && !q('#subFeed select[data-f]'), tabs() + ' / ' + ids());
   q('#subFeed [data-ftab="plan"]').click(); await W(50);
-  ok('예정 탭: 모집 시작 전 공고 · 접수 D-11', ids() === 'youth-p1' && q('#subFeed [data-fid="youth-p1"]').textContent.includes('접수 D-11'), ids());
+  ok('예정 탭: 모집 시작 전 공고 · 접수 기간 날짜 (D-11 대신 "접수 11.20~11.25") · 같은 날짜 두 번 안 씀', ids() === 'youth-p1' && /접수 11\.20\(.\)~11\.25\(.\)/.test(q('#subFeed [data-fid="youth-p1"]').textContent) && !/D-\d/.test(q('#subFeed [data-fid="youth-p1"]').textContent) && q('#subFeed [data-fid="youth-p1"]').textContent.split('11.20(').length === 2, q('#subFeed [data-fid="youth-p1"]').textContent.slice(0, 120));
   q('#subFeed [data-ftab="done"]').click(); await W(50);
   ok("완료 탭: 마감 지난 공고 + '마감되었습니다' 공고 · '마감됨' · 캘린더 버튼 없음", ids() === 'elyes-c9,lh-d9' && qa('#subFeed .flist > li').every(l => l.textContent.includes('마감됨') && !l.querySelector('[data-ics]')), ids());
   q('#subFeed [data-ftab="now"]').click(); await W(50);
