@@ -30,6 +30,12 @@ def test_addr_from_same_as_node():   # 게시판 본문 주소 줄 (12/11 '.' �
     assert E.addr_from(ts[-3]) == '서울특별시 서초구 방배동 1955번지'   # 겹친 괄호 (youth-6917 에서 '…1955번지 역 1번 출구)' 로 남던 것)
     assert [E.addr_from(t) for t in ts] == node("import { addrFrom } from './scripts/enrich.mjs'; console.log(JSON.stringify(D.map(addrFrom)))", ts)
 
+def test_gu_from_addr_same_as_node():   # 상세 주소 → 구 (지역이 '서울' 뿐인 SH 공고를 지도·구 필터에, 2026-12-11)
+    ts = ['서울특별시 강서구 마곡동로8길 33(마곡동)', '서울시 종로구 옥인동 47-334', '서울특별시 6개 자치구', '서울특별시 강남구 개포로 621', '서울 중구 세종대로 110',
+          '서울특별시 중랑구 신내로 16길 33 (신내동 315-1)', '경기도 성남시 분당구 1', '서울특별시 구로동 1', '', None]
+    want = ['강서구', '종로구', '', '', '중구', '중랑구', '', '', '', '']   # 여러 구 · SH 본사 주소 · 서울 밖 · 동 이름은 ''
+    assert [E.gu_from_addr(t) for t in ts] == want == node("import { guFromAddr } from './scripts/enrich.mjs'; console.log(JSON.stringify(D.map(guFromAddr)))", ts)
+
 def test_ics_same_as_node():   # 화면도 lib/feed-tools.js 를 쓰므로 두 판이 계속 같아야 함
     items = json.loads((ROOT / 'feed/notices.json').read_text('utf-8'))['items']
     ns = [{'id': i['id'], 'lm': i.get('lm'), 'name': FT.cal_name(i.get('title'), bool(i.get('direct'))), 'url': i.get('url'), 'ev': i.get('ev')} for i in items]
@@ -63,6 +69,11 @@ def test_real_feed_same_as_node(tmp_path):   # 지금 저장소의 진짜 공고
     assert out['py']['it'] == out['node']['it'] and out['py']['logs'] == out['node']['logs']
     diff = [k for k in out['node']['files'] if out['py']['files'].get(k) != out['node']['files'][k]]; assert not diff, diff[:5]
     assert '"q":' in out['py']['it'] and len(out['py']['files']) > 40   # SEQUENCE 바뀐 경로까지 비교됨
+    was = {i['id']: i['region'] for i in items}   # 지역 '서울' 뿐 → 상세 주소의 구
+    now_r = {i['id']: i['region'] for i in json.loads(out['node']['it'])}
+    filled = {now_r[k] for k in was if was[k] == '서울' and now_r[k] != '서울'}
+    assert {'서울 종로구', '서울 강서구', '서울 중랑구', '서울 관악구'} <= filled, filled
+    assert now_r['sh-313843'] == '서울' and now_r['sh-314150'] == '서울'   # 보증금지원형 = SH 본사 주소라 안 씀 · 자립준비청년 = '6개 자치구'
     st = {i['id']: i['st'] for i in json.loads(out['node']['it'])}   # 단지 좌표·단지 역 이름 (docs/design/역_정보.md)
     assert st['elyes-Uz0OVNftpzcyCz_mgKQqmg'] == {'n': '노량진역', 'm': 454, 'w': 9, 'src': 'geo'}   # 어바니엘 한강: 상세 주소 없음 → 단지 좌표
     assert st['youth-6885'] == {'n': '서울대벤처타운역', 'm': None, 'w': None, 'src': 'name'}   # 아는 역이 역 목록에 없음(신림선) → 봉천역을 고르지 않고 이름만

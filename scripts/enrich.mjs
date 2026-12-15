@@ -122,6 +122,9 @@ export function nearFrom(title, text, stations = stationsOf()) {
 export const addrFrom = text => { const l = String(text || '').split('\n').map(x => x.match(/(?:주택\s*위치|소재지|위\s*치|주\s*소)\s*[:：]\s*(.+)/)?.[1]).find(Boolean); if (!l) return null;
   let b = l; for (let p; (p = b.replace(/\([^()]*\)/g, '')) !== b;) b = p;   // 괄호는 안쪽부터 (겹친 괄호 '(총신대입구(이수)역 1번 출구)' 가 반만 지워지던 것, 2026-12-11)
   const a = b.replace(/\s+외\s*\d+\s*필지.*/, '').trim(); return /서울/.test(a) && a.length >= 8 ? a.slice(0, 80) : null; };
+// 상세 주소 → 구 ('서울특별시 강서구 마곡동로…' → 강서구 · '서울특별시 6개 자치구' → '') — 지역이 '서울' 뿐인 공고(SH 게시판)를 지도·구 필터에 (2026-12-11)
+// ponytail: SH 본사 주소(개포로 621, 보증금지원형처럼 집 위치가 아닌 공고)만 막음 — 다른 기관 주소가 같은 식으로 들어오면 여기에 추가
+export const guFromAddr = a => /개포로\s*621/.test(a || '') ? '' : String(a || '').match(/^서울(?:특별시|시)?\s*([가-힣]{1,4}구)(?![가-힣])/)?.[1] || '';
 const R = 6371000, rad = x => x * Math.PI / 180;
 export const meters = (a, b) => { const dLat = rad(b[0] - a[0]), dLon = rad(b[1] - a[1]), h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(dLon / 2) ** 2; return Math.round(2 * R * Math.asin(Math.sqrt(h))); };
 export function nearest(pt, stations) { let best = null; for (const [n, p] of Object.entries(stations)) { const m = meters(pt, p); if (!best || m < best.m) best = { n, m }; } return best && { ...best, w: Math.max(1, Math.round(best.m / 67 * 1.3)) }; }   // 도보 분 ≈ 직선거리 ÷ 67m/분 × 1.3 (약)
@@ -151,6 +154,7 @@ export async function enrich(items, { dir = DETAIL_DIR, geoFile = GEO_FILE, stat
     // 역: 본문에 거리가 있으면 그 값 → 없으면 번지까지 찾은 좌표의 직선거리(본문 역이 있으면 그 역까지) → 그것도 없으면 역 이름만
     const dj = it.danji ? djs.get(it.danji) : null;   // 연결된 단지 (단지 표)
     const near = d?.near || nearFrom(it.title, '') || (dj?.station ? { n: dj.station } : null), addr = d?.addr || null; let ll = null; if (addr) usedAddr.add(addr);
+    if (it.region === '서울' && guFromAddr(addr)) it.region = `서울 ${guFromAddr(addr)}`;   // 지역이 '서울' 뿐이면 상세 주소의 구
     if (addr && Object.keys(stations).length) { const had = !!geo[addr]; ll = await geocode(addr, geo, { fetchFn }); if (!had) ll ? geoNew++ : geoFail++; }
     else if (!addr && Array.isArray(dj?.ll) && Object.keys(stations).length) ll = dj.ll;   // 상세 주소가 없으면 단지 표 좌표
     const tag = near ? { ...(near.pre ? { pre: true } : {}), ...(near.exit ? { exit: near.exit } : {}), ...(near.alt ? { alt: near.alt } : {}) } : {};

@@ -3,12 +3,13 @@
 # Python 의 출처 읽기 → 단지 연결 → 합치기 결과를 Node 가 쓴 feed/notices.json 의 출처 칸·순서와 비교한다.
 # 새 요청은 보내지 않는다: 녹화에 없는 요청은 그 자리에서 NetError('녹화 없음') (실제 접속 안 함 · test_feed.py 가 확인) · 파일도 쓰지 않는다.
 # 로그(::warning:: 포함)에는 요청 주소를 찍지 않는다 — 호스트·경로만 · 키 모양은 모두 *** (공개 저장소라 Actions 로그가 공개됨)
-# 상세·enrich·단지 갱신은 출처 칸을 바꾸지 않아 여기서 비교하지 않는다 (scripts/verify/test_*.py 가 저장소 데이터로 따로 비교).
+# 상세·enrich·단지 갱신은 출처 칸을 바꾸지 않아 여기서 비교하지 않는다 — 예외: enrich 의 '지역이 서울 뿐이면 상세 주소의 구'는 Node 가 쓴 상세 파일로 Python 쪽에도 적용해 맞춘다 (scripts/verify/test_*.py 가 저장소 데이터로 따로 비교).
 import json, os, re, sys
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit, quote, quote_plus
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))   # 이 파일 기준 scripts/ (호출한 폴더 기준 아님)
 import net, feed as F
+from enrich import gu_from_addr
 from sources import elyes
 FIELDS = ['id', 'org', 'title', 'region', 'kind', 'posted', 'from', 'to', 'url', 'time', 'startOnly', 'direct', 'closed', 'danji']
 KEY_Q = re.compile(r'''([?&](?:service_?key|key)=)[^&\s"'<>]*''', re.I)
@@ -43,7 +44,13 @@ def main(rec_file, notices_file, danji_file):
     except (OSError, ValueError): dj = None
     F.tag_danji(raw, dj)
     py = [{k: i[k] for k in FIELDS} for i in F.build_feed(raw)['items']]
-    node = [{k: i.get(k) for k in FIELDS} for i in json.loads(Path(notices_file).read_text('utf-8'))['items']]
+    nitems = json.loads(Path(notices_file).read_text('utf-8'))['items']; nd = {i['id']: i.get('detail') for i in nitems}; det = Path(notices_file).parent / 'detail'
+    for i in py:   # enrich 가 바꾸는 출처 칸 하나: 지역이 '서울' 뿐이면 상세 주소의 구 (2026-12-11) → Node 가 쓴 상세 파일로 같게 맞춰 비교
+        if i['region'] == '서울' and nd.get(i['id']):
+            try: g = gu_from_addr(json.loads((det / f"{i['id']}.json").read_text('utf-8')).get('addr'))
+            except (OSError, ValueError): g = ''
+            if g: i['region'] = f'서울 {g}'
+    node = [{k: i.get(k) for k in FIELDS} for i in nitems]
     diffs = []
     pi, ni = {i['id']: i for i in py}, {i['id']: i for i in node}
     for id_ in ni.keys() - pi.keys(): diffs.append(f'{id_}: Node 에만 있음')

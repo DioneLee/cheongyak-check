@@ -182,6 +182,12 @@ def addr_from(text):
     if not l: return None
     a = js_trim(re.sub(rf'\s+외\s*[0-9]+\s*필지{DOT}*', '', _unparen(l), count=1))
     return slice16(a, 80) if '서울' in a and len(a.encode('utf-16-le')) // 2 >= 8 else None
+# 상세 주소 → 구 ('서울특별시 강서구 마곡동로…' → 강서구 · '서울특별시 6개 자치구' → '') — 지역이 '서울' 뿐인 공고(SH 게시판)를 지도·구 필터에 (2026-12-11)
+# ponytail: SH 본사 주소(개포로 621, 보증금지원형처럼 집 위치가 아닌 공고)만 막음 — 다른 기관 주소가 같은 식으로 들어오면 여기에 추가
+def gu_from_addr(a):
+    a = js_str(a) if a else ''
+    if re.search(r'개포로\s*621', a): return ''
+    m = re.match(r'서울(?:특별시|시)?\s*([가-힣]{1,4}구)(?![가-힣])', a); return m[1] if m else ''
 R = 6371000
 def meters(a, b):
     rad = lambda x: x * math.pi / 180
@@ -229,6 +235,7 @@ def enrich(items, dir=DETAIL_DIR, geo_file=GEO_FILE, stations_file=STATIONS_FILE
         dj = djs.get(it['danji']) if it.get('danji') else None   # 연결된 단지 (단지 표)
         near = (d or {}).get('near') or near_from(it.get('title'), '') or ({'n': dj['station']} if dj and dj.get('station') else None); addr = (d or {}).get('addr') or None; ll = None
         if addr: used_addr.add(addr)
+        if it.get('region') == '서울' and gu_from_addr(addr): it['region'] = f"서울 {gu_from_addr(addr)}"   # 지역이 '서울' 뿐이면 상세 주소의 구
         if addr and stations:
             had = bool(geo.get(addr)); ll = geocode(addr, geo, fetch)
             if not had:
