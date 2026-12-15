@@ -171,7 +171,10 @@ ok('상세보기 다시 누르면 접힘', dt1.hidden && q('#subFeed [data-detai
 ok('상세 없는 공고는 [공고 원문 보기] 링크', qa('#subFeed a.dlink[target="_blank"]').length === 2 && qa('#subFeed a.dlink').every(a => a.textContent.includes('공고 원문 보기')));
 fw.__today = '2026-11-07'; fw.eval('setFeed')({ updated: '', source: '', items: [{ ...fi('youth-d2', '2026-11-10'), org: '청년안심', from: '2026-11-07', time: '23:00' }, { ...fi('youth-d3', '2026-11-12'), org: '청년안심', startOnly: true }] }); await W(50);
 const r2 = qa('#subFeed .flist > li').map(li => li.textContent.replace(/\s+/g, ' '));
-ok('청년안심주택: D-day 는 마감일 기준 (11.7 → 11.10 23:00 마감 D-3)', r2.length === 1 && r2[0].includes('D-3') && r2[0].includes('11.10(화) 23:00 마감'), r2.join(' / '));
+ok('진행 중: D-n 대신 접수 기간 날짜 (11.7 → "접수 11.7(토)~11.10(화) 23:00" · D-3 없음 · 같은 날짜 두 번 안 씀)', r2.length === 1 && r2[0].includes('접수 11.7(토)~11.10(화) 23:00') && !r2[0].includes('D-3') && !r2[0].includes('23:00 마감'), r2.join(' / '));
+{ const lb = fw.eval('loanBlock')({ kind: '청년안심주택(민간)', ty: [{ n: '25B 404호', dep: 11400 }, { n: '25B 604호', dep: 11400 }, { n: '18A', dep: 5000 }, { n: '보증금 없음', dep: null }] }), lt = lb.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  ok('대출 계산: 같은 보증금은 한 줄(외 1) · 80% 대출 · 내 돈 최소 · 청년안심은 서울시 지원(1억 초과 30%, 이하 50%) · 보증금 없는 타입 뺌', (lb.match(/<li>/g) || []).length === 2 && lt.includes('25B 404호 외 1 보증금 1억 1,400만원 → 대출 최대 9,120만원 · 내 돈 최소 2,280만원') && lt.includes('18A 보증금 5,000만원 → 대출 최대 4,000만원 · 내 돈 최소 1,000만원') && lt.includes('3,420만원 지원') && lt.includes('2,500만원 지원'), lt.slice(0, 300));
+  ok('대출 계산: 보증금 없으면 안 보임 · 청년안심 아니면 서울시 지원 줄 없음', fw.eval('loanBlock')({ kind: '매입임대', ty: [] }) === '' && !fw.eval('loanBlock')({ kind: '매입임대', ty: [{ n: 'x', dep: 2000 }] }).includes('서울시')); }
 q('#subFeed [data-ftab="plan"]').click(); await W(50); const r3 = qa('#subFeed .flist > li').map(li => li.textContent.replace(/\s+/g, ' '));
 ok('예정 탭: 시작 전 공고 · "접수 D-5" · 마감일 모르면 시작일 표시', r3.length === 1 && r3[0].includes('접수 D-5') && r3[0].includes('청약신청일 11.12(목) · 마감일은 공고 원문에서'), r3.join(' / '));
 q('#subFeed [data-ftab="now"]').click(); await W(50);
@@ -381,7 +384,7 @@ const mix = items => fw.eval('setFeed')({ updated: '', source: '', items }); awa
 { const L = qa('#subFeed .flist > li'), b1 = q('#subFeed [data-fid="elyes-a1"] .org')?.textContent, b2 = q('#subFeed [data-fid="elyes-a2"] .org')?.textContent;
   ok('공고 탭: 단지 직접 공고가 섞임 · 오늘 마감이 맨 위', L.length === 3 && L[0].dataset.fid === 'elyes-a1' && L[0].textContent.includes('오늘 마감'), L.map(l => l.dataset.fid).join());
   ok("배지: '단지 직접 · 엘리스 · 민간임대' · 101개 단지는 '단지 직접 · 엘리스'", b1 === '단지 직접 · 엘리스 · 민간임대' && b2 === '단지 직접 · 엘리스', b1 + ' / ' + b2);
-  ok('단지 직접 공고 이름은 [단지 이름] 을 살림 · D-day 는 마감일 기준', q('#subFeed [data-fid="elyes-a1"] .nm').textContent.startsWith('어바니엘 염창') && /마감/.test(q('#subFeed [data-fid="elyes-a2"]').textContent), q('#subFeed [data-fid="elyes-a1"] .nm').textContent); }
+  ok('단지 직접 공고 이름은 [단지 이름] 을 살림 · 진행 중은 접수 기간 날짜', q('#subFeed [data-fid="elyes-a1"] .nm').textContent.startsWith('어바니엘 염창') && /접수 [^~]+~2\.1\(/.test(q('#subFeed [data-fid="elyes-a2"]').textContent), q('#subFeed [data-fid="elyes-a1"] .nm').textContent); }
 { const ev = [{ k: 'end', l: '청약 마감', d: '2099-02-01', t: '17:00' }], c4 = { ...el1, id: 'elyes-c4', title: '[용산원효루미니] 추가모집공고(접수일 26.11.09)-->마감되었습니다.', closed: true, ev };
   await mix([fi('o1', '2099-01-01'), { ...el2, ev }, c4, el1]); await W(120);
   const L = qa('#subFeed .flist > li'); q('#subFeed [data-ftab="done"]').click(); await W(50); const c = q('#subFeed [data-fid="elyes-c4"]');

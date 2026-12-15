@@ -36,6 +36,8 @@ const until = async (f, ms = 15000) => { for (let i = 0; i < ms / 200; i++) { if
     { // 클릭 없이 지도 위 휠 = 확대·축소 (2026-12-11 사용자: 클릭해야 켜져서 페이지가 스크롤됨) · 하네스에선 가짜 휠로 확대가 안 돌아 설정값을 본다 · 실제 휠은 브라우저에서 확인함
       const on = eng === 'naver' ? m.raw.getOptions('scrollWheel') : m.raw.scrollWheelZoom.enabled();
       ok(`${w} ${eng}: 클릭 없이도 지도 위 휠 확대가 켜져 있음`, on === true, String(on)); }
+    { const s = q('#feedMap .mapsum'), gone = L0.length - withGu;   // 지도 위: 목록과 건수가 다른 이유 (2026-12-11 사용자)
+      ok(`${w} ${eng}: 지도 위 안내 = 지도에 ${withGu}건 · ${gone}건은 위치(구)를 몰라 빠짐 (없으면 숨김)`, s.nextElementSibling === q('#feedMap .gmap') && (gone ? s.textContent.startsWith(`지도에 ${withGu}건`) && s.textContent.includes(`${gone}건은 위치(구)를 몰라`) && !q('#feedMap .mapnote').textContent.includes('구를 모르는') : s.textContent === ''), s.textContent); }
     // 동그라미 → 확대 → 역 핀 → 이름 → 목록
     const big = qa('#feedMap .mgu').sort((a, b) => +b.textContent.match(/\d+$/)[0] - +a.textContent.match(/\d+$/)[0])[0];
     big.click(); await W(1200);
