@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T02:49:15+09:00",
+ "updated": "2026-12-17T14:49:14+09:00",
  "source": "마이홈포털·LH 공식 API · SH·청년안심주택 게시판 · 롯데건설 엘리스(제목·링크)",
  "items": [
   {
@@ -3691,6 +3691,73 @@
    "lm": "2026-12-15 07:49"
   },
   {
+   "id": "sh-315082",
+   "org": "SH",
+   "title": "[토지임대부 사회주택] 옥류서원 입주자 모집 공고문",
+   "region": "서울 종로구",
+   "kind": "사회주택",
+   "posted": "2026-12-17",
+   "from": "",
+   "to": "",
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=315082",
+   "time": "",
+   "startOnly": false,
+   "direct": false,
+   "closed": false,
+   "danji": "",
+   "detail": true,
+   "dv": "60bc935c6b",
+   "ev": [
+    {
+     "k": "start",
+     "l": "입주 신청서 접수(이메일)",
+     "d": "2026-12-17"
+    },
+    {
+     "k": "end",
+     "l": "입주 신청서 접수(이메일)",
+     "d": "2026-12-23"
+    }
+   ],
+   "cr": {
+    "c": [
+     {
+      "k": "homeless",
+      "scope": "세대"
+     },
+     {
+      "k": "region",
+      "work": true
+     },
+     {
+      "k": "income",
+      "pct": 120,
+      "amt": {
+       "1": 267,
+       "2": 411
+      }
+     }
+    ],
+    "x": 1
+   },
+   "ty": [
+    {
+     "n": "D type 101호(2F)",
+     "a": 47.28,
+     "dep": 17700,
+     "rent": 73
+    },
+    {
+     "n": "D type 201호(3F)",
+     "a": 47.28,
+     "dep": 18000,
+     "rent": 75
+    }
+   ],
+   "st": null,
+   "lm": "2026-12-17 14:51"
+  },
+  {
    "id": "sh-314905",
    "org": "SH",
    "title": "[청년형] 특화형 매입임대주택 입주자 모집 공고(운영기관 : 백암복지재단)",
@@ -4020,72 +4087,6 @@
     "src": "geo"
    },
    "lm": ""
-  },
-  {
-   "id": "sh-314619",
-   "org": "SH",
-   "title": "[토지임대부 사회주택] 옥류서원 입주자 모집 공고문",
-   "region": "서울 종로구",
-   "kind": "사회주택",
-   "posted": "2026-12-09",
-   "from": "",
-   "to": "",
-   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=314619",
-   "time": "",
-   "startOnly": false,
-   "direct": false,
-   "closed": false,
-   "danji": "",
-   "detail": true,
-   "dv": "d2cb26247f",
-   "ev": [
-    {
-     "k": "start",
-     "l": "입주 신청서 접수",
-     "d": "2026-12-09"
-    },
-    {
-     "k": "end",
-     "l": "입주 신청서 접수",
-     "d": "2026-12-15"
-    }
-   ],
-   "cr": {
-    "c": [
-     {
-      "k": "homeless",
-      "scope": "세대"
-     },
-     {
-      "k": "region",
-      "work": true
-     },
-     {
-      "k": "income",
-      "pct": 120,
-      "amt": {
-       "1": 267
-      }
-     }
-    ],
-    "x": 1
-   },
-   "ty": [
-    {
-     "n": "D type 101호",
-     "a": 47.28,
-     "dep": 17700,
-     "rent": 73
-    },
-    {
-     "n": "D type 201호",
-     "a": 47.28,
-     "dep": 18000,
-     "rent": 75
-    }
-   ],
-   "st": null,
-   "lm": "2026-12-09 11:51"
   },
   {
    "id": "sh-314237",
