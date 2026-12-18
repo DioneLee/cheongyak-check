@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T08:49:23+09:00",
+ "updated": "2026-12-18T14:49:13+09:00",
  "source": "마이홈포털·LH 공식 API · SH·청년안심주택 게시판 · 롯데건설 엘리스(제목·링크)",
  "items": [
   {
@@ -1490,45 +1490,6 @@
    "lm": ""
   },
   {
-   "id": "elyes-Uz0OVNftpzcyCz_mgKQqmg",
-   "org": "엘리스",
-   "title": "[어바니엘 한강] 공실세대 모집공고 (접수기간: 12/11~12/13)",
-   "region": "서울 동작구",
-   "kind": "민간임대",
-   "posted": "2026-12-10",
-   "from": "2026-12-11",
-   "to": "2026-12-13",
-   "url": "https://www.elyes.co.kr/post/recruit/detail?i_sNtCode=BHCT&nt_idx=Uz0OVNftpzcyCz%2FmgKQqmg%3D%3D",
-   "time": "",
-   "startOnly": false,
-   "direct": true,
-   "closed": false,
-   "danji": "x-elyes-hankang",
-   "detail": false,
-   "dv": "",
-   "ev": [
-    {
-     "k": "start",
-     "l": "청약 시작",
-     "d": "2026-12-11"
-    },
-    {
-     "k": "end",
-     "l": "청약 마감",
-     "d": "2026-12-13"
-    }
-   ],
-   "cr": null,
-   "ty": [],
-   "st": {
-    "n": "노량진역",
-    "m": 454,
-    "w": 9,
-    "src": "geo"
-   },
-   "lm": ""
-  },
-  {
    "id": "youth-6917",
    "org": "청년안심",
    "title": "[민간임대] 총신대입구(이수)역 브릭스 방배 최초모집공고",
@@ -2473,6 +2434,45 @@
    "lm": ""
   },
   {
+   "id": "elyes-BSsVbjdBGXPhS0JpPiUwDA",
+   "org": "엘리스",
+   "title": "[어바니엘 가산] 공실세대 모집공고 (접수기간: 12/18~12/20)",
+   "region": "서울 금천구",
+   "kind": "민간임대",
+   "posted": "2026-12-18",
+   "from": "2026-12-18",
+   "to": "2026-12-20",
+   "url": "https://www.elyes.co.kr/post/recruit/detail?i_sNtCode=BHCT&nt_idx=BSsVbjdBGXPhS0JpPiUwDA%3D%3D",
+   "time": "",
+   "startOnly": false,
+   "direct": true,
+   "closed": false,
+   "danji": "x-elyes-gasan",
+   "detail": false,
+   "dv": "",
+   "ev": [
+    {
+     "k": "start",
+     "l": "청약 시작",
+     "d": "2026-12-18"
+    },
+    {
+     "k": "end",
+     "l": "청약 마감",
+     "d": "2026-12-20"
+    }
+   ],
+   "cr": null,
+   "ty": [],
+   "st": {
+    "n": "가산디지털단지역",
+    "m": 460,
+    "w": 9,
+    "src": "geo"
+   },
+   "lm": ""
+  },
+  {
    "id": "youth-6930",
    "org": "청년안심",
    "title": "[민간임대] 교대역 도무스서초 최초모집공고",
@@ -2830,7 +2830,7 @@
    "closed": false,
    "danji": "20000418",
    "detail": true,
-   "dv": "3f5b0ac6c9",
+   "dv": "b26425dcaf",
    "ev": [
     {
      "k": "end",
@@ -3159,7 +3159,7 @@
    "id": "youth-6944",
    "org": "청년안심",
    "title": "[민간임대] 숭곡초교역(예정) 성북펠릭스 추가모집공고",
-   "region": "서울",
+   "region": "서울 성북구",
    "kind": "청년안심주택(민간)",
    "posted": "2026-12-17",
    "from": "2026-12-21",
@@ -3170,8 +3170,8 @@
    "direct": false,
    "closed": false,
    "danji": "20000560",
-   "detail": false,
-   "dv": "",
+   "detail": true,
+   "dv": "dfabcb6150",
    "ev": [
     {
      "k": "start",
@@ -3189,18 +3189,56 @@
      "l": "서류심사 대상자 발표",
      "d": "2026-12-23",
      "t": "17:00"
+    },
+    {
+     "k": "announce",
+     "l": "서류심사 대상자 발표 (당첨자 및 동호수)",
+     "d": "2026-12-23",
+     "t": "17:00"
+    },
+    {
+     "k": "docs",
+     "l": "당첨자 서류 사본 제출 (이메일)",
+     "d": "2026-12-24",
+     "e": "2026-12-25"
+    },
+    {
+     "k": "contract",
+     "l": "계약체결 및 원본서류 제출",
+     "d": "2026-12-30",
+     "e": "2027-01-01"
     }
    ],
-   "cr": null,
-   "ty": [],
+   "cr": {
+    "c": [
+     {
+      "k": "homeless",
+      "scope": "세대"
+     },
+     {
+      "k": "car",
+      "max": 4542
+     }
+    ],
+    "x": 4
+   },
+   "ty": [
+    {
+     "n": "청년 일반공급 26타입 2510호",
+     "a": 20.08,
+     "dep": 6200,
+     "rent": 44.22
+    }
+   ],
    "st": {
-    "n": "숭곡초교역",
+    "n": "미아사거리역",
     "m": null,
     "w": null,
     "src": "name",
-    "pre": true
+    "exit": "3",
+    "alt": "숭곡초교역"
    },
-   "lm": ""
+   "lm": "2026-12-18 14:51"
   },
   {
    "id": "youth-6942",
