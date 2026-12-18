@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T14:49:13+09:00",
+ "updated": "2026-12-18T20:49:26+09:00",
  "source": "마이홈포털·LH 공식 API · SH·청년안심주택 게시판 · 롯데건설 엘리스(제목·링크)",
  "items": [
   {
@@ -259,64 +259,6 @@
     "exit": "3"
    },
    "lm": "2026-12-02 05:51"
-  },
-  {
-   "id": "lh-2015122300021131",
-   "org": "LH",
-   "title": "[정정공고]서울삼전,강동천호,LH수서1,LH수서2 행복주택 예비입주자 모집공고",
-   "region": "서울",
-   "kind": "행복주택",
-   "posted": "2026-11-23",
-   "from": "",
-   "to": "2026-12-01",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021131&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
-   "time": "",
-   "startOnly": false,
-   "direct": false,
-   "closed": false,
-   "danji": "",
-   "detail": false,
-   "dv": "",
-   "ev": [
-    {
-     "k": "end",
-     "l": "청약 마감",
-     "d": "2026-12-01"
-    }
-   ],
-   "cr": null,
-   "ty": [],
-   "st": null,
-   "lm": ""
-  },
-  {
-   "id": "lh-2015122300021109",
-   "org": "LH",
-   "title": "2026년 서울특별시 영구임대주택 예비입주자 모집",
-   "region": "서울",
-   "kind": "영구임대",
-   "posted": "2026-11-19",
-   "from": "",
-   "to": "2026-12-04",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021109&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
-   "time": "",
-   "startOnly": false,
-   "direct": false,
-   "closed": false,
-   "danji": "",
-   "detail": false,
-   "dv": "",
-   "ev": [
-    {
-     "k": "end",
-     "l": "청약 마감",
-     "d": "2026-12-04"
-    }
-   ],
-   "cr": null,
-   "ty": [],
-   "st": null,
-   "lm": ""
   },
   {
    "id": "youth-6928",
@@ -1412,84 +1354,6 @@
    "lm": "2026-12-02 05:52"
   },
   {
-   "id": "elyes-OK9S36Mftv9Oq78rHIFpTw",
-   "org": "엘리스",
-   "title": "[어바니엘 염창] 공실세대 모집공고 (접수기간: 12/11~12/13)",
-   "region": "서울 강서구",
-   "kind": "민간임대",
-   "posted": "2026-12-11",
-   "from": "2026-12-11",
-   "to": "2026-12-13",
-   "url": "https://www.elyes.co.kr/post/recruit/detail?i_sNtCode=BHCT&nt_idx=OK9S36Mftv9Oq78rHIFpTw%3D%3D",
-   "time": "",
-   "startOnly": false,
-   "direct": true,
-   "closed": false,
-   "danji": "x-elyes-yeomchang",
-   "detail": false,
-   "dv": "",
-   "ev": [
-    {
-     "k": "start",
-     "l": "청약 시작",
-     "d": "2026-12-11"
-    },
-    {
-     "k": "end",
-     "l": "청약 마감",
-     "d": "2026-12-13"
-    }
-   ],
-   "cr": null,
-   "ty": [],
-   "st": {
-    "n": "염창역",
-    "m": 93,
-    "w": 2,
-    "src": "geo"
-   },
-   "lm": ""
-  },
-  {
-   "id": "elyes-Gan2zQ1aaWovSJGrgEQ0iQ",
-   "org": "엘리스",
-   "title": "[어바니엘 천호] 공실세대 모집공고 (접수기간: 12/11~12/13)",
-   "region": "서울 강동구",
-   "kind": "민간임대",
-   "posted": "2026-12-11",
-   "from": "2026-12-11",
-   "to": "2026-12-13",
-   "url": "https://www.elyes.co.kr/post/recruit/detail?i_sNtCode=BHCT&nt_idx=Gan2zQ1aaWovSJGrgEQ0iQ%3D%3D",
-   "time": "",
-   "startOnly": false,
-   "direct": true,
-   "closed": false,
-   "danji": "x-elyes-cheonho",
-   "detail": false,
-   "dv": "",
-   "ev": [
-    {
-     "k": "start",
-     "l": "청약 시작",
-     "d": "2026-12-11"
-    },
-    {
-     "k": "end",
-     "l": "청약 마감",
-     "d": "2026-12-13"
-    }
-   ],
-   "cr": null,
-   "ty": [],
-   "st": {
-    "n": "강동역",
-    "m": 412,
-    "w": 8,
-    "src": "geo"
-   },
-   "lm": ""
-  },
-  {
    "id": "youth-6917",
    "org": "청년안심",
    "title": "[민간임대] 총신대입구(이수)역 브릭스 방배 최초모집공고",
@@ -1873,35 +1737,6 @@
    "lm": ""
   },
   {
-   "id": "lh-2015122300021145",
-   "org": "LH",
-   "title": "서울가좌,휘경 행복주택 예비입주자 모집공고(2026.11.30)",
-   "region": "서울",
-   "kind": "행복주택",
-   "posted": "2026-11-30",
-   "from": "",
-   "to": "2026-12-15",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021145&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
-   "time": "",
-   "startOnly": false,
-   "direct": false,
-   "closed": false,
-   "danji": "",
-   "detail": false,
-   "dv": "",
-   "ev": [
-    {
-     "k": "end",
-     "l": "청약 마감",
-     "d": "2026-12-15"
-    }
-   ],
-   "cr": null,
-   "ty": [],
-   "st": null,
-   "lm": ""
-  },
-  {
    "id": "youth-6933",
    "org": "청년안심",
    "title": "[민간임대] 홍대입구역 맹그로브창천 추가모집공고",
@@ -2143,122 +1978,6 @@
    "lm": "2026-12-10 17:53"
   },
   {
-   "id": "lh-2015122300021160",
-   "org": "LH",
-   "title": "[서울지역본부] 26년 4차 청년 매입임대주택 예비입주자 모집공고",
-   "region": "서울",
-   "kind": "매입임대",
-   "posted": "2026-12-03",
-   "from": "",
-   "to": "2026-12-16",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-   "time": "",
-   "startOnly": false,
-   "direct": false,
-   "closed": false,
-   "danji": "",
-   "detail": false,
-   "dv": "",
-   "ev": [
-    {
-     "k": "end",
-     "l": "청약 마감",
-     "d": "2026-12-16"
-    }
-   ],
-   "cr": null,
-   "ty": [],
-   "st": null,
-   "lm": ""
-  },
-  {
-   "id": "lh-2015122300021163",
-   "org": "LH",
-   "title": "[서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고",
-   "region": "서울",
-   "kind": "매입임대",
-   "posted": "2026-12-03",
-   "from": "",
-   "to": "2026-12-16",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021163&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-   "time": "",
-   "startOnly": false,
-   "direct": false,
-   "closed": false,
-   "danji": "",
-   "detail": false,
-   "dv": "",
-   "ev": [
-    {
-     "k": "end",
-     "l": "청약 마감",
-     "d": "2026-12-16"
-    }
-   ],
-   "cr": null,
-   "ty": [],
-   "st": null,
-   "lm": ""
-  },
-  {
-   "id": "lh-2015122300021157",
-   "org": "LH",
-   "title": "[서울지역본부] 26년 4차 신혼·신생아매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
-   "region": "서울",
-   "kind": "매입임대",
-   "posted": "2026-12-03",
-   "from": "",
-   "to": "2026-12-16",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021157&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-   "time": "",
-   "startOnly": false,
-   "direct": false,
-   "closed": false,
-   "danji": "",
-   "detail": false,
-   "dv": "",
-   "ev": [
-    {
-     "k": "end",
-     "l": "청약 마감",
-     "d": "2026-12-16"
-    }
-   ],
-   "cr": null,
-   "ty": [],
-   "st": null,
-   "lm": ""
-  },
-  {
-   "id": "lh-2015122300021156",
-   "org": "LH",
-   "title": "[서울지역본부] 26년 4차 신혼·신생아 매입임대Ⅰ 예비입주자 모집공고",
-   "region": "서울",
-   "kind": "매입임대",
-   "posted": "2026-12-03",
-   "from": "",
-   "to": "2026-12-16",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021156&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-   "time": "",
-   "startOnly": false,
-   "direct": false,
-   "closed": false,
-   "danji": "",
-   "detail": false,
-   "dv": "",
-   "ev": [
-    {
-     "k": "end",
-     "l": "청약 마감",
-     "d": "2026-12-16"
-    }
-   ],
-   "cr": null,
-   "ty": [],
-   "st": null,
-   "lm": ""
-  },
-  {
    "id": "youth-6931",
    "org": "청년안심",
    "title": "[민간임대] 마장역 한영스테이 추가모집공고",
@@ -2429,6 +2148,84 @@
     "n": "독산역",
     "m": 332,
     "w": 6,
+    "src": "geo"
+   },
+   "lm": ""
+  },
+  {
+   "id": "elyes-d2Jf4RbjUYLehLbeLhldzA",
+   "org": "엘리스",
+   "title": "[어바니엘 천호] 공실세대 모집공고 (접수기간: 12/18~12/20)",
+   "region": "서울 강동구",
+   "kind": "민간임대",
+   "posted": "2026-12-18",
+   "from": "2026-12-18",
+   "to": "2026-12-20",
+   "url": "https://www.elyes.co.kr/post/recruit/detail?i_sNtCode=BHCT&nt_idx=d2Jf4RbjUYLehLbeLhldzA%3D%3D",
+   "time": "",
+   "startOnly": false,
+   "direct": true,
+   "closed": false,
+   "danji": "x-elyes-cheonho",
+   "detail": false,
+   "dv": "",
+   "ev": [
+    {
+     "k": "start",
+     "l": "청약 시작",
+     "d": "2026-12-18"
+    },
+    {
+     "k": "end",
+     "l": "청약 마감",
+     "d": "2026-12-20"
+    }
+   ],
+   "cr": null,
+   "ty": [],
+   "st": {
+    "n": "강동역",
+    "m": 412,
+    "w": 8,
+    "src": "geo"
+   },
+   "lm": ""
+  },
+  {
+   "id": "elyes-wH32BokNQ0k93Vdviu08xg",
+   "org": "엘리스",
+   "title": "[어바니엘 한강] 공실세대 모집공고 (접수기간: 12/18~12/20)",
+   "region": "서울 동작구",
+   "kind": "민간임대",
+   "posted": "2026-12-18",
+   "from": "2026-12-18",
+   "to": "2026-12-20",
+   "url": "https://www.elyes.co.kr/post/recruit/detail?i_sNtCode=BHCT&nt_idx=wH32BokNQ0k93Vdviu08xg%3D%3D",
+   "time": "",
+   "startOnly": false,
+   "direct": true,
+   "closed": false,
+   "danji": "x-elyes-hankang",
+   "detail": false,
+   "dv": "",
+   "ev": [
+    {
+     "k": "start",
+     "l": "청약 시작",
+     "d": "2026-12-18"
+    },
+    {
+     "k": "end",
+     "l": "청약 마감",
+     "d": "2026-12-20"
+    }
+   ],
+   "cr": null,
+   "ty": [],
+   "st": {
+    "n": "노량진역",
+    "m": 454,
+    "w": 9,
     "src": "geo"
    },
    "lm": ""
@@ -2611,7 +2408,7 @@
    "id": "youth-6945",
    "org": "청년안심",
    "title": "[민간임대] 상봉역 상봉동양엔파트 추가모집공고",
-   "region": "서울",
+   "region": "서울 중랑구",
    "kind": "청년안심주택(민간)",
    "posted": "2026-12-17",
    "from": "2026-12-21",
@@ -2622,8 +2419,8 @@
    "direct": false,
    "closed": false,
    "danji": "20000537",
-   "detail": false,
-   "dv": "",
+   "detail": true,
+   "dv": "bce40da837",
    "ev": [
     {
      "k": "end",
@@ -2636,17 +2433,91 @@
      "l": "서류심사 대상자 발표",
      "d": "2026-12-22",
      "t": "16:00"
+    },
+    {
+     "k": "announce",
+     "l": "서류심사 대상자 발표(당첨자 및 동호수)",
+     "d": "2026-12-22",
+     "t": "16:00"
+    },
+    {
+     "k": "docs",
+     "l": "당첨자 서류 사본 제출(이메일)",
+     "d": "2026-12-27",
+     "t": "23:00"
+    },
+    {
+     "k": "contract",
+     "l": "계약체결 및 원본서류제출",
+     "d": "2026-12-28",
+     "e": "2027-01-04"
     }
    ],
-   "cr": null,
-   "ty": [],
+   "cr": {
+    "c": [
+     {
+      "k": "homeless",
+      "scope": "세대"
+     },
+     {
+      "k": "car",
+      "max": 4542
+     },
+     {
+      "k": "asset",
+      "by": {
+       "youth": 25100,
+       "newlywed": 34500
+      }
+     },
+     {
+      "k": "income",
+      "pct": 120,
+      "cond": true
+     }
+    ],
+    "x": 5
+   },
+   "ty": [
+    {
+     "n": "18A 1505호",
+     "a": 18.03,
+     "dep": 10800,
+     "rent": 33.26
+    },
+    {
+     "n": "18C 1508호",
+     "a": 18.22,
+     "dep": 10800,
+     "rent": 33.26
+    },
+    {
+     "n": "18B 1616호",
+     "a": 18.21,
+     "dep": 10800,
+     "rent": 33.26
+    },
+    {
+     "n": "38D 914호",
+     "a": 38.6,
+     "dep": 15700,
+     "rent": 65.69
+    },
+    {
+     "n": "38A 2017호",
+     "a": 38.56,
+     "dep": 15700,
+     "rent": 65.69
+    }
+   ],
    "st": {
     "n": "상봉역",
-    "m": 319,
-    "w": 6,
-    "src": "geo"
+    "m": null,
+    "w": null,
+    "src": "name",
+    "exit": "5"
    },
-   "lm": ""
+   "lm": "2026-12-18 20:51"
   },
   {
    "id": "youth-6943",
@@ -2914,7 +2785,7 @@
    "closed": false,
    "danji": "20000585",
    "detail": true,
-   "dv": "3a592311a6",
+   "dv": "76cc4ceadb",
    "ev": [
     {
      "k": "start",
@@ -3009,7 +2880,7 @@
    "closed": false,
    "danji": "20000580",
    "detail": true,
-   "dv": "b84b027505",
+   "dv": "e6851cf7f6",
    "ev": [
     {
      "k": "start",
@@ -3092,7 +2963,7 @@
    "closed": false,
    "danji": "",
    "detail": true,
-   "dv": "1615987d02",
+   "dv": "4e5e07a6d8",
    "ev": [
     {
      "k": "end",
@@ -3171,7 +3042,7 @@
    "closed": false,
    "danji": "20000560",
    "detail": true,
-   "dv": "dfabcb6150",
+   "dv": "8938306470",
    "ev": [
     {
      "k": "start",
@@ -3256,7 +3127,7 @@
    "closed": false,
    "danji": "20000525",
    "detail": true,
-   "dv": "5681722f9f",
+   "dv": "6f52f5c22e",
    "ev": [
     {
      "k": "start",
@@ -3382,7 +3253,7 @@
    "closed": false,
    "danji": "20000607",
    "detail": true,
-   "dv": "ca435581cc",
+   "dv": "ccb22ddb5e",
    "ev": [
     {
      "k": "start",
@@ -3447,158 +3318,6 @@
     "src": "name"
    },
    "lm": "2026-12-18 08:51"
-  },
-  {
-   "id": "myhome-21605",
-   "org": "LH",
-   "title": "[서울지역본부] 고령자 매입임대주택 예비입주자 모집공고",
-   "region": "서울 금천구 외 2곳",
-   "kind": "매입임대",
-   "posted": "2026-11-24",
-   "from": "2026-12-21",
-   "to": "2026-12-23",
-   "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21605",
-   "time": "",
-   "startOnly": false,
-   "direct": false,
-   "closed": false,
-   "danji": "",
-   "detail": true,
-   "dv": "c21e7de70d",
-   "ev": [
-    {
-     "k": "start",
-     "l": "청약 시작",
-     "d": "2026-12-21"
-    },
-    {
-     "k": "end",
-     "l": "청약 마감",
-     "d": "2026-12-23"
-    },
-    {
-     "k": "announce",
-     "l": "당첨자 발표",
-     "d": "2027-04-30"
-    }
-   ],
-   "cr": null,
-   "ty": [
-    {
-     "n": "",
-     "a": null,
-     "dep": null,
-     "rent": null
-    },
-    {
-     "n": "",
-     "a": null,
-     "dep": null,
-     "rent": null
-    },
-    {
-     "n": "",
-     "a": null,
-     "dep": null,
-     "rent": null
-    }
-   ],
-   "st": null,
-   "lm": "2026-12-15 07:49"
-  },
-  {
-   "id": "myhome-21604",
-   "org": "LH",
-   "title": "[서울지역본부] 일반 매입임대주택 예비입주자 모집공고",
-   "region": "서울 은평구 외 8곳",
-   "kind": "매입임대",
-   "posted": "2026-11-24",
-   "from": "2026-12-21",
-   "to": "2026-12-23",
-   "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21604",
-   "time": "",
-   "startOnly": false,
-   "direct": false,
-   "closed": false,
-   "danji": "",
-   "detail": true,
-   "dv": "ae5073183d",
-   "ev": [
-    {
-     "k": "start",
-     "l": "청약 시작",
-     "d": "2026-12-21"
-    },
-    {
-     "k": "end",
-     "l": "청약 마감",
-     "d": "2026-12-23"
-    },
-    {
-     "k": "announce",
-     "l": "당첨자 발표",
-     "d": "2027-04-30"
-    }
-   ],
-   "cr": null,
-   "ty": [
-    {
-     "n": "",
-     "a": null,
-     "dep": null,
-     "rent": null
-    },
-    {
-     "n": "",
-     "a": null,
-     "dep": null,
-     "rent": null
-    },
-    {
-     "n": "",
-     "a": null,
-     "dep": null,
-     "rent": null
-    },
-    {
-     "n": "",
-     "a": null,
-     "dep": null,
-     "rent": null
-    },
-    {
-     "n": "",
-     "a": null,
-     "dep": null,
-     "rent": null
-    },
-    {
-     "n": "",
-     "a": null,
-     "dep": null,
-     "rent": null
-    },
-    {
-     "n": "",
-     "a": null,
-     "dep": null,
-     "rent": null
-    },
-    {
-     "n": "",
-     "a": null,
-     "dep": null,
-     "rent": null
-    },
-    {
-     "n": "",
-     "a": null,
-     "dep": null,
-     "rent": null
-    }
-   ],
-   "st": null,
-   "lm": "2026-12-15 07:49"
   },
   {
    "id": "sh-315082",
