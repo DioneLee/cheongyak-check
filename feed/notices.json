@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T08:49:38+09:00",
+ "updated": "2026-12-19T14:49:30+09:00",
  "source": "마이홈포털·LH 공식 API · SH·청년안심주택 게시판 · 롯데건설 엘리스(제목·링크)",
  "items": [
   {
@@ -259,6 +259,64 @@
     "exit": "3"
    },
    "lm": "2026-12-02 05:51"
+  },
+  {
+   "id": "lh-2015122300021131",
+   "org": "LH",
+   "title": "[정정공고]서울삼전,강동천호,LH수서1,LH수서2 행복주택 예비입주자 모집공고",
+   "region": "서울",
+   "kind": "행복주택",
+   "posted": "2026-11-23",
+   "from": "",
+   "to": "2026-12-01",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021131&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+   "time": "",
+   "startOnly": false,
+   "direct": false,
+   "closed": false,
+   "danji": "",
+   "detail": false,
+   "dv": "",
+   "ev": [
+    {
+     "k": "end",
+     "l": "청약 마감",
+     "d": "2026-12-01"
+    }
+   ],
+   "cr": null,
+   "ty": [],
+   "st": null,
+   "lm": ""
+  },
+  {
+   "id": "lh-2015122300021109",
+   "org": "LH",
+   "title": "2026년 서울특별시 영구임대주택 예비입주자 모집",
+   "region": "서울",
+   "kind": "영구임대",
+   "posted": "2026-11-19",
+   "from": "",
+   "to": "2026-12-04",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021109&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
+   "time": "",
+   "startOnly": false,
+   "direct": false,
+   "closed": false,
+   "danji": "",
+   "detail": false,
+   "dv": "",
+   "ev": [
+    {
+     "k": "end",
+     "l": "청약 마감",
+     "d": "2026-12-04"
+    }
+   ],
+   "cr": null,
+   "ty": [],
+   "st": null,
+   "lm": ""
   },
   {
    "id": "youth-6928",
@@ -1737,6 +1795,35 @@
    "lm": ""
   },
   {
+   "id": "lh-2015122300021145",
+   "org": "LH",
+   "title": "서울가좌,휘경 행복주택 예비입주자 모집공고(2026.11.30)",
+   "region": "서울",
+   "kind": "행복주택",
+   "posted": "2026-11-30",
+   "from": "",
+   "to": "2026-12-15",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021145&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+   "time": "",
+   "startOnly": false,
+   "direct": false,
+   "closed": false,
+   "danji": "",
+   "detail": false,
+   "dv": "",
+   "ev": [
+    {
+     "k": "end",
+     "l": "청약 마감",
+     "d": "2026-12-15"
+    }
+   ],
+   "cr": null,
+   "ty": [],
+   "st": null,
+   "lm": ""
+  },
+  {
    "id": "youth-6933",
    "org": "청년안심",
    "title": "[민간임대] 홍대입구역 맹그로브창천 추가모집공고",
@@ -1976,6 +2063,122 @@
     "exit": "2"
    },
    "lm": "2026-12-10 17:53"
+  },
+  {
+   "id": "lh-2015122300021160",
+   "org": "LH",
+   "title": "[서울지역본부] 26년 4차 청년 매입임대주택 예비입주자 모집공고",
+   "region": "서울",
+   "kind": "매입임대",
+   "posted": "2026-12-03",
+   "from": "",
+   "to": "2026-12-16",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "time": "",
+   "startOnly": false,
+   "direct": false,
+   "closed": false,
+   "danji": "",
+   "detail": false,
+   "dv": "",
+   "ev": [
+    {
+     "k": "end",
+     "l": "청약 마감",
+     "d": "2026-12-16"
+    }
+   ],
+   "cr": null,
+   "ty": [],
+   "st": null,
+   "lm": ""
+  },
+  {
+   "id": "lh-2015122300021163",
+   "org": "LH",
+   "title": "[서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고",
+   "region": "서울",
+   "kind": "매입임대",
+   "posted": "2026-12-03",
+   "from": "",
+   "to": "2026-12-16",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021163&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "time": "",
+   "startOnly": false,
+   "direct": false,
+   "closed": false,
+   "danji": "",
+   "detail": false,
+   "dv": "",
+   "ev": [
+    {
+     "k": "end",
+     "l": "청약 마감",
+     "d": "2026-12-16"
+    }
+   ],
+   "cr": null,
+   "ty": [],
+   "st": null,
+   "lm": ""
+  },
+  {
+   "id": "lh-2015122300021157",
+   "org": "LH",
+   "title": "[서울지역본부] 26년 4차 신혼·신생아매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
+   "region": "서울",
+   "kind": "매입임대",
+   "posted": "2026-12-03",
+   "from": "",
+   "to": "2026-12-16",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021157&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "time": "",
+   "startOnly": false,
+   "direct": false,
+   "closed": false,
+   "danji": "",
+   "detail": false,
+   "dv": "",
+   "ev": [
+    {
+     "k": "end",
+     "l": "청약 마감",
+     "d": "2026-12-16"
+    }
+   ],
+   "cr": null,
+   "ty": [],
+   "st": null,
+   "lm": ""
+  },
+  {
+   "id": "lh-2015122300021156",
+   "org": "LH",
+   "title": "[서울지역본부] 26년 4차 신혼·신생아 매입임대Ⅰ 예비입주자 모집공고",
+   "region": "서울",
+   "kind": "매입임대",
+   "posted": "2026-12-03",
+   "from": "",
+   "to": "2026-12-16",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021156&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "time": "",
+   "startOnly": false,
+   "direct": false,
+   "closed": false,
+   "danji": "",
+   "detail": false,
+   "dv": "",
+   "ev": [
+    {
+     "k": "end",
+     "l": "청약 마감",
+     "d": "2026-12-16"
+    }
+   ],
+   "cr": null,
+   "ty": [],
+   "st": null,
+   "lm": ""
   },
   {
    "id": "youth-6931",
@@ -3320,71 +3523,156 @@
    "lm": "2026-12-18 08:51"
   },
   {
-   "id": "sh-315082",
-   "org": "SH",
-   "title": "[토지임대부 사회주택] 옥류서원 입주자 모집 공고문",
-   "region": "서울 종로구",
-   "kind": "사회주택",
-   "posted": "2026-12-17",
-   "from": "",
-   "to": "",
-   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=315082",
+   "id": "myhome-21605",
+   "org": "LH",
+   "title": "[서울지역본부] 고령자 매입임대주택 예비입주자 모집공고",
+   "region": "서울 금천구 외 2곳",
+   "kind": "매입임대",
+   "posted": "2026-11-24",
+   "from": "2026-12-21",
+   "to": "2026-12-23",
+   "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21605",
    "time": "",
    "startOnly": false,
    "direct": false,
    "closed": false,
    "danji": "",
    "detail": true,
-   "dv": "60bc935c6b",
+   "dv": "2a3437cff9",
    "ev": [
     {
      "k": "start",
-     "l": "입주 신청서 접수(이메일)",
-     "d": "2026-12-17"
+     "l": "청약 시작",
+     "d": "2026-12-21"
     },
     {
      "k": "end",
-     "l": "입주 신청서 접수(이메일)",
+     "l": "청약 마감",
      "d": "2026-12-23"
-    }
-   ],
-   "cr": {
-    "c": [
-     {
-      "k": "homeless",
-      "scope": "세대"
-     },
-     {
-      "k": "region",
-      "work": true
-     },
-     {
-      "k": "income",
-      "pct": 120,
-      "amt": {
-       "1": 267,
-       "2": 411
-      }
-     }
-    ],
-    "x": 1
-   },
-   "ty": [
-    {
-     "n": "D type 101호(2F)",
-     "a": 47.28,
-     "dep": 17700,
-     "rent": 73
     },
     {
-     "n": "D type 201호(3F)",
-     "a": 47.28,
-     "dep": 18000,
-     "rent": 75
+     "k": "announce",
+     "l": "당첨자 발표",
+     "d": "2027-04-30"
+    }
+   ],
+   "cr": null,
+   "ty": [
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
     }
    ],
    "st": null,
-   "lm": "2026-12-17 14:51"
+   "lm": "2026-12-19 14:49"
+  },
+  {
+   "id": "myhome-21604",
+   "org": "LH",
+   "title": "[서울지역본부] 일반 매입임대주택 예비입주자 모집공고",
+   "region": "서울 은평구 외 8곳",
+   "kind": "매입임대",
+   "posted": "2026-11-24",
+   "from": "2026-12-21",
+   "to": "2026-12-23",
+   "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21604",
+   "time": "",
+   "startOnly": false,
+   "direct": false,
+   "closed": false,
+   "danji": "",
+   "detail": true,
+   "dv": "0735788bd7",
+   "ev": [
+    {
+     "k": "start",
+     "l": "청약 시작",
+     "d": "2026-12-21"
+    },
+    {
+     "k": "end",
+     "l": "청약 마감",
+     "d": "2026-12-23"
+    },
+    {
+     "k": "announce",
+     "l": "당첨자 발표",
+     "d": "2027-04-30"
+    }
+   ],
+   "cr": null,
+   "ty": [
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    },
+    {
+     "n": "",
+     "a": null,
+     "dep": null,
+     "rent": null
+    }
+   ],
+   "st": null,
+   "lm": "2026-12-19 14:49"
   },
   {
    "id": "elyes-Na4TBxtb-nKMTCZwsBh_iQ",
@@ -3415,281 +3703,6 @@
    "lm": ""
   },
   {
-   "id": "sh-314905",
-   "org": "SH",
-   "title": "[청년형] 특화형 매입임대주택 입주자 모집 공고(운영기관 : 백암복지재단)",
-   "region": "서울 동대문구",
-   "kind": "매입임대",
-   "posted": "2026-12-15",
-   "from": "",
-   "to": "",
-   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=314905",
-   "time": "",
-   "startOnly": false,
-   "direct": false,
-   "closed": false,
-   "danji": "",
-   "detail": true,
-   "dv": "acb038b8d7",
-   "ev": [
-    {
-     "k": "start",
-     "l": "서류접수",
-     "d": "2026-12-15"
-    },
-    {
-     "k": "end",
-     "l": "서류접수",
-     "d": "2027-01-03",
-     "t": "23:59"
-    },
-    {
-     "k": "announce",
-     "l": "합격자 발표 (백암복지재단 홈페이지)",
-     "d": "2027-02-12"
-    },
-    {
-     "k": "contract",
-     "l": "입주 및 계약체결",
-     "d": "2027-02-24"
-    }
-   ],
-   "cr": {
-    "c": [
-     {
-      "k": "age",
-      "min": 19,
-      "max": 39
-     },
-     {
-      "k": "homeless",
-      "scope": "본인"
-     },
-     {
-      "k": "single"
-     },
-     {
-      "k": "car",
-      "max": 4542
-     },
-     {
-      "k": "asset",
-      "max": 34500
-     },
-     {
-      "k": "income",
-      "pct": 100,
-      "amt": {
-       "1": 458,
-       "2": 645
-      }
-     }
-    ],
-    "x": 3
-   },
-   "ty": [
-    {
-     "n": "장안파크빌1 201·202·203·204호",
-     "a": 26.56,
-     "dep": null,
-     "rent": null
-    },
-    {
-     "n": "장안파크빌1 301·302·303·304호",
-     "a": 26.56,
-     "dep": null,
-     "rent": null
-    },
-    {
-     "n": "장안파크빌1 401·402호",
-     "a": 37.82,
-     "dep": null,
-     "rent": null
-    },
-    {
-     "n": "장안파크빌1 501·502호",
-     "a": 27.43,
-     "dep": null,
-     "rent": null
-    },
-    {
-     "n": "영라이프 201·203·204호",
-     "a": 29.24,
-     "dep": null,
-     "rent": null
-    },
-    {
-     "n": "영라이프 301·302·303·304호",
-     "a": 29.24,
-     "dep": null,
-     "rent": null
-    },
-    {
-     "n": "영라이프 401·402·403·404호",
-     "a": 29.24,
-     "dep": null,
-     "rent": null
-    },
-    {
-     "n": "영라이프 501·502·503·504호",
-     "a": 29.24,
-     "dep": null,
-     "rent": null
-    }
-   ],
-   "st": null,
-   "lm": "2026-12-15 13:51"
-  },
-  {
-   "id": "sh-314821",
-   "org": "SH",
-   "title": "동작구 신혼부부(수요자맞춤형)주택 잔여세대 입주자 모집 공고",
-   "region": "서울 동작구",
-   "kind": "신혼부부",
-   "posted": "2026-12-14",
-   "from": "",
-   "to": "",
-   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=314821",
-   "time": "",
-   "startOnly": false,
-   "direct": false,
-   "closed": false,
-   "danji": "",
-   "detail": true,
-   "dv": "29f619e4a1",
-   "ev": [
-    {
-     "k": "start",
-     "l": "신청접수(등기우편)",
-     "d": "2026-12-21"
-    },
-    {
-     "k": "end",
-     "l": "신청접수(등기우편)",
-     "d": "2027-01-04"
-    },
-    {
-     "k": "announce",
-     "l": "대상자 발표",
-     "d": "2027-03-15",
-     "t": "17:00"
-    }
-   ],
-   "cr": {
-    "c": [
-     {
-      "k": "homeless",
-      "scope": "세대"
-     },
-     {
-      "k": "region",
-      "work": false
-     },
-     {
-      "k": "car",
-      "max": 4542
-     },
-     {
-      "k": "income",
-      "pct": 70,
-      "amt": {
-       "2": 469
-      }
-     }
-    ],
-    "x": 4
-   },
-   "ty": [
-    {
-     "n": "심쿵1호 202호",
-     "a": 42.91,
-     "dep": 2025,
-     "rent": 26.4
-    },
-    {
-     "n": "심쿵1호 401호",
-     "a": 49.9,
-     "dep": 2173,
-     "rent": 28.32
-    },
-    {
-     "n": "소살리토 상도 202호",
-     "a": 49.24,
-     "dep": 2140,
-     "rent": 27.87
-    },
-    {
-     "n": "소살리토 상도 301호",
-     "a": 49.24,
-     "dep": 2209,
-     "rent": 28.77
-    }
-   ],
-   "st": null,
-   "lm": "2026-12-14 19:51"
-  },
-  {
-   "id": "sh-314674",
-   "org": "SH",
-   "title": "[청년형] 특화형 매입임대주택(서초구) 입주자 모집 공고(운영기관 : 한지붕 협동조합)",
-   "region": "서울 서초구",
-   "kind": "매입임대",
-   "posted": "2026-12-14",
-   "from": "",
-   "to": "",
-   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=314674",
-   "time": "",
-   "startOnly": false,
-   "direct": false,
-   "closed": false,
-   "danji": "",
-   "detail": true,
-   "dv": "1bf85a4548",
-   "ev": [],
-   "cr": {
-    "c": [
-     {
-      "k": "age",
-      "min": 19,
-      "max": 39
-     },
-     {
-      "k": "homeless",
-      "scope": "본인"
-     },
-     {
-      "k": "single"
-     },
-     {
-      "k": "car",
-      "max": 4542
-     },
-     {
-      "k": "asset",
-      "max": 34500
-     },
-     {
-      "k": "income",
-      "pct": 100,
-      "amt": {
-       "1": 458
-      }
-     }
-    ],
-    "x": 3
-   },
-   "ty": [
-    {
-     "n": "501호 (방 0개)",
-     "a": 25.83,
-     "dep": 5500,
-     "rent": 51.1
-    }
-   ],
-   "st": null,
-   "lm": "2026-12-14 13:51"
-  },
-  {
    "id": "elyes-LxKaVSlLU4vQHpMRWrwD-A",
    "org": "엘리스",
    "title": "[어바니엘 충정로] 공실세대 모집공고 (공고일:'26.12.11)",
@@ -3716,199 +3729,6 @@
     "src": "geo"
    },
    "lm": ""
-  },
-  {
-   "id": "sh-314237",
-   "org": "SH",
-   "title": "마곡 이음스테이(도전숙) 입주자 모집 공고",
-   "region": "서울 강서구",
-   "kind": "도전숙",
-   "posted": "2026-12-07",
-   "from": "",
-   "to": "",
-   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=314237",
-   "time": "",
-   "startOnly": false,
-   "direct": false,
-   "closed": false,
-   "danji": "",
-   "detail": true,
-   "dv": "cf83246b6a",
-   "ev": [
-    {
-     "k": "start",
-     "l": "신청접수(이메일)",
-     "d": "2026-12-07"
-    },
-    {
-     "k": "end",
-     "l": "신청접수(이메일)",
-     "d": "2026-12-18",
-     "t": "18:00"
-    },
-    {
-     "k": "docs",
-     "l": "예비창업자 사업자등록증 등 제출 기한",
-     "d": "2027-03-04"
-    },
-    {
-     "k": "announce",
-     "l": "당첨자 발표",
-     "d": "2027-03-05",
-     "t": "16:00"
-    },
-    {
-     "k": "contract",
-     "l": "온라인(전자)계약",
-     "d": "2027-03-17",
-     "e": "2027-03-19"
-    },
-    {
-     "k": "contract",
-     "l": "방문(서면)계약",
-     "d": "2027-03-19",
-     "t": "10:00"
-    }
-   ],
-   "cr": {
-    "c": [
-     {
-      "k": "age",
-      "min": 19,
-      "max": 39
-     },
-     {
-      "k": "homeless",
-      "scope": "본인"
-     },
-     {
-      "k": "single"
-     },
-     {
-      "k": "car",
-      "max": 4542
-     },
-     {
-      "k": "asset",
-      "max": 25100
-     },
-     {
-      "k": "income",
-      "pct": 100,
-      "amt": {
-       "1": 458,
-       "2": 645
-      }
-     }
-    ],
-    "x": 6
-   },
-   "ty": [
-    {
-     "n": "21㎡형 A형",
-     "a": 21.42,
-     "dep": null,
-     "rent": 30.1
-    },
-    {
-     "n": "21㎡형 A1형",
-     "a": 21.46,
-     "dep": null,
-     "rent": 30.1
-    },
-    {
-     "n": "21㎡형 B형",
-     "a": 21.19,
-     "dep": null,
-     "rent": 30.1
-    },
-    {
-     "n": "22㎡형 B1형",
-     "a": 22.6,
-     "dep": null,
-     "rent": 31.8
-    },
-    {
-     "n": "24㎡형 C형(주거약자용) 320~322호, 420호, 422호, 423호, 428호",
-     "a": 24.35,
-     "dep": null,
-     "rent": 34.2
-    }
-   ],
-   "st": null,
-   "lm": "2026-12-07 11:42"
-  },
-  {
-   "id": "sh-314336",
-   "org": "SH",
-   "title": "[청년형] 특화형 매입임대주택(금천구) 입주자 모집 공고(운영기관 : 사단법인 가치있는누림)",
-   "region": "서울 금천구",
-   "kind": "매입임대",
-   "posted": "2026-12-04",
-   "from": "",
-   "to": "",
-   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=314336",
-   "time": "",
-   "startOnly": false,
-   "direct": false,
-   "closed": false,
-   "danji": "",
-   "detail": true,
-   "dv": "6108a17ae4",
-   "ev": [
-    {
-     "k": "start",
-     "l": "신청접수(온라인, 18:00까지)",
-     "d": "2026-12-07"
-    },
-    {
-     "k": "end",
-     "l": "신청접수(온라인, 18:00까지)",
-     "d": "2026-12-08"
-    }
-   ],
-   "cr": {
-    "c": [
-     {
-      "k": "age",
-      "min": 19,
-      "max": 39
-     },
-     {
-      "k": "homeless",
-      "scope": "본인"
-     },
-     {
-      "k": "single"
-     },
-     {
-      "k": "car",
-      "max": 4542
-     },
-     {
-      "k": "asset",
-      "max": 34500
-     },
-     {
-      "k": "income",
-      "pct": 100,
-      "amt": {
-       "1": 458
-      }
-     }
-    ],
-    "x": 4
-   },
-   "ty": [
-    {
-     "n": "원룸 503호",
-     "a": 26.03,
-     "dep": 2000,
-     "rent": 34.2
-    }
-   ],
-   "st": null,
-   "lm": "2026-12-04 11:51"
   },
   {
    "id": "elyes-9dE19Z6VlXY_9opsZAzSiw",
@@ -3965,397 +3785,6 @@
     "src": "geo"
    },
    "lm": ""
-  },
-  {
-   "id": "sh-314144",
-   "org": "SH",
-   "title": "2026-2차 신내의료안심주택 잔여세대 입주자 모집공고(26. 11. 30.)",
-   "region": "서울 중랑구",
-   "kind": "임대",
-   "posted": "2026-11-30",
-   "from": "",
-   "to": "",
-   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=314144",
-   "time": "",
-   "startOnly": false,
-   "direct": false,
-   "closed": false,
-   "danji": "",
-   "detail": true,
-   "dv": "526a9626f6",
-   "ev": [
-    {
-     "k": "start",
-     "l": "인터넷 접수",
-     "d": "2026-12-15",
-     "t": "10:00",
-     "q": 1
-    },
-    {
-     "k": "end",
-     "l": "인터넷 접수",
-     "d": "2026-12-17",
-     "t": "17:00",
-     "q": 1
-    },
-    {
-     "k": "announce",
-     "l": "서류심사대상자 발표",
-     "d": "2026-12-28",
-     "t": "17:00",
-     "q": 1
-    },
-    {
-     "k": "docs",
-     "l": "서류 제출(등기우편)",
-     "d": "2027-01-04",
-     "e": "2027-01-07"
-    },
-    {
-     "k": "announce",
-     "l": "당첨자 발표",
-     "d": "2027-03-16",
-     "t": "17:00",
-     "q": 1
-    },
-    {
-     "k": "contract",
-     "l": "계약체결",
-     "d": "2027-03-29",
-     "e": "2027-03-31"
-    }
-   ],
-   "cr": {
-    "c": [
-     {
-      "k": "age",
-      "min": 65,
-      "max": null
-     },
-     {
-      "k": "homeless",
-      "scope": "세대"
-     },
-     {
-      "k": "region",
-      "work": false
-     },
-     {
-      "k": "car",
-      "max": 4542
-     },
-     {
-      "k": "asset",
-      "max": 34500
-     },
-     {
-      "k": "income",
-      "pct": 70,
-      "amt": {
-       "1": 343,
-       "2": 469
-      }
-     }
-    ],
-    "x": 4
-   },
-   "ty": [
-    {
-     "n": "18㎡ 중랑구 일반",
-     "a": 18.86,
-     "dep": null,
-     "rent": 12.77
-    },
-    {
-     "n": "29㎡ 중랑구 일반",
-     "a": 29.43,
-     "dep": null,
-     "rent": 21.11
-    },
-    {
-     "n": "29㎡ 중랑구 우선",
-     "a": 29.43,
-     "dep": null,
-     "rent": 21.11
-    },
-    {
-     "n": "29㎡ 그외구 일반",
-     "a": 29.43,
-     "dep": null,
-     "rent": 21.11
-    }
-   ],
-   "st": null,
-   "lm": "2026-12-02 11:51"
-  },
-  {
-   "id": "sh-314150",
-   "org": "SH",
-   "title": "자립준비청년 2026년 하반기 청년 매입임대주택 우선공급 입주자 모집공고(2026. 11. 30.)",
-   "region": "서울",
-   "kind": "매입임대",
-   "posted": "2026-11-30",
-   "from": "",
-   "to": "",
-   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=314150",
-   "time": "",
-   "startOnly": false,
-   "direct": false,
-   "closed": false,
-   "danji": "",
-   "detail": true,
-   "dv": "e8b622dc81",
-   "ev": [
-    {
-     "k": "start",
-     "l": "인터넷 청약 신청",
-     "d": "2026-12-14",
-     "t": "10:00"
-    },
-    {
-     "k": "end",
-     "l": "인터넷 청약 신청",
-     "d": "2026-12-18",
-     "t": "17:00"
-    },
-    {
-     "k": "docs",
-     "l": "서류제출(등기우편)",
-     "d": "2026-12-21",
-     "e": "2026-12-28"
-    },
-    {
-     "k": "announce",
-     "l": "당첨자 발표",
-     "d": "2027-02-19",
-     "t": "16:00"
-    },
-    {
-     "k": "contract",
-     "l": "온라인(전자) 계약",
-     "d": "2027-03-02",
-     "e": "2027-03-04",
-     "q": 1
-    },
-    {
-     "k": "contract",
-     "l": "방문 계약",
-     "d": "2027-03-05",
-     "t": "10:00"
-    }
-   ],
-   "cr": {
-    "c": [
-     {
-      "k": "homeless",
-      "scope": "본인"
-     }
-    ],
-    "x": 5
-   },
-   "ty": [
-    {
-     "n": "26B 백년빌(강남 개포동) 재공급",
-     "a": null,
-     "dep": 100,
-     "rent": null
-    },
-    {
-     "n": "35A 강동서영스윗홈(길동) 재공급",
-     "a": null,
-     "dep": 100,
-     "rent": null
-    },
-    {
-     "n": "29A 해담빌(천호동) 재공급",
-     "a": null,
-     "dep": 100,
-     "rent": null
-    },
-    {
-     "n": "35A 신우휴먼빌 암사 2차 재공급",
-     "a": null,
-     "dep": 100,
-     "rent": null
-    },
-    {
-     "n": "30A 은슬림8(천호동) 재공급",
-     "a": null,
-     "dep": 100,
-     "rent": null
-    },
-    {
-     "n": "28B 드림하우징(서교동) 재공급",
-     "a": null,
-     "dep": 100,
-     "rent": null
-    },
-    {
-     "n": "29B 백년빌(서초 양재동) 재공급",
-     "a": null,
-     "dep": 100,
-     "rent": null
-    },
-    {
-     "n": "36B 백상엘리츠(봉천동) 신규공급",
-     "a": null,
-     "dep": 100,
-     "rent": null
-    },
-    {
-     "n": "29A 자양에스하임12(자양동) 신규공급",
-     "a": null,
-     "dep": 100,
-     "rent": null
-    },
-    {
-     "n": "29B 자양에스하임12(자양동) 신규공급",
-     "a": null,
-     "dep": 100,
-     "rent": null
-    }
-   ],
-   "st": null,
-   "lm": "2026-12-02 11:51"
-  },
-  {
-   "id": "sh-313947",
-   "org": "SH",
-   "title": "[청년형] 특화형 매입임대주택(금천구) 입주자 모집 공고(운영기관 : 한지붕 협동조합)",
-   "region": "서울 금천구",
-   "kind": "매입임대",
-   "posted": "2026-11-30",
-   "from": "",
-   "to": "",
-   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=313947",
-   "time": "",
-   "startOnly": false,
-   "direct": false,
-   "closed": false,
-   "danji": "",
-   "detail": true,
-   "dv": "086b2e156e",
-   "ev": [],
-   "cr": {
-    "c": [
-     {
-      "k": "age",
-      "min": 19,
-      "max": 39
-     },
-     {
-      "k": "homeless",
-      "scope": "본인"
-     },
-     {
-      "k": "single"
-     },
-     {
-      "k": "car",
-      "max": 4542
-     },
-     {
-      "k": "asset",
-      "max": 34500
-     },
-     {
-      "k": "income",
-      "pct": 100,
-      "amt": {
-       "1": 458
-      }
-     }
-    ],
-    "x": 4
-   },
-   "ty": [
-    {
-     "n": "은행나무B 302호 (방 2개)",
-     "a": 51.33,
-     "dep": 2551.3,
-     "rent": 54.3
-    }
-   ],
-   "st": null,
-   "lm": "2026-12-02 11:52"
-  },
-  {
-   "id": "sh-313943",
-   "org": "SH",
-   "title": "[청년형] 특화형 매입임대주택(구로구) 입주자 모집 공고(운영기관 : 사단법인 길가온복지회)",
-   "region": "서울 구로구",
-   "kind": "매입임대",
-   "posted": "2026-11-30",
-   "from": "",
-   "to": "",
-   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=313943",
-   "time": "",
-   "startOnly": false,
-   "direct": false,
-   "closed": false,
-   "danji": "",
-   "detail": true,
-   "dv": "70650f2f7b",
-   "ev": [
-    {
-     "k": "start",
-     "l": "서류접수",
-     "d": "2026-11-30"
-    },
-    {
-     "k": "end",
-     "l": "서류접수",
-     "d": "2026-12-07"
-    }
-   ],
-   "cr": {
-    "c": [
-     {
-      "k": "age",
-      "min": 19,
-      "max": 39
-     },
-     {
-      "k": "homeless",
-      "scope": "본인"
-     },
-     {
-      "k": "single"
-     },
-     {
-      "k": "car",
-      "max": 4542
-     },
-     {
-      "k": "asset",
-      "max": 34500
-     },
-     {
-      "k": "income",
-      "pct": 100,
-      "amt": {
-       "1": 458
-      }
-     }
-    ],
-    "x": 6
-   },
-   "ty": [
-    {
-     "n": "원룸 204호",
-     "a": 31.14,
-     "dep": 1200,
-     "rent": 27.3
-    },
-    {
-     "n": "원룸 304호",
-     "a": 37.68,
-     "dep": 1200,
-     "rent": 27.3
-    }
-   ],
-   "st": null,
-   "lm": "2026-12-02 11:52"
   }
  ]
 }
