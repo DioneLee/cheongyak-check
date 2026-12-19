@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T20:49:17+09:00",
+ "updated": "2026-12-20T02:49:17+09:00",
  "source": "마이홈포털·LH 공식 API · SH·청년안심주택 게시판 · 롯데건설 엘리스(제목·링크)",
  "items": [
   {
@@ -2094,6 +2094,35 @@
    "lm": ""
   },
   {
+   "id": "lh-2015122300021163",
+   "org": "LH",
+   "title": "[서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고",
+   "region": "서울",
+   "kind": "매입임대",
+   "posted": "2026-12-03",
+   "from": "",
+   "to": "2026-12-16",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021163&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "time": "",
+   "startOnly": false,
+   "direct": false,
+   "closed": false,
+   "danji": "",
+   "detail": false,
+   "dv": "",
+   "ev": [
+    {
+     "k": "end",
+     "l": "청약 마감",
+     "d": "2026-12-16"
+    }
+   ],
+   "cr": null,
+   "ty": [],
+   "st": null,
+   "lm": ""
+  },
+  {
    "id": "lh-2015122300021157",
    "org": "LH",
    "title": "[서울지역본부] 26년 4차 신혼·신생아매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
@@ -2132,35 +2161,6 @@
    "from": "",
    "to": "2026-12-16",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021156&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-   "time": "",
-   "startOnly": false,
-   "direct": false,
-   "closed": false,
-   "danji": "",
-   "detail": false,
-   "dv": "",
-   "ev": [
-    {
-     "k": "end",
-     "l": "청약 마감",
-     "d": "2026-12-16"
-    }
-   ],
-   "cr": null,
-   "ty": [],
-   "st": null,
-   "lm": ""
-  },
-  {
-   "id": "lh-2015122300021163",
-   "org": "LH",
-   "title": "[서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고",
-   "region": "서울",
-   "kind": "매입임대",
-   "posted": "2026-12-03",
-   "from": "",
-   "to": "2026-12-16",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021163&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
    "time": "",
    "startOnly": false,
    "direct": false,
@@ -3690,7 +3690,7 @@
    "closed": false,
    "danji": "",
    "detail": true,
-   "dv": "ba462b1f85",
+   "dv": "17fe01f6dd",
    "ev": [
     {
      "k": "start",
@@ -3784,7 +3784,7 @@
    "closed": false,
    "danji": "",
    "detail": true,
-   "dv": "14414ada78",
+   "dv": "a7b024703b",
    "ev": [
     {
      "k": "start",
@@ -3904,7 +3904,7 @@
    "closed": false,
    "danji": "",
    "detail": true,
-   "dv": "c33652242d",
+   "dv": "e4010be7d1",
    "ev": [
     {
      "k": "start",
@@ -3992,7 +3992,7 @@
    "closed": false,
    "danji": "",
    "detail": true,
-   "dv": "25d7c613c8",
+   "dv": "0f880d1109",
    "ev": [],
    "cr": {
     "c": [
@@ -4069,7 +4069,7 @@
    "id": "sh-314237",
    "org": "SH",
    "title": "마곡 이음스테이(도전숙) 입주자 모집 공고",
-   "region": "서울",
+   "region": "서울 강서구",
    "kind": "도전숙",
    "posted": "2026-12-07",
    "from": "",
@@ -4080,13 +4080,111 @@
    "direct": false,
    "closed": false,
    "danji": "",
-   "detail": false,
-   "dv": "",
-   "ev": [],
-   "cr": null,
-   "ty": [],
+   "detail": true,
+   "dv": "00e507513a",
+   "ev": [
+    {
+     "k": "start",
+     "l": "신청접수(이메일)",
+     "d": "2026-12-07"
+    },
+    {
+     "k": "end",
+     "l": "신청접수(이메일)",
+     "d": "2026-12-18",
+     "t": "18:00"
+    },
+    {
+     "k": "docs",
+     "l": "예비창업자 사업자등록증 등 제출 기한",
+     "d": "2027-03-04"
+    },
+    {
+     "k": "announce",
+     "l": "당첨자 발표",
+     "d": "2027-03-05",
+     "t": "16:00"
+    },
+    {
+     "k": "contract",
+     "l": "온라인(전자)계약",
+     "d": "2027-03-17",
+     "e": "2027-03-19"
+    },
+    {
+     "k": "contract",
+     "l": "방문(서면)계약",
+     "d": "2027-03-19",
+     "t": "10:00"
+    }
+   ],
+   "cr": {
+    "c": [
+     {
+      "k": "age",
+      "min": 19,
+      "max": 39
+     },
+     {
+      "k": "homeless",
+      "scope": "본인"
+     },
+     {
+      "k": "single"
+     },
+     {
+      "k": "car",
+      "max": 4542
+     },
+     {
+      "k": "asset",
+      "max": 25100
+     },
+     {
+      "k": "income",
+      "pct": 120,
+      "amt": {
+       "1": 458,
+       "2": 645
+      }
+     }
+    ],
+    "x": 6
+   },
+   "ty": [
+    {
+     "n": "21㎡형 A형",
+     "a": 21.42,
+     "dep": null,
+     "rent": 30.1
+    },
+    {
+     "n": "21㎡형 A1형",
+     "a": 21.46,
+     "dep": null,
+     "rent": 30.1
+    },
+    {
+     "n": "21㎡형 B형",
+     "a": 21.19,
+     "dep": null,
+     "rent": 30.1
+    },
+    {
+     "n": "22㎡형 B1형",
+     "a": 22.6,
+     "dep": null,
+     "rent": 31.8
+    },
+    {
+     "n": "24㎡형 C형(주거약자용) 320호~322호, 420호, 422호, 423호, 428호",
+     "a": 24.35,
+     "dep": null,
+     "rent": 34.2
+    }
+   ],
    "st": null,
-   "lm": ""
+   "lm": "2026-12-20 02:51"
   },
   {
    "id": "sh-314336",
@@ -4104,7 +4202,7 @@
    "closed": false,
    "danji": "",
    "detail": true,
-   "dv": "3cca0c3697",
+   "dv": "2e41db3384",
    "ev": [
     {
      "k": "start",
@@ -4220,7 +4318,7 @@
    "id": "sh-314144",
    "org": "SH",
    "title": "2026-2차 신내의료안심주택 잔여세대 입주자 모집공고(26. 11. 30.)",
-   "region": "서울",
+   "region": "서울 중랑구",
    "kind": "임대",
    "posted": "2026-11-30",
    "from": "",
@@ -4231,13 +4329,108 @@
    "direct": false,
    "closed": false,
    "danji": "",
-   "detail": false,
-   "dv": "",
-   "ev": [],
-   "cr": null,
-   "ty": [],
+   "detail": true,
+   "dv": "bb6202eff9",
+   "ev": [
+    {
+     "k": "start",
+     "l": "인터넷 청약접수",
+     "d": "2026-12-15",
+     "t": "10:00"
+    },
+    {
+     "k": "end",
+     "l": "인터넷 청약접수",
+     "d": "2026-12-17",
+     "t": "17:00"
+    },
+    {
+     "k": "announce",
+     "l": "서류심사대상자 발표",
+     "d": "2026-12-28",
+     "t": "17:00"
+    },
+    {
+     "k": "docs",
+     "l": "심사서류 제출(등기우편)",
+     "d": "2027-01-04",
+     "e": "2027-01-07"
+    },
+    {
+     "k": "announce",
+     "l": "당첨자 발표",
+     "d": "2027-03-16",
+     "t": "17:00"
+    },
+    {
+     "k": "contract",
+     "l": "계약체결",
+     "d": "2027-03-29",
+     "e": "2027-03-31"
+    }
+   ],
+   "cr": {
+    "c": [
+     {
+      "k": "age",
+      "min": 65,
+      "max": null
+     },
+     {
+      "k": "homeless",
+      "scope": "세대"
+     },
+     {
+      "k": "region",
+      "work": false
+     },
+     {
+      "k": "car",
+      "max": 4542
+     },
+     {
+      "k": "asset",
+      "max": 34500
+     },
+     {
+      "k": "income",
+      "pct": 70,
+      "amt": {
+       "1": 343,
+       "2": 469
+      }
+     }
+    ],
+    "x": 4
+   },
+   "ty": [
+    {
+     "n": "18㎡ 중랑구 일반 (1인)",
+     "a": 18.86,
+     "dep": null,
+     "rent": 12.77
+    },
+    {
+     "n": "29㎡ 중랑구 일반 (1,2인)",
+     "a": 29.43,
+     "dep": null,
+     "rent": 21.11
+    },
+    {
+     "n": "29㎡ 중랑구 우선 (1,2인)",
+     "a": 29.43,
+     "dep": null,
+     "rent": 21.11
+    },
+    {
+     "n": "29㎡ 그외구 일반 (1,2인)",
+     "a": 29.43,
+     "dep": null,
+     "rent": 21.11
+    }
+   ],
    "st": null,
-   "lm": ""
+   "lm": "2026-12-20 02:51"
   },
   {
    "id": "sh-314150",
@@ -4278,7 +4471,7 @@
    "closed": false,
    "danji": "",
    "detail": true,
-   "dv": "66b7d0a898",
+   "dv": "d0f9f45a10",
    "ev": [],
    "cr": {
     "c": [
@@ -4339,7 +4532,7 @@
    "closed": false,
    "danji": "",
    "detail": true,
-   "dv": "541d478287",
+   "dv": "b6f5466e18",
    "ev": [
     {
      "k": "start",

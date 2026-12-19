@@ -148,5 +148,649 @@
    "n": 0,
    "s": "2027-02-24||"
   }
- }
+ },
+ "notice": {
+  "id": "sh-baekam-youth-20261215",
+  "kind": "임대",
+  "name": "특화형 매입임대주택[청년] 입주자 모집공고 (운영기관: 백암복지재단)",
+  "short": "백암복지재단 장학관 청년 특화형 매입임대",
+  "addr": "서울특별시 동대문구 한천로46길 70-10 (장안파크빌1) / 서울특별시 영등포구 영신로44길 10 (영라이프)",
+  "city": "서울",
+  "region": "동대문구·영등포구",
+  "station": null,
+  "noticeDate": "2026-12-15",
+  "url": null,
+  "summary": "백암복지재단 장학생으로 선정된 미혼 대학·대학원 재학생에게 장안동·영등포동 장학관 27실의 보증금과 임대료를 무상 지원하는 청년 특화형 매입임대주택",
+  "cite": {
+   "rules": "2~3쪽"
+  },
+  "schedule": [
+   {
+    "key": "notice",
+    "label": "모집공고",
+    "from": "2026-12-15",
+    "to": "2027-01-03"
+   },
+   {
+    "key": "apply",
+    "label": "서류접수(이메일)",
+    "from": "2026-12-15",
+    "to": "2027-01-03"
+   },
+   {
+    "key": "docReview",
+    "label": "서류심사",
+    "from": "2027-01-04",
+    "to": "2027-01-22"
+   },
+   {
+    "key": "interview",
+    "label": "온라인 면접심사",
+    "from": "2027-01-25",
+    "to": "2027-02-05"
+   },
+   {
+    "key": "winners",
+    "label": "합격자 발표",
+    "from": "2027-02-12",
+    "to": "2027-02-12"
+   },
+   {
+    "key": "education",
+    "label": "사전교육(필수)",
+    "from": "2027-02-22",
+    "to": "2027-02-22"
+   },
+   {
+    "key": "movein",
+    "label": "입주 및 계약체결",
+    "from": "2027-02-24",
+    "to": "2027-02-24"
+   }
+  ],
+  "ratios": [],
+  "contractPct": null,
+  "parking": null,
+  "incomeBase": [
+   457.6,
+   645.3,
+   816.8,
+   880.2,
+   932.7
+  ],
+  "incomeExtra": 57.9,
+  "rules": {
+   "newlywed": null,
+   "youth": {
+    "special": null,
+    "general": {
+     "age": [
+      19,
+      39
+     ],
+     "single": true,
+     "homeless": "본인",
+     "incomeMax": 100,
+     "incomeRanks": [],
+     "asset": 34500,
+     "car": 4542
+    }
+   }
+  },
+  "types": [
+   {
+    "id": "jangan-201",
+    "tier": "youth",
+    "area": 26.59,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 1
+    },
+    "prices": {
+     "special": [],
+     "general": [
+      [
+       300,
+       30.8
+      ]
+     ]
+    }
+   },
+   {
+    "id": "jangan-202",
+    "tier": "youth",
+    "area": 33.89,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 1
+    },
+    "prices": {
+     "special": [],
+     "general": [
+      [
+       300,
+       38.1
+      ]
+     ]
+    }
+   },
+   {
+    "id": "jangan-203",
+    "tier": "youth",
+    "area": 33.78,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 1
+    },
+    "prices": {
+     "special": [],
+     "general": [
+      [
+       300,
+       38.3
+      ]
+     ]
+    }
+   },
+   {
+    "id": "jangan-204",
+    "tier": "youth",
+    "area": 26.56,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 1
+    },
+    "prices": {
+     "special": [],
+     "general": [
+      [
+       300,
+       31.3
+      ]
+     ]
+    }
+   },
+   {
+    "id": "jangan-301",
+    "tier": "youth",
+    "area": 26.59,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 1
+    },
+    "prices": {
+     "special": [],
+     "general": [
+      [
+       300,
+       30.8
+      ]
+     ]
+    }
+   },
+   {
+    "id": "jangan-302",
+    "tier": "youth",
+    "area": 33.89,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 1
+    },
+    "prices": {
+     "special": [],
+     "general": [
+      [
+       300,
+       38.1
+      ]
+     ]
+    }
+   },
+   {
+    "id": "jangan-303",
+    "tier": "youth",
+    "area": 33.89,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 1
+    },
+    "prices": {
+     "special": [],
+     "general": [
+      [
+       300,
+       38.3
+      ]
+     ]
+    }
+   },
+   {
+    "id": "jangan-304",
+    "tier": "youth",
+    "area": 26.56,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 1
+    },
+    "prices": {
+     "special": [],
+     "general": [
+      [
+       300,
+       31.3
+      ]
+     ]
+    }
+   },
+   {
+    "id": "jangan-401",
+    "tier": "youth",
+    "area": 37.86,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 1
+    },
+    "prices": {
+     "special": [],
+     "general": [
+      [
+       300,
+       44.2
+      ]
+     ]
+    }
+   },
+   {
+    "id": "jangan-402",
+    "tier": "youth",
+    "area": 37.82,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 1
+    },
+    "prices": {
+     "special": [],
+     "general": [
+      [
+       300,
+       44.7
+      ]
+     ]
+    }
+   },
+   {
+    "id": "jangan-501",
+    "tier": "youth",
+    "area": 27.43,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 1
+    },
+    "prices": {
+     "special": [],
+     "general": [
+      [
+       300,
+       31.5
+      ]
+     ]
+    }
+   },
+   {
+    "id": "jangan-502",
+    "tier": "youth",
+    "area": 28.87,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 1
+    },
+    "prices": {
+     "special": [],
+     "general": [
+      [
+       300,
+       33.4
+      ]
+     ]
+    }
+   },
+   {
+    "id": "younglife-201",
+    "tier": "youth",
+    "area": 29.84,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 1
+    },
+    "prices": {
+     "special": [],
+     "general": [
+      [
+       300,
+       47.1
+      ]
+     ]
+    }
+   },
+   {
+    "id": "younglife-203",
+    "tier": "youth",
+    "area": 35,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 1
+    },
+    "prices": {
+     "special": [],
+     "general": [
+      [
+       300,
+       54.3
+      ]
+     ]
+    }
+   },
+   {
+    "id": "younglife-204",
+    "tier": "youth",
+    "area": 29.24,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 1
+    },
+    "prices": {
+     "special": [],
+     "general": [
+      [
+       300,
+       45.9
+      ]
+     ]
+    }
+   },
+   {
+    "id": "younglife-301",
+    "tier": "youth",
+    "area": 29.84,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 1
+    },
+    "prices": {
+     "special": [],
+     "general": [
+      [
+       300,
+       56.2
+      ]
+     ]
+    }
+   },
+   {
+    "id": "younglife-302",
+    "tier": "youth",
+    "area": 35.51,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 1
+    },
+    "prices": {
+     "special": [],
+     "general": [
+      [
+       300,
+       65.9
+      ]
+     ]
+    }
+   },
+   {
+    "id": "younglife-303",
+    "tier": "youth",
+    "area": 35,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 1
+    },
+    "prices": {
+     "special": [],
+     "general": [
+      [
+       300,
+       65
+      ]
+     ]
+    }
+   },
+   {
+    "id": "younglife-304",
+    "tier": "youth",
+    "area": 29.24,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 1
+    },
+    "prices": {
+     "special": [],
+     "general": [
+      [
+       300,
+       55.5
+      ]
+     ]
+    }
+   },
+   {
+    "id": "younglife-401",
+    "tier": "youth",
+    "area": 29.84,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 1
+    },
+    "prices": {
+     "special": [],
+     "general": [
+      [
+       300,
+       54.6
+      ]
+     ]
+    }
+   },
+   {
+    "id": "younglife-402",
+    "tier": "youth",
+    "area": 35.51,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 1
+    },
+    "prices": {
+     "special": [],
+     "general": [
+      [
+       300,
+       63.5
+      ]
+     ]
+    }
+   },
+   {
+    "id": "younglife-403",
+    "tier": "youth",
+    "area": 35,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 1
+    },
+    "prices": {
+     "special": [],
+     "general": [
+      [
+       300,
+       62.6
+      ]
+     ]
+    }
+   },
+   {
+    "id": "younglife-404",
+    "tier": "youth",
+    "area": 29.24,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 1
+    },
+    "prices": {
+     "special": [],
+     "general": [
+      [
+       300,
+       53.9
+      ]
+     ]
+    }
+   },
+   {
+    "id": "younglife-501",
+    "tier": "youth",
+    "area": 29.84,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 1
+    },
+    "prices": {
+     "special": [],
+     "general": [
+      [
+       300,
+       53.2
+      ]
+     ]
+    }
+   },
+   {
+    "id": "younglife-502",
+    "tier": "youth",
+    "area": 35.51,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 1
+    },
+    "prices": {
+     "special": [],
+     "general": [
+      [
+       300,
+       62.1
+      ]
+     ]
+    }
+   },
+   {
+    "id": "younglife-503",
+    "tier": "youth",
+    "area": 35,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 1
+    },
+    "prices": {
+     "special": [],
+     "general": [
+      [
+       300,
+       61.4
+      ]
+     ]
+    }
+   },
+   {
+    "id": "younglife-504",
+    "tier": "youth",
+    "area": 29.24,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": null,
+     "general": 1
+    },
+    "prices": {
+     "special": [],
+     "general": [
+      [
+       300,
+       52.7
+      ]
+     ]
+    }
+   }
+  ],
+  "notes": [
+   "백암복지재단 장학생으로 선정되면 보증금(300만원)과 월임대료를 무상 지원하며, 공과금은 본인이 부담합니다.",
+   "2027년 1년 동안 재학하는 대학생·대학원생만 지원할 수 있으며, 휴학생과 졸업생은 지원할 수 없습니다.",
+   "기혼자와 외국인은 신청할 수 없습니다. 소득·자산 요건은 세대구성원 전원이 충족해야 합니다.",
+   "선정 후 사전교육, 연 4회 방문평가, 자치회 활동, 연 40시간 봉사활동, 최저학점 3.5 유지, 기부서약 실천 등이 필수입니다.",
+   "신청은 이메일(baekamfd@naver.com)로 합니다. 서류는 하나의 압축파일로 첨부하고, 제목은 '2027년 백암복지재단 장안파크빌1 or 영라이프-성명' 형식으로 작성합니다.",
+   "제출서류는 공고일(2026-12-15) 이후 발급분만 인정됩니다.",
+   "자격검증 심사에 최소 6~8주가 걸리며, 부적격으로 확인되면 합격이 취소됩니다.",
+   "최초 임대차기간은 2년이며, 2년 단위로 재계약해 최대 10년까지 거주할 수 있습니다.",
+   "예비입주자 순번은 당첨자 발표일부터 1년간 유효합니다.",
+   "문의는 카카오톡채널 '백암재단'에서 평일 10시~17시에 받습니다."
+  ]
+ },
+ "noticeModel": "claude-opus-5-5"
 }
