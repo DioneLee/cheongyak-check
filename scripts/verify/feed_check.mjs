@@ -1,5 +1,6 @@
 // 공고 피드 스크립트 검사 (인터넷·진짜 키 없이 가짜 응답으로): node scripts/verify/feed_check.mjs
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 process.env.DATA_GO_KR_KEY = 'TEST%2BKEY%3D%3D-only';   // 가짜 키 (Encoding 키 모양)
 process.env.SCRAPE_GAP_MS = '60';   // 게시판 요청 간격 (실제 3000 · 검사는 짧게)
 const F = await import('../feed.mjs');
@@ -60,6 +61,7 @@ t('마감일 읽기: 시작 시각 있음 · 하루짜리 · 24:00 · 해 넘김
   assert.equal(F.parseDue('■청약신청 : ‘26. 11. 12. (목) 00:00 ~ 11. 15. (일) 24:00').time, '24:00');
   assert.equal(F.parseDue('■청약신청 : ‘26. 12. 30. (수) ~ 01. 02. (토) 18:00').to, '2027-01-02');
   assert.equal(F.parseDue('■ 청약신청 페이지 : https://naver.me/x'), null); assert.equal(F.parseDue('청약신청 : 추후 안내'), null); });
+t('날짜 없는 공고: 상세 일정의 접수·신청 줄 → from/to (sched_due_cases.json · test_feed.py 와 같은 표)', () => { for (const [sch, posted, want] of JSON.parse(readFileSync(new URL('./sched_due_cases.json', import.meta.url), 'utf8'))) assert.deepEqual(F.schedDue(sch, posted), want, JSON.stringify(sch)); });
 t('발표 줄 읽기: 같은 줄 · 날짜 없는 줄은 빼기 (청년안심 본문)', () => {
   assert.deepEqual(F.parseAnnounce('■청약신청 : ‘26. 11. 09. (월) ~ 11. 10. (화) 00:00 ~ 23:00\n■서류심사 대상자 발표 : ‘26. 11. 11. (수) 17:00 예정\n■계약체결 : ‘26. 11. 17. (화)'), [{ label: '서류심사 대상자 발표', date: '‘26. 11. 11. (수) 17:00 예정' }]);
   assert.deepEqual(F.parseAnnounce('■당첨자 발표 : 추후 개별 안내\n발표 결과는 문자로'), []); assert.deepEqual(F.parseAnnounce(''), []); });

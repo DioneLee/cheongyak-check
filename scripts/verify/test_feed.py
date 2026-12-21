@@ -292,3 +292,13 @@ def test_read_sources_order_and_isolation():   # 끝난 순서가 아니라 목�
     def fast(): return [{'feedId': 'c'}, {'feedId': 'd'}]
     raw, bad = F.read_sources([('A', slow), ('B', boom), ('C', fast)])
     assert [i['feedId'] for i in raw] == ['a', 'c', 'd'] and bad == ['B: SH 게시판: HTTP 500 serviceKey=***']
+
+def test_sched_due_and_fill(tmp_path):   # 날짜 없는 공고(SH): 상세 일정 → from/to · feed_check.mjs 와 같은 표 · 2026-12-21 보증금지원형
+    for sch, posted, want in json.loads((Path(__file__).parent / 'sched_due_cases.json').read_text('utf-8')): assert F.sched_due(sch, posted) == want, sch
+    (tmp_path / 'sh-1.json').write_text(json.dumps({'schedule': [{'label': '서류접수', 'date': '26.12.14~26.12.15'}]}), 'utf-8')
+    raw = [{'feedId': 'sh-1', 'posted': '2026-12-01'}, {'feedId': 'sh-2', 'posted': '2026-12-01'}, {'feedId': 'lh-1', 'to': '2026-12-31'}]
+    F.fill_due(raw, tmp_path)
+    assert raw[0]['to'] == '2026-12-15' and raw[0]['from'] == '2026-12-14' and 'to' not in raw[1] and raw[2] == {'feedId': 'lh-1', 'to': '2026-12-31'}
+    raw = [{'feedId': 'sh-1', 'org': 'SH', 'title': 'x', 'region': '서울', 'posted': '2026-11-25'}]; F.fill_due(raw, tmp_path)
+    assert [i['to'] for i in F.build_feed(raw, today='2027-01-10')['items']] == ['2026-12-15']   # 게시 21일이 지나도 마감 후 30일까지 남음 (완료 탭)
+    assert F.build_feed(raw, today='2027-01-15')['items'] == []

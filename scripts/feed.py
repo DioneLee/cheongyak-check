@@ -15,7 +15,7 @@ import net
 from net import polite, robots_ok, NetError
 from url import http_url
 from jsfmt import js_str, js_trim, js_num, js_json, slice16, truthy, date_ms, locale_key
-from detail import add_details, page_text
+from detail import add_details, page_text, DETAIL_DIR
 from enrich import enrich, write_calendar
 from danji import DANJI_OUT, match_danji, refresh_danji
 from sources import elyes
@@ -199,6 +199,31 @@ def parse_due(text, start=''):
     fr, to = out[0], out[-1]; tm = list(re.finditer(r'([0-9]{1,2}):([0-9]{2})', line))
     if to < fr or date_ms(to) - date_ms(fr) > 90 * 864e5: return None   # 이상하게 읽힘
     return {'from': fr, 'to': to, 'time': f'{tm[-1][1].zfill(2)}:{tm[-1][2]}' if tm else ''}
+# SH 게시판처럼 목록에 날짜가 없는 공고: 상세 파일(AI 가 공고문에서 읽은 일정)의 첫 '접수·신청' 줄로 from/to 를 채운다 (2026-12-21 사용자: 보증금지원형이 완료로 안 넘어가고 사라짐)
+# '서류접수'도 신청으로 본다(SH 매입임대는 서류접수가 곧 신청) · 발표·계약·제출·당첨 줄은 아님 · 연도 없는 날짜는 앞 날짜의 연도(달이 줄면 다음 해) · 못 읽으면 None → 지금 규칙(게시 21일)
+DUE_LABEL, NOT_DUE = re.compile('접수|신청'), re.compile('발표|계약|제출|당첨')
+def sched_due(schedule, posted=''):
+    s = next((x for x in schedule or () if isinstance(x, dict) and DUE_LABEL.search(js_str(x.get('label'))) and not NOT_DUE.search(js_str(x.get('label')))), None)
+    if not s: return None
+    line = js_str(s.get('date')); y = int(posted[:4]) if posted[:4].isdigit() else None; pm = 0; out = []
+    for m in re.finditer(r'(?<!\d)(?:(\d{4}|\d{2})\s*\.\s*)?(\d{1,2})\s*\.\s*(\d{1,2})(?!\d)', line):
+        mo, d = int(m[2]), int(m[3])
+        if m[1]: y = int(m[1]) + (2000 if len(m[1]) == 2 else 0)
+        elif y is None: return None
+        elif mo < pm: y += 1
+        if not (1 <= mo <= 12 and 1 <= d <= 31): return None
+        pm = mo; out.append(f'{y}-{mo:02d}-{d:02d}')
+    if not out: return None
+    fr, to = out[0], out[-1]; tm = list(re.finditer(r'(\d{1,2}):(\d{2})', line))
+    if to < fr or date_ms(to) - date_ms(fr) > 90 * 864e5: return None   # 이상하게 읽힘
+    return {'from': fr, 'to': to, 'time': f'{tm[-1][1].zfill(2)}:{tm[-1][2]}' if tm else ''}
+def fill_due(raw, dir=DETAIL_DIR):   # build_feed 전에 · 상세 파일은 첫 갱신 때 만들어지므로 그다음 갱신부터 채워짐
+    for r in raw:
+        if r.get('to'): continue
+        try: d = json.loads((Path(dir) / f"{r['feedId']}.json").read_text('utf-8'))
+        except (OSError, ValueError): continue
+        due = sched_due(d.get('schedule') if isinstance(d, dict) else None, js_str(r.get('posted') or ''))
+        if due: r.update(due)
 # 발표일: 같은 본문의 '■서류심사 대상자 발표 : ‘26. 11. 11. (수) 17:00 예정' 줄 → [{ label, date }] (enrich 의 events_for 가 날짜로 바꿈)
 def parse_announce(text):
     ms = [re.match(rf'■?\s*([^:：■]*발표[^:：]*?)\s*[:：]\s*({DOT}*[0-9]{{1,2}}\s*\.\s*[0-9]{{1,2}}{DOT}*)\Z', l) for l in js_str(text).split('\n')]
@@ -315,7 +340,7 @@ def main():
     # 게시판(SH·청년안심) 공고도 상세(공고문 PDF → AI 요약)를 만든다 · 엘리스는 공고문 경로 없음
     try: prev = json.loads(Path(FEED_OUT).read_text('utf-8')).get('items') or []
     except (OSError, ValueError, AttributeError): prev = []
-    feed = build_feed(raw, prev=prev); print(f"이전 피드에서 남긴 지난 공고 {sum(1 for i in feed['items'] if i['id'] not in {r['feedId'] for r in raw})}건 (출처 목록에서 빠짐 · 마감 후 30일까지)")
+    fill_due(raw); feed = build_feed(raw, prev=prev); print(f"이전 피드에서 남긴 지난 공고 {sum(1 for i in feed['items'] if i['id'] not in {r['feedId'] for r in raw})}건 (출처 목록에서 빠짐 · 마감 후 30일까지)")
     det = add_details([i for i in feed['items'] if not i['id'].startswith('elyes-')], basics={r['feedId']: r['basic'] for r in raw if truthy(r.get('basic'))})
     enrich(feed['items'], danji=dj); write_calendar(feed['items']); wrote = write_feed(feed)   # 일정·자격 기준·주택형·역 거리 + 구독 캘린더
     # 단지 정보는 하루 1번 (지금 접수 중인 공고가 있는 단지 = 청약중) · 실패해도 공고 피드는 그대로

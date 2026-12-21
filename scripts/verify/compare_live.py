@@ -43,6 +43,7 @@ def main(rec_file, notices_file, danji_file):
     try: dj = json.loads(Path(danji_file).read_text('utf-8'))
     except (OSError, ValueError): dj = None
     F.tag_danji(raw, dj)
+    F.fill_due(raw, Path(notices_file).parent / 'detail')   # 날짜 없는 공고: Node 가 읽은 상세 파일로 같게
     py = [{k: i[k] for k in FIELDS} for i in F.build_feed(raw)['items']]
     nitems = json.loads(Path(notices_file).read_text('utf-8'))['items']; nd = {i['id']: i.get('detail') for i in nitems}; det = Path(notices_file).parent / 'detail'
     for i in py:   # enrich 가 바꾸는 출처 칸 하나: 지역이 '서울' 뿐이면 상세 주소의 구 (2026-12-11) → Node 가 쓴 상세 파일로 같게 맞춰 비교

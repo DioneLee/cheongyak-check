@@ -5,7 +5,8 @@
 // 사용: DATA_GO_KR_KEY=... node scripts/feed.mjs      검사: node scripts/verify/feed_check.mjs
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { addDetails, pageText } from './detail.mjs';
+import { join } from 'node:path';
+import { addDetails, pageText, DETAIL_DIR } from './detail.mjs';
 import { httpUrl } from './url.mjs';
 import { enrich, writeCalendar } from './enrich.mjs';
 import * as elyes from './sources/elyes.mjs';
@@ -157,6 +158,29 @@ export function parseDue(text, start = '') {
   if (to < from || Date.parse(to) - Date.parse(from) > 90 * 864e5) return null;   // 이상하게 읽힘
   return { from, to, time: tm ? `${tm[1].padStart(2, '0')}:${tm[2]}` : '' };
 }
+// SH 게시판처럼 목록에 날짜가 없는 공고: 상세 파일의 첫 '접수·신청' 일정으로 from/to 를 채운다 (Python feed.py sched_due·fill_due 와 같음)
+const DUE_LABEL = /접수|신청/, NOT_DUE = /발표|계약|제출|당첨/;
+export function schedDue(schedule, posted = '') {
+  const s = (schedule || []).find(x => x && typeof x === 'object' && DUE_LABEL.test(String(x.label ?? '')) && !NOT_DUE.test(String(x.label ?? ''))); if (!s) return null;
+  const line = String(s.date ?? ''); let y = /^\d{4}/.test(posted) ? +posted.slice(0, 4) : null, pm = 0; const out = [];
+  for (const m of line.matchAll(/(?<!\d)(?:(\d{4}|\d{2})\s*\.\s*)?(\d{1,2})\s*\.\s*(\d{1,2})(?!\d)/g)) {
+    const mo = +m[2], d = +m[3];
+    if (m[1]) y = +m[1] + (m[1].length === 2 ? 2000 : 0); else if (y === null) return null; else if (mo < pm) y++;
+    if (!(mo >= 1 && mo <= 12 && d >= 1 && d <= 31)) return null;
+    pm = mo; out.push(`${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`);
+  }
+  if (!out.length) return null;
+  const from = out[0], to = out.at(-1), tm = [...line.matchAll(/(\d{1,2}):(\d{2})/g)].at(-1);
+  if (to < from || Date.parse(to) - Date.parse(from) > 90 * 864e5) return null;   // 이상하게 읽힘
+  return { from, to, time: tm ? `${tm[1].padStart(2, '0')}:${tm[2]}` : '' };
+}
+export async function fillDue(raw, dir = DETAIL_DIR) {
+  for (const r of raw) {
+    if (r.to) continue;
+    let d; try { d = JSON.parse(await readFile(join(dir, `${r.feedId}.json`), 'utf8')); } catch { continue; }
+    const due = schedDue(d?.schedule, String(r.posted || '')); if (due) Object.assign(r, due);
+  }
+}
 // 발표일: 같은 본문의 '■서류심사 대상자 발표 : ‘26. 11. 11. (수) 17:00 예정' 줄 → [{ label, date }] (enrich 의 eventsFor 가 날짜로 바꿈)
 export function parseAnnounce(text) {
   return String(text).split('\n').map(l => l.match(/^■?\s*([^:：■]*발표[^:：]*?)\s*[:：]\s*(.*\d{1,2}\s*\.\s*\d{1,2}.*)$/)).filter(Boolean).slice(0, 3).map(m => ({ label: m[1].trim(), date: m[2].trim() }));
@@ -254,7 +278,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   if (bad.length === got.length) { console.error('모든 출처가 실패해서 피드를 그대로 둡니다.'); process.exit(1); }
   // 게시판(SH·청년안심) 공고도 상세(공고문 PDF → Gemini 요약)를 만든다 (2026-11-16 다시 켬 · 요약만 저장, PDF 원본은 저장 안 함) · 엘리스는 공고문 경로 없음
   let prev = []; try { prev = JSON.parse(await readFile(FEED_OUT, 'utf8')).items || []; } catch { /* 처음 */ }
-  const feed = buildFeed(raw, todayKst(), prev), rawIds = new Set(raw.map(r => r.feedId)); console.log(`이전 피드에서 남긴 지난 공고 ${feed.items.filter(i => !rawIds.has(i.id)).length}건 (출처 목록에서 빠짐 · 마감 후 30일까지)`);
+  await fillDue(raw); const feed = buildFeed(raw, todayKst(), prev), rawIds = new Set(raw.map(r => r.feedId)); console.log(`이전 피드에서 남긴 지난 공고 ${feed.items.filter(i => !rawIds.has(i.id)).length}건 (출처 목록에서 빠짐 · 마감 후 30일까지)`);
   const det = await addDetails(feed.items.filter(i => !/^elyes-/.test(i.id)), { basics: new Map(raw.filter(r => r.basic).map(r => [r.feedId, r.basic])) });
   await enrich(feed.items, { danji: dj }); const cal = await writeCalendar(feed.items); const wrote = await writeFeed(feed);   // 일정·자격 기준·주택형·역 거리 + 구독 캘린더
   // 단지 정보는 하루 1번 (지금 접수 중인 공고가 있는 단지 = 청약중) · 실패해도 공고 피드는 그대로
