@@ -18,13 +18,17 @@ def feed(root, items): (root / 'feed/notices.json').write_text(json.dumps({'item
 
 def test_pages(tmp_path):
     root = tmp_path; setup(root); r = build(root); read = lambda p: (root / p).read_text('utf-8')
-    assert r == {'pages': 2, 'details': 1} and sorted(f.name for f in (root / 'n').iterdir()) == ['a.html', 'b.html', 'index.html']
+    assert r == {'pages': 2, 'details': 1} and sorted(f.name for f in (root / 'n').glob('*.html')) == ['a.html', 'b.html', 'index.html']
+    # 사이트링크 후보 목록 페이지 (2026-12-21): 기관별 · 단지 직접 · 단지 목록 · 점수계산 · 모든 목록에 같은 메뉴 · sitemap 에 들어감
+    assert 'href="/n/b"' in read('n/danji/index.html') and 'href="/n/a"' not in read('n/danji/index.html') and 'href="/n/a"' in read('n/sh/index.html') and '지금은 올라온 공고가 없어요' in read('n/youth/index.html')
+    assert all('<ul class="sect">' in read(p) and 'og:site_name' in read(p) for p in ['n/index.html', 'n/lh/index.html', 'danji/index.html', 'calc/index.html']) and 'href="/#diag"' in read('calc/index.html')
+    assert all(f'<loc>https://seoul-cheongyak-check.pages.dev/{p}</loc>' in read('sitemap.xml') for p in ['n/youth/', 'n/lh/', 'n/sh/', 'n/danji/', 'danji/', 'calc/'])
     h = read('n/a.html')
     for s in ['만 19~39세 &lt;미혼&gt; 청년', '<li>무주택</li>', '100% 이하', '401호', '2026.11.25', '자동으로 읽어 정리한 요약', '한눈에 보기', '쉬운 &lt;말&gt; 요약', '이런 분께 맞아 보여요', '<li>소득 확인</li>', 'AI 가 쉬운 말로 다시 정리한 것']: assert s in h, s
     assert '<h2>비용</h2>' not in h and '<th>입주</th>' not in h and '<meta name="description" content="쉬운 &lt;말&gt; 요약 청년께 맞아 보여요">' in h
     b = read('n/b.html'); assert '한눈에 보기' not in b and '아직 정리하지 못했어요' in b and '엘리스 (단지 직접 모집)' in b and '[어바니엘] 공실 &amp; 모집' in b
     assert f'<link rel="canonical" href="{SITE}n/a">' in h and 'href="/#n/a"' in h and 'href="https://example.org/a?b=1&amp;c=2"' in h
-    assert all('<script' not in read(f'n/{f.name}').lower() for f in (root / 'n').iterdir())
+    assert all('<script' not in f.read_text('utf-8').lower() for f in [*(root / 'n').rglob('*.html'), root / 'danji/index.html', root / 'calc/index.html'])
     s = read('sitemap.xml'); assert '.html' not in s and f'<loc>{SITE}privacy</loc>' in s and f'<loc>{SITE}n/</loc>' in s
     assert f'<loc>{SITE}n/a</loc><lastmod>2026-11-21</lastmod>' in s and f'<loc>{SITE}n/b</loc><lastmod>2026-11-20</lastmod>' in s
     x = read('rss.xml'); assert x.index('/n/b<') < x.index('/n/a<') and '<pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>' in x
@@ -64,13 +68,13 @@ def test_helpers_same_as_node():   # localeCompare 순서 · slice(0,160) · INC
     assert json.loads(node("import { INCOME_TABLE } from './scripts/detail.mjs'; console.log(JSON.stringify(INCOME_TABLE))")) == D.INCOME_TABLE
 
 def snapshot(root):
-    return {str(p.relative_to(root)): p.read_bytes() for p in [*root.glob('n/*'), root / 'sitemap.xml', root / 'rss.xml', root / 'index.html', root / 'docs/work/대조.md'] if p.exists()}
+    return {str(p.relative_to(root)): p.read_bytes() for p in [*root.glob('n/**/*.html'), root / 'danji/index.html', root / 'calc/index.html', root / 'sitemap.xml', root / 'rss.xml', root / 'index.html', root / 'docs/work/대조.md'] if p.exists()}
 def test_real_feed_same_as_node(tmp_path):   # 지금 저장소의 진짜 공고·상세로 두 판을 돌려 만든 파일을 바이트 단위로 비교
     out = {}
     for lang in ('node', 'py'):
         r = tmp_path / lang
-        shutil.copytree(ROOT / 'feed/detail', r / 'feed/detail', ignore=shutil.ignore_patterns('*.DOCX', '*.docx')); shutil.copy(ROOT / 'feed/notices.json', r / 'feed/notices.json')
-        shutil.copytree(ROOT / 'n', r / 'n', ignore=shutil.ignore_patterns('*.DOCX', '*.docx'))
+        shutil.copytree(ROOT / 'feed/detail', r / 'feed/detail', ignore=shutil.ignore_patterns('*.DOCX', '*.docx')); shutil.copy(ROOT / 'feed/notices.json', r / 'feed/notices.json'); shutil.copy(ROOT / 'feed/danji.json', r / 'feed/danji.json')
+        shutil.copytree(ROOT / 'n', r / 'n', ignore=shutil.ignore_patterns('*.DOCX', '*.docx'), dirs_exist_ok=True)
         (r / 'docs/work').mkdir(parents=True); shutil.copy(ROOT / 'index.html', r / 'index.html')
         if lang == 'node':
             node(f"import {{ build }} from './scripts/pages.mjs'; import {{ report }} from './scripts/compare_report.mjs'; import {{ readFileSync, writeFileSync, existsSync }} from 'node:fs';"

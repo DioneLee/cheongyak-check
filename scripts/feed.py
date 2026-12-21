@@ -251,7 +251,7 @@ def norm_title(t=''):
     return re.sub(r'''[\s\[\]【】()（）<>「」『』·・.,\-_'"“”‘’~:/]''', '', re.sub(r'공고문?\Z', '', t, count=1)).lower()
 def _day(today, n): return _iso(date_ms(today) - n * 864e5)[:10]
 # LH 먼저(기관 공식), 같은 이름·같은 마감일(한쪽이 비었으면 이름만)이면 하나로 합치고 빈 칸은 뒤 출처로 채운다
-def build_feed(raw, today=None):   # today: 검사에서 날짜 고정
+def build_feed(raw, today=None, prev=()):   # today: 검사에서 날짜 고정 · prev: 이전 notices.json 의 items
     today = today or today_kst(); groups = []
     def rank(i): return {'lh': 0, 'sh': 1, 'youth': 1, 'myhome': 2, 'elyes': 3}.get(i['feedId'].split('-')[0], 9)
     for it in sorted(raw, key=rank):
@@ -267,6 +267,7 @@ def build_feed(raw, today=None):   # today: 검사에서 날짜 고정
               'sch': i.get('sch') or [], 'detail': False, 'dv': '', 'ev': [], 'cr': None, 'ty': [], 'st': None}
              for i in (gr['item'] for gr in groups)
              if i['region'].startswith('서울') and (i['to'] >= (so if truthy(i.get('startOnly')) else done) if i.get('to') else bool(i.get('posted')) and i['posted'] >= cutoff)]   # 서울 공고만 · 마감 지난 것은 30일까지 (완료 탭)
+    items += carry(items, prev, done)
     def cmp(a, b):   # (a.to || '9999').localeCompare(b.to || '9999') || b.posted.localeCompare(a.posted)
         x, y = locale_key(a['to'] or '9999'), locale_key(b['to'] or '9999')
         if x != y: return -1 if x < y else 1
@@ -279,6 +280,17 @@ def build_feed(raw, today=None):   # today: 검사에서 날짜 고정
         for o in items:
             if o is not c and o['org'] == c['org'] and fix_key(o['title']) == fix_key(c['title']) and (o['posted'] or '') <= (c['posted'] or '') and not (re.search(FIX_RE, o['title']) and o['posted'] == c['posted']): gone.add(o['id'])
     return {'updated': _iso(now_ms() + 9 * 3600e3) + '+09:00', 'source': SOURCE_LABEL, 'items': [i for i in items if i['id'] not in gone]}
+# 출처 목록에서 빠진 공고도 마감 후 30일까지는 '완료' 탭에 남긴다 (2026-12-21 사용자: 완료로 안 넘어가고 사라짐)
+# 청년안심주택은 게시판 앞 3쪽만, 엘리스는 지난 공고를 목록에서 내려서 마감 30일 전에 빠지던 것 · 같은 이름 공고가 이번에 있으면(합쳐짐) 안 살림 · 마감일 없는 공고는 지금 규칙(게시 21일) 그대로
+def carry(items, prev, done):
+    ids, names, out = {i['id'] for i in items}, {norm_title(i['title']) for i in items}, []
+    for p in prev or ():
+        if not isinstance(p, dict) or p.get('id') in ids or norm_title(p.get('title') or '') in names: continue
+        if not p.get('to') or truthy(p.get('startOnly')) or p['to'] < done or not (p.get('region') or '').startswith('서울'): continue
+        out.append({**{k: p.get(k) or '' for k in ('id', 'org', 'title', 'region', 'kind', 'posted', 'from', 'to', 'url', 'time')}, 'startOnly': False, 'direct': truthy(p.get('direct')), 'closed': truthy(p.get('closed')),
+                    'danji': p.get('danji') or '', 'sch': p.get('sch') or [], 'detail': False, 'dv': '', 'ev': [], 'cr': None, 'ty': [], 'st': None})   # 모양은 build_feed 결과와 같게 (상세·역 등은 뒤 단계가 다시 채움)
+        ids.add(p['id'])
+    return out
 # 내용이 같고 같은 날이면 다시 쓰지 않는다 (커밋을 줄인다)
 def write_feed(feed, out=FEED_OUT):
     try: prev = json.loads(Path(out).read_text('utf-8'))
@@ -301,7 +313,10 @@ def main():
     for b in bad: print('실패 ·', b, file=sys.stderr)
     if len(bad) == 4 + len(SOURCES): print('모든 출처가 실패해서 피드를 그대로 둡니다.', file=sys.stderr); sys.exit(1)
     # 게시판(SH·청년안심) 공고도 상세(공고문 PDF → AI 요약)를 만든다 · 엘리스는 공고문 경로 없음
-    feed = build_feed(raw); det = add_details([i for i in feed['items'] if not i['id'].startswith('elyes-')], basics={r['feedId']: r['basic'] for r in raw if truthy(r.get('basic'))})
+    try: prev = json.loads(Path(FEED_OUT).read_text('utf-8')).get('items') or []
+    except (OSError, ValueError, AttributeError): prev = []
+    feed = build_feed(raw, prev=prev); print(f"이전 피드에서 남긴 지난 공고 {sum(1 for i in feed['items'] if i['id'] not in {r['feedId'] for r in raw})}건 (출처 목록에서 빠짐 · 마감 후 30일까지)")
+    det = add_details([i for i in feed['items'] if not i['id'].startswith('elyes-')], basics={r['feedId']: r['basic'] for r in raw if truthy(r.get('basic'))})
     enrich(feed['items'], danji=dj); write_calendar(feed['items']); wrote = write_feed(feed)   # 일정·자격 기준·주택형·역 거리 + 구독 캘린더
     # 단지 정보는 하루 1번 (지금 접수 중인 공고가 있는 단지 = 청약중) · 실패해도 공고 피드는 그대로
     try: print('단지 ·', refresh_danji(open_ids={i['danji'] for i in feed['items'] if i['danji'] and not i['closed'] and i['to'] and i['to'] >= today_kst()})['note'])

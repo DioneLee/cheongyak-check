@@ -206,7 +206,7 @@ export function normTitle(t = '') {
     .replace(/공고문?$/, '').replace(/[\s\[\]【】()（）<>「」『』·・.,\-_'"“”‘’~:/]/g, '').toLowerCase();
 }
 // LH 먼저(기관 공식), 같은 이름·같은 마감일(한쪽이 비었으면 이름만)이면 하나로 합치고 빈 칸은 뒤 출처로 채운다
-export function buildFeed(raw, today = todayKst()) {   // today: 검사에서 날짜 고정
+export function buildFeed(raw, today = todayKst(), prev = []) {   // today: 검사에서 날짜 고정 · prev: 이전 notices.json 의 items
   const rank = i => ({ lh: 0, sh: 1, youth: 1, myhome: 2, elyes: 3 })[i.feedId.split('-')[0]] ?? 9, groups = [];
   for (const it of [...raw].sort((a, b) => rank(a) - rank(b))) {
     const key = normTitle(it.title), g = groups.find(x => x.key === key && (!x.item.to || !it.to || x.item.to === it.to));
@@ -216,14 +216,27 @@ export function buildFeed(raw, today = todayKst()) {   // today: 검사에서 �
   }
   const cutoff = new Date(Date.parse(today) - NO_PERIOD_DAYS * 864e5).toISOString().slice(0, 10), done = new Date(Date.parse(today) - DONE_KEEP_DAYS * 864e5).toISOString().slice(0, 10), so = new Date(Date.parse(today) - START_ONLY_DAYS * 864e5).toISOString().slice(0, 10);
   let items = groups.map(g => g.item).filter(i => i.region.startsWith('서울') && (i.to ? i.to >= (i.startOnly ? so : done) : i.posted && i.posted >= cutoff))   // 서울 공고만 · 마감 지난 것은 30일까지 (완료 탭)
-    .map(i => ({ id: i.feedId, org: i.org, title: i.title, region: i.region || '', kind: i.kind || '', posted: i.posted || '', from: i.from || '', to: i.to || '', url: httpUrl(i.url), time: i.time || '', startOnly: !!i.startOnly, direct: !!i.direct, closed: !!i.closed, danji: i.danji || '', sch: i.sch || [], detail: false, dv: '', ev: [], cr: null, ty: [], st: null }))   // dv: 상세 파일 내용 해시 (사이트가 ?v= 로 붙여 예전 캐시를 피함)   // time: 마감 시각 · startOnly: to 가 사실은 시작일(마감일 모름)   // detail: feed/detail/{id}.json 이 있으면 true (addDetails)
-    .sort((a, b) => (a.to || '9999').localeCompare(b.to || '9999') || b.posted.localeCompare(a.posted));
+    .map(i => ({ id: i.feedId, org: i.org, title: i.title, region: i.region || '', kind: i.kind || '', posted: i.posted || '', from: i.from || '', to: i.to || '', url: httpUrl(i.url), time: i.time || '', startOnly: !!i.startOnly, direct: !!i.direct, closed: !!i.closed, danji: i.danji || '', sch: i.sch || [], detail: false, dv: '', ev: [], cr: null, ty: [], st: null }))   // dv: 상세 파일 내용 해시 (사이트가 ?v= 로 붙여 예전 캐시를 피함)   // time: 마감 시각 · startOnly: to 가 사실은 시작일(마감일 모름)   // detail: feed/detail/{id}.json 이 있으면 true (addDetails);
+  items = items.concat(carry(items, prev, done)).sort((a, b) => (a.to || '9999').localeCompare(b.to || '9999') || b.posted.localeCompare(a.posted));
   // 정정공고: 제목에 정정·변경·재공고가 있고 같은 기관·같은 단지(정정 글자를 뺀 이름)의 더 예전 공고가 있으면 예전 것은 숨긴다 (사이트는 새 공고에 '정정공고' 배지)
   const gone = new Set();
   for (const c of items) if (FIX_RE.test(c.title)) for (const o of items)
     if (o !== c && o.org === c.org && fixKey(o.title) === fixKey(c.title) && (o.posted || '') <= (c.posted || '') && !(FIX_RE.test(o.title) && o.posted === c.posted)) gone.add(o.id);
   items = items.filter(i => !gone.has(i.id));
   return { updated: new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 19) + '+09:00', source: SOURCE_LABEL, items };
+}
+// 출처 목록에서 빠진 공고도 마감 후 30일까지는 '완료' 탭에 남긴다 (2026-12-21 사용자: 완료로 안 넘어가고 사라짐 · Python feed.py carry 와 같음)
+// 청년안심주택은 게시판 앞 3쪽만, 엘리스는 지난 공고를 목록에서 내려서 마감 30일 전에 빠지던 것 · 같은 이름 공고가 이번에 있으면(합쳐짐) 안 살림 · 마감일 없는 공고는 지금 규칙(게시 21일) 그대로
+export function carry(items, prev, done) {
+  const ids = new Set(items.map(i => i.id)), names = new Set(items.map(i => normTitle(i.title))), out = [];
+  for (const p of prev || []) {
+    if (!p || typeof p !== 'object' || ids.has(p.id) || names.has(normTitle(p.title || ''))) continue;
+    if (!p.to || p.startOnly || p.to < done || !(p.region || '').startsWith('서울')) continue;
+    out.push({ ...Object.fromEntries(['id', 'org', 'title', 'region', 'kind', 'posted', 'from', 'to', 'url', 'time'].map(k => [k, p[k] || ''])), startOnly: false, direct: !!p.direct, closed: !!p.closed,
+      danji: p.danji || '', sch: p.sch || [], detail: false, dv: '', ev: [], cr: null, ty: [], st: null });   // 모양은 buildFeed 결과와 같게 (상세·역 등은 뒤 단계가 다시 채움)
+    ids.add(p.id);
+  }
+  return out;
 }
 // 내용이 같고 같은 날이면 다시 쓰지 않는다 (커밋을 줄인다)
 export async function writeFeed(feed, out = FEED_OUT) {
@@ -240,7 +253,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   for (const b of bad) console.error('실패 ·', b);
   if (bad.length === got.length) { console.error('모든 출처가 실패해서 피드를 그대로 둡니다.'); process.exit(1); }
   // 게시판(SH·청년안심) 공고도 상세(공고문 PDF → Gemini 요약)를 만든다 (2026-11-16 다시 켬 · 요약만 저장, PDF 원본은 저장 안 함) · 엘리스는 공고문 경로 없음
-  const feed = buildFeed(raw), det = await addDetails(feed.items.filter(i => !/^elyes-/.test(i.id)), { basics: new Map(raw.filter(r => r.basic).map(r => [r.feedId, r.basic])) });
+  let prev = []; try { prev = JSON.parse(await readFile(FEED_OUT, 'utf8')).items || []; } catch { /* 처음 */ }
+  const feed = buildFeed(raw, todayKst(), prev), rawIds = new Set(raw.map(r => r.feedId)); console.log(`이전 피드에서 남긴 지난 공고 ${feed.items.filter(i => !rawIds.has(i.id)).length}건 (출처 목록에서 빠짐 · 마감 후 30일까지)`);
+  const det = await addDetails(feed.items.filter(i => !/^elyes-/.test(i.id)), { basics: new Map(raw.filter(r => r.basic).map(r => [r.feedId, r.basic])) });
   await enrich(feed.items, { danji: dj }); const cal = await writeCalendar(feed.items); const wrote = await writeFeed(feed);   // 일정·자격 기준·주택형·역 거리 + 구독 캘린더
   // 단지 정보는 하루 1번 (지금 접수 중인 공고가 있는 단지 = 청약중) · 실패해도 공고 피드는 그대로
   try { const r = await refreshDanji({ openIds: new Set(feed.items.filter(i => i.danji && !i.closed && i.to && i.to >= todayKst()).map(i => i.danji)) }); console.log('단지 ·', r.note); }

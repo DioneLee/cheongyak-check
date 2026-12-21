@@ -42,7 +42,8 @@ table { border-collapse: collapse; width: 100%; font-size: 15px; } th, td { text
 .scroll { overflow-x: auto; }
 .cta { display: inline-block; margin: 20px 0 4px; padding: 14px 22px; border-radius: 999px; background: var(--apricot); color: var(--ink); font-weight: 700; text-decoration: none; }
 .cta:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.items li { margin: 10px 0; }`;
+.items li { margin: 10px 0; }
+.sect { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; } .sect a { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--paper); text-decoration: none; font-size: 14px; } .sect a[aria-current] { background: var(--accent); color: var(--paper); }`;
 
 const page = ({ title, description, path, body }) => `<!doctype html>
 <html lang="ko">
@@ -53,6 +54,7 @@ const page = ({ title, description, path, body }) => `<!doctype html>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${SITE}${path}">
 <meta property="og:type" content="article">
+<meta property="og:site_name" content="청약 체크">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${SITE}${path}">
@@ -105,6 +107,17 @@ ${sections || '<p>세부 조건은 아직 정리하지 못했어요. 아래 공�
   });
 }
 
+// 사이트링크 후보 페이지 (2026-12-21 사용자: 구글에서 사이트 아래 메뉴처럼) — 진짜 주소로 나눈 목록 · 앱 화면은 #주소라 구글이 한 장으로 봄 · pages.py SECTIONS 와 같음
+// 날짜에 따라 바뀌는 목록(지난 공고)은 만들지 않음 (같은 피드면 파일도 같게)
+export const SECTIONS = [
+  ['n/youth/', '청년안심주택', '서울 청년안심주택 모집 공고 | 청약 체크', '서울시 청년안심주택(역세권 청년주택) 공공·민간임대 모집 공고. 공고마다 신청 대상·소득·자산 기준과 접수 기간을 정리했어요.', i => i.org === '청년안심'],
+  ['n/lh/', 'LH 임대', '서울 LH 임대주택 모집 공고 | 청약 체크', 'LH 서울지역 행복주택·매입임대·전세임대 모집 공고. 공고마다 신청 대상·소득·자산 기준과 접수 기간을 정리했어요.', i => i.org === 'LH'],
+  ['n/sh/', 'SH 공공주택', '서울 SH 공공주택 모집 공고 | 청약 체크', 'SH 서울주택도시공사 매입임대·사회주택·장기전세 모집 공고. 공고마다 신청 대상과 접수 기간을 정리했어요.', i => i.org === 'SH'],
+  ['n/danji/', '민간 단지 공실 모집', '서울 민간임대 단지 공실·추가 모집 공고 | 청약 체크', '큰 청약 사이트에 안 뜨고 단지 자기 사이트에만 올라오는 서울 민간임대 공실·추가 모집 공고를 모았어요.', i => !!i.direct],
+];
+const NAV = [['n/', '전체 공고'], ...SECTIONS.map(([p, l]) => [p, l]), ['danji/', '청년안심주택 단지 목록'], ['calc/', '내 점수계산']];
+const nav = cur => `<ul class="sect">${NAV.map(([p, l]) => `<li><a href="/${p}"${p === cur ? ' aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul>`;
+const itemsList = items => items.map(i => `<li><a href="/n/${i.id}">${esc(i.title)}</a><br><span class="muted">${esc(i.region)} · ${esc(i.kind)} · 접수 ${esc(period(i))} · ${esc(org(i))}</span></li>`).join('');
 export function indexPage(items) {
   return page({
     title: '서울 청년·신혼 임대 공고, PDF 안 열고 내가 되는지 30초 확인 | 청약 체크', path: 'n/',
@@ -112,9 +125,51 @@ export function indexPage(items) {
     body: `<a href="/">← 청약 체크</a>
 <h1>서울 청년·신혼 임대 공고, PDF 안 열고 내가 되는지 30초 확인</h1>
 <p class="muted">LH·SH·청년안심주택·마이홈 공고와 단지가 자기 사이트에만 올리는 공실 모집 · ${items.length}건</p>
+${nav('n/')}
 <a class="cta" href="/#notices">내 조건으로 신청 가능한 공고 찾기 →</a>
-<div class="card"><ul class="items">${items.map(i => `<li><a href="/n/${i.id}">${esc(i.title)}</a><br><span class="muted">${esc(i.region)} · ${esc(i.kind)} · 접수 ${esc(period(i))} · ${esc(org(i))}</span></li>`).join('')}</ul></div>`,
+<div class="card"><ul class="items">${itemsList(items)}</ul></div>`,
   });
+}
+export function sectionPage(path, label, title, description, items) {
+  return page({ title, description, path, body: `<a href="/n/">← 서울 청약·임대 공고 전체</a>
+<h1>${esc(title.split(' | ')[0])}</h1>
+<p class="muted">${esc(description)} · ${items.length}건</p>
+${nav(path)}
+<a class="cta" href="/#notices">내 조건으로 신청 가능한 공고 찾기 →</a>
+<div class="card">${items.length ? `<ul class="items">${itemsList(items)}</ul>` : '<p>지금은 올라온 공고가 없어요. 새 공고가 올라오면 여기에 보여요.</p>'}</div>` });
+}
+// 청년안심주택 단지 목록 (feed/danji.json · 확인 날짜(viewAt)는 넣지 않음 → 날마다 파일이 바뀌지 않게)
+const comma = v => v.toLocaleString('ko-KR');
+const won = v => v >= 10000 ? `${comma(Math.floor(v / 10000))}억${v % 10000 ? ` ${comma(v % 10000)}만` : ''}` : `${comma(v)}만`;
+const rng = (a, f) => !a?.length || a[0] == null ? '' : a.length < 2 || a[1] == null || a[0] === a[1] ? f(a[0]) : `${f(a[0])}~${f(a[1])}`;
+export function danjiPage(dj) {
+  const by = (a, b) => (a.gu || '').localeCompare(b.gu || '') || (a.name || '').localeCompare(b.name || '');
+  const ds = [...(dj?.danji || [])].sort(by), other = [...(dj?.other || [])].sort(by), man = v => `${comma(v)}만`;
+  const li = d => {
+    const nm = String(d.home || '').startsWith('http') ? `<a href="${esc(d.home)}" rel="noopener nofollow">${esc(d.name)}</a>` : esc(d.name);
+    const money = [rng(d.dep, won) && `보증금 ${rng(d.dep, won)}원`, rng(d.rent, man) && `월세 ${rng(d.rent, man)}원`].filter(Boolean).join(' · ');
+    const info = [esc(d.gu), esc(d.sub || d.station || ''), money, esc(d.status || d.kind || '')].filter(Boolean).join(' · ');
+    return `<li>${nm}<br><span class="muted">${info}</span></li>`;
+  };
+  return page({ title: '서울 청년안심주택 단지 목록 — 역·보증금·월세 | 청약 체크', path: 'danji/',
+    description: `서울 청년안심주택(역세권 청년주택) 단지 ${ds.length}곳과 민간임대 단지 ${other.length}곳의 위치·가까운 역·보증금·월세를 한눈에.`,
+    body: `<a href="/">← 청약 체크</a>
+<h1>서울 청년안심주택 단지 목록</h1>
+<p class="muted">단지 ${ds.length + other.length}곳 · 구 이름 순(민간임대 단지는 맨 아래) · 보증금·월세는 서울시 청년안심주택 단지 정보 기준이라 공고마다 달라요</p>
+${nav('danji/')}
+<a class="cta" href="/#danji">지도로 단지 보기 →</a>
+<div class="card"><ul class="items">${[...ds, ...other].map(li).join('')}</ul></div>` });
+}
+export function calcPage() {
+  return page({ title: '내 청약 점수·자격 계산 — 서울 청년·신혼 임대 | 청약 체크', path: 'calc/',
+    description: '생년월일·소득·자산·자동차를 넣으면 서울 청년안심주택·행복주택·매입임대 공고에 신청할 수 있는지 예비 판정하고, 보증금·월세로 한 달 부담을 계산해요.',
+    body: `<a href="/">← 청약 체크</a>
+<h1>내 청약 점수·자격 계산</h1>
+${nav('calc/')}
+<a class="cta" href="/#diag">내 점수계산 시작하기 →</a>
+<div class="card"><h2>무엇을 알려 주나요</h2><ul><li>공고별로 신청할 수 있어 보이는지 (나이·혼인·무주택·소득·자산·자동차 기준)</li><li>특별공급 소득 순위·지역 순위</li><li>보증금·월세·관리비와 대출 이자를 더한 한 달 부담</li><li>공고 보증금으로 받을 수 있는 대출과 필요한 내 돈</li></ul>
+<h2>개인정보</h2><p>입력한 내용은 이 기기 브라우저에만 저장되고 서버로 보내지 않아요. 회원가입도 없어요.</p>
+<p class="muted">예비 판정이에요. 최종 자격은 공고 원문과 사업 주체 심사로 정해져요.</p></div>` });
 }
 
 const lastmod = (i, d) => d?.read || i.posted || '';
@@ -122,7 +177,7 @@ export function sitemap(items, details) {
   const u = (loc, lm) => `  <url><loc>${SITE}${loc}</loc>${lm ? `<lastmod>${lm}</lastmod>` : ''}</url>`;
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[u(''), u('n/'), u('privacy'), u('terms'), ...items.map(i => u(`n/${i.id}`, lastmod(i, details[i.id])))].join('\n')}
+${[u(''), u('n/'), ...SECTIONS.map(([p]) => u(p)), u('danji/'), u('calc/'), u('privacy'), u('terms'), ...items.map(i => u(`n/${i.id}`, lastmod(i, details[i.id])))].join('\n')}
 </urlset>
 `;
 }
@@ -158,9 +213,12 @@ export function build(root) {
   for (const i of items) { const p = join(root, `feed/detail/${i.id}.json`); if (i.detail && existsSync(p)) details[i.id] = JSON.parse(readFileSync(p, 'utf8')); }
   const dir = join(root, 'n'); mkdirSync(dir, { recursive: true });
   const keep = new Set(['index.html', ...items.map(i => `${i.id}.html`)]);
-  for (const f of readdirSync(dir)) if (!keep.has(f)) rmSync(join(dir, f));
+  for (const f of readdirSync(dir)) if (f.endsWith('.html') && !keep.has(f)) rmSync(join(dir, f));   // html 만 (n/youth/ 같은 목록 폴더·미끼 파일은 그대로)
   for (const i of items) writeFileSync(join(dir, `${i.id}.html`), noticePage(i, details[i.id]));
   writeFileSync(join(dir, 'index.html'), indexPage(items));
+  for (const [path, label, title, description, pick] of SECTIONS) { mkdirSync(join(root, path), { recursive: true }); writeFileSync(join(root, path, 'index.html'), sectionPage(path, label, title, description, items.filter(pick))); }
+  let dj = null; try { dj = JSON.parse(readFileSync(join(root, 'feed/danji.json'), 'utf8')); } catch { /* 단지 파일 없음 */ }
+  for (const [path, html] of [['danji/', danjiPage(dj)], ['calc/', calcPage()]]) { mkdirSync(join(root, path), { recursive: true }); writeFileSync(join(root, path, 'index.html'), html); }
   writeFileSync(join(root, 'sitemap.xml'), sitemap(items, details));
   writeFileSync(join(root, 'rss.xml'), rss(items, details));
   const ip = join(root, 'index.html'); if (existsSync(ip)) { const h = readFileSync(ip, 'utf8'), n = homeLinks(h, items); if (n !== h) writeFileSync(ip, n); }

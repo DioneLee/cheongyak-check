@@ -71,12 +71,13 @@ def test_real_feed_same_as_node(tmp_path):   # 지금 저장소의 진짜 공고
     assert '"q":' in out['py']['it'] and len(out['py']['files']) > 40   # SEQUENCE 바뀐 경로까지 비교됨
     was = {i['id']: i['region'] for i in items}   # 지역 '서울' 뿐 → 상세 주소의 구
     now_r = {i['id']: i['region'] for i in json.loads(out['node']['it'])}
-    filled = {now_r[k] for k in was if was[k] == '서울' and now_r[k] != '서울'}
-    assert {'서울 종로구', '서울 강서구', '서울 중랑구', '서울 관악구'} <= filled, filled
-    assert now_r['sh-313843'] == '서울' and now_r['sh-314150'] == '서울'   # 보증금지원형 = SH 본사 주소라 안 씀 · 자립준비청년 = '6개 자치구'
+    # 기대값을 지금 피드에서 계산 (공고가 날마다 바뀌어 특정 공고 이름을 박아 두면 깨짐 · 2026-12-21): '서울'뿐인 공고 중 상세 주소에서 구를 읽을 수 있는 것은 모두 채워짐
+    addr = {k: E.gu_from_addr((json.loads((ROOT / f'feed/detail/{k}.json').read_text('utf-8')) if (ROOT / f'feed/detail/{k}.json').exists() else {}).get('addr')) for k in was if was[k] == '서울'}
+    assert all(now_r[k] == (f'서울 {g}' if g else '서울') for k, g in addr.items()), {k: (now_r[k], g) for k, g in addr.items()}
+    if 'sh-314150' in now_r: assert now_r['sh-314150'] == '서울'   # 자립준비청년 = '6개 자치구' → 구 하나로 못 정함
     st = {i['id']: i['st'] for i in json.loads(out['node']['it'])}   # 단지 좌표·단지 역 이름 (docs/design/역_정보.md)
-    assert st['elyes-Uz0OVNftpzcyCz_mgKQqmg'] == {'n': '노량진역', 'm': 454, 'w': 9, 'src': 'geo'}   # 어바니엘 한강: 상세 주소 없음 → 단지 좌표
-    assert st['youth-6885'] == {'n': '서울대벤처타운역', 'exit': '2', 'm': None, 'w': None, 'src': 'name'}   # 아는 역이 역 목록에 없음(신림선) → 봉천역을 고르지 않고 이름만 · 출구는 단지 표 '2번 출구'(2026-12-15 단지 갱신부터)
+    if 'elyes-Uz0OVNftpzcyCz_mgKQqmg' in st: assert st['elyes-Uz0OVNftpzcyCz_mgKQqmg'] == {'n': '노량진역', 'm': 454, 'w': 9, 'src': 'geo'}   # 어바니엘 한강: 상세 주소 없음 → 단지 좌표
+    if 'youth-6885' in st: assert st['youth-6885'] == {'n': '서울대벤처타운역', 'exit': '2', 'm': None, 'w': None, 'src': 'name'}   # 아는 역이 역 목록에 없음(신림선) → 봉천역을 고르지 않고 이름만 · 출구는 단지 표 '2번 출구'(2026-12-15 단지 갱신부터)
 
 def test_station_from_danji_same_as_node(tmp_path):   # 단지 좌표·단지 역 이름 경우별 (docs/design/역_정보.md) · Node 판과 같게
     base = {'org': '엘리스', 'region': '서울', 'kind': '민간임대', 'posted': '2026-12-01', 'from': '', 'to': '', 'url': '', 'time': '', 'startOnly': False, 'direct': True, 'closed': False,

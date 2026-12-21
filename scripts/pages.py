@@ -57,7 +57,8 @@ table { border-collapse: collapse; width: 100%; font-size: 15px; } th, td { text
 .scroll { overflow-x: auto; }
 .cta { display: inline-block; margin: 20px 0 4px; padding: 14px 22px; border-radius: 999px; background: var(--apricot); color: var(--ink); font-weight: 700; text-decoration: none; }
 .cta:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.items li { margin: 10px 0; }"""
+.items li { margin: 10px 0; }
+.sect { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; } .sect a { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--paper); text-decoration: none; font-size: 14px; } .sect a[aria-current] { background: var(--accent); color: var(--paper); }"""
 
 def page(title, description, path, body): return f"""<!doctype html>
 <html lang="ko">
@@ -68,6 +69,7 @@ def page(title, description, path, body): return f"""<!doctype html>
 <meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{SITE}{path}">
 <meta property="og:type" content="article">
+<meta property="og:site_name" content="청약 체크">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{SITE}{path}">
@@ -120,14 +122,62 @@ def notice_page(i, d):
 <h2>공고 원문</h2><p><a href="{esc(i.get('url'))}" rel="noopener nofollow">{esc(org(i))} 공고 원문 보기 ↗</a></p>
 <p class="muted">{'위 내용은 공고문을 자동으로 읽어 정리한 요약이라 틀릴 수 있어요. ' if d is not None else ''}신청 전에 꼭 공고 원문을 확인하세요.</p></div>""")
 
+# 사이트링크 후보 페이지 (2026-12-21 사용자: 구글에서 사이트 아래 메뉴처럼) — 진짜 주소로 나눈 목록 · 앱 화면은 #주소라 구글이 한 장으로 봄
+# (경로, 메뉴 이름, 제목, 설명, 고르기) · 날짜에 따라 바뀌는 목록(지난 공고)은 만들지 않음 (같은 피드면 파일도 같게)
+SECTIONS = [
+    ('n/youth/', '청년안심주택', '서울 청년안심주택 모집 공고 | 청약 체크', '서울시 청년안심주택(역세권 청년주택) 공공·민간임대 모집 공고. 공고마다 신청 대상·소득·자산 기준과 접수 기간을 정리했어요.', lambda i: i.get('org') == '청년안심'),
+    ('n/lh/', 'LH 임대', '서울 LH 임대주택 모집 공고 | 청약 체크', 'LH 서울지역 행복주택·매입임대·전세임대 모집 공고. 공고마다 신청 대상·소득·자산 기준과 접수 기간을 정리했어요.', lambda i: i.get('org') == 'LH'),
+    ('n/sh/', 'SH 공공주택', '서울 SH 공공주택 모집 공고 | 청약 체크', 'SH 서울주택도시공사 매입임대·사회주택·장기전세 모집 공고. 공고마다 신청 대상과 접수 기간을 정리했어요.', lambda i: i.get('org') == 'SH'),
+    ('n/danji/', '민간 단지 공실 모집', '서울 민간임대 단지 공실·추가 모집 공고 | 청약 체크', '큰 청약 사이트에 안 뜨고 단지 자기 사이트에만 올라오는 서울 민간임대 공실·추가 모집 공고를 모았어요.', lambda i: truthy(i.get('direct'))),
+]
+NAV = [('n/', '전체 공고'), *((p, l) for p, l, *_ in SECTIONS), ('danji/', '청년안심주택 단지 목록'), ('calc/', '내 점수계산')]
+def nav(cur): return '<ul class="sect">' + ''.join(f'<li><a href="/{p}"' + (' aria-current="page"' if p == cur else '') + f'>{l}</a></li>' for p, l in NAV) + '</ul>'
+def items_list(items): return ''.join(f"<li><a href=\"/n/{T(i.get('id'))}\">{esc(i.get('title'))}</a><br><span class=\"muted\">{esc(i.get('region'))} · {esc(i.get('kind'))} · 접수 {esc(period(i))} · {esc(org(i))}</span></li>" for i in items)
 def index_page(items):
-    lis = ''.join(f"<li><a href=\"/n/{T(i.get('id'))}\">{esc(i.get('title'))}</a><br><span class=\"muted\">{esc(i.get('region'))} · {esc(i.get('kind'))} · 접수 {esc(period(i))} · {esc(org(i))}</span></li>" for i in items)
     return page('서울 청년·신혼 임대 공고, PDF 안 열고 내가 되는지 30초 확인 | 청약 체크',
                 '큰 청약 사이트에 잘 안 뜨는 청년안심주택·민간 단지 모집 공고까지. 공고마다 신청 대상·소득·자산 기준을 정리하고, 내 조건으로 되는지 바로 예비 판정.', 'n/', f"""<a href="/">← 청약 체크</a>
 <h1>서울 청년·신혼 임대 공고, PDF 안 열고 내가 되는지 30초 확인</h1>
 <p class="muted">LH·SH·청년안심주택·마이홈 공고와 단지가 자기 사이트에만 올리는 공실 모집 · {len(items)}건</p>
+{nav('n/')}
 <a class="cta" href="/#notices">내 조건으로 신청 가능한 공고 찾기 →</a>
-<div class="card"><ul class="items">{lis}</ul></div>""")
+<div class="card"><ul class="items">{items_list(items)}</ul></div>""")
+def section_page(path, label, title, description, items):
+    h1 = title.split(' | ')[0]
+    return page(title, description, path, f"""<a href="/n/">← 서울 청약·임대 공고 전체</a>
+<h1>{esc(h1)}</h1>
+<p class="muted">{esc(description)} · {len(items)}건</p>
+{nav(path)}
+<a class="cta" href="/#notices">내 조건으로 신청 가능한 공고 찾기 →</a>
+<div class="card">{f'<ul class="items">{items_list(items)}</ul>' if items else '<p>지금은 올라온 공고가 없어요. 새 공고가 올라오면 여기에 보여요.</p>'}</div>""")
+
+# 청년안심주택 단지 목록 (feed/danji.json · 확인 날짜(viewAt)는 넣지 않음 → 날마다 파일이 바뀌지 않게)
+def won(v): return f'{comma(v // 10000)}억' + (f' {comma(v % 10000)}만' if v % 10000 else '') if v >= 10000 else f'{comma(v)}만'
+def rng(a, f):
+    if not a or a[0] is None: return ''
+    return f(a[0]) if len(a) < 2 or a[1] is None or a[0] == a[1] else f'{f(a[0])}~{f(a[1])}'
+def danji_page(dj):
+    ds = sorted((dj or {}).get('danji') or [], key=lambda d: (locale_key(d.get('gu') or ''), locale_key(d.get('name') or '')))
+    other = sorted((dj or {}).get('other') or [], key=lambda d: (locale_key(d.get('gu') or ''), locale_key(d.get('name') or '')))
+    def li(d):
+        nm = f"<a href=\"{esc(d['home'])}\" rel=\"noopener nofollow\">{esc(d.get('name'))}</a>" if str(d.get('home') or '').startswith('http') else esc(d.get('name'))
+        money = ' · '.join(x for x in [rng(d.get('dep'), won) and f"보증금 {rng(d.get('dep'), won)}원", rng(d.get('rent'), lambda v: f'{comma(v)}만') and f"월세 {rng(d.get('rent'), lambda v: f'{comma(v)}만')}원"] if x)
+        info = ' · '.join(x for x in [esc(d.get('gu')), esc(d.get('sub') or d.get('station') or ''), money, esc(d.get('status') or d.get('kind') or '')] if x)
+        return f'<li>{nm}<br><span class="muted">{info}</span></li>'
+    return page('서울 청년안심주택 단지 목록 — 역·보증금·월세 | 청약 체크', f'서울 청년안심주택(역세권 청년주택) 단지 {len(ds)}곳과 민간임대 단지 {len(other)}곳의 위치·가까운 역·보증금·월세를 한눈에.', 'danji/', f"""<a href="/">← 청약 체크</a>
+<h1>서울 청년안심주택 단지 목록</h1>
+<p class="muted">단지 {len(ds) + len(other)}곳 · 구 이름 순(민간임대 단지는 맨 아래) · 보증금·월세는 서울시 청년안심주택 단지 정보 기준이라 공고마다 달라요</p>
+{nav('danji/')}
+<a class="cta" href="/#danji">지도로 단지 보기 →</a>
+<div class="card"><ul class="items">{''.join(li(d) for d in ds + other)}</ul></div>""")
+
+def calc_page():
+    return page('내 청약 점수·자격 계산 — 서울 청년·신혼 임대 | 청약 체크', '생년월일·소득·자산·자동차를 넣으면 서울 청년안심주택·행복주택·매입임대 공고에 신청할 수 있는지 예비 판정하고, 보증금·월세로 한 달 부담을 계산해요.', 'calc/', f"""<a href="/">← 청약 체크</a>
+<h1>내 청약 점수·자격 계산</h1>
+{nav('calc/')}
+<a class="cta" href="/#diag">내 점수계산 시작하기 →</a>
+<div class="card"><h2>무엇을 알려 주나요</h2><ul><li>공고별로 신청할 수 있어 보이는지 (나이·혼인·무주택·소득·자산·자동차 기준)</li><li>특별공급 소득 순위·지역 순위</li><li>보증금·월세·관리비와 대출 이자를 더한 한 달 부담</li><li>공고 보증금으로 받을 수 있는 대출과 필요한 내 돈</li></ul>
+<h2>개인정보</h2><p>입력한 내용은 이 기기 브라우저에만 저장되고 서버로 보내지 않아요. 회원가입도 없어요.</p>
+<p class="muted">예비 판정이에요. 최종 자격은 공고 원문과 사업 주체 심사로 정해져요.</p></div>""")
 
 def lastmod(i, d):
     for v in ((d or {}).get('read'), i.get('posted')):
@@ -135,7 +185,7 @@ def lastmod(i, d):
     return ''
 def sitemap(items, details):
     def u(loc, lm=''): return f"  <url><loc>{SITE}{loc}</loc>{f'<lastmod>{T(lm)}</lastmod>' if truthy(lm) else ''}</url>"
-    urls = '\n'.join([u(''), u('n/'), u('privacy'), u('terms'), *(u(f"n/{T(i.get('id'))}", lastmod(i, details.get(i.get('id')))) for i in items)])
+    urls = '\n'.join([u(''), u('n/'), *(u(p) for p, *_ in SECTIONS), u('danji/'), u('calc/'), u('privacy'), u('terms'), *(u(f"n/{T(i.get('id'))}", lastmod(i, details.get(i.get('id')))) for i in items)])
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n'
 
 def rss(items, details):
@@ -184,6 +234,11 @@ def build(root):
         if f.name not in keep: f.unlink()
     for i in items: write(d / f"{i['id']}.html", notice_page(i, details.get(i['id'])))
     write(d / 'index.html', index_page(items))
+    for path, label, title, description, pick in SECTIONS:
+        (root / path).mkdir(parents=True, exist_ok=True); write(root / path / 'index.html', section_page(path, label, title, description, [i for i in items if pick(i)]))
+    try: dj = json.loads((root / 'feed/danji.json').read_text('utf-8'))
+    except (OSError, ValueError): dj = None
+    for path, html in (('danji/', danji_page(dj)), ('calc/', calc_page())): (root / path).mkdir(parents=True, exist_ok=True); write(root / path / 'index.html', html)
     write(root / 'sitemap.xml', sitemap(items, details))
     write(root / 'rss.xml', rss(items, details))
     ip = root / 'index.html'

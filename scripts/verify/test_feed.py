@@ -93,7 +93,7 @@ FN_JS = r'''const F = await import(process.env.FEED_MJS), out = {};
 const run = async (k, f) => { try { out[k] = await f(); } catch (e) { out[k] = 'ERR ' + e.message; } };
 await run('lh', () => F.fetchLH()); await run('my', () => F.fetchMyHome()); await run('sh', () => F.fetchSH({ pages: 1 })); await run('yo', () => F.fetchYouth());
 const C = globalThis.__C;
-out.build = C.today.map(t => F.buildFeed([...(Array.isArray(out.my) ? out.my : []), ...(Array.isArray(out.lh) ? out.lh : []), ...(Array.isArray(out.sh) ? out.sh : []), ...(Array.isArray(out.yo) ? out.yo : []), ...C.extra], t));
+out.build = C.today.map(t => F.buildFeed([...(Array.isArray(out.my) ? out.my : []), ...(Array.isArray(out.lh) ? out.lh : []), ...(Array.isArray(out.sh) ? out.sh : []), ...(Array.isArray(out.yo) ? out.yo : []), ...C.extra], t, C.prev));
 out.due = C.due.map(([t, s]) => F.parseDue(t, s)); out.ann = C.due.map(([t]) => F.parseAnnounce(t)); out.norm = C.titles.map(t => [F.normTitle(t), F.fixKey(t), F.orgOf(t)]);
 out.ymd = C.ymd.map(F.ymd); out.scrub = C.scrub.map(F.scrub); out.key = F.dataKey(); out.req = globalThis.__REQ;
 out.tag = F.tagDanji(C.tag, C.dj); out.basic = F.myhomeBasic(C.basic);
@@ -105,6 +105,13 @@ CASES = {'due': [['[공급일정]\n■모집공고 : ‘26. 11. 05. (목)\n■�
          'titles': ['[정정공고]평택시 10년 공공임대 모집공고', '평택시 10년 공공임대 모집공고', '【변경】 A단지 (재공고) 모집 공고문', '[민간임대] 화랑대역 에이트플레이스 추가모집 변경공고', 'LH 서울', '서울주택도시공사', 'GH', '캠코', '한국 자산 관리 공사의 아주 긴 이름', '', '  [강남] ABC~Def/Ghi:공고  '],
          'ymd': ['20261211', '2026.12.11', '2026-1-1', '2026/12/11 10:00', None, 20261211, 'x'], 'scrub': ['x serviceKey=TEST+KEY==-only&y TEST%2BKEY%3D%3D-only', 'SERVICE_KEY=abc def', 'TEST+KEY==-only 그대로'],
          'today': [T(0), T(5), T(6), T(25), T(40)],
+         # 이전 피드: 출처에서 빠진 지난 공고는 마감 후 30일까지 남김 · 같은 이름(합쳐짐)·마감일 없음·시작일만·서울 밖·같은 아이디는 안 살림 (2026-12-21)
+         'prev': [{'id': 'youth-old', 'org': '청년안심', 'title': '[민간임대] 지난 역 오래된 공고', 'region': '서울 강서구', 'kind': '민간', 'posted': T(-20), 'from': T(-12), 'to': T(-10), 'url': 'https://y/old', 'time': '', 'startOnly': False, 'direct': False, 'closed': False, 'danji': '', 'sch': [], 'detail': True, 'st': {'n': 'x'}},
+                  {'id': 'myhome-q', 'org': 'LH', 'title': '[공공임대] 같은 공고', 'region': '서울', 'posted': T(-5), 'to': T(-1)},
+                  {'id': 'sh-nodate', 'org': 'SH', 'title': '날짜 없는 공고', 'region': '서울', 'posted': T(-3), 'to': ''},
+                  {'id': 'youth-so', 'org': '청년안심', 'title': '시작일만 공고', 'region': '서울', 'to': T(-2), 'startOnly': True},
+                  {'id': 'zz-gg', 'org': 'Z', 'title': '경기 지난 공고', 'region': '경기', 'to': T(-2)},
+                  {'id': 'elyes-a', 'org': '엘리스', 'title': '다른 이름 같은 아이디', 'region': '서울', 'to': T(-2)}, None],
          'extra': [{'feedId': 'myhome-z', 'org': 'LH', 'title': '[공공임대] 같은 공고', 'region': '서울 강남구', 'kind': 'K1', 'posted': T(-2), 'from': '', 'to': T(7), 'url': 'https://m/'},   # 출처 순서: 청년안심이 마이홈보다 먼저
                    {'feedId': 'youth-z', 'org': '청년안심', 'title': '같은 공고', 'region': '서울', 'kind': 'K2', 'posted': T(-1), 'from': '', 'to': T(7), 'url': 'https://y/'},
                    {'feedId': 'sh-1', 'org': 'SH', 'title': '고덕강일지구 3단지 토지임대부 분양주택 입주자모집공고', 'region': '서울', 'kind': '', 'posted': T(-9), 'from': '', 'to': T(9), 'url': ''},
@@ -130,7 +137,7 @@ def test_functions_same_as_node(monkeypatch):   # feed_check.mjs 와 같은 가�
             try: out[k] = f()
             except Exception as e: out[k] = f'ERR {e}'
         lists = [x for k in ('my', 'lh', 'sh', 'yo') if isinstance(out[k], list) for x in out[k]]
-        out['build'] = [F.build_feed(json.loads(json.dumps([*lists, *C['extra']])), t) for t in C['today']]
+        out['build'] = [F.build_feed(json.loads(json.dumps([*lists, *C['extra']])), t, json.loads(json.dumps(C['prev']))) for t in C['today']]
         out['due'] = [F.parse_due(t, s) for t, s in C['due']]; out['ann'] = [F.parse_announce(t) for t, _ in C['due']]; out['norm'] = [[F.norm_title(t), F.fix_key(t), F.org_of(t)] for t in C['titles']]
         out['ymd'] = [F.ymd(x) for x in C['ymd']]; out['scrub'] = [F.scrub(x) for x in C['scrub']]; out['key'] = F.data_key(); out['req'] = req
         out['tag'] = F.tag_danji(json.loads(json.dumps(C['tag'])), dj); out['basic'] = F.myhome_basic(C['basic'])
@@ -138,6 +145,8 @@ def test_functions_same_as_node(monkeypatch):   # feed_check.mjs 와 같은 가�
         for k in js: assert py[k] == js[k], (mode, k, py[k] if not isinstance(py[k], list) else next(((a, b) for a, b in zip(py[k], js[k]) if a != b), (len(py[k]), len(js[k]))))
         if mode == '':   # 비교가 빈 결과끼리가 아님 + feed_check 의 핵심 기대값
             assert [i['feedId'] for i in js['lh']] == ['lh-1001', 'lh-1002', 'lh-1004'] and js['my'][0]['region'] == '서울 마포구 외 1곳' and [i['feedId'] for i in js['sh']] == ['sh-9001', 'sh-9003', 'sh-9005']
+            b0 = [i['id'] for i in js['build'][0]['items']]; assert 'youth-old' in b0 and not {'myhome-q', 'sh-nodate', 'youth-so', 'zz-gg'} & set(b0) and b0.count('elyes-a') == 1, b0   # 이전 피드에서 남김
+            assert 'youth-old' not in [i['id'] for i in js['build'][3]['items']]   # 마감 후 30일 지나면 뺌 (T(25) 기준 마감 T(-10) → 35일)
             assert js['yo'][0]['to'] == T(4) and js['yo'][0]['sch'] and len(js['build'][0]['items']) >= 5 and js['key'] == 'TEST+KEY==-only' and not any('TEST' in s for s in js['scrub'])
         else: assert all(str(js[k]).startswith('ERR') for k in ('lh', 'my', 'sh', 'yo')) or mode == 'maint'
 
@@ -217,7 +226,7 @@ def test_compare_live(tmp_path):   # feed.yml '비교만' 단계: Node 실행을
     assert p0.stdout == p.stdout and files(r0 / 'feed') == files(r / 'feed')
     txt = rec.read_text('utf-8'); assert 'TEST' not in txt and 'serviceKey=***' in txt and 'generativelanguage' not in txt   # 키 지움 · AI 요청은 녹화 안 함
     cmp = lambda: subprocess.run([sys.executable, 'scripts/verify/compare_live.py', str(rec), 'feed/notices.json', 'danji_before.json'], cwd=r, env=env, capture_output=True, text=True, encoding='utf-8')
-    c = cmp(); assert c.returncode == 0 and '일치 (공고 6' in c.stdout, c.stdout[-2000:] + c.stderr[-2000:]
+    c = cmp(); assert c.returncode == 0 and '일치 (공고 ' in c.stdout, c.stdout[-2000:] + c.stderr[-2000:]
     f = r / 'scripts/feed.py'; f.write_text(f.read_text('utf-8').replace("' 외 {len(gus) - 1}곳'", "' 외 {len(gus) - 1}군데'"), 'utf-8')   # 일부러 한 글자
     c = cmp(); assert c.returncode == 1 and '::warning title=Python 판 비교::myhome-' in c.stdout and '군데' in c.stdout, c.stdout[-2000:]
     assert snap() == before, '저장소 feed/ 가 바뀜'
