@@ -45,6 +45,15 @@ table { border-collapse: collapse; width: 100%; font-size: 15px; } th, td { text
 .items li { margin: 10px 0; }
 .sect { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; } .sect a { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--paper); text-decoration: none; font-size: 14px; } .sect a[aria-current] { background: var(--accent); color: var(--paper); }`;
 
+// 검색 결과에 '청약 체크 › 서울 청약·임대 공고 › …' 경로로 보이게 (BreadcrumbList · 2026-12-21 사용자: 구글·네이버 검색 결과) · pages.py crumbs 와 같음
+const crumbs = (title, path) => {
+  const c = [['청약 체크', '']];
+  if (path.startsWith('n/') && path !== 'n/') c.push(['서울 청약·임대 공고', 'n/']);
+  if (/^n\/\d{4}-\d{2}\//.test(path)) c.push(['지난 공고', 'n/past/']);
+  c.push([title.split(' | ')[0].split(' — ')[0], path]);
+  const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: c.map(([name, p], k) => ({ '@type': 'ListItem', position: k + 1, name, item: `${SITE}${p}` })) };
+  return `<script type="application/ld+json">${JSON.stringify(ld).replaceAll('<', '\\u003c')}</script>`;
+};
 const page = ({ title, description, path, body }) => `<!doctype html>
 <html lang="ko">
 <head>
@@ -69,6 +78,7 @@ const page = ({ title, description, path, body }) => `<!doctype html>
 <style>
 ${STYLE}
 </style>
+${crumbs(title, path)}
 </head>
 <body>
 <main>

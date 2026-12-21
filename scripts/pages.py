@@ -60,6 +60,14 @@ table { border-collapse: collapse; width: 100%; font-size: 15px; } th, td { text
 .items li { margin: 10px 0; }
 .sect { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; } .sect a { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--paper); text-decoration: none; font-size: 14px; } .sect a[aria-current] { background: var(--accent); color: var(--paper); }"""
 
+# 검색 결과에 '청약 체크 › 서울 청약·임대 공고 › …' 경로로 보이게 (BreadcrumbList · 2026-12-21 사용자: 구글·네이버 검색 결과) · 실행되지 않는 데이터라 CSP 와 무관
+def crumbs(title, path):
+    c = [('청약 체크', '')]
+    if path.startswith('n/') and path != 'n/': c.append(('서울 청약·임대 공고', 'n/'))
+    if re.match(r'n/[0-9]{4}-[0-9]{2}/', path): c.append(('지난 공고', 'n/past/'))
+    c.append((title.split(' | ')[0].split(' — ')[0], path))
+    ld = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': k + 1, 'name': n, 'item': f'{SITE}{p}'} for k, (n, p) in enumerate(c)]}
+    return '<script type="application/ld+json">' + js_json(ld).replace('<', '\\u003c') + '</script>'
 def page(title, description, path, body): return f"""<!doctype html>
 <html lang="ko">
 <head>
@@ -84,6 +92,7 @@ def page(title, description, path, body): return f"""<!doctype html>
 <style>
 {STYLE}
 </style>
+{crumbs(title, path)}
 </head>
 <body>
 <main>

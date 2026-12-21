@@ -1,6 +1,6 @@
 # 공고 페이지·읽기 대조 검사 (임시 폴더에만 씀): python -m pytest scripts/verify/test_pages.py -q
 # pages_check.mjs · compare_check.mjs 와 같은 항목 + 실제 피드로 Node 판과 만든 파일이 같은지 (Node 판을 지우면 *_same_as_node 도 지운다)
-import json, random, shutil, subprocess, sys
+import json, random, re, shutil, subprocess, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'scripts'))
 import pages as D
@@ -33,7 +33,7 @@ def test_pages(tmp_path):
     assert '<h2>비용</h2>' not in h and '<th>입주</th>' not in h and '<meta name="description" content="쉬운 &lt;말&gt; 요약 청년께 맞아 보여요">' in h
     b = read('n/b.html'); assert '한눈에 보기' not in b and '아직 정리하지 못했어요' in b and '엘리스 (단지 직접 모집)' in b and '[어바니엘] 공실 &amp; 모집' in b
     assert f'<link rel="canonical" href="{SITE}n/a">' in h and 'href="/#n/a"' in h and 'href="https://example.org/a?b=1&amp;c=2"' in h
-    assert all('<script' not in f.read_text('utf-8').lower() for f in [*(root / 'n').rglob('*.html'), root / 'danji/index.html', root / 'calc/index.html'])
+    assert all(not re.search(r'<script(?![^>]*application/ld\+json)', f.read_text('utf-8'), re.I) and 'BreadcrumbList' in f.read_text('utf-8') for f in [*(root / 'n').rglob('*.html'), root / 'danji/index.html', root / 'calc/index.html'])
     s = read('sitemap.xml'); assert '.html' not in s and f'<loc>{SITE}privacy</loc>' in s and f'<loc>{SITE}n/</loc>' in s
     assert f'<loc>{SITE}n/a</loc><lastmod>2026-11-21</lastmod>' in s and f'<loc>{SITE}n/b</loc><lastmod>2026-11-20</lastmod>' in s
     x = read('rss.xml'); assert x.index('/n/b<') < x.index('/n/a<') and '<pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>' in x

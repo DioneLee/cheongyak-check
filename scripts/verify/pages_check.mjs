@@ -25,7 +25,7 @@ t('상세 없는 공고: 원문 확인 안내 · 단지 직접 표시 · 제목 
   assert.ok(h.includes('아직 정리하지 못했어요') && h.includes('엘리스 (단지 직접 모집)') && h.includes('[어바니엘] 공실 &amp; 모집')); });
 t('canonical·og 는 확장자 없는 주소 · 판정 버튼은 /#n/{id} · 원문 링크', () => { const h = read('n/a.html');
   assert.ok(h.includes(`<link rel="canonical" href="${SITE}n/a">`) && h.includes('href="/#n/a"') && h.includes('href="https://example.org/a?b=1&amp;c=2"')); });
-t('스크립트 없음 (CSP 해시 무관)', () => { for (const f of readdirSync(join(root, 'n')).filter(f => f.endsWith('.html'))) assert.ok(!/<script/i.test(read(`n/${f}`)), f); });
+t('스크립트 없음 (CSP 해시 무관)', () => { for (const f of readdirSync(join(root, 'n')).filter(f => f.endsWith('.html'))) assert.ok(!/<script(?![^>]*application\/ld\+json)/i.test(read(`n/${f}`)) && read(`n/${f}`).includes('BreadcrumbList'), f); });   // 실행 스크립트 없음 · 검색용 경로 데이터(JSON-LD)만
 t('sitemap: 리다이렉트 안 되는 주소 · 공고마다 lastmod', () => { const s = read('sitemap.xml');
   assert.ok(!s.includes('.html') && s.includes(`<loc>${SITE}privacy</loc>`) && s.includes(`<loc>${SITE}n/</loc>`));
   assert.ok(s.includes(`<loc>${SITE}n/a</loc><lastmod>2026-11-21</lastmod>`) && s.includes(`<loc>${SITE}n/b</loc><lastmod>2026-11-20</lastmod>`)); });

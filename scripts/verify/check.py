@@ -252,13 +252,14 @@ ok('캘린더: 일정 있는 공고는 버튼 · 없는 공고는 "일정은 공
     ok('펼친 상세 아래 여백이 줄 안에 있음 → 마우스 올렸을 때 카드(아래 8px 안쪽)가 상세 끝까지 덮음 (2026-12-15 사용자: 상세 아래 잘려 보임)', gap >= 10, gap); }
   ok('공유로 들어온 공고: 테두리 없음 (2026-12-15 사용자)', fw.getComputedStyle(q('#subFeed [data-fid="youth-6720"]')).outlineStyle === 'none', fw.getComputedStyle(q('#subFeed [data-fid="youth-6720"]')).outlineStyle);
   { const de = d.documentElement, t0 = de.dataset.theme;
-    const sz = () => ['.src-grid a', '#subFeed li[data-fid]', '#subFeed [data-det]:not([hidden])', '.links-sec .sub-feed'].map(s => { const e = q(s), r = e?.getBoundingClientRect(); return r ? Math.round(r.width) + 'x' + Math.round(r.height) : '-'; }).join(' '), szP = sz();
+    const sz = () => ['.src-grid a', '#subFeed li[data-fid]', '#subFeed [data-det]:not([hidden])', '.links-sec .sub-feed'].map(s => { const e = q(s), r = e?.getBoundingClientRect(); return r ? Math.round(r.width) + 'x' + Math.round(r.height) : '-'; }).join(' ');
+    q('[data-theme-set="peach"]').click(); const szP = sz();
     q('[data-theme-set="forest"]').click(); const szF = sz();
     ok('테마 바꿔도 카드 크기 같음 (사이트 카드 · 공고 줄 · 펼친 상세 · 공고 칸) — 2026-12-15 사용자', szP === szF && !szP.includes('-'), szP + ' / ' + szF);
     q('[data-theme-set="sky"]').click(); const sky = de.dataset.theme === 'sky' && fw.localStorage.getItem('cheongyak-theme') === 'sky' && q('[data-theme-set="sky"]').getAttribute('aria-pressed') === 'true';
     q('[data-theme-set="forest"]').click(); const forest = !('theme' in de.dataset) && fw.localStorage.getItem('cheongyak-theme') === 'forest';
-    ok('화면 테마: 처음은 복숭아 · 하늘 고르면 data-theme=sky·저장 · 숲은 속성 없음', t0 === 'peach' && sky && forest, `${t0} ${sky} ${forest}`);
-    fw.localStorage.removeItem('cheongyak-theme'); de.dataset.theme = 'peach'; fw.eval('paintThemes()'); }
+    ok('화면 테마: 처음은 숲(속성 없음 · 2026-12-21 사용자) · 하늘 고르면 data-theme=sky·저장 · 숲은 속성 없음', t0 === undefined && sky && forest, `${t0} ${sky} ${forest}`);
+    fw.localStorage.removeItem('cheongyak-theme'); delete de.dataset.theme; fw.eval('paintThemes()'); }
   fw.location.hash = 'n/elyes-d2'; await W(250);
   ok('#n/{id}: 완료 공고 → 완료 탭', q('#subFeed [data-ftab="done"]').getAttribute('aria-selected') === 'true' && q('#subFeed [data-fid="elyes-d2"]').classList.contains('linked'));
   fw.location.hash = 'n/nope-1'; await W(250);
