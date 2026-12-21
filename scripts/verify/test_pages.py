@@ -23,6 +23,11 @@ def test_pages(tmp_path):
     assert 'href="/n/b"' in read('n/danji/index.html') and 'href="/n/a"' not in read('n/danji/index.html') and 'href="/n/a"' in read('n/sh/index.html') and '지금은 올라온 공고가 없어요' in read('n/youth/index.html')
     assert all('<ul class="sect">' in read(p) and 'og:site_name' in read(p) for p in ['n/index.html', 'n/lh/index.html', 'danji/index.html', 'calc/index.html']) and 'href="/#diag"' in read('calc/index.html')
     assert all(f'<loc>https://seoul-cheongyak-check.pages.dev/{p}</loc>' in read('sitemap.xml') for p in ['n/youth/', 'n/lh/', 'n/sh/', 'n/danji/', 'danji/', 'calc/'])
+    # 지난 공고 보관 (2026-12-21): 피드에서 빠져도 페이지·보관 목록 그대로 · 마감 달별 모음 · 달 목록 · sitemap
+    feed(root, [it('a', detail=True, posted='2026-11-19')]); build(root)
+    assert (root / 'n/b.html').exists() and 'href="/n/b"' in read('n/2026-12/index.html') and '2026년 12월 마감 공고</a> <span class="muted">· 2건' in read('n/past/index.html')
+    assert [a['id'] for a in json.loads(read('feed/archive.json'))['items']] == ['a', 'b'] and '<loc>https://seoul-cheongyak-check.pages.dev/n/b</loc>' in read('sitemap.xml') and 'href="/n/b"' not in read('n/index.html')
+    feed(root, [it('a', detail=True, posted='2026-11-19'), it('b', org='엘리스', direct=True, kind='민간임대', title='[어바니엘] 공실 & 모집')]); build(root)
     h = read('n/a.html')
     for s in ['만 19~39세 &lt;미혼&gt; 청년', '<li>무주택</li>', '100% 이하', '401호', '2026.11.25', '자동으로 읽어 정리한 요약', '한눈에 보기', '쉬운 &lt;말&gt; 요약', '이런 분께 맞아 보여요', '<li>소득 확인</li>', 'AI 가 쉬운 말로 다시 정리한 것']: assert s in h, s
     assert '<h2>비용</h2>' not in h and '<th>입주</th>' not in h and '<meta name="description" content="쉬운 &lt;말&gt; 요약 청년께 맞아 보여요">' in h
@@ -37,7 +42,7 @@ def test_pages(tmp_path):
     (root / 'index.html').write_text(H, 'utf-8'); build(root); L = read('index.html').split('\n')
     assert L[0] == '<p>앞</p>' and L[2].startswith('<ul><li><a href="/n/b">[어바니엘] 공실 &amp; 모집</a></li><li><a href="/n/a">') and L[-1] == '<p>뒤</p>' and '옛것' not in read('index.html')
     many = [{'id': f'x{k}', 'title': f't{k}'} for k in range(25)]; assert D.home_links(H, many).count('href="/n/') == 20 and D.home_links('표시 없음', many) == '표시 없음'
-    feed(root, [it('b')]); build(root); assert not (root / 'n/a.html').exists() and 'n/a<' not in read('sitemap.xml')
+    feed(root, [it('b')]); build(root); assert (root / 'n/a.html').exists() and 'n/a<' in read('sitemap.xml')   # 피드에서 빠져도 공고 페이지는 지우지 않음 (2026-12-21 사용자)
 
 def test_income_line():
     L, I = D.income_line, it('i')
@@ -68,12 +73,12 @@ def test_helpers_same_as_node():   # localeCompare 순서 · slice(0,160) · INC
     assert json.loads(node("import { INCOME_TABLE } from './scripts/detail.mjs'; console.log(JSON.stringify(INCOME_TABLE))")) == D.INCOME_TABLE
 
 def snapshot(root):
-    return {str(p.relative_to(root)): p.read_bytes() for p in [*root.glob('n/**/*.html'), root / 'danji/index.html', root / 'calc/index.html', root / 'sitemap.xml', root / 'rss.xml', root / 'index.html', root / 'docs/work/대조.md'] if p.exists()}
+    return {str(p.relative_to(root)): p.read_bytes() for p in [*root.glob('n/**/*.html'), root / 'feed/archive.json', root / 'danji/index.html', root / 'calc/index.html', root / 'sitemap.xml', root / 'rss.xml', root / 'index.html', root / 'docs/work/대조.md'] if p.exists()}
 def test_real_feed_same_as_node(tmp_path):   # 지금 저장소의 진짜 공고·상세로 두 판을 돌려 만든 파일을 바이트 단위로 비교
     out = {}
     for lang in ('node', 'py'):
         r = tmp_path / lang
-        shutil.copytree(ROOT / 'feed/detail', r / 'feed/detail', ignore=shutil.ignore_patterns('*.DOCX', '*.docx')); shutil.copy(ROOT / 'feed/notices.json', r / 'feed/notices.json'); shutil.copy(ROOT / 'feed/danji.json', r / 'feed/danji.json')
+        shutil.copytree(ROOT / 'feed/detail', r / 'feed/detail', ignore=shutil.ignore_patterns('*.DOCX', '*.docx')); shutil.copy(ROOT / 'feed/notices.json', r / 'feed/notices.json'); shutil.copy(ROOT / 'feed/danji.json', r / 'feed/danji.json'); shutil.copy(ROOT / 'feed/archive.json', r / 'feed/archive.json')
         shutil.copytree(ROOT / 'n', r / 'n', ignore=shutil.ignore_patterns('*.DOCX', '*.docx'), dirs_exist_ok=True)
         (r / 'docs/work').mkdir(parents=True); shutil.copy(ROOT / 'index.html', r / 'index.html')
         if lang == 'node':

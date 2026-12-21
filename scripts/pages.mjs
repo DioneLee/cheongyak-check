@@ -115,7 +115,7 @@ export const SECTIONS = [
   ['n/sh/', 'SH 공공주택', '서울 SH 공공주택 모집 공고 | 청약 체크', 'SH 서울주택도시공사 매입임대·사회주택·장기전세 모집 공고. 공고마다 신청 대상과 접수 기간을 정리했어요.', i => i.org === 'SH'],
   ['n/danji/', '민간 단지 공실 모집', '서울 민간임대 단지 공실·추가 모집 공고 | 청약 체크', '큰 청약 사이트에 안 뜨고 단지 자기 사이트에만 올라오는 서울 민간임대 공실·추가 모집 공고를 모았어요.', i => !!i.direct],
 ];
-const NAV = [['n/', '전체 공고'], ...SECTIONS.map(([p, l]) => [p, l]), ['danji/', '청년안심주택 단지 목록'], ['calc/', '내 점수계산']];
+const NAV = [['n/', '전체 공고'], ...SECTIONS.map(([p, l]) => [p, l]), ['n/past/', '지난 공고'], ['danji/', '청년안심주택 단지 목록'], ['calc/', '내 점수계산']];
 const nav = cur => `<ul class="sect">${NAV.map(([p, l]) => `<li><a href="/${p}"${p === cur ? ' aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul>`;
 const itemsList = items => items.map(i => `<li><a href="/n/${i.id}">${esc(i.title)}</a><br><span class="muted">${esc(i.region)} · ${esc(i.kind)} · 접수 ${esc(period(i))} · ${esc(org(i))}</span></li>`).join('');
 export function indexPage(items) {
@@ -172,12 +172,36 @@ ${nav('calc/')}
 <p class="muted">예비 판정이에요. 최종 자격은 공고 원문과 사업 주체 심사로 정해져요.</p></div>` });
 }
 
+// 지난 공고 보관 (2026-12-21 사용자: 앱 목록은 30일, 웹페이지는 지우지 말자) — feed/archive.json 에 한 번이라도 나온 공고를 쌓고(앱은 안 받음) · pages.py 와 같음
+// 공고 페이지 n/{id}.html 은 피드에서 빠져도 지우지 않음(마지막 모습 그대로) · 마감 달별 모음 n/YYYY-MM/ · 달 목록 n/past/
+export const ARC_KEYS = ['id', 'org', 'title', 'region', 'kind', 'posted', 'from', 'to', 'startOnly', 'direct', 'url'];
+const monthOf = a => { const v = String(a.to || a.posted || ''); return /^\d{4}-\d{2}/.test(v) ? v.slice(0, 7) : ''; };
+const ymKo = ym => `${ym.slice(0, 4)}년 ${+ym.slice(5, 7)}월`;
+export function pastPage(months) {
+  return page({ title: '지난 서울 청약·임대 공고 — 마감 달별 모음 | 청약 체크', path: 'n/past/',
+    description: '지금은 마감된 서울 청년안심주택·LH·SH·민간임대 모집 공고를 마감 달별로 모았어요. 다음 모집을 준비할 때 지난 공고의 조건·일정을 참고하세요.',
+    body: `<a href="/n/">← 서울 청약·임대 공고 전체</a>
+<h1>지난 서울 청약·임대 공고</h1>
+<p class="muted">마감 달별 모음 · 공고 페이지는 마감 뒤에도 지우지 않아요</p>
+${nav('n/past/')}
+<div class="card"><ul class="items">${months.map(([ym, k]) => `<li><a href="/n/${ym}/">${ymKo(ym)} 마감 공고</a> <span class="muted">· ${k}건</span></li>`).join('')}</ul></div>` });
+}
+export function monthPage(ym, arr) {
+  return page({ title: `${ymKo(ym)} 마감 서울 청약·임대 공고 | 청약 체크`, path: `n/${ym}/`,
+    description: `${ymKo(ym)}에 접수가 끝난 서울 청년안심주택·LH·SH·민간임대 모집 공고 ${arr.length}건. 신청 대상·소득·자산 기준과 일정을 공고마다 정리했어요.`,
+    body: `<a href="/n/past/">← 지난 공고 달별 모음</a>
+<h1>${ymKo(ym)} 마감 서울 청약·임대 공고</h1>
+<p class="muted">${arr.length}건 · 마감일 순 (마감일을 모르면 게시일 기준)</p>
+${nav('')}
+<div class="card"><ul class="items">${itemsList(arr)}</ul></div>` });
+}
+
 const lastmod = (i, d) => d?.read || i.posted || '';
-export function sitemap(items, details) {
+export function sitemap(items, details, olds = [], months = []) {
   const u = (loc, lm) => `  <url><loc>${SITE}${loc}</loc>${lm ? `<lastmod>${lm}</lastmod>` : ''}</url>`;
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[u(''), u('n/'), ...SECTIONS.map(([p]) => u(p)), u('danji/'), u('calc/'), u('privacy'), u('terms'), ...items.map(i => u(`n/${i.id}`, lastmod(i, details[i.id])))].join('\n')}
+${[u(''), u('n/'), ...SECTIONS.map(([p]) => u(p)), u('n/past/'), ...months.map(([ym]) => u(`n/${ym}/`)), u('danji/'), u('calc/'), u('privacy'), u('terms'), ...olds.map(i => u(`n/${i.id}`, i.posted || '')), ...items.map(i => u(`n/${i.id}`, lastmod(i, details[i.id])))].join('\n')}
 </urlset>
 `;
 }
@@ -212,14 +236,29 @@ export function build(root) {
   const details = {};
   for (const i of items) { const p = join(root, `feed/detail/${i.id}.json`); if (i.detail && existsSync(p)) details[i.id] = JSON.parse(readFileSync(p, 'utf8')); }
   const dir = join(root, 'n'); mkdirSync(dir, { recursive: true });
-  const keep = new Set(['index.html', ...items.map(i => `${i.id}.html`)]);
-  for (const f of readdirSync(dir)) if (f.endsWith('.html') && !keep.has(f)) rmSync(join(dir, f));   // html 만 (n/youth/ 같은 목록 폴더·미끼 파일은 그대로)
+  const ap = join(root, 'feed/archive.json'); let arc = {};
+  try { for (const a of JSON.parse(readFileSync(ap, 'utf8')).items) arc[a.id] = a; } catch { /* 처음 */ }
+  for (const i of items) arc[i.id] = Object.fromEntries(ARC_KEYS.map(k => [k, i[k] ?? null]));   // 지금 피드 값으로 갱신 · 빠진 공고는 마지막 값 그대로
+  const arcItems = Object.values(arc).sort((a, b) => a.id.localeCompare(b.id));
+  writeFileSync(ap, JSON.stringify({ note: '한 번이라도 피드에 나온 공고 (지난 공고 페이지용 · 앱은 안 받음 · scripts/pages.py)', items: arcItems }, null, 1) + '\n');
+  const keep = new Set(['index.html', ...arcItems.map(a => `${a.id}.html`)]);
+  for (const f of readdirSync(dir)) if (f.endsWith('.html') && !keep.has(f)) rmSync(join(dir, f));   // html 만 · 보관 목록에 있는 공고 페이지는 지우지 않음
   for (const i of items) writeFileSync(join(dir, `${i.id}.html`), noticePage(i, details[i.id]));
+  const cur = new Set(items.map(i => i.id)), has = a => existsSync(join(dir, `${a.id}.html`));
+  for (const a of arcItems) if (!cur.has(a.id) && !has(a)) writeFileSync(join(dir, `${a.id}.html`), noticePage(a, undefined));   // 보관에만 있고 페이지가 없던 공고는 목록 정보로 한 번 만듦
+  const olds = arcItems.filter(a => !cur.has(a.id) && has(a)).sort((a, b) => (b.posted || '').localeCompare(a.posted || '') || a.id.localeCompare(b.id));
+  const by = {}; for (const a of arcItems) if (has(a) && monthOf(a)) (by[monthOf(a)] ||= []).push(a);
+  const months = Object.entries(by).map(([ym, v]) => [ym, v.length]).sort((a, b) => b[0].localeCompare(a[0]));
+  for (const [ym, arr] of Object.entries(by)) {
+    arr.sort((a, b) => (a.to || a.posted || '').localeCompare(b.to || b.posted || '') || a.id.localeCompare(b.id));
+    mkdirSync(join(dir, ym), { recursive: true }); writeFileSync(join(dir, ym, 'index.html'), monthPage(ym, arr));
+  }
+  mkdirSync(join(dir, 'past'), { recursive: true }); writeFileSync(join(dir, 'past', 'index.html'), pastPage(months));
   writeFileSync(join(dir, 'index.html'), indexPage(items));
   for (const [path, label, title, description, pick] of SECTIONS) { mkdirSync(join(root, path), { recursive: true }); writeFileSync(join(root, path, 'index.html'), sectionPage(path, label, title, description, items.filter(pick))); }
   let dj = null; try { dj = JSON.parse(readFileSync(join(root, 'feed/danji.json'), 'utf8')); } catch { /* 단지 파일 없음 */ }
   for (const [path, html] of [['danji/', danjiPage(dj)], ['calc/', calcPage()]]) { mkdirSync(join(root, path), { recursive: true }); writeFileSync(join(root, path, 'index.html'), html); }
-  writeFileSync(join(root, 'sitemap.xml'), sitemap(items, details));
+  writeFileSync(join(root, 'sitemap.xml'), sitemap(items, details, olds, months));
   writeFileSync(join(root, 'rss.xml'), rss(items, details));
   const ip = join(root, 'index.html'); if (existsSync(ip)) { const h = readFileSync(ip, 'utf8'), n = homeLinks(h, items); if (n !== h) writeFileSync(ip, n); }
   return { pages: items.length, details: Object.keys(details).length };

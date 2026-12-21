@@ -15,7 +15,7 @@ writeFileSync(join(root, 'n/old.html'), 'x');
 feed([it('a', { detail: true, posted: '2026-11-19' }), it('b', { org: '엘리스', direct: true, kind: '민간임대', title: '[어바니엘] 공실 & 모집' })]);
 const r = build(root), read = p => readFileSync(join(root, p), 'utf8');
 
-t('공고마다 n/{id}.html + 목록 · 피드에서 빠진 페이지는 지움', () => { assert.deepEqual(r, { pages: 2, details: 1 }); assert.deepEqual(readdirSync(join(root, 'n')).sort(), ['a.html', 'b.html', 'index.html']); });
+t('공고마다 n/{id}.html + 목록 · 보관에 없는 페이지(old.html)는 지움', () => { assert.deepEqual(r, { pages: 2, details: 1 }); assert.deepEqual(readdirSync(join(root, 'n')).filter(f => f.endsWith('.html')).sort(), ['a.html', 'b.html', 'index.html']); });
 t('상세 있는 공고: 대상·자격·소득·공급·일정 · 글자 이스케이프 · 요약 안내', () => { const h = read('n/a.html');
   for (const s of ['만 19~39세 &lt;미혼&gt; 청년', '<li>무주택</li>', '100% 이하', '401호', '2026.11.25', '자동으로 읽어 정리한 요약']) assert.ok(h.includes(s), s);
   assert.ok(!h.includes('<h2>비용</h2>') && !h.includes('<th>입주</th>')); });
@@ -25,7 +25,7 @@ t('상세 없는 공고: 원문 확인 안내 · 단지 직접 표시 · 제목 
   assert.ok(h.includes('아직 정리하지 못했어요') && h.includes('엘리스 (단지 직접 모집)') && h.includes('[어바니엘] 공실 &amp; 모집')); });
 t('canonical·og 는 확장자 없는 주소 · 판정 버튼은 /#n/{id} · 원문 링크', () => { const h = read('n/a.html');
   assert.ok(h.includes(`<link rel="canonical" href="${SITE}n/a">`) && h.includes('href="/#n/a"') && h.includes('href="https://example.org/a?b=1&amp;c=2"')); });
-t('스크립트 없음 (CSP 해시 무관)', () => { for (const f of readdirSync(join(root, 'n'))) assert.ok(!/<script/i.test(read(`n/${f}`)), f); });
+t('스크립트 없음 (CSP 해시 무관)', () => { for (const f of readdirSync(join(root, 'n')).filter(f => f.endsWith('.html'))) assert.ok(!/<script/i.test(read(`n/${f}`)), f); });
 t('sitemap: 리다이렉트 안 되는 주소 · 공고마다 lastmod', () => { const s = read('sitemap.xml');
   assert.ok(!s.includes('.html') && s.includes(`<loc>${SITE}privacy</loc>`) && s.includes(`<loc>${SITE}n/</loc>`));
   assert.ok(s.includes(`<loc>${SITE}n/a</loc><lastmod>2026-11-21</lastmod>`) && s.includes(`<loc>${SITE}n/b</loc><lastmod>2026-11-20</lastmod>`)); });
@@ -44,7 +44,8 @@ t('소득 금액 한 줄: 퍼센트만 → 소득표 계산(퍼센트마다) · 
   const st = L({ ...I, cr: { c: [{ k: 'income', pct: 100, amt: { 1: 458, 2: 645, 3: 817 } }] } }, { income: '도시근로자 월평균소득 100% 이하 (1인 4,576,036원)' });
   assert.ok(st.includes('공고 기준 1인 약 월 458만 원 · 2인 약 월 645만 원 이하') && !st.includes('381') && !st.includes('3인'), st);
   for (const income of ['최초 모집공고 따름', '도시근로자 월평균소득 기준', '기준중위소득 50% 이하 (도시근로자 아님)', '수급자 또는 차상위계층', null]) assert.equal(L(I, { income }), '', String(income)); });
-t('공고가 빠지면 그 페이지도 지움', () => { feed([it('b')]); build(root); assert.ok(!existsSync(join(root, 'n/a.html')) && !read('sitemap.xml').includes('n/a<')); });
+t('공고가 피드에서 빠져도 페이지·sitemap 그대로 · 보관 목록·달별 모음·지난 공고 (2026-12-21 사용자: 웹페이지는 지우지 말자)', () => { feed([it('b')]); build(root);
+  assert.ok(existsSync(join(root, 'n/a.html')) && read('sitemap.xml').includes('n/a<') && JSON.parse(read('feed/archive.json')).items.map(a => a.id).join() === 'a,b' && read('n/past/index.html').includes('/n/2026-12/') && read('n/2026-12/index.html').includes('href="/n/a"')); });
 
 rmSync(root, { recursive: true, force: true });
 console.log(`pages_check ${ok}/12`);

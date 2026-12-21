@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
 from notify import SITE
-from jsfmt import js_str, truthy, js_round, comma, slice16, locale_key
+from jsfmt import js_str, truthy, js_round, comma, slice16, locale_key, js_json
 
 # 2025년도 도시근로자 월평균소득 (만원) · detail.mjs 의 INCOME_TABLE 과 같은 값 (test_pages 가 비교 · detail 을 옮기면 detail.py 가 가져다 씀)
 INCOME_TABLE = {'label': '2025년도 도시근로자 월평균소득 (2026년 적용, LH청약플러스)', 'base': [381.3363, 586.627, 816.8429, 880.2202, 932.6985], 'extra': 57.9278}
@@ -130,7 +130,7 @@ SECTIONS = [
     ('n/sh/', 'SH 공공주택', '서울 SH 공공주택 모집 공고 | 청약 체크', 'SH 서울주택도시공사 매입임대·사회주택·장기전세 모집 공고. 공고마다 신청 대상과 접수 기간을 정리했어요.', lambda i: i.get('org') == 'SH'),
     ('n/danji/', '민간 단지 공실 모집', '서울 민간임대 단지 공실·추가 모집 공고 | 청약 체크', '큰 청약 사이트에 안 뜨고 단지 자기 사이트에만 올라오는 서울 민간임대 공실·추가 모집 공고를 모았어요.', lambda i: truthy(i.get('direct'))),
 ]
-NAV = [('n/', '전체 공고'), *((p, l) for p, l, *_ in SECTIONS), ('danji/', '청년안심주택 단지 목록'), ('calc/', '내 점수계산')]
+NAV = [('n/', '전체 공고'), *((p, l) for p, l, *_ in SECTIONS), ('n/past/', '지난 공고'), ('danji/', '청년안심주택 단지 목록'), ('calc/', '내 점수계산')]
 def nav(cur): return '<ul class="sect">' + ''.join(f'<li><a href="/{p}"' + (' aria-current="page"' if p == cur else '') + f'>{l}</a></li>' for p, l in NAV) + '</ul>'
 def items_list(items): return ''.join(f"<li><a href=\"/n/{T(i.get('id'))}\">{esc(i.get('title'))}</a><br><span class=\"muted\">{esc(i.get('region'))} · {esc(i.get('kind'))} · 접수 {esc(period(i))} · {esc(org(i))}</span></li>" for i in items)
 def index_page(items):
@@ -179,13 +179,33 @@ def calc_page():
 <h2>개인정보</h2><p>입력한 내용은 이 기기 브라우저에만 저장되고 서버로 보내지 않아요. 회원가입도 없어요.</p>
 <p class="muted">예비 판정이에요. 최종 자격은 공고 원문과 사업 주체 심사로 정해져요.</p></div>""")
 
+# 지난 공고 보관 (2026-12-21 사용자: 앱 목록은 30일, 웹페이지는 지우지 말자) — feed/archive.json 에 한 번이라도 나온 공고를 쌓고(앱은 안 받음)
+# 공고 페이지 n/{id}.html 은 피드에서 빠져도 지우지 않음(마지막 모습 그대로) · 마감 달별 모음 n/YYYY-MM/ · 달 목록 n/past/
+ARC_KEYS = ('id', 'org', 'title', 'region', 'kind', 'posted', 'from', 'to', 'startOnly', 'direct', 'url')
+def month_of(a):
+    v = js_str(a.get('to') or a.get('posted') or ''); return v[:7] if re.match(r'[0-9]{4}-[0-9]{2}', v) else ''
+def ym_ko(ym): return f'{ym[:4]}년 {int(ym[5:7])}월'
+def past_page(months):   # [(YYYY-MM, 건수)] 최근 달 먼저
+    lis = ''.join(f'<li><a href="/n/{ym}/">{ym_ko(ym)} 마감 공고</a> <span class="muted">· {k}건</span></li>' for ym, k in months)
+    return page('지난 서울 청약·임대 공고 — 마감 달별 모음 | 청약 체크', '지금은 마감된 서울 청년안심주택·LH·SH·민간임대 모집 공고를 마감 달별로 모았어요. 다음 모집을 준비할 때 지난 공고의 조건·일정을 참고하세요.', 'n/past/', f"""<a href="/n/">← 서울 청약·임대 공고 전체</a>
+<h1>지난 서울 청약·임대 공고</h1>
+<p class="muted">마감 달별 모음 · 공고 페이지는 마감 뒤에도 지우지 않아요</p>
+{nav('n/past/')}
+<div class="card"><ul class="items">{lis}</ul></div>""")
+def month_page(ym, arr):
+    return page(f'{ym_ko(ym)} 마감 서울 청약·임대 공고 | 청약 체크', f'{ym_ko(ym)}에 접수가 끝난 서울 청년안심주택·LH·SH·민간임대 모집 공고 {len(arr)}건. 신청 대상·소득·자산 기준과 일정을 공고마다 정리했어요.', f'n/{ym}/', f"""<a href="/n/past/">← 지난 공고 달별 모음</a>
+<h1>{ym_ko(ym)} 마감 서울 청약·임대 공고</h1>
+<p class="muted">{len(arr)}건 · 마감일 순 (마감일을 모르면 게시일 기준)</p>
+{nav('')}
+<div class="card"><ul class="items">{items_list(arr)}</ul></div>""")
+
 def lastmod(i, d):
     for v in ((d or {}).get('read'), i.get('posted')):
         if truthy(v): return v
     return ''
-def sitemap(items, details):
+def sitemap(items, details, olds=(), months=()):
     def u(loc, lm=''): return f"  <url><loc>{SITE}{loc}</loc>{f'<lastmod>{T(lm)}</lastmod>' if truthy(lm) else ''}</url>"
-    urls = '\n'.join([u(''), u('n/'), *(u(p) for p, *_ in SECTIONS), u('danji/'), u('calc/'), u('privacy'), u('terms'), *(u(f"n/{T(i.get('id'))}", lastmod(i, details.get(i.get('id')))) for i in items)])
+    urls = '\n'.join([u(''), u('n/'), *(u(p) for p, *_ in SECTIONS), u('n/past/'), *(u(f'n/{ym}/') for ym, _ in months), u('danji/'), u('calc/'), u('privacy'), u('terms'), *(u(f"n/{T(i.get('id'))}", i.get('posted') or '') for i in olds), *(u(f"n/{T(i.get('id'))}", lastmod(i, details.get(i.get('id')))) for i in items)])
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n'
 
 def rss(items, details):
@@ -229,17 +249,35 @@ def build(root):
         p = root / f"feed/detail/{i['id']}.json"
         if truthy(i.get('detail')) and p.exists(): details[i['id']] = json.loads(p.read_text('utf-8'))
     d = root / 'n'; d.mkdir(parents=True, exist_ok=True)
-    keep = {'index.html', *(f"{i['id']}.html" for i in items)}
-    for f in d.glob('*.html'):   # html 만 (이 PC 보안 프로그램의 미끼 파일 VOYIQBX.DOCX 같은 건 건드리지 않음)
+    ap = root / 'feed/archive.json'
+    try: arc = {a['id']: a for a in json.loads(ap.read_text('utf-8'))['items']}
+    except (OSError, ValueError, KeyError, TypeError): arc = {}
+    for i in items: arc[i['id']] = {k: i.get(k) for k in ARC_KEYS}   # 지금 피드 값으로 갱신 · 빠진 공고는 마지막 값 그대로
+    arc_items = sorted(arc.values(), key=lambda a: locale_key(a.get('id')))
+    write(ap, js_json({'note': '한 번이라도 피드에 나온 공고 (지난 공고 페이지용 · 앱은 안 받음 · scripts/pages.py)', 'items': arc_items}, 1) + '\n')
+    keep = {'index.html', *(f"{a['id']}.html" for a in arc_items)}
+    for f in d.glob('*.html'):   # html 만 (이 PC 보안 프로그램의 미끼 파일 VOYIQBX.DOCX 같은 건 건드리지 않음) · 보관 목록에 있는 공고 페이지는 지우지 않음
         if f.name not in keep: f.unlink()
     for i in items: write(d / f"{i['id']}.html", notice_page(i, details.get(i['id'])))
+    cur = {i['id'] for i in items}
+    for a in arc_items:   # 보관에만 있고 페이지가 없던 공고(공고 페이지가 생기기 전에 빠진 것)는 목록 정보로 한 번 만듦 · 있으면 손대지 않음
+        if a['id'] not in cur and not (d / f"{a['id']}.html").exists(): write(d / f"{a['id']}.html", notice_page(a, None))
+    olds = sorted(sorted((a for a in arc_items if a['id'] not in cur and (d / f"{a['id']}.html").exists()), key=lambda a: locale_key(a.get('id'))), key=lambda a: locale_key(a.get('posted')), reverse=True)
+    by = {}
+    for a in arc_items:
+        if (d / f"{a['id']}.html").exists() and month_of(a): by.setdefault(month_of(a), []).append(a)
+    months = sorted(((ym, len(v)) for ym, v in by.items()), reverse=True)
+    for ym, arr in by.items():
+        arr.sort(key=lambda a: (locale_key(a.get('to') or a.get('posted') or ''), locale_key(a.get('id'))))
+        (d / ym).mkdir(exist_ok=True); write(d / ym / 'index.html', month_page(ym, arr))
+    (d / 'past').mkdir(exist_ok=True); write(d / 'past' / 'index.html', past_page(months))
     write(d / 'index.html', index_page(items))
     for path, label, title, description, pick in SECTIONS:
         (root / path).mkdir(parents=True, exist_ok=True); write(root / path / 'index.html', section_page(path, label, title, description, [i for i in items if pick(i)]))
     try: dj = json.loads((root / 'feed/danji.json').read_text('utf-8'))
     except (OSError, ValueError): dj = None
     for path, html in (('danji/', danji_page(dj)), ('calc/', calc_page())): (root / path).mkdir(parents=True, exist_ok=True); write(root / path / 'index.html', html)
-    write(root / 'sitemap.xml', sitemap(items, details))
+    write(root / 'sitemap.xml', sitemap(items, details, olds, months))
     write(root / 'rss.xml', rss(items, details))
     ip = root / 'index.html'
     if ip.exists():
