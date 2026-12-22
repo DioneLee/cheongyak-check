@@ -158,6 +158,10 @@ export async function enrich(items, { dir = DETAIL_DIR, geoFile = GEO_FILE, stat
     else if (ll && near && !key(near.n)) it.st = { n: near.n, m: null, w: null, src: 'name', ...tag };   // 아는 역이 역 목록에 없음 → 다른 역을 고르지 않고 이름만 (신림선 등)
     else if (ll) { const to = near && key(near.n) ? { n: near.n, m: meters(ll, stations[key(near.n)]) } : nearest(ll, stations); it.st = { n: to.n, m: to.m, w: Math.max(1, Math.round(to.m / 67 * 1.3)), src: 'geo', ...(near?.n === to.n ? tag : {}) }; }
     else it.st = near ? { n: near.n, m: null, w: null, src: 'name', ...tag } : null;
+    if ((!it.st || it.st.w == null) && dj?.station && (dj.walk != null || dj.m)) {   // 거리를 못 구했으면 단지 표 공식 거리 ('1번출구 167m, 도보 2분' · 청년안심주택 사이트 값)
+      const ex = String(dj.sub || '').match(/(\d{1,2})번\s*출구/);
+      it.st = { n: dj.station, m: dj.m ?? null, w: dj.walk ?? Math.max(1, Math.round(dj.m / 67 * 1.3)), src: 'danji', ...(/\(예정\)/.test(dj.sub || '') ? { pre: true } : {}), ...(ex ? { exit: ex[1] } : {}) };
+    }
     // SEQUENCE: 일정(종류별 번호)마다 날짜·시각이 바뀌면 +1 — 상세 파일 seq 에(없으면 _seq.json)
     const box = d ? (d.seq ??= {}) : (seqAll[it.id] ??= {}), cnt = {}; let changed = false;
     for (const e of it.ev) { const i = cnt[e.k] = (cnt[e.k] ?? -1) + 1, key = `${e.k}${i ? `-${i}` : ''}`, sig = `${e.d}|${e.e || ''}|${e.t || ''}`, p = box[key];
@@ -169,7 +173,7 @@ export async function enrich(items, { dir = DETAIL_DIR, geoFile = GEO_FILE, stat
   await writeFile(seqFile, JSON.stringify(seqAll, null, 1) + '\n', 'utf8');
   for (const a of Object.keys(geo)) if (!usedAddr.has(a)) delete geo[a];   // 지금 목록에 없는 주소는 지움 (게시판 본문에서 읽었던 주소가 남지 않게)
   await writeFile(geoFile, JSON.stringify(geo, null, 1) + '\n', 'utf8');
-  log(`꾸미기 · 일정 ${items.filter(i => i.ev.length).length}건 · 자격 기준 ${items.filter(i => i.cr).length}건 · 주택형 ${items.filter(i => i.ty.length).length}건 · 역 ${items.filter(i => i.st).length}건 (본문 거리 ${items.filter(i => i.st?.src === 'text').length} · 좌표 직선거리 ${items.filter(i => i.st?.src === 'geo').length} · 역 이름만 ${items.filter(i => i.st?.src === 'name').length}) · 새 좌표 ${geoNew} · 좌표 실패 ${geoFail}`);
+  log(`꾸미기 · 일정 ${items.filter(i => i.ev.length).length}건 · 자격 기준 ${items.filter(i => i.cr).length}건 · 주택형 ${items.filter(i => i.ty.length).length}건 · 역 ${items.filter(i => i.st).length}건 (본문 거리 ${items.filter(i => i.st?.src === 'text').length} · 좌표 직선거리 ${items.filter(i => i.st?.src === 'geo').length} · 역 이름만 ${items.filter(i => i.st?.src === 'name').length} · 단지 표 거리 ${items.filter(i => i.st?.src === 'danji').length}) · 새 좌표 ${geoNew} · 좌표 실패 ${geoFail}`);
   return items;
 }
 export async function writeCalendar(items, file = CAL_FILE, now = new Date()) {   // 구독용: 청약 기간(시작~마감)·발표 · DTSTAMP = 파일을 만든 시각(UTC) · DTSTAMP 말고 바뀐 게 없으면 다시 쓰지 않음

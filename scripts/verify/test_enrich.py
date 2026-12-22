@@ -65,14 +65,15 @@ def test_real_feed_same_as_node(tmp_path):   # 지금 저장소의 진짜 공고
     assert '"q":' in out['py']['it'] and len(out['py']['files']) > 40   # SEQUENCE 바뀐 경로까지 비교됨
     st = {i['id']: i['st'] for i in json.loads(out['node']['it'])}   # 단지 좌표·단지 역 이름 (docs/design/역_정보.md)
     assert st['elyes-Uz0OVNftpzcyCz_mgKQqmg'] == {'n': '노량진역', 'm': 454, 'w': 9, 'src': 'geo'}   # 어바니엘 한강: 상세 주소 없음 → 단지 좌표
+    assert st['youth-6806'] == {'n': '광운대역', 'm': 167, 'w': 3, 'src': 'danji', 'exit': '1'}   # 거리를 못 구한 공고 → 단지 표 공식 거리 '1번출구 167m'
     assert st['youth-6885'] == {'n': '서울대벤처타운역', 'm': None, 'w': None, 'src': 'name'}   # 아는 역이 역 목록에 없음(신림선) → 봉천역을 고르지 않고 이름만
 
 def test_station_from_danji_same_as_node(tmp_path):   # 단지 좌표·단지 역 이름 경우별 (docs/design/역_정보.md) · Node 판과 같게
     base = {'org': '엘리스', 'region': '서울', 'kind': '민간임대', 'posted': '2026-12-01', 'from': '', 'to': '', 'url': '', 'time': '', 'startOnly': False, 'direct': True, 'closed': False,
             'sch': [], 'detail': False, 'dv': '', 'ev': [], 'cr': None, 'ty': [], 'st': None}
     items = [{**base, 'id': 'a', 'title': '공실 모집', 'danji': 'd1'}, {**base, 'id': 'b', 'title': '공실 모집', 'danji': 'd2'}, {**base, 'id': 'c', 'title': '공실 모집', 'danji': 'd3'},
-             {**base, 'id': 'd', 'title': '[민간임대] 이수역 근처 모집', 'danji': 'd3'}, {**base, 'id': 'e', 'title': '공실 모집', 'danji': 'nope'}, {**base, 'id': 'youth-6903', 'title': '공실 모집', 'danji': 'd3', 'detail': True}]
-    dj = {'danji': [{'id': 'd1', 'll': [37.4865, 126.9819], 'station': '총신대입구(이수)역'}, {'id': 'd2', 'll': [37.6009, 127.0312], 'station': '숭곡초교역'}], 'other': [{'id': 'd3', 'll': [37.5131, 126.947]}]}
+             {**base, 'id': 'd', 'title': '[민간임대] 이수역 근처 모집', 'danji': 'd3'}, {**base, 'id': 'e', 'title': '공실 모집', 'danji': 'nope'}, {**base, 'id': 'youth-6903', 'title': '공실 모집', 'danji': 'd3', 'detail': True}, {**base, 'id': 'f', 'title': '공실 모집', 'danji': 'd4'}, {**base, 'id': 'g', 'title': '[민간임대] 이수역 근처', 'danji': 'd5'}]
+    dj = {'danji': [{'id': 'd1', 'll': [37.4865, 126.9819], 'station': '총신대입구(이수)역'}, {'id': 'd2', 'll': [37.6009, 127.0312], 'station': '숭곡초교역'}, {'id': 'd4', 'station': '광운대역', 'm': 167, 'walk': None, 'sub': '1호선 광운대역(예정) 1번출구 167m'}, {'id': 'd5', 'station': '쌍문역', 'm': 304, 'walk': 5, 'sub': '4호선 쌍문역 3번 출구'}], 'other': [{'id': 'd3', 'll': [37.5131, 126.947]}]}
     out = {}
     for lang in ('node', 'py'):
         r = tmp_path / lang; r.mkdir(); shutil.copy(ROOT / 'feed/stations.json', r / 'stations.json'); (r / 'detail').mkdir()
@@ -88,4 +89,5 @@ def test_station_from_danji_same_as_node(tmp_path):   # 단지 좌표·단지 �
     assert n[0]['n'] == '총신대입구(이수)역' and n[0]['src'] == 'geo' and n[0]['w']   # 괄호 표기 → 목록의 총신대입구역까지 거리 · 이름은 그대로
     assert n[1] == {'n': '숭곡초교역', 'm': None, 'w': None, 'src': 'name'}   # 목록에 없는 역(개통 예정) → 다른 역을 고르지 않고 이름만
     assert n[2]['n'] == '노량진역' and n[2]['src'] == 'geo' and n[3]['n'] == '이수역' and n[3]['src'] == 'geo'   # 역 이름 없음 → 가장 가까운 역 · 제목의 역이 있으면 그 역까지
+    assert n[6] == {'n': '광운대역', 'm': 167, 'w': 3, 'src': 'danji', 'pre': True, 'exit': '1'} and n[7] == {'n': '쌍문역', 'm': 304, 'w': 5, 'src': 'danji', 'exit': '3'}   # 단지 표 공식 거리 (도보 분은 있으면 그 값)
     assert n[4] is None and n[5] is None   # 단지 없음 · 상세 주소가 있는데 좌표를 못 찾으면 단지 좌표로 대신하지 않음

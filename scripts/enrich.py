@@ -243,6 +243,10 @@ def enrich(items, dir=DETAIL_DIR, geo_file=GEO_FILE, stations_file=STATIONS_FILE
             to = {'n': near['n'], 'm': meters(ll, stations[st_key(near['n'])])} if near and st_key(near.get('n')) else nearest(ll, stations)
             it['st'] = {'n': to['n'], 'm': to['m'], 'w': walk(to['m']), 'src': 'geo', **(tag if near and near.get('n') == to['n'] else {})}
         else: it['st'] = {'n': near['n'], 'm': None, 'w': None, 'src': 'name', **tag} if near else None
+        if (not it['st'] or it['st'].get('w') is None) and dj and dj.get('station') and (dj.get('walk') is not None or dj.get('m')):   # 거리를 못 구했으면 단지 표 공식 거리 (청년안심주택 사이트 값)
+            ex = re.search(r'([0-9]{1,2})번\s*출구', js_str(dj.get('sub') or ''))
+            it['st'] = {'n': dj['station'], 'm': dj.get('m'), 'w': dj['walk'] if dj.get('walk') is not None else walk(dj['m']), 'src': 'danji',
+                        **({'pre': True} if re.search(r'\(예정\)', js_str(dj.get('sub') or '')) else {}), **({'exit': ex[1]} if ex else {})}
         # SEQUENCE: 일정(종류별 번호)마다 날짜·시각이 바뀌면 +1 — 상세 파일 seq 에(없으면 _seq.json)
         box = d.setdefault('seq', {}) if d is not None else seq_all.setdefault(it['id'], {}); cnt = {}; changed = False
         for e in it['ev']:
@@ -258,7 +262,7 @@ def enrich(items, dir=DETAIL_DIR, geo_file=GEO_FILE, stations_file=STATIONS_FILE
     dump(geo_file, geo)
     st = [i.get('st') for i in items]
     log(f"꾸미기 · 일정 {sum(1 for i in items if i['ev'])}건 · 자격 기준 {sum(1 for i in items if i['cr'])}건 · 주택형 {sum(1 for i in items if i['ty'])}건 · 역 {sum(1 for s in st if s)}건 "
-        f"(본문 거리 {sum(1 for s in st if s and s['src'] == 'text')} · 좌표 직선거리 {sum(1 for s in st if s and s['src'] == 'geo')} · 역 이름만 {sum(1 for s in st if s and s['src'] == 'name')}) · 새 좌표 {geo_new} · 좌표 실패 {geo_fail}")
+        f"(본문 거리 {sum(1 for s in st if s and s['src'] == 'text')} · 좌표 직선거리 {sum(1 for s in st if s and s['src'] == 'geo')} · 역 이름만 {sum(1 for s in st if s and s['src'] == 'name')} · 단지 표 거리 {sum(1 for s in st if s and s['src'] == 'danji')}) · 새 좌표 {geo_new} · 좌표 실패 {geo_fail}")
     return items
 
 def write_calendar(items, file=CAL_FILE, now=None):   # 구독용: 청약 기간·발표 · DTSTAMP = 파일을 만든 시각(UTC) · DTSTAMP 말고 바뀐 게 없으면 다시 쓰지 않음
