@@ -140,7 +140,7 @@ const nav = cur => `<ul class="sect">${NAV.map(([p, l]) => `<li><a href="/${p}"$
 const itemsList = items => items.map(i => `<li><a href="/n/${i.id}">${esc(i.title)}</a><br><span class="muted">${esc(i.region)} · ${esc(i.kind)} · 접수 ${esc(period(i))} · ${esc(org(i))}</span></li>`).join('');
 export function indexPage(items) {
   return page({
-    title: '서울 청년·신혼 임대 공고, PDF 안 열고 내가 되는지 30초 확인 | 청약 체크', path: 'n/',
+    title: '서울 청년·신혼 임대 공고 전체, 30초 자격 확인 | 청약 체크', path: 'n/',
     description: '큰 청약 사이트에 잘 안 뜨는 청년안심주택·민간 단지 모집 공고까지. 공고마다 신청 대상·소득·자산 기준을 정리하고, 내 조건으로 되는지 바로 예비 판정.',
     body: `<a href="/">← 청약 체크</a>
 <h1>서울 청년·신혼 임대 공고, PDF 안 열고 내가 되는지 30초 확인</h1>

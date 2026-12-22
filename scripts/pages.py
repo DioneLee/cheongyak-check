@@ -152,7 +152,7 @@ NAV = [('n/', '전체 공고'), *((p, l) for p, l, *_ in SECTIONS), ('n/past/', 
 def nav(cur): return '<ul class="sect">' + ''.join(f'<li><a href="/{p}"' + (' aria-current="page"' if p == cur else '') + f'>{l}</a></li>' for p, l in NAV) + '</ul>'
 def items_list(items): return ''.join(f"<li><a href=\"/n/{T(i.get('id'))}\">{esc(i.get('title'))}</a><br><span class=\"muted\">{esc(i.get('region'))} · {esc(i.get('kind'))} · 접수 {esc(period(i))} · {esc(org(i))}</span></li>" for i in items)
 def index_page(items):
-    return page('서울 청년·신혼 임대 공고, PDF 안 열고 내가 되는지 30초 확인 | 청약 체크',
+    return page('서울 청년·신혼 임대 공고 전체, 30초 자격 확인 | 청약 체크',
                 '큰 청약 사이트에 잘 안 뜨는 청년안심주택·민간 단지 모집 공고까지. 공고마다 신청 대상·소득·자산 기준을 정리하고, 내 조건으로 되는지 바로 예비 판정.', 'n/', f"""<a href="/">← 청약 체크</a>
 <h1>서울 청년·신혼 임대 공고, PDF 안 열고 내가 되는지 30초 확인</h1>
 <p class="muted">LH·SH·청년안심주택·마이홈 공고와 단지가 자기 사이트에만 올리는 공실 모집 · {len(items)}건</p>
