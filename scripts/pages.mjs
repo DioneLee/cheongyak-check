@@ -85,7 +85,7 @@ ${crumbs(title, path)}
 <main>
 ${body}
 </main>
-<footer><p class="muted">청약 체크 · 서울 청약·임대 공고를 모아 내 조건으로 신청할 수 있는지 미리 확인하는 서비스예요. 공고 내용의 출처는 마이홈포털·LH·SH·서울시 청년안심주택 등 각 기관 공고 원문이에요.<br><a href="/">청약 체크 홈</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/terms">이용약관</a></p></footer>
+<footer><p class="muted">청약 체크(청약체크) · 서울 청약·임대 공고를 모아 내 조건으로 신청할 수 있는지 미리 확인하는 서비스예요. 공고 내용의 출처는 마이홈포털·LH·SH·서울시 청년안심주택 등 각 기관 공고 원문이에요.<br><a href="/">청약 체크 홈</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/terms">이용약관</a></p></footer>
 </body>
 </html>
 `;
