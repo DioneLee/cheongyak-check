@@ -48,6 +48,7 @@ STYLE = """:root { --bg: #eceee9; --paper: #f7f8f4; --ink: #141a16; --muted: #4b
   --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; --serif: "Noto Serif KR", "Nanum Myeongjo", serif; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 var(--sans); }
 main { max-width: 720px; margin: 0 auto; padding: 32px max(16px, env(safe-area-inset-left, 0px)) 48px; }
+footer { max-width: 720px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-left, 0px)) 40px; }
 h1 { font: 700 24px/1.4 var(--serif); margin: 8px 0 4px; word-break: keep-all; }
 h2 { font: 700 18px/1.5 var(--serif); margin: 24px 0 6px; }
 .card { background: var(--paper); border-top: 1px solid var(--accent); border-radius: var(--r2); padding: 8px 24px 20px; margin-top: 16px; }
@@ -98,11 +99,17 @@ def page(title, description, path, body): return f"""<!doctype html>
 <main>
 {body}
 </main>
+<footer><p class="muted">청약 체크 · 서울 청약·임대 공고를 모아 내 조건으로 신청할 수 있는지 미리 확인하는 서비스예요. 공고 내용의 출처는 마이홈포털·LH·SH·서울시 청년안심주택 등 각 기관 공고 원문이에요.<br><a href="/">청약 체크 홈</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/terms">이용약관</a></p></footer>
 </body>
 </html>
 """
 
-def notice_page(i, d):
+# 같은 기관 공고 먼저 최대 5개 · 3개보다 적으면 최신 공고로 채움 (2026-12-22 구글이 공고 사이를 링크로 찾아가게)
+def related(i, items, k=5):
+    r = [x for x in items if x.get('id') != i.get('id') and x.get('org') == i.get('org')][:k]
+    if len(r) < 3: r += [x for x in items if x.get('id') != i.get('id') and x not in r][:k - len(r)]
+    return r
+def notice_page(i, d, rel=()):
     supply = [s for s in (d.get('supply') or [] if d else []) if any(truthy(v) for v in s.values())]
     cols = [(k, l) for k, l in [('type', '유형'), ('area', '면적'), ('units', '호수'), ('price', '보증금·임대료'), ('movein', '입주')] if any(truthy(s.get(k)) for s in supply)]
     g = (d or {}).get
@@ -129,7 +136,9 @@ def notice_page(i, d):
 <div class="card"><table>{facts}</table>
 {sections or '<p>세부 조건은 아직 정리하지 못했어요. 아래 공고 원문에서 확인해 주세요.</p>'}
 <h2>공고 원문</h2><p><a href="{esc(i.get('url'))}" rel="noopener nofollow">{esc(org(i))} 공고 원문 보기 ↗</a></p>
-<p class="muted">{'위 내용은 공고문을 자동으로 읽어 정리한 요약이라 틀릴 수 있어요. ' if d is not None else ''}신청 전에 꼭 공고 원문을 확인하세요.</p></div>""")
+<p class="muted">{'위 내용은 공고문을 자동으로 읽어 정리한 요약이라 틀릴 수 있어요. ' if d is not None else ''}신청 전에 꼭 공고 원문을 확인하세요.</p></div>
+{'<h2>함께 보면 좋은 공고</h2><ul class="items">' + items_list(rel) + '</ul>' if rel else ''}
+<h2>다른 공고 둘러보기</h2>{nav('')}""")
 
 # 사이트링크 후보 페이지 (2026-12-21 사용자: 구글에서 사이트 아래 메뉴처럼) — 진짜 주소로 나눈 목록 · 앱 화면은 #주소라 구글이 한 장으로 봄
 # (경로, 메뉴 이름, 제목, 설명, 고르기) · 날짜에 따라 바뀌는 목록(지난 공고)은 만들지 않음 (같은 피드면 파일도 같게)
@@ -267,10 +276,10 @@ def build(root):
     keep = {'index.html', *(f"{a['id']}.html" for a in arc_items)}
     for f in d.glob('*.html'):   # html 만 (이 PC 보안 프로그램의 미끼 파일 VOYIQBX.DOCX 같은 건 건드리지 않음) · 보관 목록에 있는 공고 페이지는 지우지 않음
         if f.name not in keep: f.unlink()
-    for i in items: write(d / f"{i['id']}.html", notice_page(i, details.get(i['id'])))
+    for i in items: write(d / f"{i['id']}.html", notice_page(i, details.get(i['id']), related(i, items)))
     cur = {i['id'] for i in items}
     for a in arc_items:   # 보관에만 있고 페이지가 없던 공고(공고 페이지가 생기기 전에 빠진 것)는 목록 정보로 한 번 만듦 · 있으면 손대지 않음
-        if a['id'] not in cur and not (d / f"{a['id']}.html").exists(): write(d / f"{a['id']}.html", notice_page(a, None))
+        if a['id'] not in cur and not (d / f"{a['id']}.html").exists(): write(d / f"{a['id']}.html", notice_page(a, None, related(a, items)))
     olds = sorted(sorted((a for a in arc_items if a['id'] not in cur and (d / f"{a['id']}.html").exists()), key=lambda a: locale_key(a.get('id'))), key=lambda a: locale_key(a.get('posted')), reverse=True)
     by = {}
     for a in arc_items:

@@ -33,6 +33,7 @@ const STYLE = `:root { --bg: #eceee9; --paper: #f7f8f4; --ink: #141a16; --muted:
   --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; --serif: "Noto Serif KR", "Nanum Myeongjo", serif; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 var(--sans); }
 main { max-width: 720px; margin: 0 auto; padding: 32px max(16px, env(safe-area-inset-left, 0px)) 48px; }
+footer { max-width: 720px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-left, 0px)) 40px; }
 h1 { font: 700 24px/1.4 var(--serif); margin: 8px 0 4px; word-break: keep-all; }
 h2 { font: 700 18px/1.5 var(--serif); margin: 24px 0 6px; }
 .card { background: var(--paper); border-top: 1px solid var(--accent); border-radius: var(--r2); padding: 8px 24px 20px; margin-top: 16px; }
@@ -84,11 +85,18 @@ ${crumbs(title, path)}
 <main>
 ${body}
 </main>
+<footer><p class="muted">청약 체크 · 서울 청약·임대 공고를 모아 내 조건으로 신청할 수 있는지 미리 확인하는 서비스예요. 공고 내용의 출처는 마이홈포털·LH·SH·서울시 청년안심주택 등 각 기관 공고 원문이에요.<br><a href="/">청약 체크 홈</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/terms">이용약관</a></p></footer>
 </body>
 </html>
 `;
 
-export function noticePage(i, d) {
+// 같은 기관 공고 먼저 최대 5개 · 3개보다 적으면 최신 공고로 채움 (pages.py related 와 같음)
+export function related(i, items, k = 5) {
+  const r = items.filter(x => x.id !== i.id && x.org === i.org).slice(0, k);
+  if (r.length < 3) r.push(...items.filter(x => x.id !== i.id && !r.includes(x)).slice(0, k - r.length));
+  return r;
+}
+export function noticePage(i, d, rel = []) {
   const supply = d?.supply?.filter(s => Object.values(s).some(Boolean)) || [];
   const cols = [['type', '유형'], ['area', '면적'], ['units', '호수'], ['price', '보증금·임대료'], ['movein', '입주']].filter(([k]) => supply.some(s => s[k]));
   const facts = [row('지역', d?.addr || i.region), row('종류', i.kind), row('접수', period(i)), row('공고일', dot(i.posted)), row('출처', org(i)), row('문의', d?.contact)].join('');
@@ -113,7 +121,9 @@ ${d?.easy ? `<div class="card easy"><h2>한눈에 보기</h2><p>${esc(d.easy.sum
 <div class="card"><table>${facts}</table>
 ${sections || '<p>세부 조건은 아직 정리하지 못했어요. 아래 공고 원문에서 확인해 주세요.</p>'}
 <h2>공고 원문</h2><p><a href="${esc(i.url)}" rel="noopener nofollow">${esc(org(i))} 공고 원문 보기 ↗</a></p>
-<p class="muted">${d ? '위 내용은 공고문을 자동으로 읽어 정리한 요약이라 틀릴 수 있어요. ' : ''}신청 전에 꼭 공고 원문을 확인하세요.</p></div>`,
+<p class="muted">${d ? '위 내용은 공고문을 자동으로 읽어 정리한 요약이라 틀릴 수 있어요. ' : ''}신청 전에 꼭 공고 원문을 확인하세요.</p></div>
+${rel.length ? `<h2>함께 보면 좋은 공고</h2><ul class="items">${itemsList(rel)}</ul>` : ''}
+<h2>다른 공고 둘러보기</h2>${nav('')}`,
   });
 }
 
@@ -253,9 +263,9 @@ export function build(root) {
   writeFileSync(ap, JSON.stringify({ note: '한 번이라도 피드에 나온 공고 (지난 공고 페이지용 · 앱은 안 받음 · scripts/pages.py)', items: arcItems }, null, 1) + '\n');
   const keep = new Set(['index.html', ...arcItems.map(a => `${a.id}.html`)]);
   for (const f of readdirSync(dir)) if (f.endsWith('.html') && !keep.has(f)) rmSync(join(dir, f));   // html 만 · 보관 목록에 있는 공고 페이지는 지우지 않음
-  for (const i of items) writeFileSync(join(dir, `${i.id}.html`), noticePage(i, details[i.id]));
+  for (const i of items) writeFileSync(join(dir, `${i.id}.html`), noticePage(i, details[i.id], related(i, items)));
   const cur = new Set(items.map(i => i.id)), has = a => existsSync(join(dir, `${a.id}.html`));
-  for (const a of arcItems) if (!cur.has(a.id) && !has(a)) writeFileSync(join(dir, `${a.id}.html`), noticePage(a, undefined));   // 보관에만 있고 페이지가 없던 공고는 목록 정보로 한 번 만듦
+  for (const a of arcItems) if (!cur.has(a.id) && !has(a)) writeFileSync(join(dir, `${a.id}.html`), noticePage(a, undefined, related(a, items)));   // 보관에만 있고 페이지가 없던 공고는 목록 정보로 한 번 만듦
   const olds = arcItems.filter(a => !cur.has(a.id) && has(a)).sort((a, b) => (b.posted || '').localeCompare(a.posted || '') || a.id.localeCompare(b.id));
   const by = {}; for (const a of arcItems) if (has(a) && monthOf(a)) (by[monthOf(a)] ||= []).push(a);
   const months = Object.entries(by).map(([ym, v]) => [ym, v.length]).sort((a, b) => b[0].localeCompare(a[0]));
