@@ -1,0 +1,1149 @@
+{
+ "id": "sh-315316",
+ "v": 5,
+ "read": "2026-12-23",
+ "readAt": "2026-12-23 20:52",
+ "model": "claude-opus-5-5",
+ "src": "cc75a1a36a2d4021",
+ "att": "brd=GS0401&seq=315316&file=1|2026년 3차 행복주택 공고문(2026_12_23_ 공고).pdf",
+ "target": "서울 거주·근무 등 무주택 대학생·청년·신혼부부·고령자·주거급여수급자",
+ "eligibility": [
+  "공고일(2026. 12. 23.) 기준 무주택자(신혼부부·고령자 등은 무주택세대구성원)",
+  "대학생: 재학·입학·복학 예정 또는 졸업·중퇴 2년 이내 취업준비생, 미혼",
+  "청년: 만 19~39세(1986. 12. 24.~2007. 12. 23. 출생) 또는 소득업무 5년 이내 사회초년생, 미혼",
+  "신혼부부: 혼인 7년 이내 또는 만 6세 이하 자녀, 예비신혼부부·한부모가족 포함",
+  "고령자: 만 65세 이상(1961. 12. 23. 이전 출생)",
+  "주거급여수급자: 공고일 기준 주거급여수급자증명서 보유자",
+  "청년·신혼부부는 입주 전까지 주택청약종합저축 가입 증명 필요",
+  "외국인 신청 불가, 1세대 1주택만 신청(중복 신청 시 전부 무효)"
+ ],
+ "income": "전년도 도시근로자 월평균소득 100% 이하(1인 120%, 2인 110%, 맞벌이 신혼 120%)",
+ "asset": "대학생 10,800만원, 청년 25,100만원, 신혼부부·고령자 34,500만원 이하",
+ "car": "대학생 차량 소유 불가, 청년·신혼부부·고령자 4,542만원 이하",
+ "supply": [
+  {
+   "type": "원에디션강남 22 청년",
+   "area": "22.64㎡",
+   "units": "3호(예비 2 포함)",
+   "price": "보증금 84,960천원 / 월 339,000원(소득없음 80,240천원 / 320,000원)",
+   "movein": "2027년 7월 이후 예정"
+  },
+  {
+   "type": "강동리엔파크11단지 36 청년",
+   "area": "36.22㎡",
+   "units": "21호(예비 18 포함)",
+   "price": "보증금 102,240천원 / 월 409,000원",
+   "movein": "2027년 7월 이후 예정"
+  },
+  {
+   "type": "강동리엔파크14단지 17 청년",
+   "area": "17.81㎡",
+   "units": "15호(전원 예비)",
+   "price": "보증금 50,400천원 / 월 202,000원",
+   "movein": "2027년 7월 이후 예정"
+  },
+  {
+   "type": "고덕자이 48 신혼부부",
+   "area": "48.68㎡",
+   "units": "6호(예비 4 포함)",
+   "price": "보증금 127,200천원 / 월 510,000원",
+   "movein": "2027년 7월 이후 예정"
+  },
+  {
+   "type": "공덕동 크로시티 18 청년",
+   "area": "18.60㎡",
+   "units": "49호(예비 31 포함)",
+   "price": "보증금 68,400천원 / 월 268,000원",
+   "movein": "2027년 7월 이후 예정"
+  },
+  {
+   "type": "공덕동 크로시티 17 대학생",
+   "area": "17.62㎡",
+   "units": "25호(예비 18 포함)",
+   "price": "보증금 61,200천원 / 월 240,000원",
+   "movein": "2027년 7월 이후 예정"
+  },
+  {
+   "type": "마포더클래시 43 신혼부부",
+   "area": "43.27㎡",
+   "units": "22호(예비 16 포함)",
+   "price": "보증금 136,000천원 / 월 534,000원",
+   "movein": "2027년 7월 이후 예정"
+  },
+  {
+   "type": "디에이치 반포 라클라스 59 신혼부부",
+   "area": "59.99㎡",
+   "units": "24호(예비 16 포함)",
+   "price": "보증금 231,200천원 / 월 904,000원",
+   "movein": "2027년 7월 이후 예정"
+  },
+  {
+   "type": "이든채(서울리츠1호) 39 청년",
+   "area": "39.48㎡",
+   "units": "71호(예비 51 포함)",
+   "price": "보증금 74,880천원 / 월 293,000원",
+   "movein": "2027년 7월 이후 예정"
+  },
+  {
+   "type": "이룸채(서울리츠1호) 23 고령자",
+   "area": "23.48㎡",
+   "units": "15호(전원 예비)",
+   "price": "보증금 41,800천원 / 월 167,000원",
+   "movein": "2027년 7월 이후 예정"
+  }
+ ],
+ "schedule": [
+  {
+   "label": "모집공고",
+   "date": "2026. 12. 23.(수)"
+  },
+  {
+   "label": "인터넷 접수",
+   "date": "2027. 1. 11.(월) 10:00 ~ 1. 13.(수) 17:00"
+  },
+  {
+   "label": "방문 접수",
+   "date": "2027. 1. 12.(화) ~ 1. 13.(수) 10:00 ~ 17:00"
+  },
+  {
+   "label": "서류심사대상자 발표",
+   "date": "2027. 1. 26.(화) 16:00 이후"
+  },
+  {
+   "label": "심사서류 제출(등기우편)",
+   "date": "2027. 2. 1.(월) ~ 2. 3.(수)"
+  },
+  {
+   "label": "당첨자 발표",
+   "date": "2027. 5. 28.(금) 16시 이후"
+  },
+  {
+   "label": "온라인 계약",
+   "date": "2027. 6. 9.(수) 10:00 ~ 6. 15.(화) 17:00"
+  },
+  {
+   "label": "방문 계약",
+   "date": "2027. 6. 14.(월) ~ 6. 15.(화) 10:00~17:00"
+  }
+ ],
+ "apply": "인터넷 www.i-sh.co.kr/app, 정보취약계층은 SH공사 2층 대강당 방문 청약",
+ "costs": [
+  "계약금 20%, 잔금 80% 납부",
+  "입주지정기간 종료일 이후 입주 시 다음날부터 임대료·관리비·잔금연체료 부과",
+  "보증금↔월임대료 상호전환 가능(SH·서울시 50%, 리츠 20%까지), 전환 후 1년 내 재신청 불가",
+  "계약기간 내 계약 미체결 시 당첨 취소, 계약금 환불",
+  "퇴거 시 세대 시설물 파손은 원상회복 또는 보수비 부담",
+  "거주 중 소득·자산 기준 초과 시 갱신계약 임대료 110~140% 할증"
+ ],
+ "special": [
+  "우선공급 시 2세 미만 자녀(2024. 12. 23. 이후 출생, 태아 포함) 있는 자 우선 선정",
+  "2023. 3. 28. 이후 출생자녀 있으면 소득·자산 기준 10~20%p 가산",
+  "대학생은 본인과 부모 소득 합산, 청년 세대원은 본인 소득만",
+  "우선공급 배점: 서울 3년 이상 거주, 청약통장 24회 이상 납입 시 가점",
+  "고령자 우선공급: 나이·자치구 5년 이상 거주·장애인 등 가점",
+  "예비입주자 선정 시 기존 행복주택 예비자 지위 자동 상실",
+  "심사서류는 등기우편만 인정, 공고일 이후 발급분만 유효",
+  "청약 후 신청 내용 수정 불가, 오기재 시 결격"
+ ],
+ "contact": "서울주택도시개발공사 콜센터 1600-3456 (평일, 점심 12~13시 제외)",
+ "addr": "서울특별시 강남구 역삼동 653-6",
+ "near": null,
+ "notice": {
+  "id": "sh-happyhousing-2026-3",
+  "kind": "임대",
+  "name": "2026년 3차 행복주택 입주자모집 (서울리츠 행복주택 포함)",
+  "short": "SH 2026-3차 행복주택",
+  "addr": null,
+  "city": "서울",
+  "region": null,
+  "station": null,
+  "noticeDate": "2026-12-23",
+  "url": "https://www.i-sh.co.kr",
+  "summary": "서울 46개 단지 행복주택 재공급 486호(공가 121호, 예비입주자 365호). 대학생·청년·신혼부부·고령자·주거급여수급자 대상이며, 인터넷 청약은 2027년 1월 11일~13일.",
+  "cite": {
+   "rules": "16-30"
+  },
+  "schedule": [
+   {
+    "key": "notice",
+    "label": "입주자 모집공고",
+    "from": "2026-12-23",
+    "to": "2026-12-23"
+   },
+   {
+    "key": "apply",
+    "label": "인터넷 청약 접수",
+    "from": "2027-01-11",
+    "to": "2027-01-13"
+   },
+   {
+    "key": "applyVisit",
+    "label": "방문 청약 접수",
+    "from": "2027-01-12",
+    "to": "2027-01-13"
+   },
+   {
+    "key": "docTarget",
+    "label": "서류심사대상자 발표",
+    "from": "2027-01-26",
+    "to": "2027-01-26"
+   },
+   {
+    "key": "docSubmit",
+    "label": "서류심사대상자 서류제출(등기우편)",
+    "from": "2027-02-01",
+    "to": "2027-02-03"
+   },
+   {
+    "key": "winner",
+    "label": "당첨자 발표",
+    "from": "2027-05-28",
+    "to": "2027-05-28"
+   },
+   {
+    "key": "contract",
+    "label": "계약 체결",
+    "from": "2027-06-09",
+    "to": "2027-06-15"
+   }
+  ],
+  "contractPct": 20,
+  "parking": null,
+  "incomeBase": [
+   381.3,
+   586.6,
+   816.8,
+   880.2,
+   932.7
+  ],
+  "incomeExtra": 57.9,
+  "rules": {
+   "newlywed": {
+    "special": {
+     "marriageDays": 2555,
+     "preMarried": true,
+     "homeless": "세대",
+     "incomeMax": 140,
+     "incomeRanks": [
+      100,
+      110,
+      120,
+      130,
+      140
+     ],
+     "asset": 34500,
+     "car": 4542
+    },
+    "general": {
+     "marriageDays": 2555,
+     "preMarried": true,
+     "homeless": "세대",
+     "incomeMax": 140,
+     "incomeRanks": [
+      100,
+      110,
+      120,
+      130,
+      140
+     ],
+     "asset": 34500,
+     "car": 4542
+    }
+   },
+   "youth": {
+    "special": {
+     "age": [
+      19,
+      39
+     ],
+     "single": true,
+     "homeless": "본인",
+     "incomeMax": 120,
+     "incomeRanks": [
+      100,
+      110,
+      120
+     ],
+     "asset": 25100,
+     "car": 4542
+    },
+    "general": {
+     "age": [
+      19,
+      39
+     ],
+     "single": true,
+     "homeless": "본인",
+     "incomeMax": 120,
+     "incomeRanks": [
+      100,
+      110,
+      120
+     ],
+     "asset": 25100,
+     "car": 4542
+    }
+   }
+  },
+  "types": [
+   {
+    "id": "oneedition-gangnam-22",
+    "tier": "youth",
+    "area": 22.64,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 0,
+     "general": 1
+    },
+    "prices": {
+     "special": [
+      [
+       8496,
+       33.9
+      ]
+     ],
+     "general": [
+      [
+       8496,
+       33.9
+      ]
+     ]
+    }
+   },
+   {
+    "id": "gangdong-rienpark11-36",
+    "tier": "youth",
+    "area": 36.22,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 1,
+     "general": 2
+    },
+    "prices": {
+     "special": [
+      [
+       10224,
+       40.9
+      ]
+     ],
+     "general": [
+      [
+       10224,
+       40.9
+      ]
+     ]
+    }
+   },
+   {
+    "id": "gangdong-rienpark14-17",
+    "tier": "youth",
+    "area": 17.81,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 0,
+     "general": 0
+    },
+    "prices": {
+     "special": [
+      [
+       5040,
+       20.2
+      ]
+     ],
+     "general": [
+      [
+       5040,
+       20.2
+      ]
+     ]
+    }
+   },
+   {
+    "id": "chohaeng-mia2-24",
+    "tier": "youth",
+    "area": 26.87,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 0,
+     "general": 1
+    },
+    "prices": {
+     "special": [
+      [
+       3168,
+       13.2
+      ]
+     ],
+     "general": [
+      [
+       3168,
+       13.2
+      ]
+     ]
+    }
+   },
+   {
+    "id": "chohaeng-mia-29",
+    "tier": "youth",
+    "area": 29.96,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 0,
+     "general": 1
+    },
+    "prices": {
+     "special": [
+      [
+       4320,
+       18
+      ]
+     ],
+     "general": [
+      [
+       4320,
+       18
+      ]
+     ]
+    }
+   },
+   {
+    "id": "sangdo-cheongseokchae-28",
+    "tier": "youth",
+    "area": 28.81,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 0,
+     "general": 1
+    },
+    "prices": {
+     "special": [
+      [
+       6480,
+       24.3
+      ]
+     ],
+     "general": [
+      [
+       6480,
+       24.3
+      ]
+     ]
+    }
+   },
+   {
+    "id": "sadang-hannurichae-25",
+    "tier": "youth",
+    "area": 25.08,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 1,
+     "general": 2
+    },
+    "prices": {
+     "special": [
+      [
+       12024,
+       46.1
+      ]
+     ],
+     "general": [
+      [
+       12024,
+       46.1
+      ]
+     ]
+    }
+   },
+   {
+    "id": "ahyeon-city-25",
+    "tier": "youth",
+    "area": 25.74,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 0,
+     "general": 1
+    },
+    "prices": {
+     "special": [
+      [
+       6552,
+       25.8
+      ]
+     ],
+     "general": [
+      [
+       6552,
+       25.8
+      ]
+     ]
+    }
+   },
+   {
+    "id": "gongdeok-crocity-18",
+    "tier": "youth",
+    "area": 18.6,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 9,
+     "general": 9
+    },
+    "prices": {
+     "special": [
+      [
+       6840,
+       26.8
+      ]
+     ],
+     "general": [
+      [
+       6840,
+       26.8
+      ]
+     ]
+    }
+   },
+   {
+    "id": "hongje-harrington-39",
+    "tier": "youth",
+    "area": 39.38,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 1,
+     "general": 2
+    },
+    "prices": {
+     "special": [
+      [
+       11318,
+       39.5
+      ]
+     ],
+     "general": [
+      [
+       11318,
+       39.5
+      ]
+     ]
+    }
+   },
+   {
+    "id": "chohaeng-dongsomun-15",
+    "tier": "youth",
+    "area": 18,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 0,
+     "general": 1
+    },
+    "prices": {
+     "special": [
+      [
+       3024,
+       12.6
+      ]
+     ],
+     "general": [
+      [
+       3024,
+       12.6
+      ]
+     ]
+    }
+   },
+   {
+    "id": "chohaeng-dongsomun-29",
+    "tier": "youth",
+    "area": 29.47,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 0,
+     "general": 1
+    },
+    "prices": {
+     "special": [
+      [
+       5472,
+       22.8
+      ]
+     ],
+     "general": [
+      [
+       5472,
+       22.8
+      ]
+     ]
+    }
+   },
+   {
+    "id": "pungnap-269-28-21",
+    "tier": "youth",
+    "area": 21.43,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 0,
+     "general": 1
+    },
+    "prices": {
+     "special": [
+      [
+       6840,
+       23.3
+      ]
+     ],
+     "general": [
+      [
+       6840,
+       23.3
+      ]
+     ]
+    }
+   },
+   {
+    "id": "solista-mokdong-29",
+    "tier": "youth",
+    "area": 29.18,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 0,
+     "general": 1
+    },
+    "prices": {
+     "special": [
+      [
+       5976,
+       26
+      ]
+     ],
+     "general": [
+      [
+       5976,
+       26
+      ]
+     ]
+    }
+   },
+   {
+    "id": "edenchae-39",
+    "tier": "youth",
+    "area": 39.48,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 10,
+     "general": 10
+    },
+    "prices": {
+     "special": [
+      [
+       7488,
+       29.3
+      ]
+     ],
+     "general": [
+      [
+       7488,
+       29.3
+      ]
+     ]
+    }
+   },
+   {
+    "id": "singil-bonjour-14",
+    "tier": "youth",
+    "area": 14.31,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 1,
+     "general": 1
+    },
+    "prices": {
+     "special": [
+      [
+       3384,
+       14.5
+      ]
+     ],
+     "general": [
+      [
+       3384,
+       14.5
+      ]
+     ]
+    }
+   },
+   {
+    "id": "chohaeng-sinsa-23",
+    "tier": "youth",
+    "area": 23.95,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 0,
+     "general": 1
+    },
+    "prices": {
+     "special": [
+      [
+       5616,
+       24.3
+      ]
+     ],
+     "general": [
+      [
+       5616,
+       24.3
+      ]
+     ]
+    }
+   },
+   {
+    "id": "godeok-xi-48",
+    "tier": "newlywed",
+    "area": 48.68,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 1,
+     "general": 1
+    },
+    "prices": {
+     "special": [
+      [
+       12720,
+       51
+      ]
+     ],
+     "general": [
+      [
+       12720,
+       51
+      ]
+     ]
+    }
+   },
+   {
+    "id": "bukseoul-xi-polaris-38",
+    "tier": "newlywed",
+    "area": 38.92,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 0,
+     "general": 1
+    },
+    "prices": {
+     "special": [
+      [
+       10143,
+       41.4
+      ]
+     ],
+     "general": [
+      [
+       10143,
+       41.4
+      ]
+     ]
+    }
+   },
+   {
+    "id": "hillstate-cheonggye-48",
+    "tier": "newlywed",
+    "area": 48.98,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 0,
+     "general": 1
+    },
+    "prices": {
+     "special": [
+      [
+       13040,
+       51.2
+      ]
+     ],
+     "general": [
+      [
+       13040,
+       51.2
+      ]
+     ]
+    }
+   },
+   {
+    "id": "epyeonhan-cheonggye-46",
+    "tier": "newlywed",
+    "area": 46.92,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 0,
+     "general": 1
+    },
+    "prices": {
+     "special": [
+      [
+       14965,
+       53.5
+      ]
+     ],
+     "general": [
+      [
+       14965,
+       53.5
+      ]
+     ]
+    }
+   },
+   {
+    "id": "mapo-the-classy-43",
+    "tier": "newlywed",
+    "area": 43.27,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 3,
+     "general": 3
+    },
+    "prices": {
+     "special": [
+      [
+       13600,
+       53.4
+      ]
+     ],
+     "general": [
+      [
+       13600,
+       53.4
+      ]
+     ]
+    }
+   },
+   {
+    "id": "yeonhui-prugio-59",
+    "tier": "newlywed",
+    "area": 59.98,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 0,
+     "general": 1
+    },
+    "prices": {
+     "special": [
+      [
+       15520,
+       59.5
+      ]
+     ],
+     "general": [
+      [
+       15520,
+       59.5
+      ]
+     ]
+    }
+   },
+   {
+    "id": "bangbae-artxi-59",
+    "tier": "newlywed",
+    "area": 59.98,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 0,
+     "general": 0
+    },
+    "prices": {
+     "special": [
+      [
+       21520,
+       84.4
+      ]
+     ],
+     "general": [
+      [
+       21520,
+       84.4
+      ]
+     ]
+    }
+   },
+   {
+    "id": "the-h-banpo-laclass-59",
+    "tier": "newlywed",
+    "area": 59.99,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 4,
+     "general": 4
+    },
+    "prices": {
+     "special": [
+      [
+       23120,
+       90.4
+      ]
+     ],
+     "general": [
+      [
+       23120,
+       90.4
+      ]
+     ]
+    }
+   },
+   {
+    "id": "hillstate-seoulforest-river-38",
+    "tier": "newlywed",
+    "area": 38.2,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 1,
+     "general": 2
+    },
+    "prices": {
+     "special": [
+      [
+       18840,
+       71.4
+      ]
+     ],
+     "general": [
+      [
+       18840,
+       71.4
+      ]
+     ]
+    }
+   },
+   {
+    "id": "lottecastle-goldenhills-59",
+    "tier": "newlywed",
+    "area": 59.93,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 0,
+     "general": 0
+    },
+    "prices": {
+     "special": [
+      [
+       14080,
+       55
+      ]
+     ],
+     "general": [
+      [
+       14080,
+       55
+      ]
+     ]
+    }
+   },
+   {
+    "id": "sinjeong-parkshine-41",
+    "tier": "newlywed",
+    "area": 41.81,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 2,
+     "general": 2
+    },
+    "prices": {
+     "special": [
+      [
+       13680,
+       53.6
+      ]
+     ],
+     "general": [
+      [
+       13680,
+       53.6
+      ]
+     ]
+    }
+   },
+   {
+    "id": "sinmokdong-paragon-59",
+    "tier": "newlywed",
+    "area": 59.71,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 0,
+     "general": 1
+    },
+    "prices": {
+     "special": [
+      [
+       14800,
+       58
+      ]
+     ],
+     "general": [
+      [
+       14800,
+       58
+      ]
+     ]
+    }
+   },
+   {
+    "id": "hoban-summit-mokdong-39",
+    "tier": "newlywed",
+    "area": 39.94,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 0,
+     "general": 1
+    },
+    "prices": {
+     "special": [
+      [
+       12432,
+       46.6
+      ]
+     ],
+     "general": [
+      [
+       12432,
+       46.6
+      ]
+     ]
+    }
+   },
+   {
+    "id": "nokbeon-epyeonhan-castle-39",
+    "tier": "newlywed",
+    "area": 39.95,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 0,
+     "general": 0
+    },
+    "prices": {
+     "special": [
+      [
+       15246,
+       55.5
+      ]
+     ],
+     "general": [
+      [
+       15246,
+       55.5
+      ]
+     ]
+    }
+   },
+   {
+    "id": "hanyang-sujain-sagajeong-59",
+    "tier": "newlywed",
+    "area": 59.98,
+    "rooms": null,
+    "fee": null,
+    "units": {
+     "special": 1,
+     "general": 2
+    },
+    "prices": {
+     "special": [
+      [
+       15440,
+       55.2
+      ]
+     ],
+     "general": [
+      [
+       15440,
+       55.2
+      ]
+     ]
+    }
+   }
+  ],
+  "notes": [
+   "여러 단지를 함께 모집하는 공고이므로 주소·역은 단지마다 다릅니다(공고문 13. 단지별 주소, 49~50쪽 참조).",
+   "prices 는 단지별 기준 임대조건(보증금, 월임대료) 1쌍이며, 우선·일반공급의 금액은 같습니다. 그래서 ratios 는 생략했습니다.",
+   "청년 금액은 '소득있음' 기준입니다. 소득이 없는 청년은 대학생 기준의 할인된 임대조건이 적용됩니다.",
+   "units 의 special 은 우선공급 공가 호수, general 은 일반공급 공가 호수입니다. 이와 별도로 단지별 예비입주자를 모집하며, 전체로는 공가 121호와 예비 365호입니다.",
+   "보증금과 월임대료는 상호전환이 가능합니다. SH·서울시 소유 단지는 50%까지, 서울리츠 단지는 20%까지이며, 전환이율은 보증금 증액 6.0%, 보증금 감액 2.5%입니다.",
+   "신혼부부 소득기준은 기본 100%입니다. 맞벌이는 120%, 2023.3.28 이후 출생 자녀가 있으면 최대 140%까지 가산됩니다. 2인 가구는 110%, 맞벌이 2인 가구는 130%입니다.",
+   "청년 소득기준은 100%이며, 1인 가구는 120%, 2인 가구는 110%입니다. 청년이 세대원이면 본인 소득·자산만 봅니다.",
+   "우선공급에서는 공고일 기준 2세 미만 자녀(2024.12.23 이후 출생, 태아 포함)가 있는 신청자를 먼저 선정합니다.",
+   "출생자녀가 있으면 자산·자동차 기준이 가산됩니다. 신혼부부는 최대 41,300만원, 청년은 최대 30,100만원, 자동차는 최대 5,451만원입니다.",
+   "서류심사대상자는 서류를 등기우편으로만 제출해야 하며, 2027.2.3 우체국 소인분까지 유효합니다.",
+   "최대 거주기간은 청년 10년, 신혼부부 무자녀 10년·자녀 1명 이상 14년입니다. 계약 기간은 2년 단위로 갱신합니다.",
+   "예비입주자로 선정되면 기존 행복주택 예비자 지위는 자동 탈락합니다.",
+   "입주 예정일은 2027년 7월 이후입니다.",
+   "당첨자 발표일은 금융자산 조회가 지연되면 변경될 수 있습니다."
+  ]
+ },
+ "noticeModel": "claude-opus-5-5",
+ "easy": {
+  "summary": "서울 행복주택으로, 무주택 대학생·청년·신혼부부·고령자 등을 모집해요.",
+  "who": "서울 거주·근무하는 무주택 미혼 청년(만 19~39세)·대학생, 혼인 7년 이내 신혼부부, 만 65세 이상 고령자분께 맞아 보여요.",
+  "watch": [
+   "소득은 도시근로자 월평균소득 100% 이하(1인 120%), 자산·차량 기준도 확인해 보세요.",
+   "심사서류는 등기우편만 받고, 공고일 이후 발급한 서류만 인정돼요.",
+   "청약 후 수정이 안 되고, 1세대 1주택만 신청돼요. 중복 신청 시 전부 무효예요."
+  ],
+  "from": "69327656781a",
+  "model": "claude-opus-5-5"
+ },
+ "seq": {
+  "start": {
+   "n": 0,
+   "s": "2027-01-11||10:00"
+  },
+  "end": {
+   "n": 0,
+   "s": "2027-01-13||17:00"
+  },
+  "announce": {
+   "n": 0,
+   "s": "2027-01-26||16:00"
+  },
+  "docs": {
+   "n": 0,
+   "s": "2027-02-01|2027-02-03|"
+  },
+  "announce-1": {
+   "n": 0,
+   "s": "2027-05-28||16:00"
+  },
+  "contract": {
+   "n": 0,
+   "s": "2027-06-09|2027-06-15|"
+  },
+  "contract-1": {
+   "n": 0,
+   "s": "2027-06-14|2027-06-15|"
+  }
+ }
+}
