@@ -1,106 +1,7 @@
 {
- "updated": "2026-12-24T20:39:15+09:00",
+ "updated": "2026-12-25T02:49:17+09:00",
  "source": "마이홈포털·LH 공식 API · SH·청년안심주택 게시판 · 롯데건설 엘리스(제목·링크)",
  "items": [
-  {
-   "id": "youth-6801",
-   "org": "청년안심",
-   "title": "[민간임대] 개봉역 세이지움 개봉 추가모집공고",
-   "region": "서울 구로구",
-   "kind": "청년안심주택(민간)",
-   "posted": "2026-11-19",
-   "from": "2026-11-23",
-   "to": "2026-11-24",
-   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6801&menuNo=400008",
-   "time": "23:00",
-   "startOnly": false,
-   "direct": false,
-   "closed": false,
-   "danji": "20000571",
-   "detail": true,
-   "dv": "306343bcc4",
-   "ev": [
-    {
-     "k": "start",
-     "l": "청약 시작",
-     "d": "2026-11-23"
-    },
-    {
-     "k": "end",
-     "l": "청약 마감",
-     "d": "2026-11-24",
-     "t": "23:00"
-    },
-    {
-     "k": "announce",
-     "l": "서류심사 대상자 발표",
-     "d": "2026-11-25",
-     "t": "17:00"
-    },
-    {
-     "k": "docs",
-     "l": "당첨자 서류 사본 제출(이메일 seizium-gb@naver.com)",
-     "d": "2026-11-26",
-     "e": "2026-11-27"
-    },
-    {
-     "k": "contract",
-     "l": "계약체결 및 원본서류제출",
-     "d": "2026-12-02",
-     "e": "2026-12-04"
-    }
-   ],
-   "cr": {
-    "c": [
-     {
-      "k": "homeless",
-      "scope": "세대"
-     },
-     {
-      "k": "car",
-      "max": 4542
-     },
-     {
-      "k": "asset",
-      "by": {
-       "youth": 25100,
-       "newlywed": 34500
-      }
-     },
-     {
-      "k": "income",
-      "pct": 120,
-      "amt": {
-       "1": 458
-      },
-      "cond": true
-     }
-    ],
-    "x": 4
-   },
-   "ty": [
-    {
-     "n": "일반공급 청년 18A 803호",
-     "a": 18.88,
-     "dep": 8400,
-     "rent": 33.98
-    },
-    {
-     "n": "특별공급 청년 18B 1818호",
-     "a": 18.55,
-     "dep": 8400,
-     "rent": 23.63
-    }
-   ],
-   "st": {
-    "n": "개봉역",
-    "m": null,
-    "w": null,
-    "src": "name",
-    "exit": "1"
-   },
-   "lm": "2026-12-22 08:52"
-  },
   {
    "id": "elyes-TvIrkTqC5BufN4Rkjm9Iig",
    "org": "엘리스",
@@ -5837,26 +5738,26 @@
    "region": "서울 강서구",
    "kind": "미리내집",
    "posted": "2026-12-24",
-   "from": "",
-   "to": "",
+   "from": "2027-01-20",
+   "to": "2027-01-22",
    "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=315491",
-   "time": "",
+   "time": "17:00",
    "startOnly": false,
    "direct": false,
    "closed": false,
    "danji": "",
    "detail": true,
-   "dv": "d80bb0afa8",
+   "dv": "a59a475cdd",
    "ev": [
     {
      "k": "start",
-     "l": "인터넷 청약접수",
+     "l": "청약 시작",
      "d": "2027-01-20",
-     "t": "10:00"
+     "q": 1
     },
     {
      "k": "end",
-     "l": "인터넷 청약접수",
+     "l": "청약 마감",
      "d": "2027-01-22",
      "t": "17:00"
     },
