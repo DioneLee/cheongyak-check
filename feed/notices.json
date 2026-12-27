@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T02:49:15+09:00",
+ "updated": "2026-12-28T02:49:17+09:00",
  "source": "마이홈포털·LH 공식 API · SH·청년안심주택 게시판 · 롯데건설 엘리스(제목·링크)",
  "items": [
   {
@@ -6085,6 +6085,151 @@
    ],
    "st": null,
    "lm": "2026-12-24 20:42"
+  },
+  {
+   "id": "sh-315392",
+   "org": "SH",
+   "title": "[토지지원 사회주택]유니버설디자인하우스_창동 입주자 모집 공고",
+   "region": "서울 도봉구",
+   "kind": "사회주택",
+   "posted": "2026-12-28",
+   "from": "",
+   "to": "",
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=315392",
+   "time": "",
+   "startOnly": false,
+   "direct": false,
+   "closed": false,
+   "danji": "",
+   "detail": true,
+   "dv": "3c6a1c3d5d",
+   "ev": [
+    {
+     "k": "docs",
+     "l": "자격검증 서류제출 및 보완",
+     "d": "2026-01-05"
+    }
+   ],
+   "cr": {
+    "c": [
+     {
+      "k": "age",
+      "min": 19,
+      "max": null
+     },
+     {
+      "k": "homeless",
+      "scope": "본인"
+     },
+     {
+      "k": "region",
+      "work": true,
+      "cond": true
+     },
+     {
+      "k": "car",
+      "max": 4542
+     },
+     {
+      "k": "asset",
+      "by": {
+       "youth": 25100,
+       "all": 34500
+      }
+     },
+     {
+      "k": "income",
+      "pct": 120,
+      "amt": {
+       "1": 458,
+       "2": 704,
+       "3": 980
+      }
+     }
+    ],
+    "x": 2
+   },
+   "ty": [
+    {
+     "n": "TYPE B 306호",
+     "a": 39.91,
+     "dep": 19300,
+     "rent": 45
+    }
+   ],
+   "st": null,
+   "lm": "2026-12-28 02:51"
+  },
+  {
+   "id": "sh-315262",
+   "org": "SH",
+   "title": "[토지지원 사회주택]유니버설디자인하우스_장안 입주자 모집 공고",
+   "region": "서울 동대문구",
+   "kind": "사회주택",
+   "posted": "2026-12-28",
+   "from": "",
+   "to": "",
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=315262",
+   "time": "",
+   "startOnly": false,
+   "direct": false,
+   "closed": false,
+   "danji": "",
+   "detail": true,
+   "dv": "36a25ac28f",
+   "ev": [
+    {
+     "k": "docs",
+     "l": "자격검증 서류제출 및 보완",
+     "d": "2026-01-05"
+    }
+   ],
+   "cr": {
+    "c": [
+     {
+      "k": "age",
+      "min": 19,
+      "max": null
+     },
+     {
+      "k": "homeless",
+      "scope": "본인"
+     },
+     {
+      "k": "region",
+      "work": true,
+      "cond": true
+     },
+     {
+      "k": "car",
+      "max": 4563
+     },
+     {
+      "k": "asset",
+      "max": 33700
+     },
+     {
+      "k": "income",
+      "pct": 120,
+      "amt": {
+       "1": 458,
+       "2": 657,
+       "3": 915
+      }
+     }
+    ],
+    "x": 2
+   },
+   "ty": [
+    {
+     "n": "1룸 806호",
+     "a": 19,
+     "dep": 5500,
+     "rent": 43.6
+    }
+   ],
+   "st": null,
+   "lm": "2026-12-28 02:52"
   }
  ]
 }
