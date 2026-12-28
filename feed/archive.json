@@ -1406,6 +1406,32 @@
    "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=315491"
   },
   {
+   "id": "sh-315686",
+   "org": "SH",
+   "title": "2026년 2차 청년 매입임대주택 입주자 모집공고(2026. 12. 28.)",
+   "region": "서울 강북구",
+   "kind": "매입임대",
+   "posted": "2026-12-28",
+   "from": "",
+   "to": "",
+   "startOnly": false,
+   "direct": false,
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=315686"
+  },
+  {
+   "id": "sh-315688",
+   "org": "SH",
+   "title": "2026년 3차 청년안심주택(공공임대) 입주자 모집공고",
+   "region": "서울 광진구",
+   "kind": "청년안심주택",
+   "posted": "2026-12-28",
+   "from": "",
+   "to": "",
+   "startOnly": false,
+   "direct": false,
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=315688"
+  },
+  {
    "id": "youth-6693",
    "org": "청년안심",
    "title": "[민간임대] 개봉역 세이지움 개봉 추가모집공고",
@@ -2496,6 +2522,19 @@
    "startOnly": false,
    "direct": false,
    "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6945&menuNo=400008"
+  },
+  {
+   "id": "youth-6946",
+   "org": "청년안심",
+   "title": "[공공임대] 2026년 3차 청년안심주택 모집공고",
+   "region": "서울",
+   "kind": "청년안심주택(공공)",
+   "posted": "2026-12-28",
+   "from": "",
+   "to": "2027-01-25",
+   "startOnly": true,
+   "direct": false,
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6946&menuNo=400008"
   },
   {
    "id": "youth-6947",
