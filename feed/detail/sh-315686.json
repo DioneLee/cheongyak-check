@@ -148,7 +148,7 @@
  "contact": "서울주택도시개발공사 콜센터 1600-3456",
  "addr": "서울특별시 강북구 솔매로43길 46 (미아동 215-125)",
  "near": null,
- "noticeTry": 1,
+ "noticeTry": 2,
  "noticeWhy": "진단용 값이 모자람 (types 없음)",
  "seq": {
   "start": {
