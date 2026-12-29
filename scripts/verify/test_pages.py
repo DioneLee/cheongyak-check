@@ -24,7 +24,7 @@ def test_pages(tmp_path):
     assert all('<ul class="sect">' in read(p) and 'og:site_name' in read(p) for p in ['n/index.html', 'n/lh/index.html', 'danji/index.html', 'calc/index.html']) and 'href="/#diag"' in read('calc/index.html')
     assert all(f'<loc>https://seoul-cheongyak-check.pages.dev/{p}</loc>' in read('sitemap.xml') for p in ['n/youth/', 'n/lh/', 'n/sh/', 'n/danji/', 'danji/', 'calc/'])
     # 청약 안내 · 검색 제외 (2026-12-29): 안내 5개 + 목록이 sitemap 에 · 관련 공고 이어 줌 · 세부 조건 없는 공고(b)는 noindex + sitemap 에서 빠짐
-    gs = D.guides(); assert len(gs) == 5 and all(f'<loc>{SITE}guide/{g["slug"]}</loc><lastmod>{g["checked"]}</lastmod>' in read('sitemap.xml') and f'href="/guide/{g["slug"]}"' in read('guide/index.html') for g in gs)
+    gs = D.guides(); assert len(gs) == 6 and all(f'<loc>{SITE}guide/{g["slug"]}</loc><lastmod>{g["checked"]}</lastmod>' in read('sitemap.xml') and f'href="/guide/{g["slug"]}"' in read('guide/index.html') for g in gs)
     assert 'href="/n/a"' in read('guide/happy-vs-purchase.html') and '청약 안내' in read('guide/priority.html').split('BreadcrumbList')[1].split('</script>')[0] and 'href="/guide/"' in read('n/index.html')
     assert 'content="noindex"' in read('n/b.html') and 'content="noindex"' not in read('n/a.html') + read('n/index.html') + read('guide/index.html') and 'n/b<' not in read('sitemap.xml')
     # 지난 공고 보관 (2026-12-21): 피드에서 빠져도 페이지·보관 목록 그대로 · 마감 달별 모음 · 달 목록 · sitemap

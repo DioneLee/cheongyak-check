@@ -229,7 +229,7 @@ def guide_page(g, body, gs, items):
     rel = guide_items(g, items); others = ''.join(f'<li><a href="/guide/{o["slug"]}">{esc(o["title"])}</a></li>' for o in gs if o['slug'] != g['slug'])
     return page(f"{g['title']} | 청약 체크", g['description'], f"guide/{g['slug']}", f"""<a href="/guide/">← 청약 안내</a>
 <h1>{esc(g['title'])}</h1>
-<p class="muted">{dot(g['checked'])} 확인 · 기준은 해마다 바뀌고 공고마다 다를 수 있어요. 신청 전에 공고문을 꼭 확인하세요.</p>
+<p class="muted">{dot(g['checked'])} 확인 · {esc(g.get('note') or '기준은 해마다 바뀌고 공고마다 다를 수 있어요. 신청 전에 공고문을 꼭 확인하세요.')}</p>
 <div class="card">{body.strip()}</div>
 <a class="cta" href="/#diag">내 조건으로 신청 가능한지 확인하기 →</a>
 <p class="muted">생년월일·소득·자산을 넣으면 예비 판정을 보여 줘요. 입력한 정보는 이 기기에만 저장돼요.</p>

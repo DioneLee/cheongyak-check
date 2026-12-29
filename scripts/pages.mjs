@@ -227,7 +227,7 @@ export function guidePage(g, body, gs, items) {
   const rel = guideItems(g, items);
   return page({ title: `${g.title} | 청약 체크`, description: g.description, path: `guide/${g.slug}`, body: `<a href="/guide/">← 청약 안내</a>
 <h1>${esc(g.title)}</h1>
-<p class="muted">${dot(g.checked)} 확인 · 기준은 해마다 바뀌고 공고마다 다를 수 있어요. 신청 전에 공고문을 꼭 확인하세요.</p>
+<p class="muted">${dot(g.checked)} 확인 · ${esc(g.note || '기준은 해마다 바뀌고 공고마다 다를 수 있어요. 신청 전에 공고문을 꼭 확인하세요.')}</p>
 <div class="card">${body.trim()}</div>
 <a class="cta" href="/#diag">내 조건으로 신청 가능한지 확인하기 →</a>
 <p class="muted">생년월일·소득·자산을 넣으면 예비 판정을 보여 줘요. 입력한 정보는 이 기기에만 저장돼요.</p>
