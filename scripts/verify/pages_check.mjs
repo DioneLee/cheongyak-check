@@ -28,7 +28,7 @@ t('canonical·og 는 확장자 없는 주소 · 판정 버튼은 /#n/{id} · 원
 t('스크립트 없음 (CSP 해시 무관)', () => { for (const f of readdirSync(join(root, 'n')).filter(f => f.endsWith('.html'))) assert.ok(!/<script(?![^>]*application\/ld\+json)/i.test(read(`n/${f}`)) && read(`n/${f}`).includes('BreadcrumbList'), f); });   // 실행 스크립트 없음 · 검색용 경로 데이터(JSON-LD)만
 t('sitemap: 리다이렉트 안 되는 주소 · 공고마다 lastmod', () => { const s = read('sitemap.xml');
   assert.ok(!s.includes('.html') && s.includes(`<loc>${SITE}privacy</loc>`) && s.includes(`<loc>${SITE}n/</loc>`));
-  assert.ok(s.includes(`<loc>${SITE}n/a</loc><lastmod>2026-11-21</lastmod>`) && s.includes(`<loc>${SITE}n/b</loc><lastmod>2026-11-20</lastmod>`)); });
+  assert.ok(s.includes(`<loc>${SITE}n/a</loc><lastmod>2026-11-21</lastmod>`) && !s.includes(`${SITE}n/b<`)); });
 t('rss: 최신 공고 먼저 · 링크 · 날짜', () => { const s = read('rss.xml');
   assert.ok(s.indexOf('/n/b<') < s.indexOf('/n/a<') && s.includes('<pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>')); });
 t('같은 피드로 다시 만들면 파일이 같음 (날짜만으로 커밋 안 생김)', () => { const before = read('n/a.html') + read('sitemap.xml') + read('rss.xml'); build(root); assert.equal(read('n/a.html') + read('sitemap.xml') + read('rss.xml'), before); });
@@ -46,6 +46,9 @@ t('소득 금액 한 줄: 퍼센트만 → 소득표 계산(퍼센트마다) · 
   for (const income of ['최초 모집공고 따름', '도시근로자 월평균소득 기준', '기준중위소득 50% 이하 (도시근로자 아님)', '수급자 또는 차상위계층', null]) assert.equal(L(I, { income }), '', String(income)); });
 t('공고가 피드에서 빠져도 페이지·sitemap 그대로 · 보관 목록·달별 모음·지난 공고 (2026-12-21 사용자: 웹페이지는 지우지 말자)', () => { feed([it('b')]); build(root);
   assert.ok(existsSync(join(root, 'n/a.html')) && read('sitemap.xml').includes('n/a<') && JSON.parse(read('feed/archive.json')).items.map(a => a.id).join() === 'a,b' && read('n/past/index.html').includes('/n/2026-12/') && read('n/2026-12/index.html').includes('href="/n/a"')); });
+t('청약 안내 5개·목록이 sitemap 에 · 세부 조건 없는 공고는 noindex + sitemap 제외 (2026-12-29)', () => { const s = read('sitemap.xml'), gs = D.guides();
+  assert.ok(gs.length === 5 && gs.every(g => s.includes(`<loc>${SITE}guide/${g.slug}</loc>`) && read('guide/index.html').includes(`/guide/${g.slug}"`)));
+  assert.ok(read('n/b.html').includes('content="noindex"') && !s.includes('n/b<')); });
 
 rmSync(root, { recursive: true, force: true });
-console.log(`pages_check ${ok}/12`);
+console.log(`pages_check ${ok}/13`);

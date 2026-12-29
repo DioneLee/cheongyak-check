@@ -23,10 +23,14 @@ def test_pages(tmp_path):
     assert 'href="/n/b"' in read('n/danji/index.html') and 'href="/n/a"' not in read('n/danji/index.html') and 'href="/n/a"' in read('n/sh/index.html') and '지금은 올라온 공고가 없어요' in read('n/youth/index.html')
     assert all('<ul class="sect">' in read(p) and 'og:site_name' in read(p) for p in ['n/index.html', 'n/lh/index.html', 'danji/index.html', 'calc/index.html']) and 'href="/#diag"' in read('calc/index.html')
     assert all(f'<loc>https://seoul-cheongyak-check.pages.dev/{p}</loc>' in read('sitemap.xml') for p in ['n/youth/', 'n/lh/', 'n/sh/', 'n/danji/', 'danji/', 'calc/'])
+    # 청약 안내 · 검색 제외 (2026-12-29): 안내 5개 + 목록이 sitemap 에 · 관련 공고 이어 줌 · 세부 조건 없는 공고(b)는 noindex + sitemap 에서 빠짐
+    gs = D.guides(); assert len(gs) == 5 and all(f'<loc>{SITE}guide/{g["slug"]}</loc><lastmod>{g["checked"]}</lastmod>' in read('sitemap.xml') and f'href="/guide/{g["slug"]}"' in read('guide/index.html') for g in gs)
+    assert 'href="/n/a"' in read('guide/happy-vs-purchase.html') and '청약 안내' in read('guide/priority.html').split('BreadcrumbList')[1].split('</script>')[0] and 'href="/guide/"' in read('n/index.html')
+    assert 'content="noindex"' in read('n/b.html') and 'content="noindex"' not in read('n/a.html') + read('n/index.html') + read('guide/index.html') and 'n/b<' not in read('sitemap.xml')
     # 지난 공고 보관 (2026-12-21): 피드에서 빠져도 페이지·보관 목록 그대로 · 마감 달별 모음 · 달 목록 · sitemap
     feed(root, [it('a', detail=True, posted='2026-11-19')]); build(root)
     assert (root / 'n/b.html').exists() and 'href="/n/b"' in read('n/2026-12/index.html') and '2026년 12월 마감 공고</a> <span class="muted">· 2건' in read('n/past/index.html')
-    assert [a['id'] for a in json.loads(read('feed/archive.json'))['items']] == ['a', 'b'] and '<loc>https://seoul-cheongyak-check.pages.dev/n/b</loc>' in read('sitemap.xml') and 'href="/n/b"' not in read('n/index.html')
+    assert [a['id'] for a in json.loads(read('feed/archive.json'))['items']] == ['a', 'b'] and 'href="/n/b"' not in read('n/index.html')
     feed(root, [it('a', detail=True, posted='2026-11-19'), it('b', org='엘리스', direct=True, kind='민간임대', title='[어바니엘] 공실 & 모집')]); build(root)
     h = read('n/a.html')
     for s in ['만 19~39세 &lt;미혼&gt; 청년', '<li>무주택</li>', '100% 이하', '401호', '2026.11.25', '자동으로 읽어 정리한 요약', '한눈에 보기', '쉬운 &lt;말&gt; 요약', '이런 분께 맞아 보여요', '<li>소득 확인</li>', 'AI 가 쉬운 말로 다시 정리한 것']: assert s in h, s
@@ -35,7 +39,7 @@ def test_pages(tmp_path):
     assert f'<link rel="canonical" href="{SITE}n/a">' in h and 'href="/#n/a"' in h and 'href="https://example.org/a?b=1&amp;c=2"' in h
     assert all(not re.search(r'<script(?![^>]*application/ld\+json)', f.read_text('utf-8'), re.I) and 'BreadcrumbList' in f.read_text('utf-8') for f in [*(root / 'n').rglob('*.html'), root / 'danji/index.html', root / 'calc/index.html'])
     s = read('sitemap.xml'); assert '.html' not in s and f'<loc>{SITE}privacy</loc>' in s and f'<loc>{SITE}n/</loc>' in s
-    assert f'<loc>{SITE}n/a</loc><lastmod>2026-11-21</lastmod>' in s and f'<loc>{SITE}n/b</loc><lastmod>2026-11-20</lastmod>' in s
+    assert f'<loc>{SITE}n/a</loc><lastmod>2026-11-21</lastmod>' in s and f'{SITE}n/b<' not in s
     x = read('rss.xml'); assert x.index('/n/b<') < x.index('/n/a<') and '<pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>' in x
     before = read('n/a.html') + s + x; build(root); assert read('n/a.html') + read('sitemap.xml') + read('rss.xml') == before   # 같은 피드면 같은 파일
     H = '\n'.join(['<p>앞</p>', '<!-- 공고 링크 시작: x -->', '<ul><li>옛것</li></ul>', '<!-- 공고 링크 끝 -->', '<p>뒤</p>'])
@@ -73,7 +77,7 @@ def test_helpers_same_as_node():   # localeCompare 순서 · slice(0,160) · INC
     assert json.loads(node("import { INCOME_TABLE } from './scripts/detail.mjs'; console.log(JSON.stringify(INCOME_TABLE))")) == D.INCOME_TABLE
 
 def snapshot(root):
-    return {str(p.relative_to(root)): p.read_bytes() for p in [*root.glob('n/**/*.html'), root / 'feed/archive.json', root / 'danji/index.html', root / 'calc/index.html', root / 'sitemap.xml', root / 'rss.xml', root / 'index.html', root / 'docs/work/대조.md'] if p.exists()}
+    return {str(p.relative_to(root)): p.read_bytes() for p in [*root.glob('n/**/*.html'), *root.glob('guide/*.html'), root / 'feed/archive.json', root / 'danji/index.html', root / 'calc/index.html', root / 'sitemap.xml', root / 'rss.xml', root / 'index.html', root / 'docs/work/대조.md'] if p.exists()}
 def test_real_feed_same_as_node(tmp_path):   # 지금 저장소의 진짜 공고·상세로 두 판을 돌려 만든 파일을 바이트 단위로 비교
     out = {}
     for lang in ('node', 'py'):

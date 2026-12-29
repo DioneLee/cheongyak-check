@@ -66,17 +66,20 @@ def crumbs(title, path):
     c = [('청약 체크', '')]
     if path.startswith('n/') and path != 'n/': c.append(('서울 청약·임대 공고', 'n/'))
     if re.match(r'n/[0-9]{4}-[0-9]{2}/', path): c.append(('지난 공고', 'n/past/'))
+    if path.startswith('guide/') and path != 'guide/': c.append(('청약 안내', 'guide/'))
     c.append((title.split(' | ')[0].split(' — ')[0], path))
     ld = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': k + 1, 'name': n, 'item': f'{SITE}{p}'} for k, (n, p) in enumerate(c)]}
     return '<script type="application/ld+json">' + js_json(ld).replace('<', '\\u003c') + '</script>'
-def page(title, description, path, body): return f"""<!doctype html>
+# noindex: 세부 조건을 못 정리한 공고 페이지는 검색에서 뺌 (2026-12-29 · 페이지는 그대로 열림 · sitemap 에서도 빠짐)
+NOINDEX = '<meta name="robots" content="noindex">\n'
+def page(title, description, path, body, noindex=False): return f"""<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
-<link rel="canonical" href="{SITE}{path}">
+{NOINDEX if noindex else ''}<link rel="canonical" href="{SITE}{path}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="청약 체크">
 <meta property="og:title" content="{esc(title)}">
@@ -138,7 +141,7 @@ def notice_page(i, d, rel=()):
 <h2>공고 원문</h2><p><a href="{esc(i.get('url'))}" rel="noopener nofollow">{esc(org(i))} 공고 원문 보기 ↗</a></p>
 <p class="muted">{'위 내용은 공고문을 자동으로 읽어 정리한 요약이라 틀릴 수 있어요. ' if d is not None else ''}신청 전에 꼭 공고 원문을 확인하세요.</p></div>
 {'<h2>함께 보면 좋은 공고</h2><ul class="items">' + items_list(rel) + '</ul>' if rel else ''}
-<h2>다른 공고 둘러보기</h2>{nav('')}""")
+<h2>다른 공고 둘러보기</h2>{nav('')}""", noindex=not sections)
 
 # 사이트링크 후보 페이지 (2026-12-21 사용자: 구글에서 사이트 아래 메뉴처럼) — 진짜 주소로 나눈 목록 · 앱 화면은 #주소라 구글이 한 장으로 봄
 # (경로, 메뉴 이름, 제목, 설명, 고르기) · 날짜에 따라 바뀌는 목록(지난 공고)은 만들지 않음 (같은 피드면 파일도 같게)
@@ -148,7 +151,7 @@ SECTIONS = [
     ('n/sh/', 'SH 공공주택', '서울 SH 공공주택 모집 공고 | 청약 체크', 'SH 서울주택도시공사 매입임대·사회주택·장기전세 모집 공고. 공고마다 신청 대상과 접수 기간을 정리했어요.', lambda i: i.get('org') == 'SH'),
     ('n/danji/', '민간 단지 공실 모집', '서울 민간임대 단지 공실·추가 모집 공고 | 청약 체크', '큰 청약 사이트에 안 뜨고 단지 자기 사이트에만 올라오는 서울 민간임대 공실·추가 모집 공고를 모았어요.', lambda i: truthy(i.get('direct'))),
 ]
-NAV = [('n/', '전체 공고'), *((p, l) for p, l, *_ in SECTIONS), ('n/past/', '지난 공고'), ('danji/', '청년안심주택 단지 목록'), ('calc/', '내 점수계산')]
+NAV = [('n/', '전체 공고'), *((p, l) for p, l, *_ in SECTIONS), ('n/past/', '지난 공고'), ('danji/', '청년안심주택 단지 목록'), ('calc/', '내 점수계산'), ('guide/', '청약 안내')]
 def nav(cur): return '<ul class="sect">' + ''.join(f'<li><a href="/{p}"' + (' aria-current="page"' if p == cur else '') + f'>{l}</a></li>' for p, l in NAV) + '</ul>'
 def items_list(items): return ''.join(f"<li><a href=\"/n/{T(i.get('id'))}\">{esc(i.get('title'))}</a><br><span class=\"muted\">{esc(i.get('region'))} · {esc(i.get('kind'))} · 접수 {esc(period(i))} · {esc(org(i))}</span></li>" for i in items)
 def index_page(items):
@@ -217,13 +220,37 @@ def month_page(ym, arr):
 {nav('')}
 <div class="card"><ul class="items">{items_list(arr)}</ul></div>""")
 
+# 청약 안내 (2026-12-29 사용자: 검색에서 들어올 설명 글) — 글은 scripts/guides/{slug}.html · 목록은 guides.json · 숫자를 고치면 checked 도 바꾼다
+# match: 기관·종류·제목에 이 말이 있는 공고를 최신 5개까지 아래에 이어 줌
+GUIDE_DIR = Path(__file__).resolve().parent / 'guides'
+def guides(): return json.loads((GUIDE_DIR / 'guides.json').read_text('utf-8'))
+def guide_items(g, items): return [i for i in items if any(m in f"{T(i.get('org'))} {T(i.get('kind'))} {T(i.get('title'))}" for m in g['match'])][:5]
+def guide_page(g, body, gs, items):
+    rel = guide_items(g, items); others = ''.join(f'<li><a href="/guide/{o["slug"]}">{esc(o["title"])}</a></li>' for o in gs if o['slug'] != g['slug'])
+    return page(f"{g['title']} | 청약 체크", g['description'], f"guide/{g['slug']}", f"""<a href="/guide/">← 청약 안내</a>
+<h1>{esc(g['title'])}</h1>
+<p class="muted">{dot(g['checked'])} 확인 · 기준은 해마다 바뀌고 공고마다 다를 수 있어요. 신청 전에 공고문을 꼭 확인하세요.</p>
+<div class="card">{body.strip()}</div>
+<a class="cta" href="/#diag">내 조건으로 신청 가능한지 확인하기 →</a>
+<p class="muted">생년월일·소득·자산을 넣으면 예비 판정을 보여 줘요. 입력한 정보는 이 기기에만 저장돼요.</p>
+{'<h2>최근 올라온 관련 공고</h2><ul class="items">' + items_list(rel) + '</ul>' if rel else ''}
+<h2>다른 안내</h2><ul class="items">{others}</ul>
+<h2>공고 둘러보기</h2>{nav('')}""")
+def guide_index(gs):
+    lis = ''.join(f'<li><a href="/guide/{g["slug"]}">{esc(g["title"])}</a><br><span class="muted">{esc(g["description"])}</span></li>' for g in gs)
+    return page('서울 청년·신혼부부 임대주택 청약 안내 | 청약 체크', '청년안심주택·행복주택·매입임대·미리내집의 자격과 소득기준, 순위, 한 달 부담 계산을 공식 안내와 공고문으로 확인해 쉽게 정리했어요.', 'guide/', f"""<a href="/">← 청약 체크</a>
+<h1>서울 청년·신혼부부 임대주택 청약 안내</h1>
+<p class="muted">공식 안내와 모집공고문을 확인해 쉬운 말로 정리했어요</p>
+{nav('guide/')}
+<div class="card"><ul class="items">{lis}</ul></div>""")
+
 def lastmod(i, d):
     for v in ((d or {}).get('read'), i.get('posted')):
         if truthy(v): return v
     return ''
-def sitemap(items, details, olds=(), months=()):
+def sitemap(items, details, olds=(), months=(), gs=()):
     def u(loc, lm=''): return f"  <url><loc>{SITE}{loc}</loc>{f'<lastmod>{T(lm)}</lastmod>' if truthy(lm) else ''}</url>"
-    urls = '\n'.join([u(''), u('n/'), *(u(p) for p, *_ in SECTIONS), u('n/past/'), *(u(f'n/{ym}/') for ym, _ in months), u('danji/'), u('calc/'), u('privacy'), u('terms'), *(u(f"n/{T(i.get('id'))}", i.get('posted') or '') for i in olds), *(u(f"n/{T(i.get('id'))}", lastmod(i, details.get(i.get('id')))) for i in items)])
+    urls = '\n'.join([u(''), u('n/'), *(u(p) for p, *_ in SECTIONS), u('n/past/'), *(u(f'n/{ym}/') for ym, _ in months), u('danji/'), u('calc/'), *([u('guide/'), *(u(f"guide/{g['slug']}", g['checked']) for g in gs)] if gs else []), u('privacy'), u('terms'), *(u(f"n/{T(i.get('id'))}", i.get('posted') or '') for i in olds), *(u(f"n/{T(i.get('id'))}", lastmod(i, details.get(i.get('id')))) for i in items)])
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n'
 
 def rss(items, details):
@@ -295,7 +322,10 @@ def build(root):
     try: dj = json.loads((root / 'feed/danji.json').read_text('utf-8'))
     except (OSError, ValueError): dj = None
     for path, html in (('danji/', danji_page(dj)), ('calc/', calc_page())): (root / path).mkdir(parents=True, exist_ok=True); write(root / path / 'index.html', html)
-    write(root / 'sitemap.xml', sitemap(items, details, olds, months))
+    gs = guides(); (root / 'guide').mkdir(exist_ok=True); write(root / 'guide/index.html', guide_index(gs))
+    for g in gs: write(root / f"guide/{g['slug']}.html", guide_page(g, (GUIDE_DIR / f"{g['slug']}.html").read_bytes().decode('utf-8').replace('\r\n', '\n'), gs, items))
+    shown = lambda a: NOINDEX not in (d / f"{a['id']}.html").read_bytes().decode('utf-8')   # 검색에서 뺀 페이지는 sitemap 에도 안 넣음
+    write(root / 'sitemap.xml', sitemap([i for i in items if shown(i)], details, [a for a in olds if shown(a)], months, gs))
     write(root / 'rss.xml', rss(items, details))
     ip = root / 'index.html'
     if ip.exists():

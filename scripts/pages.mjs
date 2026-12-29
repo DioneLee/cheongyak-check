@@ -51,18 +51,21 @@ const crumbs = (title, path) => {
   const c = [['청약 체크', '']];
   if (path.startsWith('n/') && path !== 'n/') c.push(['서울 청약·임대 공고', 'n/']);
   if (/^n\/\d{4}-\d{2}\//.test(path)) c.push(['지난 공고', 'n/past/']);
+  if (path.startsWith('guide/') && path !== 'guide/') c.push(['청약 안내', 'guide/']);
   c.push([title.split(' | ')[0].split(' — ')[0], path]);
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: c.map(([name, p], k) => ({ '@type': 'ListItem', position: k + 1, name, item: `${SITE}${p}` })) };
   return `<script type="application/ld+json">${JSON.stringify(ld).replaceAll('<', '\\u003c')}</script>`;
 };
-const page = ({ title, description, path, body }) => `<!doctype html>
+// noindex: 세부 조건을 못 정리한 공고 페이지는 검색에서 뺌 (2026-12-29 · pages.py 와 같음)
+const NOINDEX = '<meta name="robots" content="noindex">\n';
+const page = ({ title, description, path, body, noindex = false }) => `<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${SITE}${path}">
+${noindex ? NOINDEX : ''}<link rel="canonical" href="${SITE}${path}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="청약 체크">
 <meta property="og:title" content="${esc(title)}">
@@ -123,7 +126,7 @@ ${sections || '<p>세부 조건은 아직 정리하지 못했어요. 아래 공�
 <h2>공고 원문</h2><p><a href="${esc(i.url)}" rel="noopener nofollow">${esc(org(i))} 공고 원문 보기 ↗</a></p>
 <p class="muted">${d ? '위 내용은 공고문을 자동으로 읽어 정리한 요약이라 틀릴 수 있어요. ' : ''}신청 전에 꼭 공고 원문을 확인하세요.</p></div>
 ${rel.length ? `<h2>함께 보면 좋은 공고</h2><ul class="items">${itemsList(rel)}</ul>` : ''}
-<h2>다른 공고 둘러보기</h2>${nav('')}`,
+<h2>다른 공고 둘러보기</h2>${nav('')}`, noindex: !sections,
   });
 }
 
@@ -135,7 +138,7 @@ export const SECTIONS = [
   ['n/sh/', 'SH 공공주택', '서울 SH 공공주택 모집 공고 | 청약 체크', 'SH 서울주택도시공사 매입임대·사회주택·장기전세 모집 공고. 공고마다 신청 대상과 접수 기간을 정리했어요.', i => i.org === 'SH'],
   ['n/danji/', '민간 단지 공실 모집', '서울 민간임대 단지 공실·추가 모집 공고 | 청약 체크', '큰 청약 사이트에 안 뜨고 단지 자기 사이트에만 올라오는 서울 민간임대 공실·추가 모집 공고를 모았어요.', i => !!i.direct],
 ];
-const NAV = [['n/', '전체 공고'], ...SECTIONS.map(([p, l]) => [p, l]), ['n/past/', '지난 공고'], ['danji/', '청년안심주택 단지 목록'], ['calc/', '내 점수계산']];
+const NAV = [['n/', '전체 공고'], ...SECTIONS.map(([p, l]) => [p, l]), ['n/past/', '지난 공고'], ['danji/', '청년안심주택 단지 목록'], ['calc/', '내 점수계산'], ['guide/', '청약 안내']];
 const nav = cur => `<ul class="sect">${NAV.map(([p, l]) => `<li><a href="/${p}"${p === cur ? ' aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul>`;
 const itemsList = items => items.map(i => `<li><a href="/n/${i.id}">${esc(i.title)}</a><br><span class="muted">${esc(i.region)} · ${esc(i.kind)} · 접수 ${esc(period(i))} · ${esc(org(i))}</span></li>`).join('');
 export function indexPage(items) {
@@ -216,12 +219,38 @@ ${nav('')}
 <div class="card"><ul class="items">${itemsList(arr)}</ul></div>` });
 }
 
+// 청약 안내 (2026-12-29) — 글은 scripts/guides/{slug}.html · 목록은 guides.json · pages.py guides 와 같음
+const GUIDE_DIR = fileURLToPath(new URL('./guides/', import.meta.url));
+export const guides = () => JSON.parse(readFileSync(join(GUIDE_DIR, 'guides.json'), 'utf8'));
+const guideItems = (g, items) => items.filter(i => g.match.some(m => `${i.org} ${i.kind} ${i.title}`.includes(m))).slice(0, 5);
+export function guidePage(g, body, gs, items) {
+  const rel = guideItems(g, items);
+  return page({ title: `${g.title} | 청약 체크`, description: g.description, path: `guide/${g.slug}`, body: `<a href="/guide/">← 청약 안내</a>
+<h1>${esc(g.title)}</h1>
+<p class="muted">${dot(g.checked)} 확인 · 기준은 해마다 바뀌고 공고마다 다를 수 있어요. 신청 전에 공고문을 꼭 확인하세요.</p>
+<div class="card">${body.trim()}</div>
+<a class="cta" href="/#diag">내 조건으로 신청 가능한지 확인하기 →</a>
+<p class="muted">생년월일·소득·자산을 넣으면 예비 판정을 보여 줘요. 입력한 정보는 이 기기에만 저장돼요.</p>
+${rel.length ? `<h2>최근 올라온 관련 공고</h2><ul class="items">${itemsList(rel)}</ul>` : ''}
+<h2>다른 안내</h2><ul class="items">${gs.filter(o => o.slug !== g.slug).map(o => `<li><a href="/guide/${o.slug}">${esc(o.title)}</a></li>`).join('')}</ul>
+<h2>공고 둘러보기</h2>${nav('')}` });
+}
+export function guideIndex(gs) {
+  return page({ title: '서울 청년·신혼부부 임대주택 청약 안내 | 청약 체크', path: 'guide/',
+    description: '청년안심주택·행복주택·매입임대·미리내집의 자격과 소득기준, 순위, 한 달 부담 계산을 공식 안내와 공고문으로 확인해 쉽게 정리했어요.',
+    body: `<a href="/">← 청약 체크</a>
+<h1>서울 청년·신혼부부 임대주택 청약 안내</h1>
+<p class="muted">공식 안내와 모집공고문을 확인해 쉬운 말로 정리했어요</p>
+${nav('guide/')}
+<div class="card"><ul class="items">${gs.map(g => `<li><a href="/guide/${g.slug}">${esc(g.title)}</a><br><span class="muted">${esc(g.description)}</span></li>`).join('')}</ul></div>` });
+}
+
 const lastmod = (i, d) => d?.read || i.posted || '';
-export function sitemap(items, details, olds = [], months = []) {
+export function sitemap(items, details, olds = [], months = [], gs = []) {
   const u = (loc, lm) => `  <url><loc>${SITE}${loc}</loc>${lm ? `<lastmod>${lm}</lastmod>` : ''}</url>`;
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[u(''), u('n/'), ...SECTIONS.map(([p]) => u(p)), u('n/past/'), ...months.map(([ym]) => u(`n/${ym}/`)), u('danji/'), u('calc/'), u('privacy'), u('terms'), ...olds.map(i => u(`n/${i.id}`, i.posted || '')), ...items.map(i => u(`n/${i.id}`, lastmod(i, details[i.id])))].join('\n')}
+${[u(''), u('n/'), ...SECTIONS.map(([p]) => u(p)), u('n/past/'), ...months.map(([ym]) => u(`n/${ym}/`)), u('danji/'), u('calc/'), ...(gs.length ? [u('guide/'), ...gs.map(g => u(`guide/${g.slug}`, g.checked))] : []), u('privacy'), u('terms'), ...olds.map(i => u(`n/${i.id}`, i.posted || '')), ...items.map(i => u(`n/${i.id}`, lastmod(i, details[i.id])))].join('\n')}
 </urlset>
 `;
 }
@@ -278,7 +307,10 @@ export function build(root) {
   for (const [path, label, title, description, pick] of SECTIONS) { mkdirSync(join(root, path), { recursive: true }); writeFileSync(join(root, path, 'index.html'), sectionPage(path, label, title, description, items.filter(pick))); }
   let dj = null; try { dj = JSON.parse(readFileSync(join(root, 'feed/danji.json'), 'utf8')); } catch { /* 단지 파일 없음 */ }
   for (const [path, html] of [['danji/', danjiPage(dj)], ['calc/', calcPage()]]) { mkdirSync(join(root, path), { recursive: true }); writeFileSync(join(root, path, 'index.html'), html); }
-  writeFileSync(join(root, 'sitemap.xml'), sitemap(items, details, olds, months));
+  const gs = guides(); mkdirSync(join(root, 'guide'), { recursive: true }); writeFileSync(join(root, 'guide/index.html'), guideIndex(gs));
+  for (const g of gs) writeFileSync(join(root, `guide/${g.slug}.html`), guidePage(g, readFileSync(join(GUIDE_DIR, `${g.slug}.html`), 'utf8').replace(/\r\n/g, '\n'), gs, items));
+  const shown = a => !readFileSync(join(dir, `${a.id}.html`), 'utf8').includes(NOINDEX);   // 검색에서 뺀 페이지는 sitemap 에도 안 넣음
+  writeFileSync(join(root, 'sitemap.xml'), sitemap(items.filter(shown), details, olds.filter(shown), months, gs));
   writeFileSync(join(root, 'rss.xml'), rss(items, details));
   const ip = join(root, 'index.html'); if (existsSync(ip)) { const h = readFileSync(ip, 'utf8'), n = homeLinks(h, items); if (n !== h) writeFileSync(ip, n); }
   return { pages: items.length, details: Object.keys(details).length };
