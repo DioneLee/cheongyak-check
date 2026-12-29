@@ -1412,8 +1412,8 @@
    "region": "서울 서초구",
    "kind": "매입임대",
    "posted": "2026-12-29",
-   "from": "",
-   "to": "",
+   "from": "2026-12-29",
+   "to": "2027-01-04",
    "startOnly": false,
    "direct": false,
    "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=315678"
@@ -1443,6 +1443,19 @@
    "startOnly": false,
    "direct": false,
    "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=315688"
+  },
+  {
+   "id": "sh-315784",
+   "org": "SH",
+   "title": "2026년 3차 청년안심주택(공공임대) 입주자 모집공고",
+   "region": "서울",
+   "kind": "청년안심주택",
+   "posted": "2026-12-28",
+   "from": "",
+   "to": "",
+   "startOnly": false,
+   "direct": false,
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=315784"
   },
   {
    "id": "youth-6693",
@@ -2540,7 +2553,7 @@
    "id": "youth-6946",
    "org": "청년안심",
    "title": "[공공임대] 2026년 3차 청년안심주택 모집공고",
-   "region": "서울",
+   "region": "서울 광진구",
    "kind": "청년안심주택(공공)",
    "posted": "2026-12-28",
    "from": "",
