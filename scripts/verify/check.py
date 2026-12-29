@@ -8,6 +8,8 @@
      SUITABLE HOME 은 2026-11-09 청약 화면을 뺐다 → 그 직전 백업을 기준으로 판정이 바뀌지 않았는지 본다
   5) 서비스 워커: index.html·피드는 인터넷 먼저 · 아이콘은 저장본 · 서버가 꺼져도 저장본으로 열림
 """
+import uuid
+from concurrent.futures import ThreadPoolExecutor
 import os, hashlib, json, re, socket, subprocess, sys, tempfile, time, urllib.parse
 from pathlib import Path
 
@@ -32,7 +34,7 @@ ok("API 키(AIza…) 없음", not any("AIza" in p.read_text(encoding="utf-8", er
 # 네이버 지도: Client ID(공개 값 · 주소 제한)는 index.html 한 곳에만 · Client Secret·API Gateway 키 이름은 어디에도 없음 (2026-11-15)
 ok("네이버 지도 Client ID 는 index.html 한 곳 · Client Secret 없음", src.count("d0ypffc1md") == 1 and not any(re.search(r"ncpKeySecret|ncpClientSecret|X-NCP-APIGW-API-KEY(?!-ID)|client_secret", p.read_text(encoding="utf-8", errors="ignore"), re.I) for p in tracked if p.name != "check.py"))
 _swv = re.search(r"VERSION = 'cheongyak-check-([\w-]+)'", (REPO / "sw.js").read_text(encoding="utf-8")).group(1)
-ok("lib/feed-tools.js?v= 가 sw.js VERSION 과 같음 (배포 직후 옛 lib 가 섞이지 않게)", f'lib/feed-tools.js?v={_swv}"' in src, _swv)
+ok("lib/feed-tools.js · points.js 의 ?v= 가 sw.js VERSION 과 같음 (배포 직후 옛 lib 가 섞이지 않게)", all(f'lib/{f}.js?v={_swv}"' in src for f in ("feed-tools", "points")), _swv)
 ok("맨 아래 '의견 보내기 ↗' = Google 설문지 (새 창) · 개인정보처리방침에 같은 설명", re.search(r'<a href="https://docs\.google\.com/forms/d/e/[\w-]+/viewform" target="_blank" rel="noopener noreferrer">의견 보내기</a>', src) is not None and "의견 보내기" in (REPO / "privacy.html").read_text(encoding="utf-8"))
 ok("광고·외부 추적 코드 없음 (Cloudflare 방문 수 제외)", not re.search(r"googletagmanager|gtag\(|google-analytics|clarity\.ms|hotjar|mixpanel|amplitude|plausible", src))
 try:
@@ -57,7 +59,7 @@ async function open(hash) { if (f) f.remove(); f = document.createElement('ifram
 })().catch(e => { document.body.innerHTML = '<pre id="r">' + encodeURIComponent(JSON.stringify([...out, ['NG', 'script error', e.message + ' ' + e.stack]])) + '</pre>'; }).finally(() => fetch('/__done?' + Date.now()).catch(() => {}));"""
 
 def run(body, root, port, page, w=1280, h=800, seeds=None, hash_="", budget=60000):
-    hp = root / ("_check.html" if root == REPO else "screenshots/process/_check_new.html")
+    tag = uuid.uuid4().hex[:8]; hp = root / (f"_check_{tag}.html" if root == REPO else f"screenshots/process/_check_new_{tag}.html")   # 동시에 돌려도 안 겹치게
     hp.parent.mkdir(parents=True, exist_ok=True)
     js = HARNESS % {"w": w, "h": h, "page": page, "seeds": json.dumps(seeds or {}, ensure_ascii=False), "hash": json.dumps(hash_), "body": body}
     hold = '<img src="/__wait" alt="">' if budget is None else ''   # 가상 시간 없이: 서버가 /__done 까지 붙잡아 load 를 늦춘다
@@ -317,6 +319,25 @@ delete fw.__today;
   ok('진단용 값이 모자라면(주택형 없음) 쓰지 않고 지금처럼 PDF 올리기 카드', !q('#diagFrom').hidden && !fw.eval('state.subs.notices').some(n => n.id === 'sh-x4') && /PDF를 올려 주세요/.test(q('#diagFrom .df-next').textContent));
   fw.fetch = rf3; fw.eval(`state.subs.notices = state.subs.notices.filter(n => n.id !== 'sh-x3'); state.subs.sel = ${JSON.stringify(sel0)}; diagFrom = null; render()`); fw.location.hash = 'notices'; await W(120);
   ok('(정리) 검사용 공고를 빼고 처음 상태로', fw.eval('state.subs.notices.length') === n0); }
+// 청년 순위·가점 (lib/points.js · 2026-12-29): 원문을 확인한 공고는 AI 가 읽은 값 대신 순위·가점 카드
+{ const me0 = JSON.stringify(fw.eval('state.subs.me')), seen0 = JSON.stringify(fw.eval('state.subs.seen')), tab0 = fw.eval('state.subs.tab'), n0 = fw.eval('state.subs.notices.length'), yn = fw.eval('state.subs.notices[0]'), rf4 = fw.fetch, got = [];
+  fw.fetch = async (u, o) => { got.push(String(u)); return /feed\/detail\/sh-315688/.test(String(u)) ? new fw.Response(JSON.stringify({ id: 'x', read: '2026-12-28', target: '청년', eligibility: ['무주택'], notice: { ...yn, name: '잘못 읽은 값', short: '잘못 읽은 값' } })) : rf4(u, o); };
+  fw.eval('setFeed')({ updated: '', source: '', items: [{ ...fi('sh-315688', '2099-01-04'), title: '2026년 3차 청년안심주택(공공임대) 입주자 모집공고', url: 'https://www.i-sh.co.kr/x?seq=315688', detail: true, dv: 'abc555' }] });
+  fw.eval(`state.subs.tab = 'youth'; state.subs.me = fillDefaults(subMe(), { a: { birth: '1998-05-01', income: 250 }, yt: { single: true, homeless: true, asset: 3000 } }); render()`);
+  fw.location.hash = 'notices'; await W(120); q('#subFeed [data-diag="sh-315688"]').click(); await W(300);
+  const out = () => q('#ptOut').textContent, put = (k, v) => { const e = q(`#ptBox [data-me="${k}"]`); e.value = v; e.dispatchEvent(new fw.Event('input', { bubbles: true })); };
+  ok('원문 확인한 공고 → AI 가 읽은 값을 넣지 않고 순위·가점 카드 (PDF 안내는 숨김)', !q('#diagFrom').hidden && !q('#ptBox').hidden && fw.eval('state.subs.notices.length') === n0 && q('#diagFrom .df-next').hidden && q('[data-from-pdf]').hidden);
+  ok('부모 정보를 안 넣으면 2순위로 단정하지 않고 필요한 정보를 말함', /3순위는 돼 보이고, 2순위일 수도/.test(out()) && /부모님 구성/.test(out()), out());
+  for (const [k, v] of [['pt.basic', 'none'], ['pt.np', '2'], ['yt.parents', '500'], ['pt.asset', '20000'], ['pt.house', 'none'], ['pt.dis', 'none'], ['pt.cnt', '24']]) put(k, v); await W(80);
+  ok('본인 250 · 부모 500 · 부모 무주택 · 통장 24회 → 2순위 · 5점 / 10점', /2순위로 보여요/.test(out()) && /가점 5점 \/ 10점/.test(out()) && !/확인 필요|더 필요한/.test(out()), out());
+  put('pt.np', '0'); await W(50); ok('부모님이 안 계시면 부모 소득·자산·집 칸을 숨김', qa('[data-pt-par]').length === 3 && qa('[data-pt-par]').every(l => fw.getComputedStyle(l).display === 'none')); put('pt.np', '2');
+  fw.eval('state.subs.me.a.income = 900; render()'); ok('월 900만 · 해당 없음 → 기준을 넘어요 (예전 "신청 가능" 오류)', /세 순위 모두 기준을 넘어요/.test(out()) && !/가점/.test(out()), out());
+  ok('당첨 가능 같은 말은 없음', !/당첨 (가능|확률)/.test(q('#ptBox').textContent));
+  fw.eval(`state.subs.tab = 'newlywed'; render()`); ok('신혼부부 탭: 가점 칸 대신 청년 안내', q('#ptBox').hidden && !q('#ptOther').hidden);
+  q('#ptOther [data-subtab]').click(); await W(50); ok("'청년으로 보기' → 순위·가점 칸", !q('#ptBox').hidden && fw.eval('state.subs.tab') === 'youth');
+  ok('부모 정보·가점 입력은 어디에도 보내지 않음', !got.some(u => /500|20000|benefit|parents/.test(u)), got.join());
+  ok('저장된 옛 AI 값(sh-315688)은 불러올 때 뺌 · 다른 공고는 그대로', JSON.stringify(fw.eval('migrate')({ subs: { notices: [{ ...yn, id: 'sh-315688', src: 'ai' }, yn] } }).subs.notices.map(n => n.id)) === JSON.stringify([yn.id]));
+  fw.fetch = rf4; fw.eval(`state.subs.me = ${me0}; state.subs.seen = ${seen0}; state.subs.tab = '${tab0}'; diagFrom = null; fillMe(); render()`); fw.location.hash = 'notices'; await W(120); }
 // AI 공고 PDF 읽기 (가짜 Worker 응답)
 const yong = await (await fetch('samples/notice_yongsan.json')).json(), calls = [];
 const pdf = await (await fetch('samples/notice_example.pdf')).blob(), dt = new fw.DataTransfer(); dt.items.add(new fw.File([pdf], 'notice_example.pdf', { type: 'application/pdf' }));
@@ -486,7 +507,7 @@ q('#importGo').click(); await W(600);
 ok('가져오기 문구: 조사가 받침에 맞음 ("공고 1개를")', /공고 \d+개(를| · 내 조건을) 가져왔어요/.test(q('#subMsg').textContent) && !/개을 |\(를\)/.test(q('#subMsg').textContent), q('#subMsg').textContent);
 ok('조사 고르기: 받침 · 숫자 · 괄호 · 영문', [['자동차가액', '을'], ['결혼 여부', '를'], ['공고 1개', '를'], ['공고 3', '을'], ['공고 2', '를'], ['규제지역 (서울 등)', '을'], ['2억원', '을'], ['LH', '를']].every(([w, j]) => fw.eval('jo')(w, '을', '를') === j));
 const S = fw.eval('state.subs'), O = JSON.parse(before).subs;
-ok('가져오기: 공고·내 상황 그대로', S.notices.length === O.notices.length && JSON.stringify(S.me) === JSON.stringify(O.me) && S.tab === O.tab, S.notices.length);
+ok('가져오기: 공고·내 상황 그대로', S.notices.length === O.notices.length && JSON.stringify({ ...S.me, pt: undefined }) === JSON.stringify(O.me) && S.tab === O.tab, S.notices.length);
 ok('가져오기: 돈 조건', fw.eval('state.settings.depMax') === JSON.parse(before).settings.depMax);
 ok('기존 사이트 데이터는 그대로 (글자 하나 안 바뀜)', localStorage.getItem('newlywed-home-v1') === before);
 ok('가져온 뒤 배너·공고 탭 한 줄 숨김 · 결과 보임', q('#importBanner').hidden && q('#importHint').hidden && !!q('#subJudge .sig'));
@@ -500,7 +521,7 @@ ok('다시 열어도 유지 · 배너 안 뜸', fw.eval('state.subs.notices.leng
 localStorage.removeItem('cheongyak-check-v1'); await open('');
 const dt = new fw.DataTransfer(); dt.items.add(new fw.File([JSON.stringify({ app: 'suitable-home', version: 3, exportedAt: '2026-11-06T00:00:00Z', data: JSON.parse(before) })], 'suitable-home-2026-11-06.json', { type: 'application/json' }));
 d.querySelector('#importFile').files = dt.files; d.querySelector('#importFile').dispatchEvent(new fw.Event('change')); for (let n = 0; n < 30 && !fw.eval('state.subs.notices.length'); n++) await W(100);
-ok('SUITABLE HOME 내보내기 파일 불러오기 (다른 도메인용)', fw.eval('state.subs.notices.length') === O.notices.length && JSON.stringify(fw.eval('state.subs.me')) === JSON.stringify(O.me));
+ok('SUITABLE HOME 내보내기 파일 불러오기 (다른 도메인용)', fw.eval('state.subs.notices.length') === O.notices.length && JSON.stringify({ ...fw.eval("state.subs.me"), pt: undefined }) === JSON.stringify(O.me));
 ok('파일 불러와도 기존 사이트 데이터 그대로', localStorage.getItem('newlywed-home-v1') === before);
 """
 
@@ -592,16 +613,19 @@ def main():
     if have_old: procs.append(serve(OLD_PORT, OLD_REPO))
     logs_all = []
     try:
-        for label, body, kw in [("PC 1280", PC, {"budget": 120000}),   # 캘린더·배지·필터 검사가 늘어 가상 시간 60초 → 120초
-                               ("휴대폰 390", MOBILE, {"w": 390, "h": 844, "seeds": {"newlywed-home-v1": old_seed, **TERMS}}),
-                               ("예시 체험", DEMO_NEW, {}), ("서비스 워커", SW, {"budget": None})]:
-            res, logs = run(body, REPO, NEW_PORT, "/index.html", **kw); logs_all += logs
+        # 서로 상관없는 묶음은 4개씩 동시에 (2026-12-29) · 서비스 워커는 서버를 끊었다 켜므로 마지막에 혼자
+        sc = COLLECT % json.dumps(SCEN, ensure_ascii=False)
+        with ThreadPoolExecutor(4) as ex:
+            new = lambda body, **kw: ex.submit(run, body, REPO, NEW_PORT, "/index.html", **kw)
+            old = lambda body, **kw: ex.submit(run, body, OLD_REPO, OLD_PORT, OLD_PAGE, hash_="#subs", **kw)
+            jobs = [("PC 1280", new(PC, budget=120000)),   # 캘린더·배지·필터 검사가 늘어 가상 시간 60초 → 120초
+                    ("휴대폰 390", new(MOBILE, w=390, h=844, seeds={"newlywed-home-v1": old_seed, **TERMS})), ("예시 체험", new(DEMO_NEW))]
+            if have_old: same = [old(sc, seeds={"suitable-intro": "1", "newlywed-home-v1": old_seed}, budget=120000), new(sc, seeds={NEW_KEY: mine, **TERMS}, budget=120000), old(DEMO, seeds={"suitable-intro": "1"}), new(DEMO)]
+        for label, (res, logs) in [(l, j.result()) for l, j in jobs] + [("서비스 워커", run(SW, REPO, NEW_PORT, "/index.html", budget=None))]:
+            logs_all += logs
             for st, n, g in res: rows.append((st, f"[{label}] {n}", g))
         if have_old:
-            sc = COLLECT % json.dumps(SCEN, ensure_ascii=False)
-            a, la = run(sc, OLD_REPO, OLD_PORT, OLD_PAGE, seeds={"suitable-intro": "1", "newlywed-home-v1": old_seed}, hash_="#subs", budget=120000)
-            b, lb = run(sc, REPO, NEW_PORT, "/index.html", seeds={NEW_KEY: mine, **TERMS}, budget=120000)
-            da, db = run(DEMO, OLD_REPO, OLD_PORT, OLD_PAGE, seeds={"suitable-intro": "1"}, hash_="#subs"), run(DEMO, REPO, NEW_PORT, "/index.html")
+            (a, la), (b, lb), da, db = [f.result() for f in same]
             logs_all += la + lb + da[1] + db[1]
             data = lambda res: json.loads(next((g for s, n, g in res if s == "DATA"), "{}"))
             ja, jb = {k: wording_new(v) for k, v in josa_fixed({**data(a), **data(da[0])}).items()}, {**data(b), **data(db[0])}
