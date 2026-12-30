@@ -147,10 +147,13 @@ ok('예시 공고 → 내 조건으로 판정(체험 아님)', !!q('#subJudge .s
 ok('내 공고 목록', qa('#subList .sub-pick').length === 1 && q('#subList .sig-mini'), qa('#subList .sub-pick').length);
 ok('유형 탭 옆 준비 중 배지', q('#subJudge .sub-tabs .soon-tag')?.textContent.includes('준비 중'));
 const acc = qa('#subJudge .sub-main details.easy-more');
-ok('아코디언 3개 · 기본 닫힘', acc.length === 3 && acc.every(x => !x.open), acc.map(x => x.querySelector('summary').textContent).join(' / '));
+ok('아코디언 4개 · 이유 설명만 펼침 · 나머지는 닫힘', acc.length === 4 && acc.every(x => x.open === x.matches('[data-whybox]')) && acc.filter(x => x.open).length === 1, acc.map(x => x.querySelector('summary').textContent).join(' / '));
 ok('SUITABLE HOME 비교 링크', !!q('#subJudge a[href="https://dionelee.github.io/suitable-home/#listings"]'));
 ok('매물 연결 버튼 없음', !d.body.textContent.includes('매물로 비교에 넣기') && !q('[data-tadd]'));
 ok('누구나 쓰는 말 (우리 부부·예시 가족·우리 상황 없음)', !/우리 부부|예시 가족|우리 상황|우리에게|우리 세대/.test(d.body.innerText + q('#subWiz').textContent));
+{ const wb = () => q('#subJudge .sub-main [data-whybox]');
+  ok("결과 카드: '왜 이렇게 나왔나요?' — 결론 규칙 + 조건별 ✔/✘/?", wb().querySelector('summary').textContent === '왜 이렇게 나왔나요?' && /✘가 하나라도 있으면/.test(wb().textContent) && wb().querySelectorAll('.sub-judge li').length > 3);
+  wb().open = false; await W(80); fw.eval('render()'); ok('접으면 다시 그려도 접힌 채로', !wb().open); wb().open = true; await W(80); }
 const mc = q('[data-set="myCash"]'); mc.value = '3000'; mc.dispatchEvent(new fw.Event('input', { bubbles: true })); await W(100);
 ok('돈 조건 → 요약 문구', q('#moneySum').textContent.includes('3,000만원'), q('#moneySum').textContent);
 fw.location.hash = 'settings'; await W(120); fw.location.hash = 'diag'; await W(120);
@@ -329,14 +332,27 @@ delete fw.__today;
   ok('원문 확인한 공고 → AI 가 읽은 값을 넣지 않고 순위·가점 카드 (PDF 안내는 숨김)', !q('#diagFrom').hidden && !q('#ptBox').hidden && fw.eval('state.subs.notices.length') === n0 && q('#diagFrom .df-next').hidden && q('[data-from-pdf]').hidden);
   ok('부모 정보를 안 넣으면 2순위로 단정하지 않고 필요한 정보를 말함', /3순위는 돼 보이고, 2순위일 수도/.test(out()) && /부모님 구성/.test(out()), out());
   for (const [k, v] of [['pt.basic', 'none'], ['pt.np', '2'], ['yt.parents', '500'], ['pt.asset', '20000'], ['pt.house', 'none'], ['pt.dis', 'none'], ['pt.cnt', '24']]) put(k, v); await W(80);
-  ok('본인 250 · 부모 500 · 부모 무주택 · 통장 24회 → 2순위 · 5점 / 10점', /2순위로 보여요/.test(out()) && /가점 5점 \/ 10점/.test(out()) && !/확인 필요|더 필요한/.test(out()), out());
+  ok('본인 250 · 부모 500 · 부모 무주택 · 통장 24회 → 2순위 · 5점 / 10점', /2순위로 보여요/.test(out()) && /가점 5점 \/ 10점/.test(out()) && !/확인 필요|더 필요한/.test(out().split('왜 이렇게')[0]), out());
+  ok('청년 순위: 왜 2순위인지 기준과 내 값으로 설명', /✔ 2순위 소득: 본인\+부모 3인 월 816\.8만원 이하: 월 750만원/.test(out()) && /✘ 1순위.*해당 없음/.test(out()) && /처음으로 다 맞는 순위/.test(out()), out());
   put('pt.np', '0'); await W(50); ok('부모님이 안 계시면 부모 소득·자산·집 칸을 숨김', qa('[data-pt-par]').length === 3 && qa('[data-pt-par]').every(l => fw.getComputedStyle(l).display === 'none')); put('pt.np', '2');
   fw.eval('state.subs.me.a.income = 900; render()'); ok('월 900만 · 해당 없음 → 기준을 넘어요 (예전 "신청 가능" 오류)', /세 순위 모두 기준을 넘어요/.test(out()) && !/가점/.test(out()), out());
   ok('당첨 가능 같은 말은 없음', !/당첨 (가능|확률)/.test(q('#ptBox').textContent));
   fw.eval(`state.subs.tab = 'newlywed'; render()`); ok('신혼부부 탭: 가점 칸 대신 청년 안내', q('#ptBox').hidden && !q('#ptOther').hidden);
   q('#ptOther [data-subtab]').click(); await W(50); ok("'청년으로 보기' → 순위·가점 칸", !q('#ptBox').hidden && fw.eval('state.subs.tab') === 'youth');
+  fw.eval('setFeed')({ updated: '', source: '', items: [{ ...fi('sh-315491', '2099-01-04'), title: '2026년 제2차 일반주택형 미리내집 입주자 모집공고', url: 'https://www.i-sh.co.kr/x?seq=315491', detail: true, dv: 'abc666' }] });
+  fw.eval(`state.subs.tab = 'newlywed'; state.subs.me = fillDefaults(subMe(), { a: { birth: '1984-05-01', income: 400 }, b: { birth: '1995-01-01', income: 400 }, nw: { married: '2024-12-01', homeless: true, asset: 10000 } }); render()`);
+  fw.location.hash = 'notices'; await W(120); q('#subFeed [data-diag="sh-315491"]').click(); await W(300);
+  const nwt = () => q('#nwOut').textContent;
+  ok('미리내집: 만 42세 · 맞벌이 월 800만 → 신청 가능해 보여요 · 3순위 (AI 값 안 씀)', !q('#nwOut').hidden && q('#ptBox').hidden && /신청 가능해 보여요/.test(nwt()) && /3순위/.test(nwt()) && /✔ 월소득 2인 맞벌이 기준 1,231\.9만원 이하: 월 800만원/.test(nwt()) && /기준 출처: SH 공고문 원문/.test(nwt()) && fw.eval('state.subs.notices.length') === n0, nwt());
+  fw.eval('state.subs.me.b.income = 0; state.subs.me.a.income = 900; render()'); ok('미리내집: 외벌이 월 900만 → 기준을 넘어 어려워 보임', /어려워 보여요/.test(nwt()) && /외벌이 기준 821\.2만원을 넘어요/.test(nwt()), nwt());
+  { const T = q('#nwOut .sig').dataset.tip; ok('어려워 보여요에 올리면 안 맞는 기준만', /^이 기준에 안 맞아요\n✘ 월소득 2인 외벌이 기준 821\.2만원 이하: 월 900만원$/.test(T), T);
+    q('#nwOut .sig').dispatchEvent(new fw.MouseEvent('mouseover', { bubbles: true })); const tp = q('#whyTip'), hov = fw.matchMedia('(hover: hover)').matches, r = tp.getBoundingClientRect();
+    ok('마우스를 올리면 말풍선 · 벗어나면 사라짐 · 화면 밖으로 안 나감', !hov || (!tp.hidden && tp.textContent === T && r.left >= 0 && r.right <= fw.innerWidth), `${hov} ${tp.hidden}`);
+    d.body.dispatchEvent(new fw.MouseEvent('mouseover', { bubbles: true })); ok('말풍선 닫힘', tp.hidden); }
+  fw.eval(`state.subs.tab = 'youth'; render()`); ok('미리내집: 청년 탭이면 신혼부부 대상 안내', q('#nwOut').hidden && !q('#nwOther').hidden);
+  ok('미리내집 목록: 자산 한도는 자녀에 따라 달라 조건부로 읽음 · 다른 공고는 그대로', (() => { const f = id => { fw.eval('setFeed')({ updated: '', source: '', items: [{ ...fi(id, '2099-01-04'), title: '[SH] 자산 공고', cr: { c: [{ k: 'asset', max: 36200 }], x: 0 } }] }); return fw.eval('subFeed').items[0].cr.c[0].cond; }; return f('sh-315491') === true && f('sh-zz') === undefined; })());
   ok('부모 정보·가점 입력은 어디에도 보내지 않음', !got.some(u => /500|20000|benefit|parents/.test(u)), got.join());
-  ok('저장된 옛 AI 값(sh-315688)은 불러올 때 뺌 · 다른 공고는 그대로', JSON.stringify(fw.eval('migrate')({ subs: { notices: [{ ...yn, id: 'sh-315688', src: 'ai' }, yn] } }).subs.notices.map(n => n.id)) === JSON.stringify([yn.id]));
+  ok('저장된 옛 AI 값(sh-315688)은 불러올 때 뺌 · 다른 공고는 그대로', JSON.stringify(fw.eval('migrate')({ subs: { notices: [{ ...yn, id: 'sh-315688', src: 'ai' }, { ...yn, id: 'sh-315491', src: 'ai' }, yn] } }).subs.notices.map(n => n.id)) === JSON.stringify([yn.id]));
   fw.fetch = rf4; fw.eval(`state.subs.me = ${me0}; state.subs.seen = ${seen0}; state.subs.tab = '${tab0}'; diagFrom = null; fillMe(); render()`); fw.location.hash = 'notices'; await W(120); }
 // AI 공고 PDF 읽기 (가짜 Worker 응답)
 const yong = await (await fetch('samples/notice_yongsan.json')).json(), calls = [];

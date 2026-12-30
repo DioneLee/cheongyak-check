@@ -36,4 +36,22 @@ t('기혼·집 있음·나이 밖 → 1순위 해당이어도 어려움', () => 
 t('자동차 4,542 초과 → 2·3순위 안 됨 · 가액 모르면 확인 필요', () => { assert.equal(c({ hasCar: true, car: 4543 }).st, 'no'); assert.equal(c({ hasCar: true, car: 4542 }).rank, 2); assert.equal(c({ hasCar: true }).st, 'chk'); });
 t('만점은 10점', () => { assert.equal(c({}, { basic: 'benefit', dis: 'me' }).score, 10); assert.equal(c(inc(100), { dis: 'me' }, { parents: 100 }).score, 10); });
 t('임대료: 1순위 30% · 2·3순위 50%', () => { assert.match(c({}, { basic: 'near' }).rent, /30%/); assert.match(c().rent, /50%/); });
+// 신혼부부 자격 (sh-315491 미리내집)
+const fam = (a, b, nw = {}) => P.family({ a: { birth: '1984-05-01', income: a }, b: { income: b }, nw: { pre: false, married: '2024-12-01', homeless: true, kids: 0, fetus: false, others: 0, asset: 10000, ...nw } }, 'sh-315491');
+t('신혼: 예전에 잘못 막던 세 부부가 모두 가능', () => { assert.deepEqual([fam(400, 400), fam(400, 0, { married: '2016-12-01' }), fam(200, 200)].map(r => [r.st, r.rank]), [['ok', '3순위'], ['ok', '5순위'], ['ok', '3순위']]); });
+t('신혼: 소득 경계 — 외벌이 130% · 맞벌이 200% · 가구원 수 · 6인', () => {
+  for (const [k, one, two] of [[0, 821.2778, 1231.9167], [1, 1061.8958, 1633.6858], [2, 1144.2863, 1760.4404], [3, 1212.5081, 1865.397], [4, 1287.8142, 1981.2526]]) {
+    assert.equal(fam(one, 0, { kids: k }).st, 'ok'); assert.equal(fam(one + 0.01, 0, { kids: k }).st, 'no'); assert.equal(fam(two - 1, 1, { kids: k }).st, 'ok'); assert.equal(fam(two - 1, 1.01, { kids: k }).st, 'no'); } });
+t('신혼: 임대료 80% 이하 60% · 넘으면 70%', () => { assert.match(fam(527.9643, 0).rent, /60%/); assert.match(fam(528, 0).rent, /70%/); });
+t('신혼: 자산 한도는 자녀가 있을 때만 확인 필요로', () => { const s = (asset, kids) => fam(300, 0, { asset, kids }).st;
+  assert.deepEqual([s(36200, 0), s(36201, 0), s(39600, 1), s(39601, 1), s(43100, 2), s(43101, 2)], ['ok', 'no', 'chk', 'no', 'chk', 'no']); });
+t('신혼: 순위 — 7년 경계 · 예비 · 태아 · 자녀', () => { const r = o => fam(300, 0, o).rank;
+  assert.equal(r({ married: '2019-12-25' }), '3순위'); assert.equal(r({ married: '2019-12-24' }), '5순위'); assert.equal(r({ married: '', pre: true }), '3순위'); assert.equal(r({ kids: 1, fetus: true }), '1순위'); assert.match(r({ kids: 1 }), /^2순위 .*1순위/); assert.match(r({ kids: 1, married: '2016-01-01' }), /^5순위 .*4순위.*1순위/); });
+t('신혼: 집 있음 → 어려움 · 모르는 값 → 확인 필요', () => { assert.equal(fam(300, 0, { homeless: false }).st, 'no'); for (const r of [fam(null, 300), fam(300, 0, { asset: null }), fam(300, 0, { married: '' }), fam(300, 0, { homeless: null })]) assert.equal(r.st, 'chk'); });
+t('이유(checks)와 결론이 어긋나지 않음', () => {
+  for (const r of [fam(400, 400), fam(900, 0), fam(300, 0, { asset: 38000, kids: 1 }), fam(300, 0, { asset: 39601, kids: 1 }), fam(null, 1), fam(300, 0, { homeless: false }), fam(300, 0, { married: '' }), fam(300, 0, { asset: null })]) {
+    const oks = r.checks.map(x => x.ok); assert.equal(r.st, oks.includes(false) ? 'no' : oks.includes(null) ? 'chk' : 'ok'); assert.equal(r.checks.length, 5); }
+  const g = (r, k) => r.checks.filter(x => x.t.startsWith(k)).every(x => x.ok === true);
+  assert.ok(g(c(), '2순위') && !c().checks.some(x => x.t.startsWith('3순위'))); const r3 = c({}, { asset: 90000 }); assert.ok(g(r3, '3순위') && !g(r3, '2순위'));
+  assert.ok(!c({}, { basic: 'near' }).checks.some(x => x.t.startsWith('2순위'))); assert.equal(c({}, {}, { homeless: false }).checks.at(-1).ok, false); });
 console.log(`${n}개 모두 OK`);
