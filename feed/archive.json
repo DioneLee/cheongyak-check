@@ -782,6 +782,32 @@
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021163&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
   },
   {
+   "id": "lh-2015122300021247",
+   "org": "LH",
+   "title": "[서울지역본부] 집주인 임대주택 예비입주자 모집공고(건설개량형)",
+   "region": "서울 서대문구 외 4곳",
+   "kind": "집주인임대",
+   "posted": "2026-12-30",
+   "from": "2027-01-11",
+   "to": "2027-01-13",
+   "startOnly": false,
+   "direct": false,
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021247&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=36&mi=1026"
+  },
+  {
+   "id": "lh-2015122300021248",
+   "org": "LH",
+   "title": "[서울지역본부] 집주인 임대주택 예비입주자 모집공고(매입형)",
+   "region": "서울 강서구",
+   "kind": "집주인임대",
+   "posted": "2026-12-30",
+   "from": "2027-01-11",
+   "to": "2027-01-13",
+   "startOnly": false,
+   "direct": false,
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021248&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=37&mi=1026"
+  },
+  {
    "id": "myhome-21471",
    "org": "캠코",
    "title": "나라키움영등포복합청사 예비입주자 모집공고(21형)",
