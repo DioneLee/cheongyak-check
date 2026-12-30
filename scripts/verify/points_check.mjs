@@ -87,6 +87,21 @@ t('동작구: 2인 469.3만 · 자산은 소득 50% 이하에게만', () => { co
 t('청년안심주택 3차 신혼: Ⅰ 70·90% · Ⅱ 130·200% · 임대료 단계 · 39세까지', () => { const id = 'sh-315784';
   const r = F(id, 469, 0); assert.deepEqual(pl(r), ['ok', 'ok']); assert.deepEqual(r.plans.map(x => x.rent.match(/\d+%/)[0]), ['50%', '60%']); assert.deepEqual(pl(F(id, 470, 0)), ['no', 'ok']); assert.deepEqual(pl(F(id, 300, 286)), ['ok', 'ok']);
   assert.deepEqual(pl(F(id, 300, 0, { married: '2016-01-01' })), ['no', 'ok']); assert.deepEqual(pl(F(id, 300, 0, { asset: 36000 })), ['no', 'ok']); assert.equal(F(id, 300, 0, {}, { a: { birth: '1986-12-28', income: 300 } }).st, 'no'); });
+const G = (id, pt = {}, nw = {}, a = 300) => P.family({ a: { birth: '1994-05-01', income: a }, b: { income: 0, birth: '1994-05-01' }, hasCar: false, live: { city: '서울' }, work: {}, pt, nw: { appl: 'a', pre: false, married: '2024-12-01', homeless: true, kids: 0, fetus: false, others: 0, asset: 10000, ...nw } }, id);
+const MI = 'sh-315491', AN = 'sh-315784', top = { nb: 'live', nc: 24, ns: '5', nd: 'yes', no: 'yes' };
+t('신혼 가점: 만점 — 미리내집 2차 16점 · 청년안심주택 12점 · 표가 없는 공고는 안 만듦', () => {
+  for (const [id, m, its] of [[MI, 16, [3, 4, 3, 3, 2, 1]], [AN, 12, [3, 4, 3, 2]]]) { const p = G(id, top, { kids: 3 }).pts; assert.deepEqual([p.score, p.hi, p.max], [m, m, m]); assert.deepEqual(p.items.map(i => i.max), its); assert.deepEqual(p.items.map(i => i.got), its); }
+  assert.equal(G('sh-315160', top).pts, null); });
+t('신혼 가점: 항목별 점수 (주거·교육급여는 미리내집 3 · 안심주택 2)', () => { const g = (id, i, pt, nw) => G(id, pt, nw).pts.items[i].got;
+  assert.deepEqual(['none', 'live', 'house', 'near', ''].map(nb => [g(MI, 0, { nb }), g(AN, 0, { nb })]), [[0, 0], [3, 3], [3, 2], [2, 2], [null, null]]);
+  assert.deepEqual([0, 1, 2, 3, 5].map(kids => g(MI, 1, {}, { kids })), [0, 2, 3, 4, 4]);
+  assert.deepEqual([null, 0, 5, 6, 11, 12, 23, 24].map(nc => g(MI, 2, { nc })), [null, 0, 0, 1, 1, 2, 2, 3]);
+  assert.deepEqual(['', 'no', '0', '3', '5'].map(ns => [g(MI, 3, { ns }), g(AN, 2, { ns })]), [[null, null], [0, 0], [1, 1], [2, 2], [3, 3]]); });
+t('신혼 가점: 모르는 항목은 0점이 아니라 최대 점수에 남김', () => { const p = G(MI, {}, { kids: 1 }).pts; assert.deepEqual([p.score, p.hi], [2, 14]); });
+t('수급자·차상위: 소득·자산을 안 봄 · 낮은 임대료 · 예비신혼은 적용 안 함 · 집·나이는 그대로', () => { const big = { asset: 90000 };
+  for (const nb of ['live', 'house', 'near']) { const r = G(MI, { nb }, big, 2000); assert.equal(r.st, 'ok'); assert.match(r.rent, /60%/); assert.deepEqual(G(AN, { nb }, big, 2000).plans.map(x => x.rent.match(/\d+%/)[0]), ['30%', '60%']); }
+  assert.equal(G(MI, { nb: 'none' }, big, 2000).st, 'no'); assert.equal(G(MI, { nb: 'live' }, { ...big, pre: true, married: '' }, 2000).st, 'no'); assert.equal(G(MI, { nb: 'live' }, { homeless: false }).st, 'no');
+  assert.equal(G('sh-315160', { nb: 'live' }, big, 2000).st, 'no'); assert.equal(G(MI, { nb: 'live' }, { asset: null }, null).st, 'ok'); });
 t('사회주택: 표는 3인까지 · 서울 직장이면 가능', () => { assert.equal(F('sh-315392', 703, 0).st, 'ok'); assert.equal(F('sh-315392', 704, 0).st, 'no'); assert.equal(F('sh-315262', 658, 0).st, 'no'); assert.equal(F('sh-315262', 300, 0, { kids: 2 }).st, 'chk');
   assert.equal(F('sh-315262', 300, 0, {}, { live: { city: '경기' }, work: { city: '서울' } }).st, 'ok'); });
 t('모든 공고: 안 맞는 조건이 있으면 이유 문장이 있고, 확인 필요면 필요한 정보가 있음', () => { let k = 0;
