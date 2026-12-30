@@ -175,5 +175,159 @@
    "n": 0,
    "s": "2027-06-14|2027-06-16|"
   }
+ },
+ "notice": {
+  "kind": "임대",
+  "name": "2026년 3차 서울시 청년안심주택(공공임대) 입주자 모집공고",
+  "noticeDate": "2026-12-28",
+  "incomeBase": [
+   457.6,
+   645.3,
+   816.8,
+   880.2,
+   932.7
+  ],
+  "rules": {
+   "newlywed": {
+    "general": {
+     "age": [
+      19,
+      39
+     ],
+     "asset": 34500,
+     "car": 4542,
+     "homeless": "세대",
+     "incomeMax": null,
+     "incomeRanks": [],
+     "marriageDays": 2555,
+     "preMarried": true,
+     "single": false
+    },
+    "special": {
+     "age": [
+      19,
+      39
+     ],
+     "asset": 34500,
+     "car": 4542,
+     "homeless": "세대",
+     "incomeMax": 70,
+     "incomeRanks": [
+      50,
+      70
+     ],
+     "marriageDays": 2555,
+     "preMarried": true,
+     "single": false
+    }
+   },
+   "youth": {
+    "general": {
+     "age": [
+      19,
+      39
+     ],
+     "asset": 25100,
+     "car": 4542,
+     "homeless": "본인",
+     "incomeMax": null,
+     "incomeRanks": [],
+     "marriageDays": null,
+     "preMarried": false,
+     "single": true
+    },
+    "special": {
+     "age": [
+      19,
+      39
+     ],
+     "asset": 34500,
+     "car": 4542,
+     "homeless": "본인",
+     "incomeMax": 100,
+     "incomeRanks": [
+      50,
+      100
+     ],
+     "marriageDays": null,
+     "preMarried": false,
+     "single": true
+    }
+   }
+  },
+  "types": [
+   {
+    "area": 18.95,
+    "fee": null,
+    "id": "gangbyeon-sky-18a",
+    "prices": {
+     "general": [
+      [
+       54750,
+       242
+      ]
+     ],
+     "special": [
+      [
+       32850,
+       145
+      ]
+     ]
+    },
+    "rooms": 1,
+    "tier": "youth",
+    "units": {
+     "general": 78,
+     "special": 78
+    }
+   }
+  ],
+  "addr": null,
+  "cite": {
+   "rules": "36"
+  },
+  "city": "서울시",
+  "contractPct": 20,
+  "id": "seoul-2026-3-youth-housing",
+  "incomeExtra": 57.9,
+  "notes": [
+   "인터넷 청약만 가능합니다."
+  ],
+  "parking": null,
+  "ratios": [
+   30,
+   50
+  ],
+  "region": null,
+  "schedule": [
+   {
+    "from": "2027-01-25",
+    "key": "apply",
+    "label": "청약 접수",
+    "to": "2027-01-27"
+   },
+   {
+    "from": "2027-02-10",
+    "key": "submit",
+    "label": "서류제출",
+    "to": "2027-02-12"
+   },
+   {
+    "from": "2027-06-14",
+    "key": "contract",
+    "label": "계약체결",
+    "to": "2027-06-16"
+   }
+  ],
+  "short": "2026년 3차 청년안심주택",
+  "station": null,
+  "summary": "2026년 3차 서울시 청년안심주택(공공임대) 입주자 모집공고",
+  "url": "www.i-sh.co.kr/app"
+ },
+ "noticeModel": "gemini-3.5-flash-lite",
+ "defer": {
+  "n": 1,
+  "why": "연결 실패 (ECONNRESET)",
+  "at": "2026-12-30 12:51"
  }
 }
