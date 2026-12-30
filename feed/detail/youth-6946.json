@@ -326,8 +326,8 @@
  },
  "noticeModel": "gemini-3.5-flash-lite",
  "defer": {
-  "n": 2,
-  "why": "연결 실패 (ECONNRESET)",
-  "at": "2026-12-30 18:51"
+  "n": 3,
+  "why": "gemini-3.6-flash: 503 붐빔 · 다음 갱신에",
+  "at": "2026-12-31 00:52"
  }
 }
