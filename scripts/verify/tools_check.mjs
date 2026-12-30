@@ -141,4 +141,7 @@ await t('역 이름·거리 문구 읽기: 출구 · 도보 · 직선거리 · (
   assert.deepEqual(E.nearFrom('[민간임대] 숭곡초교역(예정) 성북펠릭스', '■주택위치 : 서울 성북구 하월곡동 88-222 (4호선 미아사거리역 3번 출구)', { 미아사거리역: [0, 0] }), { n: '미아사거리역', exit: '3', alt: '숭곡초교역' });
   assert.deepEqual(E.nearFrom('효창공원앞역 해링턴', '■교통 : 효창공원앞역 도보 4분, 직선거리 280m', { 효창공원앞역: [0, 0] }), { n: '효창공원앞역', w: 4, m: 280 });
   assert.equal(E.nearFrom('역세권 지역 구역 공고', '역세권 단지', { 건대입구역: [0, 0] }), null); });
+await t('요약 기준: 주거약자형만의 나이는 모두의 나이로 읽지 않음', async () => { const g = l => E.critsOf({ eligibility: l }).c.filter(x => x.k === 'age');
+  assert.deepEqual(g(['만 65세 이상 고령자 또는 장애인']), [{ k: 'age', min: 65, max: null }]);
+  assert.deepEqual(g(['무주택', '주거약자형은 고령자(만 65세 이상)·장애인 추가 자격 필요']), []); assert.deepEqual(g(['만 19세 이상 만 39세 이하', '주거약자형은 만 65세 이상']), [{ k: 'age', min: 19, max: 39 }]); });
 console.log(`${ok}개 모두 OK`);

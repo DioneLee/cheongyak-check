@@ -324,10 +324,10 @@ delete fw.__today;
   ok('(정리) 검사용 공고를 빼고 처음 상태로', fw.eval('state.subs.notices.length') === n0); }
 // 청년 순위·가점 (lib/points.js · 2026-12-29): 원문을 확인한 공고는 AI 가 읽은 값 대신 순위·가점 카드
 { const me0 = JSON.stringify(fw.eval('state.subs.me')), seen0 = JSON.stringify(fw.eval('state.subs.seen')), tab0 = fw.eval('state.subs.tab'), n0 = fw.eval('state.subs.notices.length'), yn = fw.eval('state.subs.notices[0]'), rf4 = fw.fetch, got = [];
-  fw.fetch = async (u, o) => { got.push(String(u)); return /feed\/detail\/sh-315688/.test(String(u)) ? new fw.Response(JSON.stringify({ id: 'x', read: '2026-12-28', target: '청년', eligibility: ['무주택'], notice: { ...yn, name: '잘못 읽은 값', short: '잘못 읽은 값' } })) : rf4(u, o); };
-  fw.eval('setFeed')({ updated: '', source: '', items: [{ ...fi('sh-315688', '2099-01-04'), title: '2026년 3차 청년안심주택(공공임대) 입주자 모집공고', url: 'https://www.i-sh.co.kr/x?seq=315688', detail: true, dv: 'abc555' }] });
+  fw.fetch = async (u, o) => { got.push(String(u)); return /feed\/detail\/sh-315784/.test(String(u)) ? new fw.Response(JSON.stringify({ id: 'x', read: '2026-12-28', target: '청년', eligibility: ['무주택'], notice: { ...yn, name: '잘못 읽은 값', short: '잘못 읽은 값' } })) : rf4(u, o); };
+  fw.eval('setFeed')({ updated: '', source: '', items: [{ ...fi('sh-315784', '2099-01-04'), title: '2026년 3차 청년안심주택(공공임대) 입주자 모집공고', url: 'https://www.i-sh.co.kr/x?seq=315688', detail: true, dv: 'abc555' }] });
   fw.eval(`state.subs.tab = 'youth'; state.subs.me = fillDefaults(subMe(), { a: { birth: '1998-05-01', income: 250 }, yt: { single: true, homeless: true, asset: 3000 } }); render()`);
-  fw.location.hash = 'notices'; await W(120); q('#subFeed [data-diag="sh-315688"]').click(); await W(300);
+  fw.location.hash = 'notices'; await W(120); q('#subFeed [data-diag="sh-315784"]').click(); await W(300);
   const out = () => q('#ptOut').textContent, put = (k, v) => { const e = q(`#ptBox [data-me="${k}"]`); e.value = v; e.dispatchEvent(new fw.Event('input', { bubbles: true })); };
   ok('원문 확인한 공고 → AI 가 읽은 값을 넣지 않고 순위·가점 카드 (PDF 안내는 숨김)', !q('#diagFrom').hidden && !q('#ptBox').hidden && fw.eval('state.subs.notices.length') === n0 && q('#diagFrom .df-next').hidden && q('[data-from-pdf]').hidden);
   ok('부모 정보를 안 넣으면 2순위로 단정하지 않고 필요한 정보를 말함', /3순위는 돼 보이고, 2순위일 수도/.test(out()) && /부모님 구성/.test(out()), out());
@@ -337,22 +337,28 @@ delete fw.__today;
   put('pt.np', '0'); await W(50); ok('부모님이 안 계시면 부모 소득·자산·집 칸을 숨김', qa('[data-pt-par]').length === 3 && qa('[data-pt-par]').every(l => fw.getComputedStyle(l).display === 'none')); put('pt.np', '2');
   fw.eval('state.subs.me.a.income = 900; render()'); ok('월 900만 · 해당 없음 → 기준을 넘어요 (예전 "신청 가능" 오류)', /세 순위 모두 기준을 넘어요/.test(out()) && !/가점/.test(out()), out());
   ok('당첨 가능 같은 말은 없음', !/당첨 (가능|확률)/.test(q('#ptBox').textContent));
-  fw.eval(`state.subs.tab = 'newlywed'; render()`); ok('신혼부부 탭: 가점 칸 대신 청년 안내', q('#ptBox').hidden && !q('#ptOther').hidden);
+  fw.eval(`state.subs.tab = 'newlywed'; render()`); ok('신혼부부 탭: 신혼부부Ⅰ·Ⅱ 판정 + 청년 안내', q('#ptBox').hidden && !q('#ptOther').hidden && !q('#nwOut').hidden && q('#nwOut').querySelectorAll('.pt-items li').length === 2);
   q('#ptOther [data-subtab]').click(); await W(50); ok("'청년으로 보기' → 순위·가점 칸", !q('#ptBox').hidden && fw.eval('state.subs.tab') === 'youth');
   fw.eval('setFeed')({ updated: '', source: '', items: [{ ...fi('sh-315491', '2099-01-04'), title: '2026년 제2차 일반주택형 미리내집 입주자 모집공고', url: 'https://www.i-sh.co.kr/x?seq=315491', detail: true, dv: 'abc666' }] });
   fw.eval(`state.subs.tab = 'newlywed'; state.subs.me = fillDefaults(subMe(), { a: { birth: '1984-05-01', income: 400 }, b: { birth: '1995-01-01', income: 400 }, nw: { married: '2024-12-01', homeless: true, asset: 10000 } }); render()`);
   fw.location.hash = 'notices'; await W(120); q('#subFeed [data-diag="sh-315491"]').click(); await W(300);
   const nwt = () => q('#nwOut').textContent;
-  ok('미리내집: 만 42세 · 맞벌이 월 800만 → 신청 가능해 보여요 · 3순위 (AI 값 안 씀)', !q('#nwOut').hidden && q('#ptBox').hidden && /신청 가능해 보여요/.test(nwt()) && /3순위/.test(nwt()) && /✔ 월소득 2인 맞벌이 기준 1,231\.9만원 이하: 월 800만원/.test(nwt()) && /기준 출처: SH 공고문 원문/.test(nwt()) && fw.eval('state.subs.notices.length') === n0, nwt());
+  ok('미리내집: 만 42세 · 맞벌이 월 800만 → 신청 가능해 보여요 · 3순위 (AI 값 안 씀)', !q('#nwOut').hidden && q('#ptBox').hidden && /신청 가능해 보여요/.test(nwt()) && /3순위/.test(nwt()) && /✔ 월소득 2인 맞벌이 200% 기준 1,231\.9만원 이하: 월 800만원/.test(nwt()) && /기준 출처: SH 공고문 원문/.test(nwt()) && fw.eval('state.subs.notices.length') === n0, nwt());
   fw.eval('state.subs.me.b.income = 0; state.subs.me.a.income = 900; render()'); ok('미리내집: 외벌이 월 900만 → 기준을 넘어 어려워 보임', /어려워 보여요/.test(nwt()) && /외벌이 기준 821\.2만원을 넘어요/.test(nwt()), nwt());
-  { const T = q('#nwOut .sig').dataset.tip; ok('어려워 보여요에 올리면 안 맞는 기준만', /^이 기준에 안 맞아요\n✘ 월소득 2인 외벌이 기준 821\.2만원 이하: 월 900만원$/.test(T), T);
+  { const T = q('#nwOut .sig').dataset.tip; ok('어려워 보여요에 올리면 안 맞는 기준만', /^이 기준에 안 맞아요\n✘ 월소득 2인 외벌이 130% 기준 821\.2만원 이하: 월 900만원$/.test(T), T);
     q('#nwOut .sig').dispatchEvent(new fw.MouseEvent('mouseover', { bubbles: true })); const tp = q('#whyTip'), hov = fw.matchMedia('(hover: hover)').matches, r = tp.getBoundingClientRect();
     ok('마우스를 올리면 말풍선 · 벗어나면 사라짐 · 화면 밖으로 안 나감', !hov || (!tp.hidden && tp.textContent === T && r.left >= 0 && r.right <= fw.innerWidth), `${hov} ${tp.hidden}`);
     d.body.dispatchEvent(new fw.MouseEvent('mouseover', { bubbles: true })); ok('말풍선 닫힘', tp.hidden); }
   fw.eval(`state.subs.tab = 'youth'; render()`); ok('미리내집: 청년 탭이면 신혼부부 대상 안내', q('#nwOut').hidden && !q('#nwOther').hidden);
-  ok('미리내집 목록: 자산 한도는 자녀에 따라 달라 조건부로 읽음 · 다른 공고는 그대로', (() => { const f = id => { fw.eval('setFeed')({ updated: '', source: '', items: [{ ...fi(id, '2099-01-04'), title: '[SH] 자산 공고', cr: { c: [{ k: 'asset', max: 36200 }], x: 0 } }] }); return fw.eval('subFeed').items[0].cr.c[0].cond; }; return f('sh-315491') === true && f('sh-zz') === undefined; })());
+  { const FD = (id, cr) => { fw.eval('setFeed')({ updated: '', source: '', items: [{ ...fi(id, '2099-01-04'), title: '[SH] 장기전세 공고', url: 'https://www.i-sh.co.kr/x?seq=1', cr }] }); }, age65 = { c: [{ k: 'age', min: 65, max: null }], x: 0 };
+    fw.eval(`state.subs.tab = 'newlywed'; state.subs.wizard.done = true; state.subs.me = fillDefaults(subMe(), { a: { birth: '1994-05-01', income: 500 }, b: { birth: '1994-05-01', income: 500 }, live: { city: '서울' }, nw: { married: '2024-12-01', homeless: true, asset: 10000 } }); render()`); fw.location.hash = 'notices'; await W(120);
+    FD('sh-zz', age65); await W(80); const z = q('#subFeed .jb')?.textContent; FD('sh-315160', age65); await W(80); const b = q('#subFeed .jb');
+    ok('목록 배지: 원문 표가 있는 공고는 카드와 같은 판정 (미리내집이 65세 이상만으로 나오던 오류)', z === '어려워 보임' && b?.textContent === '기본 조건 맞아 보임' && /원문과 맞춰 본/.test(q('#subFeed .fwhy').textContent), `${z} / ${b?.textContent}`);
+    fw.eval(`state.subs.tab = 'youth'; state.subs.me = fillDefaults(subMe(), { a: { birth: '1980-05-01', income: 500 }, live: { city: '서울' }, yt: { homeless: true, asset: 3000 } })`); FD('sh-315155', null); await W(80); q('#subFeed [data-diag]').click(); await W(300);
+    const L = [...d.querySelectorAll('#nwOut .pt-items li')].map(x => x.textContent); ok('장기전세: 혼자 신청(청년 탭 · 만 46세)도 면적별로 판정', !q('#nwOut').hidden && L.length === 2 && /어려워 보임/.test(L[0]) && /가능해 보임/.test(L[1]), L.join(' | '));
+    ok('AI 공고에 신혼부부 나이 기준이 없으면 39세로 지어내지 않음 · 청년은 19~39 그대로', (() => { const n = fw.eval('normNotice')({ ...yn, rules: { newlywed: { general: { ...yn.rules.newlywed.general, age: undefined } }, youth: { general: { age: undefined } } } }); return n.rules.newlywed.general.age === null && n.rules.youth.general.age[1] === 39; })()); }
   ok('부모 정보·가점 입력은 어디에도 보내지 않음', !got.some(u => /500|20000|benefit|parents/.test(u)), got.join());
-  ok('저장된 옛 AI 값(sh-315688)은 불러올 때 뺌 · 다른 공고는 그대로', JSON.stringify(fw.eval('migrate')({ subs: { notices: [{ ...yn, id: 'sh-315688', src: 'ai' }, { ...yn, id: 'sh-315491', src: 'ai' }, yn] } }).subs.notices.map(n => n.id)) === JSON.stringify([yn.id]));
+  ok('저장된 옛 AI 값(sh-315784)은 불러올 때 뺌 · 다른 공고는 그대로', JSON.stringify(fw.eval('migrate')({ subs: { notices: [{ ...yn, id: 'sh-315784', src: 'ai' }, { ...yn, id: 'sh-315491', src: 'ai' }, yn] } }).subs.notices.map(n => n.id)) === JSON.stringify([yn.id]));
   fw.fetch = rf4; fw.eval(`state.subs.me = ${me0}; state.subs.seen = ${seen0}; state.subs.tab = '${tab0}'; diagFrom = null; fillMe(); render()`); fw.location.hash = 'notices'; await W(120); }
 // AI 공고 PDF 읽기 (가짜 Worker 응답)
 const yong = await (await fetch('samples/notice_yongsan.json')).json(), calls = [];

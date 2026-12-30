@@ -4,11 +4,11 @@ import { createRequire } from 'node:module';
 const P = createRequire(import.meta.url)('../../lib/points.js');
 const me = (o = {}, pt = {}, yt = {}) => ({ a: { birth: '1998-05-01', income: 250 }, b: {}, hasCar: false, car: null, nw: { pre: false, married: '' }, ...o,
   yt: { appl: 'a', single: true, homeless: true, house: 'alone', parents: 500, asset: 3000, ...yt }, pt: { basic: 'none', np: '2', asset: 20000, house: 'none', dis: 'none', cnt: 24, ...pt } });
-const c = (...a) => P.calc(me(...a), 'sh-315688');
+const c = (...a) => P.calc(me(...a), 'sh-315784');
 let n = 0; const t = (name, f) => { f(); n++; console.log('OK', name); };
 const inc = v => ({ a: { birth: '1998-05-01', income: v } });
 
-t('원문을 확인한 공고 두 개만', () => { assert.ok(P.has('sh-315686') && P.has('sh-315688')); assert.ok(!P.has('sh-315491') && !P.has('toString')); });
+t('원문을 확인한 공고 두 개만', () => { assert.ok(P.has('sh-315686') && P.has('sh-315784')); assert.ok(!P.has('sh-315491') && !P.has('toString')); });
 t('설계 예: 본인 250 · 부모 500 · 부모 무주택 · 24회 → 2순위 5점', () => { const r = c(); assert.deepEqual([r.st, r.rank, r.score, r.hi, r.need.length], ['ok', 2, 5, 5, 0]); });
 t('1순위: 수급·한부모 3점 · 차상위 0점 · 소득·자산은 안 봄', () => { const big = [inc(900), {}, { asset: 90000 }];
   for (const [b, s] of [['benefit', 8], ['single', 8], ['near', 5]]) { const r = c(big[0], { basic: b }, big[2]); assert.deepEqual([r.rank, r.score], [1, s]); } });
@@ -50,8 +50,47 @@ t('신혼: 순위 — 7년 경계 · 예비 · 태아 · 자녀', () => { const 
 t('신혼: 집 있음 → 어려움 · 모르는 값 → 확인 필요', () => { assert.equal(fam(300, 0, { homeless: false }).st, 'no'); for (const r of [fam(null, 300), fam(300, 0, { asset: null }), fam(300, 0, { married: '' }), fam(300, 0, { homeless: null })]) assert.equal(r.st, 'chk'); });
 t('이유(checks)와 결론이 어긋나지 않음', () => {
   for (const r of [fam(400, 400), fam(900, 0), fam(300, 0, { asset: 38000, kids: 1 }), fam(300, 0, { asset: 39601, kids: 1 }), fam(null, 1), fam(300, 0, { homeless: false }), fam(300, 0, { married: '' }), fam(300, 0, { asset: null })]) {
-    const oks = r.checks.map(x => x.ok); assert.equal(r.st, oks.includes(false) ? 'no' : oks.includes(null) ? 'chk' : 'ok'); assert.equal(r.checks.length, 5); }
+    const oks = r.checks.map(x => x.ok); assert.equal(r.st, oks.includes(false) ? 'no' : oks.includes(null) ? 'chk' : 'ok'); }
   const g = (r, k) => r.checks.filter(x => x.t.startsWith(k)).every(x => x.ok === true);
   assert.ok(g(c(), '2순위') && !c().checks.some(x => x.t.startsWith('3순위'))); const r3 = c({}, { asset: 90000 }); assert.ok(g(r3, '3순위') && !g(r3, '2순위'));
   assert.ok(!c({}, { basic: 'near' }).checks.some(x => x.t.startsWith('2순위'))); assert.equal(c({}, {}, { homeless: false }).checks.at(-1).ok, false); });
+// 2026-12-30 공공 공고 원문 대조: 원문 표의 금액(원)을 그대로 옮긴 것
+const won = (pct, add, from, a) => a.forEach((v, i) => v && assert.equal(Math.round(P.limit(pct, from + i, add) * 1e4), v, `${pct}% ${from + i}인`));
+t('원문 소득표와 계산식이 원 단위까지 같음 (장기전세 52차 · 미리내집 9차 — 가산 없음)', () => {
+  won(70, false, 2, [4106389, 5717900, 6161541, 6528890]); won(105, false, 1, [4004031, 6159584, 8576850, 9242312, 9793334, 10401576]); won(115, false, 2, [6746211, 9393693, 10122532, 10726033, 11392202]);
+  won(125, false, 3, [10210536, 11002753, 11658731, 12382829]); won(140, false, 2, [8212778, 11435801, 12323083, 13057779, 13868768]); won(150, false, 1, [5720045, 8799405, 12252644, 13203303, 13990478, 14859395]);
+  won(160, false, 2, [9386032, 13069486, 14083523, 14923176, 15850021]); won(170, false, 3, [13886329, 14963743, 15855875, 16840647]); won(200, false, 2, [11732540, 16336858, 17604404, 18653970, 19812526]);
+  won(120, false, 2, [7039524, 9802115, 10562642, 11192382]); won(180, false, 2, [10559286, 14703172, 15843964, 16788573]); });
+t('원문 소득표 (행복주택 3차 · 동작구 · 청년안심주택 — 1인 20%p · 2인 10%p 가산)', () => {
+  won(100, true, 1, [4576036, 6452897, 8168429, 8802202, 9326985]); won(110, true, 2, [7039524, 8985272, 9682422, 10259684]); won(120, true, 2, [7626151, 9802115, 10562642, 11192382]);
+  won(130, true, 2, [8212778, 10618958, 11442863, 12125081]); won(140, true, 4, [12323083, 13057779]); won(50, true, 1, [2669354, 3519762, 4084215, 4401101, 4663493]); won(70, true, 1, [3432027, 4693016, 5717900, 6161541, 6528890]);
+  won(90, true, 2, [5866270, 7351586, 7921982, 8394287]); won(80, true, 2, [5279643, 6534743, 7041762, 7461588]); won(200, true, 2, [12319167, 16336858, 17604404, 18653970]); });
+const F = (id, a, b, nw = {}, o = {}) => P.family({ a: { birth: '1994-05-01', income: a }, b: { income: b, birth: '1994-05-01' }, hasCar: false, live: { city: '서울' }, work: {}, ...o, nw: { appl: 'a', pre: false, married: '2024-12-01', homeless: true, kids: 0, fetus: false, others: 0, asset: 10000, ...nw }, yt: {} }, id);
+const Y = (id, inc, yt = {}, o = {}) => P.family({ a: { birth: '1998-05-01', income: inc }, b: {}, hasCar: false, live: { city: '서울' }, work: {}, nw: {}, ...o, yt: { appl: 'a', single: true, homeless: true, house: 'alone', asset: 3000, ...yt } }, id, 'youth');
+const pl = r => r.plans.map(x => x.st);
+t('미리내집 9차: 맞벌이 180·200% · 7년 넘으면 안 됨 · 서울 거주 · 나이 제한 없음(65세 오판 재발 방지)', () => { const id = 'sh-315160';
+  assert.deepEqual(pl(F(id, 500, 500)), ['ok', 'ok']); assert.deepEqual(pl(F(id, 550, 550)), ['no', 'ok']); assert.equal(F(id, 600, 600).st, 'no'); assert.deepEqual(pl(F(id, 800, 0)), ['no', 'ok']);
+  assert.equal(F(id, 300, 0, { married: '2019-12-21' }).st, 'no'); assert.equal(F(id, 300, 0, { married: '2019-12-22' }).st, 'ok'); assert.equal(F(id, 300, 0, {}, { live: { city: '경기' } }).st, 'no'); assert.equal(F(id, 300, 0, {}, { live: { city: '' } }).st, 'chk');
+  assert.equal(F(id, 300, 0, { asset: 66201 }).st, 'no'); assert.equal(F(id, 300, 0, { asset: 72800, kids: 1 }).st, 'chk'); assert.equal(F(id, 300, 0, { asset: 72800, kids: 1, fetus: true }).st, 'ok'); assert.ok(!F(id, 1, 1).checks.some(c => /나이/.test(c.t))); });
+t('행복주택 3차 신혼: 100 · 맞벌이 120% + 자녀 10·20%p · 6세 이하 자녀면 7년 넘어도', () => { const id = 'sh-315316';
+  assert.equal(F(id, 645, 0).st, 'ok'); assert.equal(F(id, 646, 0).st, 'no'); assert.equal(F(id, 400, 362).st, 'ok'); assert.equal(F(id, 400, 363).st, 'no');
+  assert.equal(F(id, 898, 0, { kids: 1 }).st, 'chk'); assert.equal(F(id, 898, 0, { kids: 1, fetus: true }).st, 'ok'); assert.equal(F(id, 1061, 0, { kids: 1 }).st, 'no'); assert.equal(F(id, 600, 461, { kids: 1, fetus: true }).st, 'ok');
+  assert.equal(F(id, 300, 0, { married: '2016-01-01' }).st, 'no'); assert.equal(F(id, 300, 0, { married: '2016-01-01', kids: 1 }).st, 'chk'); assert.equal(F(id, 300, 0, { asset: 20000 }).st, 'ok'); });
+t('행복주택 3차 청년: 가족과 살아도 본인 소득만 · 40세 이상은 사회초년생 확인', () => { const id = 'sh-315316';
+  assert.equal(Y(id, 457.6).st, 'ok'); assert.equal(Y(id, 457.7).st, 'no'); assert.equal(Y(id, 300, { house: 'family', hh: 4, hhIncome: 2000 }).st, 'ok'); assert.equal(Y(id, 300, { asset: 25101 }).st, 'no');
+  assert.equal(Y(id, 300, {}, { a: { birth: '1980-01-01', income: 300 } }).st, 'chk'); assert.equal(Y(id, 300, { single: false }).st, 'no'); });
+t('장기전세 52차: 혼자도 · 7년 넘은 부부도 · 면적별 소득 · 자녀 가산은 외벌이만', () => { const id = 'sh-315155';
+  assert.deepEqual(pl(Y(id, 400)), ['ok', 'ok']); assert.deepEqual(pl(Y(id, 500)), ['no', 'ok']); assert.equal(Y(id, 573).st, 'no'); assert.equal(Y(id, 100, { house: 'family', hh: 3, hhIncome: 800 }).st, 'chk');
+  assert.deepEqual(pl(F(id, 410, 411, { married: '2005-01-01' })), ['ok', 'ok']); assert.deepEqual(pl(F(id, 939, 0, { kids: 1, fetus: true })), ['ok', 'ok']); assert.deepEqual(pl(F(id, 939, 0, { kids: 1 })), ['chk', 'ok']); assert.deepEqual(pl(F(id, 900, 245, { kids: 1, fetus: true })), ['no', 'ok']); });
+t('동작구: 2인 469.3만 · 자산은 소득 50% 이하에게만', () => { const id = 'sh-314821';
+  assert.equal(F(id, 469, 0).st, 'ok'); assert.equal(F(id, 470, 0).st, 'no'); assert.equal(F(id, 400, 0, { asset: 60000 }).st, 'ok'); assert.equal(F(id, 300, 0, { asset: 24500 }).st, 'ok'); assert.equal(F(id, 300, 0, { asset: 24501 }).st, 'no'); });
+t('청년안심주택 3차 신혼: Ⅰ 70·90% · Ⅱ 130·200% · 임대료 단계 · 39세까지', () => { const id = 'sh-315784';
+  const r = F(id, 469, 0); assert.deepEqual(pl(r), ['ok', 'ok']); assert.deepEqual(r.plans.map(x => x.rent.match(/\d+%/)[0]), ['50%', '60%']); assert.deepEqual(pl(F(id, 470, 0)), ['no', 'ok']); assert.deepEqual(pl(F(id, 300, 286)), ['ok', 'ok']);
+  assert.deepEqual(pl(F(id, 300, 0, { married: '2016-01-01' })), ['no', 'ok']); assert.deepEqual(pl(F(id, 300, 0, { asset: 36000 })), ['no', 'ok']); assert.equal(F(id, 300, 0, {}, { a: { birth: '1986-12-28', income: 300 } }).st, 'no'); });
+t('사회주택: 표는 3인까지 · 서울 직장이면 가능', () => { assert.equal(F('sh-315392', 703, 0).st, 'ok'); assert.equal(F('sh-315392', 704, 0).st, 'no'); assert.equal(F('sh-315262', 658, 0).st, 'no'); assert.equal(F('sh-315262', 300, 0, { kids: 2 }).st, 'chk');
+  assert.equal(F('sh-315262', 300, 0, {}, { live: { city: '경기' }, work: { city: '서울' } }).st, 'ok'); });
+t('모든 공고: 안 맞는 조건이 있으면 이유 문장이 있고, 확인 필요면 필요한 정보가 있음', () => { let k = 0;
+  for (const id of ['sh-315491', 'sh-315784', 'sh-315160', 'sh-315316', 'sh-315155', 'sh-314821', 'sh-315392', 'sh-315262']) for (const a of [null, 200, 480, 700, 1500]) for (const kids of [0, 1, 3]) for (const asset of [null, 20000, 38000, 90000]) for (const married of ['', '2010-01-01', '2024-01-01']) {
+    const r = F(id, a, 100, { kids, asset, married }); k++; assert.ok(['ok', 'chk', 'no'].includes(r.st)); if (r.st === 'no') assert.ok(r.no.length && r.no.every(Boolean)); else assert.equal(r.no.length, 0); assert.equal(r.need.length > 0, r.st === 'chk', id + JSON.stringify(r)); assert.ok(!/undefined|NaN|null/.test(JSON.stringify([r.checks.map(c => [c.t, c.v]), r.no, r.need.map(x => x.t)]))); }
+  assert.equal(k, 1440); });
 console.log(`${n}개 모두 OK`);

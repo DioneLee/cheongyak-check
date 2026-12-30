@@ -78,7 +78,7 @@ export function critsOf(detail) {
   if (!detail || detail.source === 'api') return null;
   const lines = [...(detail.eligibility || []), detail.target].filter(Boolean), all = [...lines, detail.income, detail.asset, detail.car].filter(Boolean).join('\n'), c = [], used = new Set();
   // 나이 (자녀 나이 줄은 빼고)
-  for (const l of lines) { if (/자녀/.test(l)) continue;
+  for (const l of lines) { if (/자녀|주거약자/.test(l)) continue;
     const m = l.match(/만\s*(\d{1,2})\s*세\s*(?:이상)?\s*(?:[~∼\-]|부터)?\s*(?:만\s*)?(\d{1,2})\s*세\s*(?:이하|까지)/) || l.match(/만\s*(\d{1,2})\s*[~∼]\s*(\d{1,2})\s*세/);
     if (m) { c.push({ k: 'age', min: +m[1], max: +m[2] }); used.add(l); break; }
     const n = l.match(/만\s*(\d{1,2})\s*세\s*이상/); if (n) { c.push({ k: 'age', min: +n[1], max: null }); used.add(l); break; } }

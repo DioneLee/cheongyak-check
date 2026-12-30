@@ -51,7 +51,7 @@ const until = async (f, ms = 15000) => { for (let i = 0; i < ms / 200; i++) { if
     // 탭 바꿔도 지도 유지 · 진단 마친 상태 → 기본 조건 맞아 보임만
     q('#subFeed [data-fview="map"]').click(); await W(400);
     fw.eval("state.subs.wizard.done = true; state.subs.me = demoMe(state.subs.tab); renderFeed()"); await W(400);
-    const okN = fw.eval(`(() => { const t = todayYmd(); return subFeed.items.filter(i => i.region.startsWith('서울') && phaseOf(i, t) === feedTab && FeedTools.judge(state.subs.me, i.cr, { tier: state.subs.tab, today: t, seen: state.subs.seen || {} }).st === 'ok').filter(i => GU_XY[guOf(i)]).length; })()`);
+    const okN = fw.eval(`(() => { const t = todayYmd(); return subFeed.items.filter(i => i.region.startsWith('서울') && phaseOf(i, t) === feedTab && judgeFeed(i.id, state.subs.me, i.cr, { tier: state.subs.tab, today: t, seen: state.subs.seen || {} }).st === 'ok').filter(i => GU_XY[guOf(i)]).length; })()`);
     m.view(m.center(), 11); await W(600);
     const cb = q('#subFeed [data-mapok]'); cb.click(); await W(800);
     ok(`${w} ${eng}: 맞아 보임만 → 동그라미 숫자 합 ${okN}`, num('#feedMap .mgu') === okN && /맞아 보임만 \(\d+건\)/.test(q('#subFeed .mapok').textContent), `${num('#feedMap .mgu')} · ${q('#subFeed .mapok').textContent}`);

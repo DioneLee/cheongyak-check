@@ -110,7 +110,7 @@ def crits_of(detail):
     if not detail or detail.get('source') == 'api': return None
     lines = [x for x in [*(detail.get('eligibility') or []), detail.get('target')] if truthy(x)]; c = []; used = set()
     for l in lines:   # 나이 (자녀 나이 줄은 빼고)
-        if re.search('자녀', l): continue
+        if re.search('자녀|주거약자', l): continue
         m = re.search(r'만\s*([0-9]{1,2})\s*세\s*(?:이상)?\s*(?:[~∼\-]|부터)?\s*(?:만\s*)?([0-9]{1,2})\s*세\s*(?:이하|까지)', l) or re.search(r'만\s*([0-9]{1,2})\s*[~∼]\s*([0-9]{1,2})\s*세', l)
         if m: c.append({'k': 'age', 'min': int(m[1]), 'max': int(m[2])}); used.add(l); break
         n = re.search(r'만\s*([0-9]{1,2})\s*세\s*이상', l)
