@@ -117,4 +117,11 @@ t('모든 공고: 안 맞는 조건이 있으면 이유 문장이 있고, 확인
 t('청년안심 게시판의 같은 공고(youth-6946)는 SH 원문 표와 같은 판정', () => { const id = 'youth-6946';
   assert.ok(P.has(id) && P.couple(id) && P.known(id)); assert.deepEqual(P.calc(me(), id), c());
   assert.deepEqual(F(id, 300, 0, { asset: 36000 }), F('sh-315784', 300, 0, { asset: 36000 })); });
+t('청년안심 민간 일반공급(youth-6963): 소득·자산을 안 봄 · 청년은 본인 무주택 · 차 4,542 · 혼인 2,555일', () => { const id = 'youth-6963';
+  assert.ok(P.known(id) && P.couple(id) && P.solo(id) && !P.has(id));
+  assert.equal(F(id, 9000, 9000, { asset: null }).st, 'ok'); assert.equal(F(id, null, null, { asset: 900000 }).st, 'ok');
+  assert.equal(F(id, 1, 1, { married: '2020-01-02' }).st, 'ok'); assert.equal(F(id, 1, 1, { married: '2020-01-01' }).st, 'no'); assert.equal(F(id, 1, 1, { homeless: false }).st, 'no');
+  const Y = (o, yt) => P.family(me(o, {}, yt), id, 'youth'); assert.equal(Y(inc(9000), { asset: 900000, house: 'family', homeless: true }).st, 'ok');
+  assert.equal(Y({}, { homeless: false }).st, 'no'); assert.equal(Y({}, { single: false }).st, 'no'); assert.equal(Y({ hasCar: true, car: 4543 }).st, 'no');
+  assert.equal(Y({ a: { birth: '1987-01-01' } }).st, 'ok'); assert.equal(Y({ a: { birth: '1986-12-31' } }).st, 'no'); });
 console.log(`${n}개 모두 OK`);
