@@ -114,4 +114,7 @@ t('모든 공고: 안 맞는 조건이 있으면 이유 문장이 있고, 확인
   for (const id of ['sh-315491', 'sh-315784', 'sh-315160', 'sh-315316', 'sh-315155', 'sh-314821', 'sh-315392', 'sh-315262']) for (const a of [null, 200, 480, 700, 1500]) for (const kids of [0, 1, 3]) for (const asset of [null, 20000, 38000, 90000]) for (const married of ['', '2010-01-01', '2024-01-01']) {
     const r = F(id, a, 100, { kids, asset, married }); k++; assert.ok(['ok', 'chk', 'no'].includes(r.st)); if (r.st === 'no') assert.ok(r.no.length && r.no.every(Boolean)); else assert.equal(r.no.length, 0); assert.equal(r.need.length > 0, r.st === 'chk', id + JSON.stringify(r)); assert.ok(!/undefined|NaN|null/.test(JSON.stringify([r.checks.map(c => [c.t, c.v]), r.no, r.need.map(x => x.t)]))); }
   assert.equal(k, 1440); });
+t('청년안심 게시판의 같은 공고(youth-6946)는 SH 원문 표와 같은 판정', () => { const id = 'youth-6946';
+  assert.ok(P.has(id) && P.couple(id) && P.known(id)); assert.deepEqual(P.calc(me(), id), c());
+  assert.deepEqual(F(id, 300, 0, { asset: 36000 }), F('sh-315784', 300, 0, { asset: 36000 })); });
 console.log(`${n}개 모두 OK`);
