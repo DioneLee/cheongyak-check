@@ -293,6 +293,12 @@ def test_read_sources_order_and_isolation():   # 끝난 순서가 아니라 목�
     raw, bad = F.read_sources([('A', slow), ('B', boom), ('C', fast)])
     assert [i['feedId'] for i in raw] == ['a', 'c', 'd'] and bad == ['B: SH 게시판: HTTP 500 serviceKey=***']
 
+def test_rank_dates_merge():   # 순위별 접수일이 있는 SH 공고와 마이홈의 같은 공고(1순위 날짜만)는 하나로
+    rk = [{'l': '1순위', 'from': '2027-01-14', 'to': '2027-01-15', 'time': ''}, {'l': '2순위', 'from': '2027-01-18', 'to': '2027-01-18', 'time': ''}]; b = {'title': '제52차 장기전세주택 입주자 모집공고', 'region': '서울', 'posted': '2026-12-21', 'from': '2027-01-14'}
+    raw = [{'feedId': 'myhome-1', 'org': 'SH', **b, 'to': '2027-01-15'}, {'feedId': 'sh-1', 'org': 'SH', **b, 'to': '2027-01-18', 'rk': rk}]; r = F.build_feed(raw, today='2027-01-16')['items']
+    assert [(i['id'], i['to'], i['rk']) for i in r] == [('sh-1', '2027-01-18', rk)]
+    assert F.build_feed([], today='2027-01-20', prev=r)['items'][0]['rk'] == rk and 'rk' not in F.build_feed([{**raw[0]}], today='2027-01-10')['items'][0]
+
 def test_sched_due_and_fill(tmp_path):   # 날짜 없는 공고(SH): 상세 일정 → from/to · feed_check.mjs 와 같은 표 · 2026-12-21 보증금지원형
     for sch, posted, want in json.loads((Path(__file__).parent / 'sched_due_cases.json').read_text('utf-8')): assert F.sched_due(sch, posted) == want, sch
     (tmp_path / 'sh-1.json').write_text(json.dumps({'schedule': [{'label': '서류접수', 'date': '26.12.14~26.12.15'}]}), 'utf-8')

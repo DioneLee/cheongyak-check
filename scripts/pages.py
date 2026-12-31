@@ -18,6 +18,7 @@ def T(v): return 'null' if v is None else js_str(v)   # 템플릿 문자열 `${v
 def esc(s): return re.sub(r'[&<>"\']', lambda m: ESC[m.group()], js_str(s))
 def dot(d): return (d if truthy(d) else '').replace('-', '.')
 def period(i):
+    if i.get('rk'): return ' · '.join(f"{r['l']} {dot(r['from'])}{' ~ ' + dot(r['to']) if r['to'] != r['from'] else ''}" for r in i['rk'])   # 순위별 접수일
     if truthy(i.get('startOnly')): return f"청약신청일 {dot(i.get('to'))}"
     if truthy(i.get('from')) and truthy(i.get('to')): return f"{dot(i['from'])} ~ {dot(i['to'])}"
     return f"~ {dot(i['to'])}" if truthy(i.get('to')) else '공고 원문에서 확인'

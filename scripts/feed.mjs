@@ -161,7 +161,14 @@ export function parseDue(text, start = '') {
 // SH 게시판처럼 목록에 날짜가 없는 공고: 상세 파일의 첫 '접수·신청' 일정으로 from/to 를 채운다 (Python feed.py sched_due·fill_due 와 같음)
 const DUE_LABEL = /접수|신청/, NOT_DUE = /발표|계약|제출|당첨/;
 export function schedDue(schedule, posted = '') {
-  const s = (schedule || []).find(x => x && typeof x === 'object' && DUE_LABEL.test(String(x.label ?? '')) && !NOT_DUE.test(String(x.label ?? ''))); if (!s) return null;
+  const L = (Array.isArray(schedule) ? schedule : []).filter(x => x && typeof x === 'object' && DUE_LABEL.test(String(x.label ?? '')) && !NOT_DUE.test(String(x.label ?? ''))); if (!L.length) return null;
+  const one = dueLine(L[0], posted); if (!one || !String(L[0].label).includes('순위')) return one;
+  // 순위마다 접수일이 다른 공고 (장기전세 52차 · 2026-12-31): 마감은 마지막 순위 · 순위별 날짜는 rk
+  const rk = L.filter(x => String(x.label).includes('순위')).map(x => ({ l: String(x.label).replace(/\s*(?:인터넷|청약|신청|접수|기간|일정)/g, '').trim(), d: dueLine(x, posted) })).filter(x => x.d).map(({ l, d }) => ({ l, ...d }));
+  if (new Set(rk.map(r => r.from + r.to)).size < 2) return one;
+  const last = rk.reduce((m, r) => r.to > m.to ? r : m); return { from: rk.map(r => r.from).sort()[0], to: last.to, time: last.time, rk };
+}
+function dueLine(s, posted) {
   const line = String(s.date ?? ''); let y = /^\d{4}/.test(posted) ? +posted.slice(0, 4) : null, pm = 0; const out = [];
   for (const m of line.matchAll(/(?<!\d)(?:(\d{4}|\d{2})\s*\.\s*)?(\d{1,2})\s*\.\s*(\d{1,2})(?!\d)/g)) {
     const mo = +m[2], d = +m[3];
@@ -233,14 +240,14 @@ export function normTitle(t = '') {
 export function buildFeed(raw, today = todayKst(), prev = []) {   // today: 검사에서 날짜 고정 · prev: 이전 notices.json 의 items
   const rank = i => ({ lh: 0, sh: 1, youth: 1, myhome: 2, elyes: 3 })[i.feedId.split('-')[0]] ?? 9, groups = [];
   for (const it of [...raw].sort((a, b) => rank(a) - rank(b))) {
-    const key = normTitle(it.title), g = groups.find(x => x.key === key && (!x.item.to || !it.to || x.item.to === it.to));
+    const key = normTitle(it.title), g = groups.find(x => x.key === key && (!x.item.to || !it.to || x.item.to === it.to || (x.item.rk && x.item.from === it.from)));
     if (!g) { groups.push({ key, item: { ...it } }); continue; }
-    for (const f of ['region', 'kind', 'posted', 'from', 'to', 'time', 'url']) if (!g.item[f] && it[f]) g.item[f] = it[f];
+    for (const f of ['region', 'kind', 'posted', 'from', 'to', 'time', 'url', 'rk']) if (!g.item[f] && it[f]) g.item[f] = it[f];
     if (g.item.region && it.region && it.region.length > g.item.region.length && it.region.startsWith(g.item.region)) g.item.region = it.region;
   }
   const cutoff = new Date(Date.parse(today) - NO_PERIOD_DAYS * 864e5).toISOString().slice(0, 10), done = new Date(Date.parse(today) - DONE_KEEP_DAYS * 864e5).toISOString().slice(0, 10), so = new Date(Date.parse(today) - START_ONLY_DAYS * 864e5).toISOString().slice(0, 10);
   let items = groups.map(g => g.item).filter(i => i.region.startsWith('서울') && (i.to ? i.to >= (i.startOnly ? so : done) : i.posted && i.posted >= cutoff))   // 서울 공고만 · 마감 지난 것은 30일까지 (완료 탭)
-    .map(i => ({ id: i.feedId, org: i.org, title: i.title, region: i.region || '', kind: i.kind || '', posted: i.posted || '', from: i.from || '', to: i.to || '', url: httpUrl(i.url), time: i.time || '', startOnly: !!i.startOnly, direct: !!i.direct, closed: !!i.closed, danji: i.danji || '', sch: i.sch || [], detail: false, dv: '', ev: [], cr: null, ty: [], st: null }))   // dv: 상세 파일 내용 해시 (사이트가 ?v= 로 붙여 예전 캐시를 피함)   // time: 마감 시각 · startOnly: to 가 사실은 시작일(마감일 모름)   // detail: feed/detail/{id}.json 이 있으면 true (addDetails);
+    .map(i => ({ id: i.feedId, org: i.org, title: i.title, region: i.region || '', kind: i.kind || '', posted: i.posted || '', from: i.from || '', to: i.to || '', url: httpUrl(i.url), time: i.time || '', startOnly: !!i.startOnly, direct: !!i.direct, closed: !!i.closed, danji: i.danji || '', sch: i.sch || [], detail: false, dv: '', ev: [], cr: null, ty: [], st: null, ...(i.rk ? { rk: i.rk } : {}) }))   // dv: 상세 파일 내용 해시 (사이트가 ?v= 로 붙여 예전 캐시를 피함)   // time: 마감 시각 · startOnly: to 가 사실은 시작일(마감일 모름)   // detail: feed/detail/{id}.json 이 있으면 true (addDetails);
   items = items.concat(carry(items, prev, done)).sort((a, b) => (a.to || '9999').localeCompare(b.to || '9999') || b.posted.localeCompare(a.posted));
   // 정정공고: 제목에 정정·변경·재공고가 있고 같은 기관·같은 단지(정정 글자를 뺀 이름)의 더 예전 공고가 있으면 예전 것은 숨긴다 (사이트는 새 공고에 '정정공고' 배지)
   const gone = new Set();
@@ -257,7 +264,7 @@ export function carry(items, prev, done) {
     if (!p || typeof p !== 'object' || ids.has(p.id) || names.has(normTitle(p.title || ''))) continue;
     if (!p.to || p.startOnly || p.to < done || !(p.region || '').startsWith('서울')) continue;
     out.push({ ...Object.fromEntries(['id', 'org', 'title', 'region', 'kind', 'posted', 'from', 'to', 'url', 'time'].map(k => [k, p[k] || ''])), startOnly: false, direct: !!p.direct, closed: !!p.closed,
-      danji: p.danji || '', sch: p.sch || [], detail: false, dv: '', ev: [], cr: null, ty: [], st: null });   // 모양은 buildFeed 결과와 같게 (상세·역 등은 뒤 단계가 다시 채움)
+      danji: p.danji || '', sch: p.sch || [], detail: false, dv: '', ev: [], cr: null, ty: [], st: null, ...(p.rk ? { rk: p.rk } : {}) });   // 모양은 buildFeed 결과와 같게 (상세·역 등은 뒤 단계가 다시 채움)
     ids.add(p.id);
   }
   return out;

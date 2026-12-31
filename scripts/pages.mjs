@@ -11,7 +11,7 @@ import { INCOME_TABLE } from './detail.mjs';
 const ORG = { 청년안심: '청년안심주택' };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const dot = d => (d || '').replaceAll('-', '.');
-const period = i => i.startOnly ? `청약신청일 ${dot(i.to)}` : i.from && i.to ? `${dot(i.from)} ~ ${dot(i.to)}` : i.to ? `~ ${dot(i.to)}` : '공고 원문에서 확인';
+const period = i => i.rk ? i.rk.map(r => `${r.l} ${dot(r.from)}${r.to !== r.from ? ` ~ ${dot(r.to)}` : ''}`).join(' · ') : i.startOnly ? `청약신청일 ${dot(i.to)}` : i.from && i.to ? `${dot(i.from)} ~ ${dot(i.to)}` : i.to ? `~ ${dot(i.to)}` : '공고 원문에서 확인';
 const org = i => i.direct ? `${i.org} (단지 직접 모집)` : ORG[i.org] || i.org;
 const desc = (i, d) => (d?.easy ? `${d.easy.summary} ${d.easy.who}` : `${i.region} ${i.kind} · 접수 ${period(i)} · ${d?.target || org(i)}`).slice(0, 160);
 const list = a => a?.length ? `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';

@@ -36,7 +36,8 @@ const kindOf = l => /발표/.test(l) ? 'announce' : /계약/.test(l) ? 'contract
 export function eventsFor(item, detail) {
   const ev = [], year = +(item.posted || item.from || item.to || '').slice(0, 4) || new Date().getFullYear();
   const fromItem = !!item.to && !item.startOnly;
-  if (fromItem) { if (item.from && item.from !== item.to) ev.push({ k: 'start', l: '청약 시작', d: item.from }); ev.push({ k: 'end', l: '청약 마감', d: item.to, ...(item.time ? { t: item.time } : {}) }); }
+  if (fromItem && item.rk) for (const r of item.rk) { if (r.from !== r.to) ev.push({ k: 'start', l: `${r.l} 청약 시작`, d: r.from, r: r.l }); ev.push({ k: 'end', l: `${r.l} 청약 마감`, d: r.to, ...(r.time ? { t: r.time } : {}), r: r.l }); }   // 순위별 접수일: 순위마다 시작·마감 (r: 순위 이름)
+  else if (fromItem) { if (item.from && item.from !== item.to) ev.push({ k: 'start', l: '청약 시작', d: item.from }); ev.push({ k: 'end', l: '청약 마감', d: item.to, ...(item.time ? { t: item.time } : {}) }); }
   else if (item.startOnly && item.to) ev.push({ k: 'start', l: '청약 시작', d: item.to });
   for (const r of [...(item.sch || []), ...(detail?.schedule || [])]) {   // item.sch: 게시판 본문의 발표 줄 (청년안심)
     const k = kindOf(r.label || ''), w = parseWhen(r.date, year); if (!k || !w) continue;

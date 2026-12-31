@@ -36,10 +36,17 @@ def test_gu_from_addr_same_as_node():   # 상세 주소 → 구 (지역이 '서�
     want = ['강서구', '종로구', '', '', '중구', '중랑구', '', '', '', '']   # 여러 구 · SH 본사 주소 · 서울 밖 · 동 이름은 ''
     assert [E.gu_from_addr(t) for t in ts] == want == node("import { guFromAddr } from './scripts/enrich.mjs'; console.log(JSON.stringify(D.map(guFromAddr)))", ts)
 
+RK = {'id': 'rk', 'posted': '2026-12-21', 'from': '2027-01-14', 'to': '2027-01-19', 'rk': [{'l': '1순위', 'from': '2027-01-14', 'to': '2027-01-15', 'time': '17:00'}, {'l': '2순위', 'from': '2027-01-18', 'to': '2027-01-19', 'time': ''}]}
+def test_rank_events():
+    ev = E.events_for(RK, None); assert [(e['k'], e['d'], e['r']) for e in ev] == [('start', '2027-01-14', '1순위'), ('end', '2027-01-15', '1순위'), ('start', '2027-01-18', '2순위'), ('end', '2027-01-19', '2순위')]
+    assert ev == node("import { eventsFor } from './scripts/enrich.mjs'; console.log(JSON.stringify(eventsFor(D, null)))", RK)
+    s = FT.ics([{'id': 'rk', 'title': 'x', 'ev': ev}]); assert s.count('BEGIN:VEVENT') == 2 and '1순위 청약 기간 (1/15 17:00 마감)' in s.replace('\r\n ', '') and '2순위 청약 기간 (1/19 마감)' in s.replace('\r\n ', '')
+
 def test_ics_same_as_node():   # 화면도 lib/feed-tools.js 를 쓰므로 두 판이 계속 같아야 함
     items = json.loads((ROOT / 'feed/notices.json').read_text('utf-8'))['items']
     ns = [{'id': i['id'], 'lm': i.get('lm'), 'name': FT.cal_name(i.get('title'), bool(i.get('direct'))), 'url': i.get('url'), 'ev': i.get('ev')} for i in items]
     ns.append({'id': 'x', 'title': '긴 이름 ' * 30, 'url': 'https://a/b;c,d', 'apply': 'x', 'ev': [{'k': 'end', 'l': '접수', 'd': '2026-02-31', 't': '24:00', 'q': 2}, {'k': 'start', 'l': 'a', 'd': '2026-02-20'}, {'k': 'announce', 'l': '당첨자 발표', 'd': '2026-03-05', 'e': '2026-03-06'}, {'k': 'docs', 'l': '서류', 'd': '2026-03-07', 't': '10:00'}]})
+    ns.append({'id': 'rk', 'title': '제52차 장기전세주택', 'url': 'u', 'ev': E.events_for(RK, None)})   # 순위별 접수
     titles = [i.get('title') for i in items] + ["[A] 신혼부부 추가 입주자 모집공고 (공고일 '26.11.1)", '[A][B] (2026) 모집 공고문 안내', '']
     js = node("import { createRequire } from 'node:module'; const FT = createRequire(import.meta.url)('./lib/feed-tools.js');"
               "console.log(JSON.stringify({ ics: FT.ics(D.ns, { calName: '청약 체크 · 서울 진행중 공고', kinds: ['start', 'end', 'announce'], refresh: 'PT3H', dtstamp: () => '20261211T000000Z' }), n: D.t.flatMap(t => [FT.calName(t), FT.calName(t, true)]) }))", {'ns': ns, 't': titles})

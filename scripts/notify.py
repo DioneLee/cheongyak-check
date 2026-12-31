@@ -18,17 +18,20 @@ def md(d): return d[5:].replace('-', '.', 1)
 def phase(i, t):
     if i.get('closed') or (i.get('to') and not i.get('startOnly') and i['to'] < t): return 'done'
     return 'plan' if ((i.get('to') if i.get('startOnly') else i.get('from')) or '') > t else 'now'
-def due_today(i, t): return not i.get('startOnly') and i.get('to') == t and phase(i, t) != 'done'
+def rank_due(i, t): return next((r['l'] for r in i.get('rk') or [] if r['to'] == t), '')   # 순위별 접수: 오늘 마감인 순위
+def due_today(i, t): return not i.get('startOnly') and (i.get('to') == t or bool(rank_due(i, t))) and phase(i, t) != 'done'
+def due_key(i, t): return f"{i['id']}@{t}" if i.get('rk') else i['id']   # 순위마다 한 번씩
 
 def line(i, t):
     m = re.search(r'서울\S*\s+(\S+구)', i.get('region', '')); gu = m.group(1) if m else ''
     fr, to, so = i.get('from'), i.get('to'), i.get('startOnly')
     period = f'청약신청일 {md(to)}' if so else f'{md(fr)}~{md(to)}' if fr and to else f'~{md(to)}' if to else '일정은 공고 원문에서'
-    d = '오늘 마감' if to == t and not so else ''   # D-n 은 안 씀 (접수 날짜가 이미 있음 · 2026-12-15)
+    if i.get('rk'): period = ' · '.join(f"{r['l']} {md(r['from'])}{'~' + md(r['to']) if r['to'] != r['from'] else ''}" for r in i['rk'])
+    d = f'오늘 {rank_due(i, t)} 마감'.replace('  ', ' ') if due_today(i, t) else ''   # D-n 은 안 씀 (접수 날짜가 이미 있음 · 2026-12-15)
     kind = '·'.join(x for x in (gu, i.get('kind')) if x)
     src = '단지 직접' if i.get('direct') else ORG.get(i['org'], i['org'])
     return f"🏠 {i['title']} · {kind} · 접수 {period}{' ' + d if d else ''} · 출처 {src} · 판정하러 가기 → {SITE}#n/{i['id']}"
-def due_line(i): return f"⏰ 오늘 마감 · {i['title']} · 판정하러 가기 → {SITE}#n/{i['id']}"
+def due_line(i, t=''): return f"⏰ 오늘 {rank_due(i, t) + ' ' if rank_due(i, t) else ''}마감 · {i['title']} · 판정하러 가기 → {SITE}#n/{i['id']}"
 
 def post_json(url, body):   # → 상태 번호 · 연결 실패는 예외
     req = urllib.request.Request(url, json.dumps(body).encode(), {'Content-Type': 'application/json', 'User-Agent': 'node'})   # User-Agent: Node fetch 와 같은 값 (urllib 기본값은 막는 곳이 있음)
@@ -46,7 +49,7 @@ def run(token, chat, feed, sent, today=None, post=post_json, log=print):
             if days(d, today) > KEEP: del out[k][id_]
     def mark(i):
         out['new'][i['id']] = today
-        if due_today(i, today): out['due'][i['id']] = today
+        if due_today(i, today): out['due'][due_key(i, today)] = today
     if sent is None:
         for i in items: mark(i)
         log(f'텔레그램 · 첫 실행 → 공고 {len(items)}건 표시만 (안 보냄)'); return out
@@ -56,7 +59,7 @@ def run(token, chat, feed, sent, today=None, post=post_json, log=print):
         if not 200 <= s < 300: log(f'텔레그램 · 보내기 실패 {s}')
         return 200 <= s < 300
     fresh = [i for i in items if not out['new'].get(i['id']) and phase(i, today) != 'done']
-    dues = [i for i in items if due_today(i, today) and not out['due'].get(i['id'])]
+    dues = [i for i in items if due_today(i, today) and not out['due'].get(due_key(i, today))]
     n = 0
     if len(fresh) > MAX:   # 소스가 한동안 막혔다 풀리는 경우 등: 한 통으로 묶음
         c = lambda p: sum(phase(i, today) == p for i in fresh)
@@ -67,7 +70,7 @@ def run(token, chat, feed, sent, today=None, post=post_json, log=print):
         for i in fresh:
             if send(line(i, today)): n += 1; mark(i)   # 새 공고 글에 '오늘 마감'이 이미 들어감
     for i in dues:
-        if not out['due'].get(i['id']) and send(due_line(i)): n += 1; out['due'][i['id']] = today
+        if not out['due'].get(due_key(i, today)) and send(due_line(i, today)): n += 1; out['due'][due_key(i, today)] = today
     log(f'텔레그램 · 새 공고 {len(fresh)} · 오늘 마감 {len(dues)} · 보냄 {n}통')
     return out
 

@@ -53,6 +53,13 @@ def test_no_secret_in_logs():
     a = '\n'.join(logs); assert len(logs) >= 5 and 'TESTONLY' not in a and 'test_channel' not in a and 'api.telegram.org' not in a
 def test_drop_old_records(): assert list(go({'items': []}, {'new': {'x': '2026-09-01', 'y': '2026-11-01'}, 'due': {}})['new']) == ['y']
 
+RK = it('rk', **{'from': '2027-01-14', 'to': '2027-01-19', 'rk': [{'l': '1순위', 'from': '2027-01-14', 'to': '2027-01-15', 'time': '17:00'}, {'l': '2순위', 'from': '2027-01-18', 'to': '2027-01-18', 'time': '17:00'}, {'l': '3·4순위', 'from': '2027-01-19', 'to': '2027-01-19', 'time': '17:00'}]})
+def test_rank_dates():   # 순위마다 접수일이 다르면 순위마다 마감 알림 한 번 (장기전세 52차)
+    s, got = {'new': {'rk': '2026-12-21'}, 'due': {}}, []
+    for d in ('2027-01-14', '2027-01-15', '2027-01-15', '2027-01-16', '2027-01-18', '2027-01-19', '2027-01-20'):
+        f = Fake(); s = go({'items': [RK]}, s, d, f); got += [(d[-2:], c['body']['text'].split(' · ')[0]) for c in f.calls]
+    assert got == [('15', '⏰ 오늘 1순위 마감'), ('18', '⏰ 오늘 2순위 마감'), ('19', '⏰ 오늘 3·4순위 마감')] and '접수 1순위 01.14~01.15 · 2순위 01.18 · 3·4순위 01.19 · 출처' in line(RK, '2027-01-14')
+
 # Node 판과 같은지: 무작위 공고 300개 × 날짜 몇 개 → line() 과 run() 결과(보낸 글·기록)를 비교
 NODE = '''import { run, line } from './scripts/notify.mjs'; import { readFileSync } from 'node:fs';
 const c = JSON.parse(readFileSync(0, 'utf8')); const out = [];
@@ -67,7 +74,7 @@ def test_same_as_node():
         return {'id': f'x{n}', 'org': rnd.choice(['SH', 'LH', '청년안심', '엘리스']), 'title': f'공고 {n}', 'kind': rnd.choice(['행복주택', '', '민간임대']),
                 'region': rnd.choice(['서울 강서구', '서울특별시 마포구 망원동', '서울', '']), 'from': '' if so else rnd.choice(['', *ds]), 'to': rnd.choice(['', *ds]),
                 'startOnly': so, 'closed': rnd.random() < .1, 'direct': rnd.random() < .2}
-    cases = []
+    cases = [{'feed': {'items': [RK]}, 'sent': {'new': {'rk': '2026-12-21'}, 'due': {}}, 'today': t, 'status': 200} for t in ('2027-01-14', '2027-01-15', '2027-01-16', '2027-01-18', '2027-01-19', '2027-01-20')] + [{'feed': {'items': [RK]}, 'sent': {'new': {}, 'due': {}}, 'today': '2027-01-18', 'status': 200}]
     for k in range(30):
         items = [item(k * 100 + n) for n in range(rnd.choice([3, 8, 14]))]
         sent = None if k % 5 == 0 else {'new': {i['id']: rnd.choice(ds) for i in items if rnd.random() < .4}, 'due': {i['id']: rnd.choice(ds) for i in items if rnd.random() < .2}}

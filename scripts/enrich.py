@@ -58,7 +58,11 @@ def kind_of(l):
 def events_for(item, detail, now_year=None):
     y0 = num((item.get('posted') or item.get('from') or item.get('to') or '')[:4]); year = int(y0) if y0 and y0 == y0 else (now_year or datetime.now().year)
     ev = []; from_item = truthy(item.get('to')) and not truthy(item.get('startOnly'))
-    if from_item:
+    if from_item and item.get('rk'):   # 순위별 접수일: 순위마다 시작·마감 (r: 순위 이름)
+        for r in item['rk']:
+            if r['from'] != r['to']: ev.append({'k': 'start', 'l': f"{r['l']} 청약 시작", 'd': r['from'], 'r': r['l']})
+            ev.append({'k': 'end', 'l': f"{r['l']} 청약 마감", 'd': r['to'], **({'t': r['time']} if r.get('time') else {}), 'r': r['l']})
+    elif from_item:
         if item.get('from') and item['from'] != item['to']: ev.append({'k': 'start', 'l': '청약 시작', 'd': item['from']})
         ev.append({'k': 'end', 'l': '청약 마감', 'd': item['to'], **({'t': item['time']} if item.get('time') else {})})
     elif truthy(item.get('startOnly')) and item.get('to'): ev.append({'k': 'start', 'l': '청약 시작', 'd': item['to']})

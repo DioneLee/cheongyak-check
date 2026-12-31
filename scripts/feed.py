@@ -203,8 +203,15 @@ def parse_due(text, start=''):
 # '서류접수'도 신청으로 본다(SH 매입임대는 서류접수가 곧 신청) · 발표·계약·제출·당첨 줄은 아님 · 연도 없는 날짜는 앞 날짜의 연도(달이 줄면 다음 해) · 못 읽으면 None → 지금 규칙(게시 21일)
 DUE_LABEL, NOT_DUE = re.compile('접수|신청'), re.compile('발표|계약|제출|당첨')
 def sched_due(schedule, posted=''):
-    s = next((x for x in schedule or () if isinstance(x, dict) and DUE_LABEL.search(js_str(x.get('label'))) and not NOT_DUE.search(js_str(x.get('label')))), None)
-    if not s: return None
+    L = [x for x in schedule or () if isinstance(x, dict) and DUE_LABEL.search(js_str(x.get('label'))) and not NOT_DUE.search(js_str(x.get('label')))]
+    if not L: return None
+    one = _due_line(L[0], posted)
+    if not one or '순위' not in js_str(L[0].get('label')): return one
+    # 순위마다 접수일이 다른 공고 (장기전세 52차 · 2026-12-31): 마감은 마지막 순위 · 순위별 날짜는 rk
+    rk = [{'l': re.sub(r'\s*(?:인터넷|청약|신청|접수|기간|일정)', '', js_str(x.get('label'))).strip(), **d} for x in L if '순위' in js_str(x.get('label')) and (d := _due_line(x, posted))]
+    if len({(r['from'], r['to']) for r in rk}) < 2: return one
+    last = max(rk, key=lambda r: r['to']); return {'from': min(r['from'] for r in rk), 'to': last['to'], 'time': last['time'], 'rk': rk}
+def _due_line(s, posted):
     line = js_str(s.get('date')); y = int(posted[:4]) if posted[:4].isdigit() else None; pm = 0; out = []
     for m in re.finditer(r'(?<!\d)(?:(\d{4}|\d{2})\s*\.\s*)?(\d{1,2})\s*\.\s*(\d{1,2})(?!\d)', line):
         mo, d = int(m[2]), int(m[3])
@@ -280,16 +287,16 @@ def build_feed(raw, today=None, prev=()):   # today: 검사에서 날짜 고정 
     today = today or today_kst(); groups = []
     def rank(i): return {'lh': 0, 'sh': 1, 'youth': 1, 'myhome': 2, 'elyes': 3}.get(i['feedId'].split('-')[0], 9)
     for it in sorted(raw, key=rank):
-        key = norm_title(it['title']); gr = next((x for x in groups if x['key'] == key and (not x['item'].get('to') or not it.get('to') or x['item']['to'] == it['to'])), None)
+        key = norm_title(it['title']); gr = next((x for x in groups if x['key'] == key and (not x['item'].get('to') or not it.get('to') or x['item']['to'] == it['to'] or (truthy(x['item'].get('rk')) and x['item'].get('from') == it.get('from')))), None)
         if not gr: groups.append({'key': key, 'item': dict(it)}); continue
-        for f in ['region', 'kind', 'posted', 'from', 'to', 'time', 'url']:
+        for f in ['region', 'kind', 'posted', 'from', 'to', 'time', 'url', 'rk']:
             if not truthy(gr['item'].get(f)) and truthy(it.get(f)): gr['item'][f] = it[f]
         a, b = gr['item'].get('region'), it.get('region')
         if a and b and len(b) > len(a) and b.startswith(a): gr['item']['region'] = b   # ponytail: len 은 코드포인트 · 지역 이름은 한글뿐이라 UTF-16 과 같음
     cutoff, done, so = _day(today, NO_PERIOD_DAYS), _day(today, DONE_KEEP_DAYS), _day(today, START_ONLY_DAYS)
     items = [{'id': i['feedId'], 'org': i['org'], 'title': i['title'], 'region': i.get('region') or '', 'kind': i.get('kind') or '', 'posted': i.get('posted') or '', 'from': i.get('from') or '', 'to': i.get('to') or '',
               'url': http_url(i.get('url')), 'time': i.get('time') or '', 'startOnly': truthy(i.get('startOnly')), 'direct': truthy(i.get('direct')), 'closed': truthy(i.get('closed')), 'danji': i.get('danji') or '',
-              'sch': i.get('sch') or [], 'detail': False, 'dv': '', 'ev': [], 'cr': None, 'ty': [], 'st': None}
+              'sch': i.get('sch') or [], 'detail': False, 'dv': '', 'ev': [], 'cr': None, 'ty': [], 'st': None, **({'rk': i['rk']} if i.get('rk') else {})}   # rk: 순위별 접수일 (다를 때만)
              for i in (gr['item'] for gr in groups)
              if i['region'].startswith('서울') and (i['to'] >= (so if truthy(i.get('startOnly')) else done) if i.get('to') else bool(i.get('posted')) and i['posted'] >= cutoff)]   # 서울 공고만 · 마감 지난 것은 30일까지 (완료 탭)
     items += carry(items, prev, done)
@@ -313,7 +320,7 @@ def carry(items, prev, done):
         if not isinstance(p, dict) or p.get('id') in ids or norm_title(p.get('title') or '') in names: continue
         if not p.get('to') or truthy(p.get('startOnly')) or p['to'] < done or not (p.get('region') or '').startswith('서울'): continue
         out.append({**{k: p.get(k) or '' for k in ('id', 'org', 'title', 'region', 'kind', 'posted', 'from', 'to', 'url', 'time')}, 'startOnly': False, 'direct': truthy(p.get('direct')), 'closed': truthy(p.get('closed')),
-                    'danji': p.get('danji') or '', 'sch': p.get('sch') or [], 'detail': False, 'dv': '', 'ev': [], 'cr': None, 'ty': [], 'st': None})   # 모양은 build_feed 결과와 같게 (상세·역 등은 뒤 단계가 다시 채움)
+                    'danji': p.get('danji') or '', 'sch': p.get('sch') or [], 'detail': False, 'dv': '', 'ev': [], 'cr': None, 'ty': [], 'st': None, **({'rk': p['rk']} if p.get('rk') else {})})   # 모양은 build_feed 결과와 같게 (상세·역 등은 뒤 단계가 다시 채움)
         ids.add(p['id'])
     return out
 # 내용이 같고 같은 날이면 다시 쓰지 않는다 (커밋을 줄인다)

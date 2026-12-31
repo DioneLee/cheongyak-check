@@ -12,33 +12,35 @@ export const kst = (d = new Date()) => new Date(d.getTime() + 9 * 3600e3).toISOS
 const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5), md = d => d.slice(5).replace('-', '.');
 // 사이트 index.html phaseOf 와 같은 규칙
 const phase = (i, t) => i.closed || (i.to && !i.startOnly && i.to < t) ? 'done' : ((i.startOnly ? i.to : i.from) || '') > t ? 'plan' : 'now';
-const dueToday = (i, t) => !i.startOnly && i.to === t && phase(i, t) !== 'done';
+const rankDue = (i, t) => (i.rk || []).find(r => r.to === t)?.l || '';   // 순위별 접수: 오늘 마감인 순위
+const dueToday = (i, t) => !i.startOnly && (i.to === t || !!rankDue(i, t)) && phase(i, t) !== 'done';
+const dueKey = (i, t) => i.rk ? `${i.id}@${t}` : i.id;   // 순위마다 한 번씩
 
 export function line(i, t) {
   const gu = i.region.match(/서울\S*\s+(\S+구)/)?.[1] || '';
-  const period = i.startOnly ? `청약신청일 ${md(i.to)}` : i.from && i.to ? `${md(i.from)}~${md(i.to)}` : i.to ? `~${md(i.to)}` : '일정은 공고 원문에서';
-  const d = i.to === t && !i.startOnly ? '오늘 마감' : '';   // D-n 은 안 씀 (접수 날짜가 이미 있음 · 2026-12-15)
+  const period = i.rk ? i.rk.map(r => `${r.l} ${md(r.from)}${r.to !== r.from ? `~${md(r.to)}` : ''}`).join(' · ') : i.startOnly ? `청약신청일 ${md(i.to)}` : i.from && i.to ? `${md(i.from)}~${md(i.to)}` : i.to ? `~${md(i.to)}` : '일정은 공고 원문에서';
+  const d = dueToday(i, t) ? `오늘 ${rankDue(i, t)} 마감`.replace('  ', ' ') : '';   // D-n 은 안 씀 (접수 날짜가 이미 있음 · 2026-12-15)
   return `🏠 ${i.title} · ${[gu, i.kind].filter(Boolean).join('·')} · 접수 ${period}${d ? ` ${d}` : ''} · 출처 ${i.direct ? '단지 직접' : ORG[i.org] || i.org} · 판정하러 가기 → ${SITE}#n/${i.id}`;
 }
-export const dueLine = i => `⏰ 오늘 마감 · ${i.title} · 판정하러 가기 → ${SITE}#n/${i.id}`;
+export const dueLine = (i, t = '') => `⏰ 오늘 ${rankDue(i, t) ? `${rankDue(i, t)} ` : ''}마감 · ${i.title} · 판정하러 가기 → ${SITE}#n/${i.id}`;
 
 // feed: notices.json 내용 · sent: sent.json 내용(없으면 null) → 새 sent (보내기 성공한 것만 기록)
 export async function run({ token, chat, feed, sent, today = kst(), fetch: f = fetch, log = console.log }) {
   if (!token || !chat) { log('텔레그램 · Secrets 없음 → 건너뜀'); return null; }
   const items = feed.items || [], out = { new: { ...sent?.new }, due: { ...sent?.due } };
   for (const k of ['new', 'due']) for (const [id, d] of Object.entries(out[k])) if (days(d, today) > KEEP) delete out[k][id];
-  if (!sent) { for (const i of items) { out.new[i.id] = today; if (dueToday(i, today)) out.due[i.id] = today; } log(`텔레그램 · 첫 실행 → 공고 ${items.length}건 표시만 (안 보냄)`); return out; }
+  if (!sent) { for (const i of items) { out.new[i.id] = today; if (dueToday(i, today)) out.due[dueKey(i, today)] = today; } log(`텔레그램 · 첫 실행 → 공고 ${items.length}건 표시만 (안 보냄)`); return out; }
   const send = async text => {
     try { const r = await f(`https://api.telegram.org/bot${token}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text }) });
       if (!r.ok) log(`텔레그램 · 보내기 실패 ${r.status}`); return r.ok; } catch { log('텔레그램 · 보내기 실패 network'); return false; }
   };
-  const fresh = items.filter(i => !out.new[i.id] && phase(i, today) !== 'done'), dues = items.filter(i => dueToday(i, today) && !out.due[i.id]);
+  const fresh = items.filter(i => !out.new[i.id] && phase(i, today) !== 'done'), dues = items.filter(i => dueToday(i, today) && !out.due[dueKey(i, today)]);
   let n = 0;
   if (fresh.length > MAX) {   // 소스가 한동안 막혔다 풀리는 경우 등: 한 통으로 묶음
     const c = p => fresh.filter(i => phase(i, today) === p).length;
-    if (await send(`🏠 새 공고 ${fresh.length}건 (진행 중 ${c('now')} · 접수 예정 ${c('plan')}) · 판정하러 가기 → ${SITE}#notices`)) { n++; for (const i of fresh) { out.new[i.id] = today; if (dueToday(i, today)) out.due[i.id] = today; } }
-  } else for (const i of fresh) if (await send(line(i, today))) { n++; out.new[i.id] = today; if (dueToday(i, today)) out.due[i.id] = today; }   // 새 공고 글에 '오늘 마감'이 이미 들어감
-  for (const i of dues) if (!out.due[i.id] && await send(dueLine(i))) { n++; out.due[i.id] = today; }
+    if (await send(`🏠 새 공고 ${fresh.length}건 (진행 중 ${c('now')} · 접수 예정 ${c('plan')}) · 판정하러 가기 → ${SITE}#notices`)) { n++; for (const i of fresh) { out.new[i.id] = today; if (dueToday(i, today)) out.due[dueKey(i, today)] = today; } }
+  } else for (const i of fresh) if (await send(line(i, today))) { n++; out.new[i.id] = today; if (dueToday(i, today)) out.due[dueKey(i, today)] = today; }   // 새 공고 글에 '오늘 마감'이 이미 들어감
+  for (const i of dues) if (!out.due[dueKey(i, today)] && await send(dueLine(i, today))) { n++; out.due[dueKey(i, today)] = today; }
   log(`텔레그램 · 새 공고 ${fresh.length} · 오늘 마감 ${dues.length} · 보냄 ${n}통`);
   return out;
 }

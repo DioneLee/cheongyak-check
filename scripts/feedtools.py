@@ -35,6 +35,7 @@ def _md(d): return f'{int(d[5:7])}/{int(d[8:10])}'
 def event_lines(n, ev, i, dtstamp=None):
     name = n.get('name') or n.get('title') or '공고'
     kind = '청약 기간' if ev.get('from') else ev['l'] if ev.get('k') == 'announce' and ev.get('l') else KIND.get(ev.get('k')) or ev.get('l') or '일정'
+    if ev.get('r'): kind = f"{ev['r']} {kind}"   # 순위별 접수
     uid = f"{js_str(n.get('id'))}-{ev.get('k')}{f'-{i}' if i else ''}@{DOMAIN}"
     links = '\n'.join(x for x in [n.get('url') and f"공고 원문: {n['url']}", n.get('apply') and f"신청: {n['apply']}"] if x)
     q = ev.get('q'); L = ['BEGIN:VEVENT', f'UID:{uid}', f'DTSTAMP:{dtstamp or stamp()}', f"SEQUENCE:{q if isinstance(q, int) and not isinstance(q, bool) else 0}"]
@@ -68,7 +69,10 @@ def cal_name(title, direct=False):
 
 # 청약 시작·마감이 둘 다 있으면 한 일정(청약 기간)으로: UID 는 마감 것을 이어 쓰고 SEQUENCE 는 예전 시작·마감 것보다 크게
 def merge(evs):
-    s = next((e for e in evs if e.get('k') == 'start'), None); e = next((x for x in evs if x.get('k') == 'end'), None)
+    for r in dict.fromkeys(e.get('r') for e in evs if e.get('k') == 'end'): evs = _merge1(evs, r)   # 순위별 접수면 순위마다
+    return evs
+def _merge1(evs, r):
+    s = next((e for e in evs if e.get('k') == 'start' and e.get('r') == r), None); e = next((x for x in evs if x.get('k') == 'end' and x.get('r') == r), None)
     if not s or not e or s['d'] >= e['d']: return evs
     return [({**e, 'from': s['d'], 'l': f"청약 {s['d']} ~ {e['d']}{' ' + e['t'] if e.get('t') else ''}", 'q': (e.get('q') or 0) + (s.get('q') or 0) + 1} if x is e else x) for x in evs if x is not s]
 
