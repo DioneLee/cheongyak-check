@@ -102,6 +102,12 @@ t('수급자·차상위: 소득·자산을 안 봄 · 낮은 임대료 · 예비
   for (const nb of ['live', 'house', 'near']) { const r = G(MI, { nb }, big, 2000); assert.equal(r.st, 'ok'); assert.match(r.rent, /60%/); assert.deepEqual(G(AN, { nb }, big, 2000).plans.map(x => x.rent.match(/\d+%/)[0]), ['30%', '60%']); }
   assert.equal(G(MI, { nb: 'none' }, big, 2000).st, 'no'); assert.equal(G(MI, { nb: 'live' }, { ...big, pre: true, married: '' }, 2000).st, 'no'); assert.equal(G(MI, { nb: 'live' }, { homeless: false }).st, 'no');
   assert.equal(G('sh-315160', { nb: 'live' }, big, 2000).st, 'no'); assert.equal(G(MI, { nb: 'live' }, { asset: null }, null).st, 'ok'); });
+t('막내 생년월일: 순위가 정해짐 · 경계일 · 태아 우선 · 소득·자산 기준', () => { const r = (ny, nw = {}, id = MI) => G(id, { ny }, { kids: 1, ...nw }), old = { married: '2016-01-01' };
+  assert.deepEqual(['2024-12-25', '2024-12-24'].map(d => r(d).rank), ['1순위', '2순위']); assert.deepEqual(['2024-12-25', '2019-12-25', '2019-12-24'].map(d => r(d, old).rank), ['1순위', '4순위', '5순위']);
+  assert.deepEqual(['2024-12-29', '2024-12-28'].map(d => r(d, {}, AN).rank), ['1순위', '2순위']); assert.equal(r('2010-01-01', { fetus: true }).rank, '1순위'); assert.equal(r('2024-12-25', { kids: 0 }).rank, '3순위');
+  assert.deepEqual(['2023-03-28', '2023-03-27', ''].map(d => r(d, { asset: 39600 }).st), ['ok', 'no', 'chk']); assert.equal(r('2023-03-28', { asset: 43100, kids: 2 }).st, 'ok');
+  const H = (ny, nw, a) => G('sh-315316', { ny }, { kids: 1, ...nw }, a); assert.deepEqual(['2023-03-28', '2023-03-27'].map(d => H(d, {}, 898).st), ['ok', 'no']); assert.deepEqual(['2019-12-24', '2019-12-23'].map(d => H(d, old).st), ['ok', 'no']);
+  assert.deepEqual([r('').askKid, r('', { kids: 0 }).askKid, r('', { fetus: true }).askKid, G('sh-315392', {}, { kids: 1 }).askKid], [true, false, false, false]); });
 t('사회주택: 표는 3인까지 · 서울 직장이면 가능', () => { assert.equal(F('sh-315392', 703, 0).st, 'ok'); assert.equal(F('sh-315392', 704, 0).st, 'no'); assert.equal(F('sh-315262', 658, 0).st, 'no'); assert.equal(F('sh-315262', 300, 0, { kids: 2 }).st, 'chk');
   assert.equal(F('sh-315262', 300, 0, {}, { live: { city: '경기' }, work: { city: '서울' } }).st, 'ok'); });
 t('모든 공고: 안 맞는 조건이 있으면 이유 문장이 있고, 확인 필요면 필요한 정보가 있음', () => { let k = 0;

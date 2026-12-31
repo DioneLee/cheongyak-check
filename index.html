@@ -126,11 +126,6 @@ input:focus, select:focus, textarea:focus { outline: none; background: var(--pap
 .links-sec, .danji-sec { padding-top: var(--s3); }
 .links-sec h1, .sec-title { font: 800 clamp(22px, 3vw, 28px)/1.3 var(--sans); letter-spacing: -0.03em; }
 .links-sec .sub-feed { margin-top: 12px; }
-.src-grid { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-@media (min-width: 720px) { .src-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.src-grid a { display: grid; gap: 2px; min-height: 60px; align-content: center; padding: 16px 18px; border: 0; border-radius: var(--r2); background: var(--paper); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; transition: transform 150ms var(--ease), box-shadow 150ms var(--ease); }
-.src-grid a b { font-size: 15px; letter-spacing: -0.02em; } .src-grid a span { font-size: 13px; color: var(--muted); }
-@media (hover: hover) { .src-grid a:hover { transform: translateY(-2px); box-shadow: var(--shadow-up); } .src-grid a:hover b { color: var(--accent-ink); } }
 .diag { padding-top: var(--s5); padding-bottom: var(--s5); }
 .subs-next { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: var(--s2); padding: 14px 18px; border-radius: var(--r2); background: var(--accent-soft); color: var(--ink); text-decoration: none; font-size: 15px; }
 .subs-next b { color: var(--accent-ink); font-size: 17px; }
@@ -229,8 +224,6 @@ input:focus, select:focus, textarea:focus { outline: none; background: var(--pap
 .gmap .mpop.nv { position: relative; min-width: 200px; max-width: 260px; padding: 12px 34px 8px 14px; border-radius: 12px; background: var(--paper); color: var(--ink); box-shadow: 0 6px 20px rgba(0, 27, 55, 0.18); }
 .gmap .mpop .mx { position: absolute; top: 4px; right: 4px; width: 30px; height: 30px; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); font-size: 20px; line-height: 1; box-shadow: none; cursor: pointer; }
 .flist li.flash { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: var(--r1); }
-.pitch { margin: 4px 0 var(--s2); color: var(--muted); font-size: 15px; line-height: 1.5; } .pitch b { color: var(--accent-deep); }
-.pitch .linkbtn { margin-left: 6px; white-space: nowrap; }
 .dj-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 16px 0 12px; border-bottom: 1px solid var(--line); }
 .dj-tools input { grid-column: 1 / -1; } .dj-tools select, .dj-tools input { margin: 0; min-height: 40px; font-size: 14px; padding: 6px 12px; }
 @media (min-width: 720px) { .dj-tools { grid-template-columns: 1fr 1fr 2fr; } .dj-tools input { grid-column: auto; } }
@@ -401,7 +394,6 @@ footer .seo-links li a { padding: 6px 0; margin: 0; }
    본문 16px · 배지·개수 같은 라벨만 14px 굵게 · 누르는 곳 44px · 공고 카드 순서: 공고명 > 마감 > 유형 > 위치·조건 */
 .hint, .msg, .callout, .basis, .import-links, .backup-tip, .moved, .sub-feed .fhint, .sub-feed .calask, .fdet, .fwhy, .notes, .loan, .sub-meta, .diag-from .df-due, .diag-from .df-judge, .qm span, table.rank, .sub-judge ul, .commute-find label, .wiz-pick button span, .wiz-more summary { font-size: 16px; }
 label, .linkbtn, .filebtn, button, .btn { font-size: 16px; }
-.src-grid a b { font-size: 17px; } .src-grid a span { font-size: 15px; }
 .sub-feed .sub { font-size: 16px; } .sub-feed .nocal, .sub-feed .dj-other, .sub-feed .dj-links { font-size: 15px; }
 .sub-feed .dbtn, .sub-feed .cbtn { font-size: 15px; }
 .sub-feed .fsearch select, .sub-feed .fsearch input, .dj-tools select, .dj-tools input { font-size: 16px; }
@@ -422,7 +414,7 @@ label, .linkbtn, .filebtn, button, .btn { font-size: 16px; }
 /* 마감 3일 이내만 강조 (나머지 D-day 는 조용한 글자) */
 .sub-feed li[data-fid] .dd:not(.urgent):not(.fix):not(.new) { color: var(--muted); background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
 .sub-feed .dd.urgent { color: var(--on-accent); background: var(--fail-ink); }
-.chips a, .sub-feed .ftabs button, .vtoggle button, .wiz-chips button, .unit, .src-grid a span { font-size: 16px; }
+.chips a, .sub-feed .ftabs button, .vtoggle button, .wiz-chips button, .unit { font-size: 16px; }
 .brand { min-height: 44px; }
 /* 흰 글자 버튼은 진한 강조색 위에 (대비 4.5:1) */
 button.primary, .btn.primary, .filebtn:not(.ghost) { background: var(--accent-deep); }
@@ -474,11 +466,6 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent-deep); bo
 .links-sec h1, .sec-title { font: 500 clamp(30px, 4.2vw, 44px)/1.25 var(--serif); letter-spacing: -0.02em; margin: var(--s3) 0 var(--s2); }
 
 /* 원문 사이트: 카드 대신 윗선 목차 */
-.src-grid { gap: 0 24px; margin-top: 8px; }
-.src-grid a { min-height: 72px; padding: 14px 0; border-radius: 0; background: transparent; box-shadow: none; border-top: 1px solid var(--rule); }
-.src-grid a b { font: 600 17px/1.4 var(--serif); letter-spacing: 0; }
-.src-grid a span { color: var(--muted); font-family: var(--mono); letter-spacing: 0.02em; }
-@media (hover: hover) { .src-grid a:hover { transform: none; box-shadow: inset 0 3px 0 var(--apricot); } .src-grid a:hover b { color: var(--accent-ink); } }
 
 /* 공고 목록: 굵은 윗선 하나 + 줄마다 가는 선 */
 .card, .tool, .easy-card { background: transparent; box-shadow: none; border-radius: 0; border-top: 1px solid var(--rule); padding-left: 0; padding-right: 0; }
@@ -579,7 +566,7 @@ footer { border-top: 1px solid var(--rule); font-family: var(--mono); letter-spa
   --serif: "Jua", "Pretendard", sans-serif;
 }
 :root[data-theme] body { font-synthesis: none; }   /* Jua 는 굵기 하나 → 가짜 굵게 안 함 */
-:root[data-theme] :is(.brand, .links-sec h1, .sec-title, .src-grid a b, .sub-feed .nm, .card h2, .tool h3, .wiz-step legend, .wiz-pick button b, .sub-head h3, .sig, .fit-home h4, details.tool.fold > summary b) { font-weight: 400; letter-spacing: 0; }
+:root[data-theme] :is(.brand, .links-sec h1, .sec-title, .sub-feed .nm, .card h2, .tool h3, .wiz-step legend, .wiz-pick button b, .sub-head h3, .sig, .fit-home h4, details.tool.fold > summary b) { font-weight: 400; letter-spacing: 0; }
 
 /* 머리: 연한 띠 · 먹색 글자 */
 :root[data-theme] .app-header { background: var(--hdr); border-bottom: 1px solid var(--line); }
@@ -593,14 +580,10 @@ footer { border-top: 1px solid var(--rule); font-family: var(--mono); letter-spa
 :root[data-theme] :is(button.primary, .btn.primary, .filebtn:not(.ghost)) { background: var(--accent); color: var(--ink); }
 @media (hover: hover) { :root[data-theme] :is(button.primary, .btn.primary, .filebtn:not(.ghost)):hover { background: var(--sel); } }
 :root[data-theme] .sub-feed .dd.urgent { background: color-mix(in srgb, var(--fail) 16%, var(--paper)); color: var(--fail-ink); }   /* 마감 임박: 진한 빨강 면 대신 연한 면 + 진한 글자 */
-.src-grid a { position: relative; }
-.src-grid a::after { position: absolute; top: 14px; right: 14px; margin: 0; }
 
 /* 카드: 둥근 흰 카드 + 옅은 그림자 */
 :root[data-theme] :is(.card, .tool, .easy-card) { background: var(--paper); border-radius: var(--r2); border-top-color: transparent; box-shadow: var(--shadow); }
 :root[data-theme] :is(.links-sec, .danji-sec) .sub-feed { border-top-color: transparent; background: var(--paper); border-radius: var(--r2); box-shadow: var(--shadow); }
-:root[data-theme] .src-grid a { border-radius: var(--r1); background: var(--paper); border-top-color: transparent; box-shadow: var(--shadow); }
-@media (hover: hover) { :root[data-theme] .src-grid a:hover { transform: translateY(-2px); box-shadow: var(--shadow-up); } }
 :root[data-theme] :is(.sub-feed .fgroup, .sub-head, footer) { border-color: var(--rule); border-top-style: dotted; }
 :root[data-theme] .sub-head { border-top-color: transparent; border-bottom-style: dotted; border-bottom-color: var(--rule); }
 :root[data-theme] .sub-feed .org { color: var(--accent-ink); background: var(--accent-soft); }
@@ -625,10 +608,9 @@ footer { border-top: 1px solid var(--rule); font-family: var(--mono); letter-spa
 /* 카드 크기는 테마와 상관없이 같게 (2026-12-15 사용자: 테마 바꾸면 카드 크기가 달라짐) — 테마는 색·모서리·그림자만 바꾼다 */
 .card, .tool, .easy-card { padding-left: var(--s2); padding-right: var(--s2); }
 .links-sec .sub-feed, .danji-sec .sub-feed { padding: 20px 16px 4px; }
-.src-grid a { padding: 14px 40px 14px 16px; margin-bottom: 10px; }
 .fit-home, .sub-judge > div { padding: var(--s2); }
 .wiz-bar { height: 8px; } .loan-bar { height: 12px; }
-.src-grid a b, .sub-feed .nm { font-family: var(--sans); font-weight: 700; letter-spacing: -0.01em; }   /* 카드 안 이름은 모든 테마 같은 글꼴 (글꼴 폭이 달라 줄바꿈·카드 높이가 달라졌음) · 큰 제목만 테마 글꼴 */
+.sub-feed .nm { font-family: var(--sans); font-weight: 700; letter-spacing: -0.01em; }   /* 카드 안 이름은 모든 테마 같은 글꼴 (글꼴 폭이 달라 줄바꿈·카드 높이가 달라졌음) · 큰 제목만 테마 글꼴 */
 /* 테마 고르기 (머리 오른쪽 동그라미 → 4개) */
 .theme-pick { position: relative; flex: none; }
 .theme-pick > summary { list-style: none; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; border-radius: 50%; }
@@ -642,8 +624,6 @@ footer { border-top: 1px solid var(--rule); font-family: var(--mono); letter-spa
 /* 새 창 링크 표시: 화살표 대신 웃는 집 (2026-12-15 사용자: 화살표 딱딱함) · 색은 테마 따라 */
 a[target="_blank"]:not(.gmap a)::after, [data-kakao]::after { content: ""; display: inline-block; width: 1.05em; height: 1.05em; margin-left: 4px; vertical-align: -0.17em; background: var(--ext, var(--apricot)); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2.5c.5 0 1 .2 1.4.5l8 6.6c.9.8.4 2.2-.8 2.2H20v7.7A2.5 2.5 0 0 1 17.5 22h-11A2.5 2.5 0 0 1 4 19.5v-7.7H3.4c-1.2 0-1.7-1.4-.8-2.2l8-6.6c.4-.3.9-.5 1.4-.5zM9 13.2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm6 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm-5 4.3a.7.7 0 0 0-.5 1.2 4 4 0 0 0 5 0 .7.7 0 1 0-.9-1.1 2.6 2.6 0 0 1-3.2 0 .7.7 0 0 0-.4-.1z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2.5c.5 0 1 .2 1.4.5l8 6.6c.9.8.4 2.2-.8 2.2H20v7.7A2.5 2.5 0 0 1 17.5 22h-11A2.5 2.5 0 0 1 4 19.5v-7.7H3.4c-1.2 0-1.7-1.4-.8-2.2l8-6.6c.4-.3.9-.5 1.4-.5zM9 13.2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm6 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm-5 4.3a.7.7 0 0 0-.5 1.2 4 4 0 0 0 5 0 .7.7 0 1 0-.9-1.1 2.6 2.6 0 0 1-3.2 0 .7.7 0 0 0-.4-.1z'/%3E%3C/svg%3E") center / contain no-repeat; }
 :root[data-theme] { --ext: var(--sage); }
-/* 텔레그램 받기 링크는 소개글 아래 제 줄 (2026-12-15 사용자: 옆 글자와 붙어 보임) */
-.pitch .linkbtn { display: flex; width: fit-content; margin: 8px 0 0; }
 .flist li[tabindex="-1"]:focus { outline: none; }   /* 공유·지도에서 온 공고 줄: 초점은 옮기되(화면 읽기) 테두리는 안 그림 (2026-12-15 사용자) */
 
 /* 숫자 칸 맞춤 (고정폭 글꼴 대신) */
@@ -656,18 +636,9 @@ a[target="_blank"]:not(.gmap a)::after, [data-kakao]::after { content: ""; displ
   background: var(--paper); box-shadow: 0 12px 28px rgba(20, 37, 29, 0.12), 0 2px 6px rgba(20, 37, 29, 0.06);
   opacity: 0; transform: translateY(2px); transition: opacity 180ms var(--ease), transform 180ms var(--ease); pointer-events: none;
 }
-/* 원문 사이트 4칸도 같은 방식 */
-.src-grid a { position: relative; isolation: isolate; }
-.src-grid a::before {
-  content: ""; position: absolute; inset: 4px -12px; z-index: -1; border-radius: 14px;
-  background: var(--paper); box-shadow: 0 10px 24px rgba(20, 37, 29, 0.12), 0 2px 6px rgba(20, 37, 29, 0.06);
-  opacity: 0; transform: translateY(2px); transition: opacity 180ms var(--ease), transform 180ms var(--ease); pointer-events: none;
-}
 @media (hover: hover) {
-  .sub-feed li[data-fid]:hover::before, .sub-feed li[data-did]:hover::before,
-  .src-grid a:hover::before { opacity: 1; transform: translateY(-2px); }
+  .sub-feed li[data-fid]:hover::before, .sub-feed li[data-did]:hover::before { opacity: 1; transform: translateY(-2px); }
   .sub-feed li[data-fid]:hover .nm, .sub-feed li[data-did]:hover .nm { color: var(--accent-ink); }
-  .src-grid a:hover { box-shadow: none; }   /* 살구 윗선 대신 떠오르는 카드 */
   /* 진행 중·접수 예정·완료: 알약이 살짝 떠오르고 그림자 (고른 칸도 같이) */
   .sub-feed .ftabs button:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--rule), 0 8px 18px rgba(20, 37, 29, 0.14); }
   .sub-feed .ftabs button[aria-selected="true"]:hover { box-shadow: 0 8px 18px rgba(20, 37, 29, 0.22); }
@@ -675,7 +646,35 @@ a[target="_blank"]:not(.gmap a)::after, [data-kakao]::after { content: ""; displ
   .kind-tabs a:not([aria-current="true"]):hover { border-bottom-color: var(--line); }
   .sub-feed .star:hover { transform: scale(1.15); }
 }
-.src-grid a, .sub-feed .ftabs button, .vtoggle button, .kind-tabs a, .sub-feed .star, .sub-feed .nm { transition: background 150ms var(--ease), box-shadow 180ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease), transform 180ms var(--ease); }
+.src-row a, .cal a, .sub-feed .ftabs button, .vtoggle button, .kind-tabs a, .sub-feed .star, .sub-feed .nm { transition: background 150ms var(--ease), box-shadow 180ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease), transform 180ms var(--ease); }
+/* 공공임대 공고 캘린더 (2026-12-31 사용자 · docs/design/공고_캘린더.md) — 대상별 막대 색은 모든 테마 같음 (먹색 글자 대비 4.5:1 이상) */
+.cal { --c-youth: #b9dcf6; --c-nw: #cbe79b; --c-both: #24412f; --c-any: #f6cf94; --c-etc: #dfe3dc; margin-top: var(--s2); }
+.links-sec .cal h1 { font-size: clamp(22px, 5.6vw, 30px); margin: 0; text-align: center; }
+.cal-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 12px 0; padding: 0; list-style: none; }
+.cal-key li, .cal .bar { background: var(--k); color: #14251d; }
+.cal .both { color: #fff; }
+.cal-key li { padding: 3px 9px; border-radius: var(--pill); font-size: 13px; font-weight: 600; }
+.cal .youth { --k: var(--c-youth); } .cal .nw { --k: var(--c-nw); } .cal .both { --k: var(--c-both); } .cal .any { --k: var(--c-any); } .cal .etc { --k: var(--c-etc); }
+.cal-grid { overflow: hidden; border: 1px solid var(--rule); border-radius: 14px; background: var(--paper); }
+.cal-head, .cal-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.cal-head { background: var(--subtle); border-bottom: 1px solid var(--rule); } .cal-head span { padding: 6px 0; text-align: center; font-size: 14px; font-weight: 600; }
+.cal .sun { color: var(--fail-ink); }
+.cal-week { row-gap: 3px; min-height: 76px; padding-bottom: 8px; align-content: start; } .cal-week + .cal-week { border-top: 1px solid var(--line); }
+.cal-day { grid-row: 1; justify-self: center; min-width: 26px; margin: 4px 0 1px; padding: 0 4px; border-radius: var(--pill); text-align: center; font-size: 14px; line-height: 26px; font-weight: 500; }
+.cal-day.today { background: var(--accent-deep); color: #fff; font-weight: 700; } .cal-day.past { opacity: .5; }
+.cal .bar { display: block; min-width: 0; height: 26px; margin: 0 2px; padding: 0 4px; border-radius: 6px; font-size: 12.5px; line-height: 26px; font-weight: 600; letter-spacing: -0.05em; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cal .bar i { margin-right: 3px; font-style: normal; font-weight: 400; }
+.cal .bar.from { margin-left: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; } .cal .bar.more { margin-right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+@media (hover: hover) { .cal .bar:hover { filter: brightness(.94); } }
+.cal .hint { margin-top: 8px; font-size: 13px; }
+@media (min-width: 720px) { .cal .bar { height: 30px; line-height: 30px; font-size: 15px; padding: 0 10px; letter-spacing: -0.02em; } .cal-week { min-height: 92px; } }
+/* 원문 사이트: 한 줄로 작게 */
+.src-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: var(--s2) 0 0; padding: 0; list-style: none; }
+.src-row a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--pill); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; }
+.src-row a::after { display: none !important; }
+@media (hover: hover) { .src-row a:hover { background: var(--paper); box-shadow: inset 0 0 0 1px var(--rule); } }
+.tg-row { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: var(--s2); }
+.tg-row .linkbtn { display: inline-flex; align-items: center; }
 </style>
 </head>
 <body>
@@ -697,16 +696,19 @@ a[target="_blank"]:not(.gmap a)::after, [data-kakao]::after { content: ""; displ
     <a class="subs-next" id="importHint" href="#diag" hidden><b>가져오기</b>SUITABLE HOME 조건 가져오기 → 내 점수계산</a>
     <p class="backup-tip" data-backup-tip="notices" hidden><span>가끔 백업해 두세요</span><button type="button" class="primary" data-backup-go>백업 받기</button><button type="button" class="ghost" data-backup-no>닫기</button><span class="msg" role="status"></span></p>
     <section class="dj-new" id="danjiNew" aria-labelledby="h-djnew" hidden><h2 id="h-djnew">관심 단지 새 공고</h2><ul></ul></section>
-    <h1 id="h-links" class="tab-title" tabindex="-1">서울 진행중 공고</h1>
-    <p class="pitch">서울 청년·신혼 임대 공고, PDF 안 열고 내가 되는지 30초 확인<br>큰 청약 사이트에 잘 안 뜨는 청년안심주택·민간 단지 모집 공고까지<span id="directN"></span><a class="linkbtn" id="tgJoin" target="_blank" rel="noopener noreferrer" hidden>새 공고 텔레그램으로 받기</a><a class="linkbtn" id="tgMine" target="_blank" rel="noopener noreferrer" hidden>내 조건 맞춤 알림 받기</a></p>
-    <ul class="src-grid" aria-label="공고 원문 사이트">
-      <li><a href="https://apply.lh.or.kr" target="_blank" rel="noopener noreferrer"><b>LH 청약플러스</b><span>LH 임대·분양</span></a></li>
-      <li><a href="https://www.i-sh.co.kr" target="_blank" rel="noopener noreferrer"><b>SH 인터넷청약</b><span>서울 공공주택</span></a></li>
-      <li><a href="https://soco.seoul.go.kr/youth/main/main.do" target="_blank" rel="noopener noreferrer"><b>청년안심주택</b><span>서울 청년·신혼 임대</span></a></li>
-      <li><a href="https://www.myhome.go.kr" target="_blank" rel="noopener noreferrer"><b>마이홈포털</b><span>공공주택 모아보기</span></a></li>
+    <section class="cal" id="cal" aria-labelledby="h-links">
+      <h1 id="h-links" class="tab-title" tabindex="-1">서울 공공임대 공고 캘린더</h1>
+      <div id="calBody"></div>
+    </section>
+    <ul class="src-row" aria-label="공고 원문 사이트">
+      <li><a href="https://apply.lh.or.kr" target="_blank" rel="noopener noreferrer" title="LH 청약플러스">LH 청약</a></li>
+      <li><a href="https://www.i-sh.co.kr" target="_blank" rel="noopener noreferrer" title="SH 인터넷청약">SH 청약</a></li>
+      <li><a href="https://soco.seoul.go.kr/youth/main/main.do" target="_blank" rel="noopener noreferrer">청년안심주택</a></li>
+      <li><a href="https://www.myhome.go.kr" target="_blank" rel="noopener noreferrer" title="마이홈포털">마이홈</a></li>
     </ul>
     <p class="hint" id="nGone" role="status" hidden>공유받은 공고는 목록에서 빠졌어요. 마감 후 30일이 지나면 빠져요.</p>
     <section class="card sub-feed" id="subFeed" hidden></section>
+    <p class="tg-row"><a class="linkbtn" id="tgJoin" target="_blank" rel="noopener noreferrer" hidden>새 공고 텔레그램으로 받기</a><a class="linkbtn" id="tgMine" target="_blank" rel="noopener noreferrer" hidden>내 조건 맞춤 알림 받기</a></p>
   </section>
 
   <section class="wrap danji-sec" id="danjiSec" data-tab="danji" aria-labelledby="h-danji" hidden>
@@ -744,6 +746,7 @@ a[target="_blank"]:not(.gmap a)::after, [data-kakao]::after { content: ""; displ
           <p class="hint">예비 계산이에요. 신청할 때 가점 항목을 <b>직접 골라야</b> 점수로 인정돼요. 부모님 차가 있으면 한 대 가액이 4,542만원 이하여야 2순위예요. 같은 점수면 항목 순서대로 비교하고, 그래도 같으면 추첨이에요.</p>
         </form>
         <div class="df-pt" id="nwOut" role="status" hidden></div>
+        <form class="df-pt" id="nwKid" hidden><label>막내 생년월일 <span class="unit">순위와 소득·자산 기준이 달라져요 · 이 기기에만 저장</span><input type="date" data-me="pt.ny"></label></form>
         <form class="df-pt" id="nwPt" hidden>
           <p class="pt-t"><b>신혼부부 가점</b> <span class="unit">공고문 원문의 배점표로 계산해요 · 이 기기에만 저장</span></p>
           <div id="nwPtOut" role="status"></div>
@@ -875,7 +878,7 @@ a[target="_blank"]:not(.gmap a)::after, [data-kakao]::after { content: ""; displ
   </section>
       <template id="subQm"><i data-qm="sp"><details class="qm"><summary aria-label="특별공급 설명">?</summary><span>신혼부부·청년처럼 조건이 맞는 사람만 따로 뽑는 몫이에요. 소득·자산 기준이 있고 순위대로 뽑아요.</span></details></i><i data-qm="ge"><details class="qm"><summary aria-label="일반공급 설명">?</summary><span>조건(나이·무주택 등)만 맞으면 누구나 신청하는 몫이에요. 추첨으로 뽑아요.</span></details></i><i data-qm="hl"><details class="qm"><summary aria-label="무주택세대구성원 설명">?</summary><span>주민등록등본에 같이 올라 있는 가족 모두가 집이 없다는 뜻이에요.</span></details></i><i data-qm="hh"><details class="qm"><summary aria-label="가구원 수 설명">?</summary><span>등본에 같이 올라 있는 사람 수예요. 부부 2명에 자녀·태아를 더해요.</span></details></i><i data-qm="ri"><details class="qm"><summary aria-label="소득 순위 설명">?</summary><span>특별공급에서 소득이 낮을수록 먼저 뽑혀요. 기준의 100% 이하 1순위, 110% 이하 2순위, 120% 이하 3순위예요.</span></details></i><i data-qm="rr"><details class="qm"><summary aria-label="지역 순위 설명">?</summary><span>사는 곳이나 직장이 그 단지가 있는 구면 1순위, 서울이면 2순위, 그 밖이면 3순위예요.</span></details></i></template>
 </main>
-<script src="lib/feed-tools.js?v=2026-12-30c"></script><script src="lib/points.js?v=2026-12-30c"></script><!-- ?v 는 sw.js VERSION 과 같게: 예전 서비스 워커의 저장본(옛 lib)을 쓰지 않게 · check.py 가 확인 -->
+<script src="lib/feed-tools.js?v=2026-12-31"></script><script src="lib/points.js?v=2026-12-31"></script><!-- ?v 는 sw.js VERSION 과 같게: 예전 서비스 워커의 저장본(옛 lib)을 쓰지 않게 · check.py 가 확인 -->
 <footer><div class="wrap">
   <p>계산은 이 브라우저 안에서만 해요. 입력한 내 상황(생년월일·소득·자산)과 공고는 이 기기에만 저장되고, 회원가입·서버 저장은 하지 않아요. 방문 수만 쿠키 없는 Cloudflare Web Analytics로 세요. 통근 길찾기를 누를 때만 단지·회사 주소를 OpenStreetMap 위치 검색에 보내요. '지도'를 누를 때만 네이버 지도를 불러와요(내 조건은 보내지 않아요). AI 읽기를 쓸 때만 공고문을 Google Gemini로 보내요. 캘린더 파일은 브라우저에서 만들어져요. 관심 공고(★)·'신청 가능' 판정도 이 기기에서만 저장·계산하고 서버로 보내지 않아요. 구독 캘린더(webcal)에는 공고 공개 일정만 들어 있어요.</p>
   <p>공고 출처: 마이홈포털·LH 공공데이터 API, SH·서울 청년안심주택(원문 링크), 롯데건설 엘리스(제목·링크) · 지금은 서울 공고만 보여 줘요 · <a href="terms.html">이용약관</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="#settings">데이터 백업·옮기기</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLSe8gYFNOHT7pgHEUZB-1p3AeTqBryBEqUjRCeIbij1mcSL7RQ/viewform" target="_blank" rel="noopener noreferrer">의견 보내기</a></p>
@@ -992,7 +995,7 @@ const monthlyCost = (l, s) => costParts(l, s).monthly;
 function subMe() {   // 내 상황 기본값 (날짜는 'YYYY-MM-DD', 금액 만원, 비면 null = 미입력)
   return { a: { birth: '', income: null }, b: { birth: '', income: null }, hasCar: false, car: null, live: { city: '', gu: '' }, work: { city: '', gu: '' },
     nw: { appl: 'a', married: '', pre: false, homeless: null, others: 0, kids: 0, fetus: false, asset: null },
-    pt: { basic: '', np: '', asset: null, house: '', dis: '', cnt: null, nb: '', nc: null, ns: '', nd: '', no: '' },   // 청년 순위·가점 · n* 은 신혼부부 가점 (lib/points.js) · 이 기기에만
+    pt: { basic: '', np: '', asset: null, house: '', dis: '', cnt: null, nb: '', nc: null, ns: '', nd: '', no: '', ny: '' },   // 청년 순위·가점 · n* 은 신혼부부 가점 (lib/points.js) · 이 기기에만
     yt: { appl: 'a', single: null, homeless: null, house: 'alone', hh: 2, hhIncome: null, parents: null, asset: null } };
 }
 function fillDefaults(def, v) {   // 저장된 값에 없는 칸만 기본값으로
@@ -1400,7 +1403,7 @@ fillMe();
 // 내가 직접 넣거나 확인한 칸 (기본값과 구분 · '신청 가능' 배지는 이 칸만 입력으로 씀)
 const SEEN_STEP = { 2: ['nw.kids'], 4: ['yt.house', 'yt.hh', 'nw.others'], 5: ['hasCar'] };
 function markSeen(step) { const S = state.subs; S.seen ??= {}; for (const k of SEEN_STEP[step] || []) S.seen[k] = true; save(); }
-for (const f of ['#subMe', '#ptBox', '#nwPt']) $(f).addEventListener('input', e => {
+for (const f of ['#subMe', '#ptBox', '#nwPt', '#nwKid']) $(f).addEventListener('input', e => {
   const el = e.target, sp = el.dataset.me || el.dataset.yearFor; if (sp) { state.subs.seen ??= {}; state.subs.seen[sp] = true; }
   if (el.dataset.yearFor) {   // 연소득 → 월평균소득
     const v = el.value === '' ? null : Math.round(Number(el.value) / 12 * 10) / 10; setPath(state.subs.me, el.dataset.yearFor, v);
@@ -1481,10 +1484,42 @@ function feedRow(i, t, done, ph = phaseOf(i, t)) {
   const whyP = jr ? `<div class="fwhy" data-whyp="${esc(i.id)}"${wo ? '' : ' hidden'}><ul>${whyLi(jr.why)}</ul><p class="hint">${whyNote(jr)} 내가 입력한 조건으로 이 브라우저에서만 계산한 참고용이에요. 공고문의 자격을 다 담지 못할 수 있어요.</p></div>` : '';
   return `<li data-fid="${esc(i.id)}"${i.id === linkN ? ' class="linked"' : ''}><div class="frow"><span class="nmrow">${nm}${star}</span><span class="sub"><span class="finfo"><span class="org">${esc(org)}</span>${fix}${tag}${jb}<span>${[kind, i.region !== '서울' ? i.region.replace(/^서울 /, '') : '', stn, when].filter(Boolean).map(esc).join(' · ')}</span></span><span class="fbtns">${cal}${btn || '<span></span>'}<button type="button" class="dbtn" data-diag="${esc(i.id)}">내 점수계산 →</button><button type="button" class="dbtn" data-share="${esc(i.id)}">공유</button></span></span></div>${whyP}${i.detail ? `<div class="fdet" data-det="${esc(i.id)}"${open ? '' : ' hidden'}>${open ? detBody(i) : ''}</div>` : ''}</li>`;
 }
+// ---------- 공공임대 공고 캘린더 (이번 주부터 · docs/design/공고_캘린더.md) ----------
+const CAL_WHO = { youth: '청년', nw: '신혼', both: '청년·신혼', any: '무주택 누구나', etc: '공고문 확인' };
+const CAL_NOTE = { 'sh-315155': ['2027-01-19', '장기전세 52차는 1순위 기준이에요. 2순위는 1/18(월), 3·4순위는 1/19(화)예요.'] };   // 원문에서 확인한 순위별 접수일 (이 날까지 보임)
+const calWho = i => { const s = i.title + i.kind; return /신혼|미리내집/.test(s) ? 'nw' : /청년안심|행복주택/.test(s) ? 'both' : /청년/.test(s) ? 'youth' : /장기전세|사회주택/.test(s) ? 'any' : 'etc'; };
+function calShort(i) {   // 막대에 들어갈 짧은 이름: '제9차 장기전세주택2(미리내집)' → '미리내집 9차'
+  let s = shortTitle(i.title).replace(/^\d{4}년\s*/, ''), n = s.match(/제?\s*(\d+)차\s*/), m; if (n) s = s.replace(n[0], '');
+  s = s.replace(/^장기전세주택2\s*\(미리내집\)/, '미리내집').replace(/\(수요자맞춤형\)|\s*잔여세대|\(공공임대\)/g, '').replace(/(장기전세|매입임대)주택/, '$1').trim();
+  if ((m = s.match(/^((?:서울\S+,\s*)*서울\S+)\s+(.*주택.*)$/))) s = `${m[2]} ${m[1].replace(/서울/g, '').replace(/,\s*/g, '·')}`;   // '서울공릉, 서울양원S1BL 행복주택' → '행복주택 공릉·양원S1BL'
+  if (/사회주택/.test(i.kind) && s.includes('_')) s = `사회주택 ${s.split('_').pop()}`;
+  if ((m = i.title.match(/운영기관\s*:\s*([^)]+)\)/) || i.title.match(/\((매입형|건설개량형)\)/))) s += ` ${m[1].trim()}`;
+  return n ? `${s} ${n[1]}차` : s;
+}
+const calAdd = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+function renderCal(seoul, t) {
+  const sun = calAdd(t, -new Date(t + 'T00:00:00Z').getUTCDay()), slash = d => `${+d.slice(5, 7)}/${+d.slice(8)}`, box = $('#calBody');
+  let L = seoul.filter(i => i.to && !i.direct && !/민간/.test(i.kind + i.title.slice(0, 8)) && phaseOf(i, t) !== 'done').map(i => ({ i, a: i.startOnly ? i.to : i.from || i.to, b: i.to, who: calWho(i), nm: calShort(i) }));
+  L = L.filter(x => !(x.i.startOnly && L.some(y => y !== x && !y.i.startOnly && y.a === x.a && /청년안심주택/.test(x.i.title) && /청년안심주택/.test(y.i.title))));   // 청년안심주택 공공임대는 SH·청년안심 두 곳에 올라옴 → 기간이 있는 쪽만
+  if (!L.length) { box.innerHTML = '<p class="hint">지금 접수 중이거나 예정인 공공임대 공고가 없어요.</p>'; return; }
+  L.sort((x, y) => x.a.localeCompare(y.a) || y.b.localeCompare(x.b));
+  const last = L.reduce((m, x) => x.a > m ? x.a : m, t), weeks = Math.min(6, Math.max(4, Math.floor(daysBetween(sun, last) / 7) + 1)), end = calAdd(sun, weeks * 7 - 1), seen = new Set();
+  const week = w => { const s = calAdd(sun, w * 7), e = calAdd(s, 6), lanes = [];
+    const days = Array.from({ length: 7 }, (_, k) => { const d = calAdd(s, k); return `<span class="cal-day${k ? '' : ' sun'}${d === t ? ' today' : d < t ? ' past' : ''}" style="grid-column:${k + 1}"${d === t ? ' aria-current="date"' : ''}>${d.endsWith('-01') || (!w && !k) ? slash(d) : +d.slice(8)}</span>`; }).join('');
+    const bars = L.filter(x => x.a <= e && x.b >= s).map(x => { const c = Math.max(0, daysBetween(s, x.a)), z = Math.min(6, daysBetween(s, x.b)); let r = lanes.findIndex(v => v < c); if (r < 0) r = lanes.length; lanes[r] = z;
+      const again = seen.has(x.i.id); seen.add(x.i.id); const org = x.i.org === '청년안심' ? '' : x.i.org, when = x.i.startOnly ? `${slash(x.a)} 접수 시작` : x.a === x.b ? `${slash(x.a)} 접수` : `접수 ${slash(x.a)}~${slash(x.b)}`;
+      return `<a class="bar ${x.who}${x.a < s ? ' from' : ''}${x.b > e ? ' more' : ''}" href="#n/${esc(x.i.id)}" style="grid-column:${c + 1}/${z + 2};grid-row:${r + 2}" title="${esc(`${x.nm} · ${when}`)}" ${again ? 'tabindex="-1" aria-hidden="true"' : `aria-label="${esc(`${org} ${x.nm}, ${CAL_WHO[x.who]}, ${when}`.trim())}"`}>${org ? `<i>${esc(org)}</i>` : ''}${esc(x.nm)}</a>`; }).join('');
+    return `<div class="cal-week">${days}${bars}</div>`; };
+  const later = L.filter(x => x.a > end).length, notes = seoul.map(i => CAL_NOTE[i.id]).filter(n => n && n[0] >= t).map(n => n[1]);
+  box.innerHTML = `<ul class="cal-key" aria-label="막대 색 = 신청 대상">${Object.keys(CAL_WHO).filter(k => L.some(x => x.who === k)).map(k => `<li class="${k}">${CAL_WHO[k]}</li>`).join('')}</ul>
+    <div class="cal-grid"><div class="cal-head" aria-hidden="true">${[...'일월화수목금토'].map((d, k) => `<span${k ? '' : ' class="sun"'}>${d}</span>`).join('')}</div>${Array.from({ length: weeks }, (_, w) => week(w)).join('')}</div>
+    <p class="hint">${[...notes, later ? `${slash(end)} 뒤에 시작하는 공고 ${later}건은 아래 목록에 있어요.` : '', '막대는 접수 기간이에요. 누르면 공고로 가요. 자세한 신청 대상은 공고문에서 확인하세요.'].filter(Boolean).map(esc).join('<br>')}</p>`;
+}
+$('#calBody').addEventListener('click', e => { const a = e.target.closest('a.bar'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); route(); } });   // 같은 공고를 다시 누르면 hashchange 가 안 나서
 function renderFeed() {
   const box = $('#subFeed'), t = todayYmd(), f = subFeed, done = !!state.subs.wizard.done;
   const seoul = (f?.items || []).filter(i => i.region.startsWith('서울'));
-  const dn = seoul.filter(i => i.direct && phaseOf(i, t) !== 'done').length; $('#directN').innerHTML = dn ? ` · <b>단지 직접 공고 ${dn}건</b>` : '';   // 맨 위 한 줄: 마감 전 단지 직접 공고 수
+  renderCal(seoul, t);
   { const c = done && safeUrl(TG_BOT) && window.FeedTools ? FeedTools.subCode(state.subs.me, state.subs.tab, state.subs.seen || {}) : null; $('#tgMine').hidden = !c; if (c) $('#tgMine').href = `${TG_BOT}?start=${c}`; }   // 맞춤 알림: 출생연도·소득·가구원 수가 다 있을 때만
   box.hidden = !seoul.length; if (box.hidden) return;
   if (!box.querySelector('#feedSearch')) {   // 검색 칸은 한 번만 (한글 입력 중에 다시 그리면 글자가 끊김)
@@ -2214,8 +2249,8 @@ function renderFamily(id) {
     ${whyBox(`<div class="fwhy"><p class="unit">공고 기준: 내가 넣은 값</p><ul>${whyLi(r.checks)}</ul></div><p class="hint">${whyRule('신청 가능해 보여요')}${many ? ' 유형마다 기준이 달라서, 하나라도 모두 맞으면 가능해 보여요로 나와요.' : ''}</p><p class="hint">기준 출처: ${esc(r.src)}</p>`)}
     <p class="hint">예비 판정이에요. ${esc(r.note)}${state.subs.tab === 'youth' ? '' : ' 맞벌이는 부부 모두 근로·사업소득이 있을 때만이에요.'} 집마다 다른 금액은 <a href="#n/${esc(id)}">공고의 상세보기</a>에서 볼 수 있어요.</p>
     <p class="row" style="margin:0"><button type="button" class="linkbtn" data-wgo="0">내 상황 수정</button></p>`;
-  const p = r.pts; $('#nwPt').hidden = !p; if (!p) return;
-  fillMe(); for (const l of document.querySelectorAll('[data-nwp]')) l.hidden = !Points.uses(id, l.dataset.nwp);
+  const p = r.pts; $('#nwPt').hidden = !p; $('#nwKid').hidden = !r.askKid; fillMe(); if (!p) return;
+  for (const l of document.querySelectorAll('[data-nwp]')) l.hidden = !Points.uses(id, l.dataset.nwp);
   $('#nwPtOut').innerHTML = r.st === 'no' ? `<p class="hint">신청 조건이 맞지 않아 점수는 계산하지 않았어요.${state.subs.me.nw.pre || state.subs.me.pt.nb ? '' : ' 수급자나 차상위면 소득·자산을 보지 않으니 아래에서 골라 보세요.'}</p>`
     : `<p class="pt-head"><span>가점 <b>${p.score}점</b> / ${p.max}점${p.hi > p.score ? ` · 입력하면 최대 ${p.hi}점` : ''}</span></p>${ptItems(p.items)}`;
 }
@@ -2240,7 +2275,7 @@ function renderDiagFrom() {
     : !i.cr ? '<span>이 공고는 기본 조건 정보가 없어 예비 판정을 못 해요.</span>' : '<span>내 조건을 입력하면 기본 조건이 맞아 보이는지 먼저 볼 수 있어요.</span>';
   // 청년 순위·가점: 원문을 확인한 공고만 (lib/points.js)
   const open = !(i.closed || (i.to && i.to < t)), youth = state.subs.tab === 'youth', has = open && !!window.Points?.has(i.id), nw = open && !!window.Points?.couple(i.id), pt = has && youth, fam = nw && (!youth || Points.solo(i.id));
-  $('#ptBox').hidden = !pt; $('#ptOther').hidden = !has || pt; $('#nwOut').hidden = !fam; $('#nwPt').hidden = true; $('#nwOther').hidden = !nw || fam || pt; q('.df-next').hidden = q('[data-from-pdf]').hidden = has || nw;
+  $('#ptBox').hidden = !pt; $('#ptOther').hidden = !has || pt; $('#nwOut').hidden = !fam; $('#nwPt').hidden = $('#nwKid').hidden = true; $('#nwOther').hidden = !nw || fam || pt; q('.df-next').hidden = q('[data-from-pdf]').hidden = has || nw;
   if (nw) { q('[data-from-judge]').innerHTML = ''; if (fam) renderFamily(i.id); }
   if (pt) { q('[data-from-judge]').innerHTML = ''; renderPoints(i.id); }
   const a = q('[data-from-url]'); a.hidden = !safeUrl(i.url); if (!a.hidden) a.href = safeUrl(i.url);
@@ -2276,7 +2311,7 @@ document.addEventListener('click', e => {
   termsMem = TERMS_V; try { localStorage.setItem(TERMS_KEY, TERMS_V); } catch (err) {}   // 이 사이트 키와 따로 (판정 데이터와 섞지 않음)
   render(); $('#subJudge').scrollIntoView({ block: 'start' });
 });
-for (const f of ['#subMe', '#ptBox', '#nwPt']) $(f).addEventListener('submit', e => e.preventDefault());   // CSP 로 인라인 onsubmit 이 막혀서 (2026-11-12)
+for (const f of ['#subMe', '#ptBox', '#nwPt', '#nwKid']) $(f).addEventListener('submit', e => e.preventDefault());   // CSP 로 인라인 onsubmit 이 막혀서 (2026-11-12)
 function render() { save(); renderSubsNext(); renderSubs(); renderImport(); renderMeBar(); renderMoney(); if (subFeed) renderFeed(); renderDiagFrom(); }   // 내 조건이 바뀌면 '신청 가능' 배지도 다시
 if (safeUrl(TG_CHANNEL)) { $('#tgJoin').href = TG_CHANNEL; $('#tgJoin').hidden = false; }
 render(); route(false);

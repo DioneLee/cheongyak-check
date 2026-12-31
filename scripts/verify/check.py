@@ -93,7 +93,7 @@ old_seed = json.dumps({**SEED, "listings": []}, ensure_ascii=False)   # 가짜 S
 PC = r"""
 const q = s => d.querySelector(s), qa = s => [...d.querySelectorAll(s)];
 ok('기존 데이터 없으면 가져오기 숨김 (진단 배너 · 공고 탭 한 줄)', q('#importBanner').hidden && q('#importHint').hidden);
-ok('맨 위는 서울 진행중 공고 (원문 사이트 4곳)', q('h1').textContent.includes('진행중 공고') && qa('#linksSec .src-grid a[target="_blank"]').length === 4);
+ok('맨 위는 공공임대 공고 캘린더 · 그 아래 원문 사이트 4곳', q('h1').textContent === '서울 공공임대 공고 캘린더' && qa('#linksSec .src-row a[target="_blank"]').length === 4 && !!(q('#cal').compareDocumentPosition(q('.src-row')) & 4) && !!(q('.src-row').compareDocumentPosition(q('#subFeed')) & 4));
 // 탭 4개 (#notices · #danji · #diag · #settings)
 const vis = () => qa('[data-tab]').filter(s => !s.hidden).map(s => s.dataset.tab).join(), cur = () => q('[data-tab]:not([hidden]) [data-kind-link][aria-current="true"]')?.dataset.kindLink || qa('header [aria-current="page"]').map(a => a.dataset.tabLink).join(), kl = k => q(`[data-tab]:not([hidden]) [data-kind-link="${k}"]`);
 const foot = () => q('footer').offsetHeight > 0 && q('footer').textContent.includes('참고용');
@@ -247,7 +247,17 @@ ok('캘린더: 일정 있는 공고는 버튼 · 없는 공고는 "일정은 공
 { const DIR = { ...fi('elyes-d1', '2026-11-20'), org: '엘리스', title: '[어바니엘 염창] 공실세대 모집공고', kind: '민간임대', direct: true }, DIRC = { ...DIR, id: 'elyes-d2', closed: true },
     PL = { ...fi('youth-p2', '2026-11-25'), org: '청년안심', title: '[민간임대] 송정역 케이제이타워 최초모집공고', from: '2026-11-20' }, PITCH = '서울 청년·신혼 임대 공고, PDF 안 열고 내가 되는지 30초 확인';
   fw.eval('setFeed')({ updated: '', source: '', items: [PODIUM, LHX, PL, DIR, DIRC] }); await W(80);
-  ok('맨 위 한 줄: 강점 문구 + 마감 전 단지 직접 공고 수 · og:description 같은 문장 · 텔레그램 버튼(채널 있으면 보임 · 새 창 · 비면 숨김)', q('.pitch').textContent.startsWith(PITCH) && q('#directN').textContent === ' · 단지 직접 공고 1건' && (fw.eval('TG_CHANNEL') ? !q('#tgJoin').hidden && q('#tgJoin').href === fw.eval('TG_CHANNEL') && q('#tgJoin').target === '_blank' : q('#tgJoin').hidden) && d.querySelector('meta[property="og:description"]').content.startsWith(PITCH), q('#directN').textContent);
+  ok('소개 글 없음(2026-12-31 사용자) · og:description 은 그대로 · 텔레그램 버튼은 목록 아래(채널 있으면 보임 · 새 창 · 비면 숨김)', !q('.pitch') && !!(q('#subFeed').compareDocumentPosition(q('#tgJoin')) & 4) && (fw.eval('TG_CHANNEL') ? !q('#tgJoin').hidden && q('#tgJoin').href === fw.eval('TG_CHANNEL') && q('#tgJoin').target === '_blank' : q('#tgJoin').hidden) && d.querySelector('meta[property="og:description"]').content.startsWith(PITCH));
+  { const t0 = fw.__today, C = (id, title, from, to, o = {}) => ({ ...fi(id, to), org: 'SH', title, from, kind: '', ...o }); fw.__today = '2026-12-31';
+    fw.eval('setFeed')({ updated: '', source: '', items: [C('sh-315155', '제52차 장기전세주택 입주자 모집공고(2026.12.21. 공고)', '2027-01-14', '2027-01-15'), C('sh-1', '제9차 장기전세주택2(미리내집) 입주자 모집 공고(2026. 12. 21.)', '2027-01-04', '2027-01-06', { kind: '장기전세' }),
+      C('sh-2', '[청년형] 특화형 매입임대주택 입주자 모집 공고(운영기관 : 백암복지재단)', '2026-12-15', '2027-01-03'), C('sh-3', '2026년 3차 청년안심주택(공공임대) 입주자 모집공고', '2027-01-25', '2027-01-27'), C('youth-3', '[공공임대] 2026년 3차 청년안심주택 모집공고', '', '2027-01-25', { org: '청년안심', startOnly: true, kind: '청년안심주택(공공)' }),
+      C('youth-9', '[민간임대] 서울역 어반허브 추가모집공고', '2027-01-06', '2027-01-08', { org: '청년안심', kind: '청년안심주택(민간)' }), C('lh-1', '서울공릉, 서울양원S1BL 행복주택 예비입주자 모집공고', '2027-01-04', '2027-01-06', { org: 'LH', kind: '행복주택' }), C('sh-9', '끝난 공고', '2026-12-28', '2026-12-30')] }); await W(80);
+    const B = qa('#calBody .bar:not([aria-hidden])').map(a => a.getAttribute('aria-label')), wk = qa('#calBody .cal-week'), two = qa('#calBody .bar[href="#n/sh-2"]');
+    ok('캘린더: 공공만 · 끝난 공고 빼고 · 두 곳에 올라온 청년안심주택은 한 번 · 짧은 이름 · 대상', B.join(' / ') === 'SH 특화형 매입임대 백암복지재단, 청년, 접수 12/15~1/3 / SH 미리내집 9차, 신혼, 접수 1/4~1/6 / LH 행복주택 공릉·양원S1BL, 청년·신혼, 접수 1/4~1/6 / SH 장기전세 52차, 무주택 누구나, 접수 1/14~1/15 / SH 청년안심주택 3차, 청년·신혼, 접수 1/25~1/27', B.join(' / '));
+    ok('캘린더: 이번 주 일요일부터 5주 · 오늘 표시 · 주를 넘는 막대는 이어짐 · 1/4 시작은 월요일 칸 · 순위별 접수일', wk.length === 5 && wk[0].querySelector('.cal-day').textContent === '12/27' && q('#calBody .today').textContent === '31' && two.length === 2 && two[0].matches('.from.more') && two[0].style.gridColumn.replace(/ /g, '') === '1/8' && two[1].style.gridColumn.replace(/ /g, '') === '1/2' && q('#calBody .bar[href="#n/sh-1"]').style.gridColumn.replace(/ /g, '') === '2/5' && /2순위는 1\/18\(월\)/.test(q('#cal').textContent), wk.length + ' ' + two[0]?.style.gridColumn);
+    q('#calBody .bar[href="#n/sh-1"]').click(); await W(250); ok('캘린더 막대를 누르면 그 공고로', fw.location.hash === '#n/sh-1' && d.activeElement?.dataset.fid === 'sh-1');
+    fw.eval('setFeed')({ updated: '', source: '', items: [C('youth-9', '[민간임대] 서울역 어반허브 추가모집공고', '2027-01-06', '2027-01-08', { kind: '청년안심주택(민간)' })] }); ok('캘린더: 공공 공고가 없으면 안내', /공공임대 공고가 없어요/.test(q('#calBody').textContent) && !q('#calBody .bar'));
+    fw.__today = t0; fw.eval('setFeed')({ updated: '', source: '', items: [PODIUM, LHX, PL, DIR, DIRC] }); await W(80); }
   fw.location.hash = 'n/youth-p2'; await W(250);
   const li = q('#subFeed [data-fid="youth-p2"]');
   ok('#n/{id}: 공고 탭 · 주소 그대로 · 그 공고 단계 탭(접수 예정) · 강조 · 포커스 · "내 점수계산 →" 버튼', vis() === 'notices' && fw.location.hash === '#n/youth-p2' && q('#subFeed [data-ftab="plan"]').getAttribute('aria-selected') === 'true' && li?.classList.contains('linked') && d.activeElement === li && !!li.querySelector('[data-diag]') && q('#nGone').hidden, fw.location.hash + ' ' + li?.className + ' ' + d.activeElement?.tagName);
@@ -257,7 +267,7 @@ ok('캘린더: 일정 있는 공고는 버튼 · 없는 공고는 "일정은 공
     ok('펼친 상세 아래 여백이 줄 안에 있음 → 마우스 올렸을 때 카드(아래 8px 안쪽)가 상세 끝까지 덮음 (2026-12-15 사용자: 상세 아래 잘려 보임)', gap >= 10, gap); }
   ok('공유로 들어온 공고: 테두리 없음 (2026-12-15 사용자)', fw.getComputedStyle(q('#subFeed [data-fid="youth-6720"]')).outlineStyle === 'none', fw.getComputedStyle(q('#subFeed [data-fid="youth-6720"]')).outlineStyle);
   { const de = d.documentElement, t0 = de.dataset.theme;
-    const sz = () => ['.src-grid a', '#subFeed li[data-fid]', '#subFeed [data-det]:not([hidden])', '.links-sec .sub-feed'].map(s => { const e = q(s), r = e?.getBoundingClientRect(); return r ? Math.round(r.width) + 'x' + Math.round(r.height) : '-'; }).join(' ');
+    const sz = () => ['.src-row a', '#subFeed li[data-fid]', '#subFeed [data-det]:not([hidden])', '.links-sec .sub-feed'].map(s => { const e = q(s), r = e?.getBoundingClientRect(); return r ? Math.round(r.width) + 'x' + Math.round(r.height) : '-'; }).join(' ');
     q('[data-theme-set="peach"]').click(); const szP = sz();
     q('[data-theme-set="forest"]').click(); const szF = sz();
     ok('테마 바꿔도 카드 크기 같음 (사이트 카드 · 공고 줄 · 펼친 상세 · 공고 칸) — 2026-12-15 사용자', szP === szF && !szP.includes('-'), szP + ' / ' + szF);
@@ -350,6 +360,9 @@ delete fw.__today;
     put('pt.nb', 'near'); ok('차상위를 고르면 소득을 보지 않고 가능 · 2점', /신청 가능해 보여요/.test(nwt()) && /가점 2점 \/ 16점 · 입력하면 최대 11점/.test(pto()), pto());
     for (const [k, v] of [['pt.ns', '5'], ['pt.nc', '24'], ['pt.nd', 'none'], ['pt.no', 'yes']]) put(k, v); ok('신혼 가점: 다 넣으면 9점 / 16점 · 확인 필요 없음', /가점 9점 \/ 16점/.test(pto()) && !/확인 필요|최대/.test(pto()) && fw.eval('state.subs.me.pt.nc') === 24, pto());
     put('pt.nb', 'none'); }
+  { fw.eval('state.subs.me.nw.kids = 1; state.subs.me.a.income = 400; render()'); const e = q('#nwKid input'), r0 = nwt(); e.value = '2025-01-01'; e.dispatchEvent(new fw.Event('input', { bubbles: true }));
+    ok('막내 생년월일을 넣으면 순위가 정해짐 (2순위·1순위 → 1순위)', !q('#nwKid').hidden && /2순위 \(2024/.test(r0) && /1순위/.test(nwt()) && !/2순위/.test(q('#nwOut p:nth-of-type(2)').textContent), nwt().slice(0, 90));
+    fw.eval("state.subs.me.nw.kids = 0; state.subs.me.pt.ny = ''; state.subs.me.a.income = 900; render()"); ok('자녀가 없으면 막내 칸 숨김', q('#nwKid').hidden); }
   { const T = q('#nwOut .sig').dataset.tip; ok('어려워 보여요에 올리면 안 맞는 기준만', /^이 기준에 안 맞아요\n✘ 월소득 2인 외벌이 130% 기준 821\.2만원 이하: 월 900만원$/.test(T), T);
     q('#nwOut .sig').dispatchEvent(new fw.MouseEvent('mouseover', { bubbles: true })); const tp = q('#whyTip'), hov = fw.matchMedia('(hover: hover)').matches, r = tp.getBoundingClientRect();
     ok('마우스를 올리면 말풍선 · 벗어나면 사라짐 · 화면 밖으로 안 나감', !hov || (!tp.hidden && tp.textContent === T && r.left >= 0 && r.right <= fw.innerWidth), `${hov} ${tp.hidden}`);
