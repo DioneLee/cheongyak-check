@@ -326,8 +326,8 @@
  },
  "noticeModel": "gemini-3.5-flash-lite",
  "defer": {
-  "n": 6,
-  "why": "gemini-3.6-flash: 503 붐빔 · 다음 갱신에",
-  "at": "2026-12-31 17:52"
+  "n": 7,
+  "why": "gemini-3.6-flash: 시간 초과 · 다음 갱신에",
+  "at": "2026-12-31 23:54"
  }
 }

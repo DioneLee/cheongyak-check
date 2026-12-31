@@ -1,8 +1,8 @@
 {
  "day": "2026-12-31",
  "used": {
-  "gemini-3.6-flash": 2,
-  "gemini-3.5-flash-lite": 5
+  "gemini-3.6-flash": 4,
+  "gemini-3.5-flash-lite": 9
  },
  "claude": {
   "month": "2026-12",
