@@ -11,6 +11,7 @@ def test_todo(tmp_path):
     assert [i['id'] for i in A.todo(L, {}, '2027-01-02', tmp_path)] == ['a', 'b']   # 마감 가까운 순
     ck = {i['id']: {'sig': A.sig(i, tmp_path)} for i in L}; assert A.todo(L, ck, '2027-01-02', tmp_path) == []
     L[0]['to'] = '2027-01-10'; assert [i['id'] for i in A.todo(L, ck, '2027-01-02', tmp_path)] == ['b']   # 바뀌면 다시
+    x = {i['id']: {'sig': A.sig(i, tmp_path), 'r': '원문못엶', 'at': '2027-01-02 09:00'} for i in L}; go = lambda h: len(A.todo(L, x, '2027-01-02', tmp_path, datetime(2027, 1, 2, h))); assert (go(14), go(15)) == (0, 2)   # 원문을 못 열었으면 6시간 뒤 다시
     (tmp_path / 'feed/detail').mkdir(parents=True); (tmp_path / 'feed/detail/a.json').write_text('{"src":"x"}', 'utf-8'); assert 'a' in [i['id'] for i in A.todo(L, ck, '2027-01-02', tmp_path)]   # 원문이 바뀌면 다시
 
 def test_reports(tmp_path):

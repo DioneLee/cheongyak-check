@@ -6,7 +6,8 @@ import http.server, json, re, subprocess, sys, tempfile, threading
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+import os
+CHROME = os.environ.get("CHROME") or r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 PORT = 8797
 VISITS = [("/#notices", 'data-fid="', "공고 탭 (피드 목록)"), ("/#danji", 'data-did="', "단지 탭"), ("/#diag", 'id="subWiz"', "진단 탭"), ("/terms.html", "이용약관", "이용약관"), ("/privacy.html", "개인정보", "개인정보")]
 
