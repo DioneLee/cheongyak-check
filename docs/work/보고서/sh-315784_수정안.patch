@@ -1,0 +1,37 @@
+diff --git a/scripts/enrich.mjs b/scripts/enrich.mjs
+index 1991f7a..52e2a26 100644
+--- a/scripts/enrich.mjs
++++ b/scripts/enrich.mjs
+@@ -90,7 +90,7 @@ export function critsOf(detail) {
+   const carTx = [detail.car, ...lines.filter(l => /자동차/.test(l))].filter(Boolean).join(' '); if (carTx) { const v = firstMoney(carTx);
+     if (v) c.push({ k: 'car', max: v, ...(COND.test(carTx) ? { cond: true } : {}) }); lines.filter(l => /자동차/.test(l)).forEach(l => used.add(l)); }
+   const asTx = [detail.asset, ...lines.filter(l => /자산/.test(l))].filter(Boolean).join(' '); if (asTx) {
+-    const by = {}; for (const seg of asTx.split(/,\s+|[/·;]|\s(?=신혼|청년|\(예비\))/)) { const v = firstMoney(seg); if (!v) continue; if (/청년/.test(seg)) by.youth ??= v; else if (/신혼/.test(seg)) by.newlywed ??= v; else by.all ??= v; }
++    const by = {}; for (const seg of asTx.split(/,\s+|[/·;]|\s(?=신혼|청년|\(예비\))|\((?=신혼|청년)/)) { const v = firstMoney(seg); if (!v) continue; if (/청년/.test(seg)) by.youth ??= v; else if (/신혼/.test(seg)) by.newlywed ??= v; else by.all ??= v; }
+     if (Object.keys(by).length) c.push({ k: 'asset', ...(by.youth || by.newlywed ? { by } : { max: by.all }), ...(COND.test(asTx) ? { cond: true } : {}) }); lines.filter(l => /자산/.test(l)).forEach(l => used.add(l)); }
+   const inTx = [detail.income, ...lines.filter(l => /소득/.test(l))].filter(Boolean).join(' '); if (inTx && /소득/.test(inTx) && !/소득\s*(?:기준|요건)\s*없음/.test(inTx.replace(/특별공급[^/]*/, ''))) {
+     const pcts = [...inTx.matchAll(/(\d{2,3})\s*%/g)].map(m => +m[1]).filter(p => p >= 30 && p <= 200), amt = {};
+diff --git a/scripts/enrich.py b/scripts/enrich.py
+index c634121..838a441 100644
+--- a/scripts/enrich.py
++++ b/scripts/enrich.py
+@@ -135,7 +135,7 @@ def crits_of(detail):
+     as_l = [l for l in lines if re.search('자산', l)]; ast = ' '.join(x for x in [detail.get('asset'), *as_l] if truthy(x))
+     if ast:
+         by = {}
+-        for seg in re.split(r',\s+|[/·;]|\s(?=신혼|청년|\(예비\))', ast):
++        for seg in re.split(r',\s+|[/·;]|\s(?=신혼|청년|\(예비\))|\((?=신혼|청년)', ast):
+             v = first_money(seg)
+             if not v: continue
+             by.setdefault('youth' if re.search('청년', seg) else 'newlywed' if re.search('신혼', seg) else 'all', v)
+diff --git a/scripts/verify/tools_check.mjs b/scripts/verify/tools_check.mjs
+index f8b450c..48a64fc 100644
+--- a/scripts/verify/tools_check.mjs
++++ b/scripts/verify/tools_check.mjs
+@@ -144,4 +144,6 @@ await t('역 이름·거리 문구 읽기: 출구 · 도보 · 직선거리 · (
+ await t('요약 기준: 주거약자형만의 나이는 모두의 나이로 읽지 않음', async () => { const g = l => E.critsOf({ eligibility: l }).c.filter(x => x.k === 'age');
+   assert.deepEqual(g(['만 65세 이상 고령자 또는 장애인']), [{ k: 'age', min: 65, max: null }]);
+   assert.deepEqual(g(['무주택', '주거약자형은 고령자(만 65세 이상)·장애인 추가 자격 필요']), []); assert.deepEqual(g(['만 19세 이상 만 39세 이하', '주거약자형은 만 65세 이상']), [{ k: 'age', min: 19, max: 39 }]); });
++await t('요약 기준: 괄호 안 신혼부부 자산 금액을 청년 3순위 금액으로 읽지 않음 (sh-315784)', async () => {
++  assert.deepEqual(E.critsOf({ asset: '2순위 총자산 34,500만원 이하, 3순위 총자산 25,100만원 이하 (신혼부부Ⅰ 34,500만원 이하, 신혼부부Ⅱ 36,200만원 이하)' }).c.find(c => c.k === 'asset').by, { all: 34500, newlywed: 34500 }); });
+ console.log(`${ok}개 모두 OK`);
