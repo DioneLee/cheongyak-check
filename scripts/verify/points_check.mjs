@@ -128,4 +128,8 @@ t('청년안심 민간(youth-6955): 청년 유형만 · 일반공급은 소득·
   assert.equal(F(id, 100, 100).st, 'no'); assert.ok(F(id, 100, 100).no.some(x => x.includes('청년 유형만')));
   const Y = (o, yt) => P.family(me(o, {}, yt), id, 'youth'); assert.equal(Y(inc(9000), { asset: 900000, house: 'family', homeless: true }).st, 'ok');
   assert.equal(Y({}, { homeless: false }).st, 'no'); assert.equal(Y({}, { single: false }).st, 'no'); assert.equal(Y({ hasCar: true, car: 4543 }).st, 'no'); });
+t('청년안심 민간(youth-6959): 일반공급은 소득·자산을 안 봄 · 청년은 세대 무주택 · 혼인 7년', () => { const id = 'youth-6959';
+  assert.equal(F(id, 9000, 9000, { asset: 900000 }).st, 'ok'); assert.equal(F(id, 1, 1, { married: '2020-01-01' }).st, 'no');
+  const Y = (o, yt) => P.family(me(o, {}, yt), id, 'youth'); assert.equal(Y(inc(9000), { asset: 900000, house: 'alone', homeless: true }).st, 'ok');
+  assert.equal(Y({}, { house: 'family', homeless: true }).st, 'chk'); assert.equal(Y({}, { single: false }).st, 'no'); assert.equal(Y({ hasCar: true, car: 4543 }).st, 'no'); });
 console.log(`${n}개 모두 OK`);
