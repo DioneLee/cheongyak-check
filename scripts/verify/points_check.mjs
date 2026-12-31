@@ -136,4 +136,10 @@ t('청년안심 민간(youth-6962): 일반공급 · 소득·자산을 안 봄 ·
   assert.equal(F(id, 9000, 9000, { asset: 900000 }).st, 'ok'); assert.equal(F(id, 1, 1, { married: '2020-01-01' }).st, 'no');
   const Y = (o, yt) => P.family(me(o, {}, yt), id, 'youth'); assert.equal(Y(inc(9000), { asset: 900000, house: 'family', homeless: true }).st, 'ok');
   assert.equal(Y({}, { single: false }).st, 'no'); assert.equal(Y({}, { homeless: false }).st, 'no'); assert.equal(Y({ hasCar: true, car: 4543 }).st, 'no'); });
+t('청년안심 추가모집 나머지 6건: 소득·자산 안 봄 · 모집하지 않는 유형은 어려움', () => {
+  for (const [no, youth, nw] of [['6961', 1, 0], ['6952', 1, 0], ['6960', 1, 1], ['6957', 1, 1], ['6958', 0, 1], ['6956', 0, 1]]) { const id = `youth-${no}`;
+    const C = F(id, 9000, 9000, { asset: 900000 }), Y = (o, yt) => P.family(me(o, {}, yt), id, 'youth');
+    assert.equal(C.st, nw ? 'ok' : 'no', id); assert.equal(Y(inc(9000), { asset: 900000, house: 'family' }).st, youth ? 'ok' : 'no', id);
+    if (!nw) assert.ok(C.no.includes('이번 모집은 청년 유형만 뽑아요.')); else { assert.equal(F(id, 1, 1, { married: '2020-01-01' }).st, 'no'); assert.equal(F(id, 1, 1, { homeless: false }).st, 'no'); }
+    if (youth) { assert.equal(Y({}, { homeless: false }).st, 'no'); assert.equal(Y({ hasCar: true, car: 4543 }).st, 'no'); } else assert.ok(Y().no.includes('이번 모집은 신혼부부 유형만 뽑아요.')); } });
 console.log(`${n}개 모두 OK`);
