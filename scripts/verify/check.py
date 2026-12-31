@@ -93,7 +93,7 @@ old_seed = json.dumps({**SEED, "listings": []}, ensure_ascii=False)   # 가짜 S
 PC = r"""
 const q = s => d.querySelector(s), qa = s => [...d.querySelectorAll(s)];
 ok('기존 데이터 없으면 가져오기 숨김 (진단 배너 · 공고 탭 한 줄)', q('#importBanner').hidden && q('#importHint').hidden);
-ok('맨 위는 공공임대 공고 캘린더 · 그 아래 원문 사이트 4곳', q('h1').textContent === '서울 공공임대 공고 캘린더' && qa('#linksSec .src-row a[target="_blank"]').length === 4 && !!(q('#cal').compareDocumentPosition(q('.src-row')) & 4) && !!(q('.src-row').compareDocumentPosition(q('#subFeed')) & 4));
+ok('맨 위는 공공임대 공고 캘린더 · 그 아래 원문 사이트 5곳', q('h1').textContent === '서울 공공임대 공고 캘린더' && qa('#linksSec .src-row a[target="_blank"]').length === 5 && !!(q('#cal').compareDocumentPosition(q('.src-row')) & 4) && !!(q('.src-row').compareDocumentPosition(q('#subFeed')) & 4));
 // 탭 4개 (#notices · #danji · #diag · #settings)
 const vis = () => qa('[data-tab]').filter(s => !s.hidden).map(s => s.dataset.tab).join(), cur = () => q('[data-tab]:not([hidden]) [data-kind-link][aria-current="true"]')?.dataset.kindLink || qa('header [aria-current="page"]').map(a => a.dataset.tabLink).join(), kl = k => q(`[data-tab]:not([hidden]) [data-kind-link="${k}"]`);
 const foot = () => q('footer').offsetHeight > 0 && q('footer').textContent.includes('참고용');

@@ -1,6 +1,7 @@
 # 주소 정리·robots·엘리스 출처 검사 (인터넷 없이): python -m pytest scripts/verify/test_sources.py -q
 # Node 판(url.mjs · net.mjs · sources/elyes.mjs)과 같은 입력 → 같은 결과인지 (Node 판을 지우면 *_same_as_node 도 지운다)
 import json, random, subprocess, sys
+from datetime import date
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'scripts'))
 from url import http_url
@@ -19,6 +20,14 @@ def test_http_url_same_as_node():
         'https://ex.com/a?b=1&c=2#x', "https://ex.com/a'b?c'd", 'https://ex.com/{x}`y`', 'https://user:pw@ex.com/', 'http://ex.com/a\tb\nc', 'https://EX.com./',
         'https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=1234', 'https://ex.com:99999/', 'https://ex.com:/x', 'https://한글.kr/경로']
     assert [http_url(u) for u in us] == node("import { httpUrl } from './scripts/url.mjs'; console.log(JSON.stringify(D.map(httpUrl)))", us)
+
+def test_hug_rounds():   # 손으로 옮긴 HUG 회차: 날짜·주소 모양 (오타 막기)
+    rows = json.loads((ROOT / 'scripts/sources/hug.json').read_text('utf-8')); assert len({r['feedId'] for r in rows}) == len(rows)
+    for r in rows:
+        n = r['feedId'].removeprefix('hug-'); assert n.isdigit() and f'제{n}차' in r['title'] and r['org'] == 'HUG' and r['region'] == '서울' and r['kind'] == '든든전세'
+        for d in ('posted', 'from', 'to'): assert date.fromisoformat(r[d]).isoformat() == r[d]
+        assert r['posted'] <= r['from'] <= r['to'] and 0 < (date.fromisoformat(r['to']) - date.fromisoformat(r['from'])).days < 40 and r['url'].startswith('https://www.khug.or.kr/')
+        assert r['basic']['schedule'][0]['date'].startswith(r['from'].replace('-', '.')) and r['to'].replace('-', '.') in r['basic']['schedule'][0]['date']
 
 def test_robots_same_as_node():
     txts = ['User-agent: *\nDisallow: /admin\nDisallow: /gcms/brd\nUser-agent: ClaudeBot\nDisallow: /', 'User-agent: *\r\nAllow:/', '',

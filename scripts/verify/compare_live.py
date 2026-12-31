@@ -42,7 +42,7 @@ def main(rec_file, notices_file, danji_file):
     raw, bad = F.read_sources([('LH', F.fetch_lh), ('마이홈', F.fetch_myhome), ('SH', F.fetch_sh), ('청년안심주택', F.fetch_youth), (elyes.SOURCE['label'], lambda: elyes.fetch_list(log=lambda s: None))])
     try: dj = json.loads(Path(danji_file).read_text('utf-8'))
     except (OSError, ValueError): dj = None
-    F.tag_danji(raw, dj)
+    F.tag_danji(raw, dj); raw += [dict(i) for i in F.HUG]
     F.fill_due(raw, Path(notices_file).parent / 'detail')   # 날짜 없는 공고: Node 가 읽은 상세 파일로 같게
     py = [{k: i[k] for k in FIELDS} for i in F.build_feed(raw)['items']]
     nitems = json.loads(Path(notices_file).read_text('utf-8'))['items']; nd = {i['id']: i.get('detail') for i in nitems}; det = Path(notices_file).parent / 'detail'

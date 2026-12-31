@@ -22,7 +22,8 @@ from sources import elyes
 
 ROOT = Path(__file__).resolve().parent.parent
 FEED_OUT = ROOT / 'feed/notices.json'
-SOURCE_LABEL = '마이홈포털·LH 공식 API · SH·청년안심주택 게시판 · 롯데건설 엘리스(제목·링크)'
+SOURCE_LABEL = '마이홈포털·LH 공식 API · SH·청년안심주택 게시판 · 롯데건설 엘리스(제목·링크) · HUG 든든전세 공고문'
+HUG = json.loads((Path(__file__).parent / 'sources/hug.json').read_text('utf-8'))   # HUG 든든전세주택: 공고문에서 손으로 옮긴 회차 (feed.mjs 와 같은 파일)
 SOURCES = [elyes]   # 단지 직접 공고 출처 (출처 하나 = scripts/sources/ 파일 하나 · SOURCE · parse · fetch_list)
 MYHOME = 'https://apis.data.go.kr/1613000/HWSPR02/rsdtRcritNtcList'
 LH = 'https://apis.data.go.kr/B552555/lhLeaseNoticeInfo1/lhLeaseNoticeInfo1'
@@ -285,7 +286,7 @@ def _day(today, n): return _iso(date_ms(today) - n * 864e5)[:10]
 # LH 먼저(기관 공식), 같은 이름·같은 마감일(한쪽이 비었으면 이름만)이면 하나로 합치고 빈 칸은 뒤 출처로 채운다
 def build_feed(raw, today=None, prev=()):   # today: 검사에서 날짜 고정 · prev: 이전 notices.json 의 items
     today = today or today_kst(); groups = []
-    def rank(i): return {'lh': 0, 'sh': 1, 'youth': 1, 'myhome': 2, 'elyes': 3}.get(i['feedId'].split('-')[0], 9)
+    def rank(i): return {'lh': 0, 'sh': 1, 'youth': 1, 'myhome': 2, 'elyes': 3, 'hug': 4}.get(i['feedId'].split('-')[0], 9)
     for it in sorted(raw, key=rank):
         key = norm_title(it['title']); gr = next((x for x in groups if x['key'] == key and (not x['item'].get('to') or not it.get('to') or x['item']['to'] == it['to'] or (truthy(x['item'].get('rk')) and x['item'].get('from') == it.get('from')))), None)
         if not gr: groups.append({'key': key, 'item': dict(it)}); continue
@@ -344,6 +345,7 @@ def main():
     tag_danji(raw, dj)
     for b in bad: print('실패 ·', b, file=sys.stderr)
     if len(bad) == 4 + len(SOURCES): print('모든 출처가 실패해서 피드를 그대로 둡니다.', file=sys.stderr); sys.exit(1)
+    raw += [dict(i) for i in HUG]
     # 게시판(SH·청년안심) 공고도 상세(공고문 PDF → AI 요약)를 만든다 · 엘리스는 공고문 경로 없음
     try: prev = json.loads(Path(FEED_OUT).read_text('utf-8')).get('items') or []
     except (OSError, ValueError, AttributeError): prev = []

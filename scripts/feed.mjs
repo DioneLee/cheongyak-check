@@ -4,6 +4,7 @@
 // 출처 코드: jev-harness src/sources/{datagokr,myhome,lh}.js · src/feed.js 를 패키지 없이 옮김 (Node 20+)
 // 사용: DATA_GO_KR_KEY=... node scripts/feed.mjs      검사: node scripts/verify/feed_check.mjs
 import { readFile, writeFile } from 'node:fs/promises';
+import { readFileSync as readSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { addDetails, pageText, DETAIL_DIR } from './detail.mjs';
@@ -13,9 +14,11 @@ import * as elyes from './sources/elyes.mjs';
 import { DANJI_OUT, matchDanji, refreshDanji } from './danji.mjs';
 
 export const FEED_OUT = fileURLToPath(new URL('../feed/notices.json', import.meta.url));
-const SOURCE_LABEL = '마이홈포털·LH 공식 API · SH·청년안심주택 게시판 · 롯데건설 엘리스(제목·링크)';
+const SOURCE_LABEL = '마이홈포털·LH 공식 API · SH·청년안심주택 게시판 · 롯데건설 엘리스(제목·링크) · HUG 든든전세 공고문';
 // 단지 직접 공고 출처 (출처 하나 = scripts/sources/ 파일 하나 · SOURCE · parse · fetchList)
 export const SOURCES = [elyes];
+// HUG 든든전세주택: 사이트가 자동 접속을 막아 회차마다 공고문에서 손으로 옮김 (docs/design/HUG_든든전세.md) · 공식 API 인증키가 생기면 바꿈
+export const HUG = JSON.parse(readSync(new URL('./sources/hug.json', import.meta.url), 'utf8'));
 const MYHOME = 'https://apis.data.go.kr/1613000/HWSPR02/rsdtRcritNtcList';
 const LH = 'https://apis.data.go.kr/B552555/lhLeaseNoticeInfo1/lhLeaseNoticeInfo1';
 const LH_TYPES = ['06', '13', '39'];   // 임대주택 · 주거복지 · 신혼희망타운
@@ -238,7 +241,7 @@ export function normTitle(t = '') {
 }
 // LH 먼저(기관 공식), 같은 이름·같은 마감일(한쪽이 비었으면 이름만)이면 하나로 합치고 빈 칸은 뒤 출처로 채운다
 export function buildFeed(raw, today = todayKst(), prev = []) {   // today: 검사에서 날짜 고정 · prev: 이전 notices.json 의 items
-  const rank = i => ({ lh: 0, sh: 1, youth: 1, myhome: 2, elyes: 3 })[i.feedId.split('-')[0]] ?? 9, groups = [];
+  const rank = i => ({ lh: 0, sh: 1, youth: 1, myhome: 2, elyes: 3, hug: 4 })[i.feedId.split('-')[0]] ?? 9, groups = [];
   for (const it of [...raw].sort((a, b) => rank(a) - rank(b))) {
     const key = normTitle(it.title), g = groups.find(x => x.key === key && (!x.item.to || !it.to || x.item.to === it.to || (x.item.rk && x.item.from === it.from)));
     if (!g) { groups.push({ key, item: { ...it } }); continue; }
@@ -283,6 +286,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   tagDanji(raw, dj);
   for (const b of bad) console.error('실패 ·', b);
   if (bad.length === got.length) { console.error('모든 출처가 실패해서 피드를 그대로 둡니다.'); process.exit(1); }
+  raw.push(...HUG.map(i => ({ ...i })));
   // 게시판(SH·청년안심) 공고도 상세(공고문 PDF → Gemini 요약)를 만든다 (2026-11-16 다시 켬 · 요약만 저장, PDF 원본은 저장 안 함) · 엘리스는 공고문 경로 없음
   let prev = []; try { prev = JSON.parse(await readFile(FEED_OUT, 'utf8')).items || []; } catch { /* 처음 */ }
   await fillDue(raw); const feed = buildFeed(raw, todayKst(), prev), rawIds = new Set(raw.map(r => r.feedId)); console.log(`이전 피드에서 남긴 지난 공고 ${feed.items.filter(i => !rawIds.has(i.id)).length}건 (출처 목록에서 빠짐 · 마감 후 30일까지)`);

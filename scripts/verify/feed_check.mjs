@@ -93,7 +93,7 @@ t('마감 가까운 순 · http(s) 링크만', () => { assert.equal(feed.items[1
 t('마감 지난 공고는 30일까지 남김 (사이트 완료 탭) · 31일째 빠짐', () => { const mk = (id, to) => ({ feedId: id, org: 'LH', title: '공고 ' + id, region: '서울', kind: '', posted: T(-40), from: '', to, url: '' });
   assert.deepEqual(F.buildFeed([mk('lh-a', T(-30)), mk('lh-b', T(-31)), mk('lh-c', T(0))]).items.map(i => i.id), ['lh-a', 'lh-c']); });
 t('서울 밖 공고는 뺌', () => { const g = F.buildFeed([{ feedId: 'lh-9', org: 'LH', title: '경기 행복주택', region: '경기', kind: '', posted: T(-1), from: '', to: T(3), url: '' }]); assert.equal(g.items.length, 0); });
-t('최상위 형식 · 출처 이름', () => { assert.deepEqual(Object.keys(feed), ['updated', 'source', 'items']); assert.equal(feed.source, '마이홈포털·LH 공식 API · SH·청년안심주택 게시판 · 롯데건설 엘리스(제목·링크)'); assert.match(feed.updated, /\+09:00$/); });
+t('최상위 형식 · 출처 이름', () => { assert.deepEqual(Object.keys(feed), ['updated', 'source', 'items']); assert.equal(feed.source, '마이홈포털·LH 공식 API · SH·청년안심주택 게시판 · 롯데건설 엘리스(제목·링크) · HUG 든든전세 공고문'); assert.match(feed.updated, /\+09:00$/); });
 t('항목 필드 20개 + sch(발표 줄 · enrich 가 일정으로 바꾸고 지움) (사이트 normFeed 와 같은 모양)', () => assert.deepEqual(Object.keys(feed.items[0]), ['id', 'org', 'title', 'region', 'kind', 'posted', 'from', 'to', 'url', 'time', 'startOnly', 'direct', 'closed', 'danji', 'sch', 'detail', 'dv', 'ev', 'cr', 'ty', 'st']));
 t('오류 메시지에서 키 지움', () => { const m = F.scrub('x serviceKey=TEST+KEY==-only&y TEST%2BKEY%3D%3D-only'); assert.ok(!m.includes('TEST'), m); });
 let err = ''; globalThis.fetch = async () => new Response('<returnAuthMsg>SERVICE_KEY_IS_NOT_REGISTERED_ERROR</returnAuthMsg>');
