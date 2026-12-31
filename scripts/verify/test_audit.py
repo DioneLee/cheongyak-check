@@ -19,3 +19,11 @@ def test_reports(tmp_path):
     assert r(2026, 12, 31, 10) == [] and r(2026, 12, 31, 23) == ['일일/2026-12-31.md'] and r(2027, 1, 1, 0) == ['일일/2026-12-31.md']
     assert r(2027, 1, 3, 22) == ['일일/2027-01-02.md'] and r(2027, 1, 3, 23) == ['일일/2027-01-02.md', '일일/2027-01-03.md', '주간/2026-W53.md'] and '주간/2026-W53.md' in r(2027, 1, 5, 9)
     (tmp_path / '일일').mkdir(); (tmp_path / '일일/2026-12-31.md').write_text('x'); assert r(2027, 1, 1, 0) == []
+
+def test_map_needed():   # 지도와 관계없는 변경만 지도 검사를 건너뜀
+    H = '<style>\n.a{}\n</style>\n<script src="lib/points.js?v=1"></script>\n// ---------- 공통 ----------\nconst x = 1;\nfunction renderFeed() {\n  a();\n}\nconst y = 1;\n// ---------- 지도로 보기 (x) ----------\nconst z = 1;\n// ---------- AI ----------\nconst q = 1;'
+    go = lambda k, fs=(): bool(A.map_reasons(['index.html', *fs], H, H, f'@@ -{k} +{k} @@'))
+    assert [go(k) for k in (2, 4, 6, 8, 10, 12, 14)] == [True, False, False, True, False, True, False]   # CSS · 버전 · 일반 · 목록 함수 · 일반 · 지도 · AI
+    assert A.map_reasons(['lib/points.js', 'sw.js', '_headers', 'docs/a.md', 'scripts/verify/check.py', 'scripts/feed.py'], '', '', '') == []
+    for f in ('lib/feed-tools.js', 'scripts/verify/map_check.py', 'feed/stations.json', 'scripts/danji.py', 'scripts/audit.py', 'new.js'): assert A.map_reasons([f], '', '', '') == [f]
+    assert A.map_reasons(['index.html'], 'a\nb', 'a\nc', '@@ -2 +2 @@')   # 지도 구역을 못 찾으면 늘 필요
