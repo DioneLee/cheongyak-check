@@ -1,9 +1,9 @@
 {
  "id": "youth-6957",
  "v": 5,
- "read": "2026-12-31",
- "readAt": "2026-12-31 23:54",
- "model": "gemini-3.5-flash-lite",
+ "read": "2027-01-01",
+ "readAt": "2027-01-01 05:59",
+ "model": "gemini-3.6-flash",
  "src": "0a61b25120d58a35",
  "att": "/coHouse/cmmn/file/fileDown.do?atchFileId=1956ae975ee44321bad529bb5b996e63&fileSn=1|민간_261231_공덕역_이서_청년안심주택 추가모집공고문.pdf",
  "target": "만 19세 이상 39세 이하 무주택 청년 및 신혼부부",
@@ -84,7 +84,7 @@
    "date": "추후 개별연락"
   }
  ],
- "apply": "네이버 폼 신청 https://naver.me/5g4jrtSj",
+ "apply": "인터넷 신청: https://naver.me/5g4jrtSj",
  "costs": [
   "보증수수료 75% 임대사업자 · 25% 임차인 부담",
   "단지 문제로 인한 대출 불가 시 계약 파기 해약금 100만 원 전액 환불",
