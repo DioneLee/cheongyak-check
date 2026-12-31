@@ -19,7 +19,7 @@
 - 검사: `CHECK_PORT=8792 python3 scripts/verify/check.py` · `node scripts/verify/{tools,detail,feed,cron}_check.mjs` — 검사는 저장소 파일에 쓰지 않게 (임시 폴더)
 - `git add -A` 전에 `git status -s` 확인 (`.playwright-mcp/` 같은 임시 파일)
 - **push 전에 항상 `git pull --rebase origin main`** (Actions 가 공고 피드 커밋을 올림)
-- 커밋에 Claude 서명 줄 없음 · 커밋/push 는 확인받고
+- 커밋에 Claude 서명 줄 없음 · 커밋/push 는 확인받고 (예외: 매시간 공고 점검은 승인 없이 반영하고 보고서에 남김 · 2026-12-31 사용자 결정 · `docs/work/점검_절차.md`)
 
 ## 앱 (Android · iOS, `app/` — Capacitor 8)
 
