@@ -639,6 +639,19 @@
    "url": "https://www.elyes.co.kr/post/recruit/detail?i_sNtCode=BHCT&nt_idx=ZRQqYIezpoegIOefDerbnA%3D%3D"
   },
   {
+   "id": "hug-13",
+   "org": "HUG",
+   "title": "제13차 든든전세주택 입주자 모집공고",
+   "region": "서울",
+   "kind": "든든전세",
+   "posted": "2026-12-30",
+   "from": "2026-12-30",
+   "to": "2027-01-08",
+   "startOnly": false,
+   "direct": false,
+   "url": "https://www.khug.or.kr/hug/homepage_file_upload/jeonse_notice_261230.pdf"
+  },
+  {
    "id": "lh-2015122300020843",
    "org": "LH",
    "title": "[서울지역본부] 26년 2차 비분양전환형 든든전세주택 입주자 모집공고",
@@ -1361,7 +1374,7 @@
    "kind": "장기전세",
    "posted": "2026-12-21",
    "from": "2027-01-14",
-   "to": "2027-01-15",
+   "to": "2027-01-19",
    "startOnly": false,
    "direct": false,
    "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=315155"

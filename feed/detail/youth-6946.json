@@ -326,8 +326,8 @@
  },
  "noticeModel": "gemini-3.5-flash-lite",
  "defer": {
-  "n": 4,
+  "n": 5,
   "why": "연결 실패 (ECONNRESET)",
-  "at": "2026-12-31 06:51"
+  "at": "2026-12-31 11:10"
  }
 }
