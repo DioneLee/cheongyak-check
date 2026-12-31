@@ -198,19 +198,13 @@ const LHX = { ...fi('lh-77', '2026-11-20'), title: 'LH 서울 행복주택 모�
 fw.__today = '2026-11-09';
 fw.eval(`state.subs.tab = 'youth'; Object.assign(state.subs.me, { a: { ...state.subs.me.a, birth: '1997-03-01', income: 300 }, hasCar: false, car: null }); state.subs.me.yt.homeless = true; state.subs.seen = { hasCar: true }; state.subs.wizard.done = true; render()`);
 fw.eval('setFeed')({ updated: '', source: '', items: [PODIUM, LHX] }); await W(80);
-ok('신청 가능 배지: 입력·확인한 값으로 기본 조건 맞아 보임 · 누르면 항목별 이유', q('#subFeed [data-why="youth-6720"]')?.textContent === '기본 조건 맞아 보임' && q('#subFeed [data-whyp="youth-6720"]').hidden, q('#subFeed [data-why="youth-6720"]')?.textContent);
-q('#subFeed [data-why="youth-6720"]').click(); await W(50);
-const why = q('#subFeed [data-whyp="youth-6720"]');
-ok('이유: 나이 만 19~39세 ✔ · 자동차 ✔ · 기타 조건은 원문에서', !why.hidden && /✔ 나이 만 19~39세: 만 29세/.test(why.textContent) && /✔ 자동차가액 4,542만원 이하: 자동차 없음/.test(why.textContent) && /기타 조건 1개/.test(why.textContent), why.textContent.slice(0, 160));
-ok('자격 기준 없는 공고는 확인 필요', q('#subFeed [data-why="lh-77"]')?.textContent === '확인 필요');
-fw.eval(`state.subs.me.a.birth = '1980-01-01'; render()`); await W(50);
-ok('나이 초과로 바꾸면 어려워 보임', q('#subFeed [data-why="youth-6720"]')?.textContent === '어려워 보임');
-fw.eval(`state.subs.me.a.birth = '1997-03-01'; state.subs.seen = {}; render()`); await W(50);
-ok('자동차 없음(기본값)을 확인하지 않았으면 확인 필요', q('#subFeed [data-why="youth-6720"]')?.textContent === '확인 필요');
-fw.eval(`state.subs.seen = { hasCar: true }; render()`); await W(50);
+ok('공고 목록에 판정 배지·이유 칸 없음 (2026-12-31 사용자) · 판정 함수는 그대로', qa('#subFeed [data-fid]').length === 2 && !q('#subFeed .jb, #subFeed .fwhy, #subFeed [data-why]') && !/맞아 보임|어려워 보임|확인 필요/.test(q('#subFeed').textContent), q('#subFeed').textContent.slice(0, 200));
+{ const J = () => fw.eval(`(() => { const i = subFeed.items.find(x => x.id === 'youth-6720'); return judgeFeed(i.id, state.subs.me, i.cr, { tier: state.subs.tab, today: todayYmd(), seen: state.subs.seen || {} }); })()`), a = J();
+  fw.eval(`state.subs.me.a.birth = '1980-01-01'`); const b = J().st; fw.eval(`state.subs.me.a.birth = '1997-03-01'; state.subs.seen = {}`); const c = J().st; fw.eval(`state.subs.seen = { hasCar: true }; render()`); await W(50);
+  ok('기본 조건 판정: 맞음 · 나이 초과 어려움 · 자동차 미확인은 확인 필요 · 이유', [a.st, b, c].join() === 'ok,no,unk' && a.why.some(w => w.ok === true && /만 19~39세/.test(w.t) && /만 29세/.test(w.v)) && a.why.some(w => w.ok === true && /4,542만원 이하/.test(w.t) && /자동차 없음/.test(w.v)), JSON.stringify([a, b, c])); }
 ok('공고 목록 위에 "캘린더 구독" 링크·구독 안내 없음 (관심 공고 캘린더로 받기만)', !q('#subFeed .facts a') && !q('#subFeed .fcalnote') && !!q('#subFeed [data-starics]') && !q('#subFeed').textContent.includes('캘린더 구독'));
 fw.eval(`state.subs.me.a.birth = '1997-03-01'; state.subs.wizard.done = false; render()`); await W(50);
-ok('진단 전이면 배지 대신 안내 한 줄 · 맞춤 알림 버튼 숨김', !q('#subFeed .jb') && q('#subFeed .fhint')?.textContent.includes('내 조건 넣고 가능 여부 보기') && q('#tgMine').hidden);
+ok('진단 전이면 안내 한 줄 · 맞춤 알림 버튼 숨김', !q('#subFeed .jb') && q('#subFeed .fhint')?.textContent.includes('내 조건 넣고 가능 여부 보기') && q('#tgMine').hidden);
 fw.eval(`state.subs.wizard.done = true; render()`); await W(50);
 ok('맞춤 알림 버튼: 진단 끝 → 봇 시작 값(청년·1997·월 300만·1인) · 새 창 (진단 전에는 숨김은 위 render 에서)', !q('#tgMine').hidden && q('#tgMine').href === 'https://t.me/seoul_cheongyak_check_bot?start=y1997i300h1' && q('#tgMine').target === '_blank', q('#tgMine').href);
 ok('캘린더: 일정 있는 공고는 버튼 · 없는 공고는 "일정은 공고 원문에서" ', !!q('#subFeed [data-ics="youth-6720"]') && q('#subFeed [data-fid="lh-77"] .nocal')?.textContent === '일정은 공고 원문에서');
@@ -255,6 +249,9 @@ ok('캘린더: 일정 있는 공고는 버튼 · 없는 공고는 "일정은 공
     const B = qa('#calBody .bar:not([aria-hidden])').map(a => a.getAttribute('aria-label')), wk = qa('#calBody .cal-week'), two = qa('#calBody .bar[href="#n/sh-2"]');
     ok('캘린더: 공공만 · 끝난 공고 빼고 · 두 곳에 올라온 청년안심주택은 한 번 · 짧은 이름 · 대상', B.join(' / ') === 'SH 특화형 매입임대 백암복지재단, 청년, 접수 12/15~1/3 / SH 미리내집 9차, 신혼, 접수 1/4~1/6 / LH 행복주택 공릉·양원S1BL, 청년·신혼, 접수 1/4~1/6 / SH 1순위 장기전세 52차, 무주택 누구나, 접수 1/14~1/15 / SH 2순위 장기전세 52차, 무주택 누구나, 1/18 접수 / SH 3·4순위 장기전세 52차, 무주택 누구나, 1/19 접수 / SH 청년안심주택 3차, 청년·신혼, 접수 1/25~1/27', B.join(' / '));
     ok('캘린더: 이번 주 일요일부터 5주 · 오늘 표시 · 주를 넘는 막대는 이어짐 · 1/4 시작은 월요일 칸', wk.length === 5 && wk[0].querySelector('.cal-day').textContent === '12/27' && q('#calBody .today').textContent === '31' && two.length === 2 && two[0].matches('.from.more') && two[0].style.gridColumn.replace(/ /g, '') === '1/8' && two[1].style.gridColumn.replace(/ /g, '') === '1/2' && q('#calBody .bar[href="#n/sh-1"]').style.gridColumn.replace(/ /g, '') === '2/5', wk.length + ' ' + two[0]?.style.gridColumn);
+    { const K = k => q(`#calBody [data-calwho="${k}"]`), who = () => [...new Set(qa('#calBody .bar').map(a => a.classList[1]))].join(), all = who(), n0 = qa('#calBody .cal-week').length; fw.location.hash = 'notices'; await W(120); K('nw').click(); const one = who(), pr = qa('#calBody [aria-pressed="true"]').map(b => b.textContent).join(), foc = d.activeElement === K('nw'), n1 = qa('#calBody .cal-week').length, keys = qa('#calBody [data-calwho]').length, hint = /'신혼'과 '청년·신혼' 공고만 보고 있어요/.test(q('#calBody .hint').textContent);
+      K('youth').click(); const yo = who(); K('both').click(); const bo = who(); K('any').click(); const two = who(); K('any').click();
+      ok('캘린더: 신청 대상을 누르면 그것만(청년과 신혼은 둘 다 되는 공고도 같이) · 다른 걸 누르면 바뀜 · 다시 누르면 모두 · 버튼과 주 수는 그대로', one === 'nw,both' && yo === 'youth,both' && bo === 'both' && pr === '신혼' && foc && n1 === n0 && keys === 4 && hint && two === 'any' && who() === all && all.split(',').length === 4 && !q('#calBody [aria-pressed="true"]'), [all, one, yo, bo, pr, foc, n0, n1, keys, hint, two, who()].join(' | ')); }
     q('#calBody .bar[href="#n/sh-1"]').click(); await W(250); ok('캘린더 막대를 누르면 그 공고로', fw.location.hash === '#n/sh-1' && d.activeElement?.dataset.fid === 'sh-1');
     { const R = C('sh-315155', '제52차 장기전세주택 입주자 모집공고', '2027-01-14', '2027-01-19', { rk: [{ l: '1순위', from: '2027-01-14', to: '2027-01-15' }, { l: '2순위', from: '2027-01-18', to: '2027-01-18' }, { l: '3·4순위', from: '2027-01-19', to: '2027-01-19' }] }), at = async day => { fw.__today = day; fw.eval('setFeed')({ updated: '', source: '', items: [R] }); fw.location.hash = 'notices'; await W(30); fw.location.hash = 'n/sh-315155'; await W(150); return [q('#subFeed [data-ftab][aria-selected="true"]').dataset.ftab, q('#subFeed .dd').textContent, q('#subFeed .finfo').textContent.includes('1순위 1.14(목)~1.15(금)')].join(); };
       const g = []; for (const x of ['14', '15', '16', '18', '19', '20']) g.push(await at('2027-01-' + x)); fw.__today = '2026-12-31';
@@ -308,11 +305,11 @@ delete fw.__today;
   ok('공고 목록 "진단 →" (내 공고에 있는 공고) → 그 공고가 고른 상태로 진단 탭', fw.location.hash === '#diag' && vis() === 'diag' && fw.eval('state.subs.sel') === yn.id && q('#diagFrom').hidden);
   const prevRes = q('#subJudge').innerHTML;
   ok('진단 탭에 이전 진단 결과가 보이는 상태', !q('#subJudge').hidden && !!q('#subJudge .sub-main'));
-  fw.location.hash = 'notices'; await W(120); const badge = q('#subFeed [data-fid="x1"] .jb')?.textContent, whyN = qa('#subFeed [data-whyp="x1"] li').length; (q('#subFeed [data-diag="x1"]') ?? (() => { throw new Error('x1 진단 버튼 없음: ' + qa('#subFeed [data-diag]').map(b => b.dataset.diag).join() + ' / ' + q('#subFeed [data-ftab][aria-selected="true"], #subFeed [data-ftab][aria-pressed="true"]')?.textContent); })()).click(); await W(200);
+  fw.location.hash = 'notices'; await W(120); const want = fw.eval(`(() => { const i = subFeed.items.find(x => x.id === 'x1'), r = judgeFeed(i.id, state.subs.me, i.cr, { tier: state.subs.tab, today: todayYmd(), seen: state.subs.seen || {} }); return [JB[r.st][1], r.why.length]; })()`), badge = want[0], whyN = want[1]; (q('#subFeed [data-diag="x1"]') ?? (() => { throw new Error('x1 진단 버튼 없음: ' + qa('#subFeed [data-diag]').map(b => b.dataset.diag).join() + ' / ' + q('#subFeed [data-ftab][aria-selected="true"], #subFeed [data-ftab][aria-pressed="true"]')?.textContent); })()).click(); await W(200);
   const df = q('#diagFrom'), dq = s => df.querySelector(s);
   ok('공고 목록 "진단 →" (내 공고에 없는 공고) → 진단 탭 맨 위 카드: 공고 이름 · 마감 · 원문 링크 · 이전 결과는 숨김', fw.location.hash === '#diag' && !df.hidden && dq('[data-from-name]').textContent === '아무개 행복주택' && /^2099\.01\.02 마감$/.test(dq('[data-from-due]').textContent)
     && dq('[data-from-url]').href === 'https://www.i-sh.co.kr/x?seq=1' && q('#subJudge').hidden && df.compareDocumentPosition(q('#subAdd')) === 4, df.textContent);
-  ok('예비 판정: 공고 목록 배지와 같은 기본 조건(cr) · 같은 판정 함수 · 조건별 ✔/✘/?', !!badge && dq('.jb')?.textContent === badge && /예비 판정/.test(dq('[data-from-judge]').textContent) && df.querySelectorAll('.fwhy li').length === whyN && whyN > 0, `${badge} / ${dq('.jb')?.textContent} · 사유 ${df.querySelectorAll('.fwhy li').length}/${whyN}`);
+  ok('예비 판정: 기본 조건(cr) 판정 함수 그대로 · 조건별 ✔/✘/?', !!badge && dq('.jb')?.textContent === badge && /예비 판정/.test(dq('[data-from-judge]').textContent) && df.querySelectorAll('.fwhy li').length === whyN && whyN > 0, `${badge} / ${dq('.jb')?.textContent} · 사유 ${df.querySelectorAll('.fwhy li').length}/${whyN}`);
   ok('"순위·점수·월 부담까지 보려면 이 공고문 PDF를 올려 주세요 [PDF 올리기]"', dq('.df-next').textContent === '순위·점수·월 부담까지 보려면 이 공고문 PDF를 올려 주세요' && dq('label[for="subPdf"]')?.textContent === 'PDF 올리기', dq('.df-next').textContent);
   ok('이전 진단은 지우지 않음 (내 공고·고른 공고 그대로)', fw.eval('state.subs.notices').some(n => n.id === yn.id) && fw.eval('state.subs.sel') === yn.id && q('#subJudge').innerHTML === prevRes);
   q(`[data-nsel="${yn.id}"]`)?.click(); await W(150);
@@ -373,8 +370,8 @@ delete fw.__today;
   fw.eval(`state.subs.tab = 'youth'; render()`); ok('미리내집: 청년 탭이면 신혼부부 대상 안내', q('#nwOut').hidden && !q('#nwOther').hidden);
   { const FD = (id, cr) => { fw.eval('setFeed')({ updated: '', source: '', items: [{ ...fi(id, '2099-01-04'), title: '[SH] 장기전세 공고', url: 'https://www.i-sh.co.kr/x?seq=1', cr }] }); }, age65 = { c: [{ k: 'age', min: 65, max: null }], x: 0 };
     fw.eval(`state.subs.tab = 'newlywed'; state.subs.wizard.done = true; state.subs.me = fillDefaults(subMe(), { a: { birth: '1994-05-01', income: 500 }, b: { birth: '1994-05-01', income: 500 }, live: { city: '서울' }, nw: { married: '2024-12-01', homeless: true, asset: 10000 } }); render()`); fw.location.hash = 'notices'; await W(120);
-    FD('sh-zz', age65); await W(80); const z = q('#subFeed .jb')?.textContent; FD('sh-315160', age65); await W(80); const b = q('#subFeed .jb');
-    ok('목록 배지: 원문 표가 있는 공고는 카드와 같은 판정 (미리내집이 65세 이상만으로 나오던 오류)', z === '어려워 보임' && b?.textContent === '기본 조건 맞아 보임' && /원문과 맞춰 본/.test(q('#subFeed .fwhy').textContent), `${z} / ${b?.textContent}`);
+    FD('sh-zz', age65); await W(80); const J = () => fw.eval(`(() => { const i = subFeed.items[0]; return judgeFeed(i.id, state.subs.me, i.cr, { tier: state.subs.tab, today: todayYmd(), seen: {} }); })()`), z = J().st; FD('sh-315160', age65); await W(80); const b = J();
+    ok('예비 판정: 원문 표가 있는 공고는 카드와 같은 판정 (미리내집이 65세 이상만으로 나오던 오류)', z === 'no' && b.st === 'ok' && !!b.pts, `${z} / ${b.st}`);
     fw.eval(`state.subs.tab = 'youth'; state.subs.me = fillDefaults(subMe(), { a: { birth: '1980-05-01', income: 500 }, live: { city: '서울' }, yt: { homeless: true, asset: 3000 } })`); FD('sh-315155', null); await W(80); q('#subFeed [data-diag]').click(); await W(300);
     const L = [...d.querySelectorAll('#nwOut .pt-items li')].map(x => x.textContent); ok('장기전세: 혼자 신청(청년 탭 · 만 46세)도 면적별로 판정', !q('#nwOut').hidden && L.length === 2 && /어려워 보임/.test(L[0]) && /가능해 보임/.test(L[1]), L.join(' | '));
     ok('AI 공고에 신혼부부 나이 기준이 없으면 39세로 지어내지 않음 · 청년은 19~39 그대로', (() => { const n = fw.eval('normNotice')({ ...yn, rules: { newlywed: { general: { ...yn.rules.newlywed.general, age: undefined } }, youth: { general: { age: undefined } } } }); return n.rules.newlywed.general.age === null && n.rules.youth.general.age[1] === 39; })()); }

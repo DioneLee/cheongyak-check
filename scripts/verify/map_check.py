@@ -1,4 +1,4 @@
-"""지도로 보기 검사 (2026-11-13 · 건물 점 2026-11-14): 공고 탭·단지 탭의 '목록 / 지도' — 구별 동그라미(개수 · 겹치지 않음) · 건물 점(단지 좌표 그대로)·역 핀 · 이름 → 목록 · 기본 조건 맞아 보임만 · CSP 막힘 0.
+"""지도로 보기 검사 (2026-11-13 · 건물 점 2026-11-14): 공고 탭·단지 탭의 '목록 / 지도' — 구별 동그라미(개수 · 겹치지 않음) · 건물 점(단지 좌표 그대로)·역 핀 · 이름 → 목록 · CSP 막힘 0.
 _headers 머리를 붙여 주는 csp_check 의 테스트 서버(포트 8796) + 임시 Chrome 프로필. 저장소의 feed/*.json 만 쓰고 내 데이터는 없음.
 Leaflet(cdnjs)·지도 그림(OSM)은 인터넷에서 받는다.
 사용: python scripts/verify/map_check.py
@@ -32,7 +32,7 @@ const until = async (f, ms = 15000) => { for (let i = 0; i < ms / 200; i++) { if
     const L0 = fw.eval(`(() => { const t = todayYmd(); return subFeed.items.filter(i => i.region.startsWith('서울') && phaseOf(i, t) === feedTab).map(i => guOf(i)); })()`), withGu = L0.filter(g => fw.eval('GU_XY')[g]).length;
     ok(`${w} ${eng}: '지도' → 목록 숨김 · 지도 보임 · 구별 동그라미 숫자 합 = 지금 탭 공고 중 구를 아는 것 ${withGu}건`, loaded && q('#subFeed #feedBody').hidden && !q('#feedMap').hidden && num('#feedMap .mgu') === withGu,
       `${qa('#feedMap .mgu').map(e => e.textContent).join(' / ')}`);
-    ok(`${w} ${eng}: 안내 = '${fw.eval('feedTab')}' 공고 ${L0.length}건 · 확대하면 건물 위치 · 진단 안 했으면 진단 링크`, q('#feedMap .mapnote').textContent.includes(`공고 ${L0.length}건`) && /확대하면 건물 위치/.test(q('#feedMap .mapnote').textContent) && !!q('#subFeed .mapbar a[href="#diag"]'), q('#feedMap .mapnote').textContent);
+    ok(`${w} ${eng}: 안내 = '${fw.eval('feedTab')}' 공고 ${L0.length}건 · 확대하면 건물 위치`, q('#feedMap .mapnote').textContent.includes(`공고 ${L0.length}건`) && /확대하면 건물 위치/.test(q('#feedMap .mapnote').textContent), q('#feedMap .mapnote').textContent);
     { // 클릭 없이 지도 위 휠 = 확대·축소 (2026-12-11 사용자: 클릭해야 켜져서 페이지가 스크롤됨) · 하네스에선 가짜 휠로 확대가 안 돌아 설정값을 본다 · 실제 휠은 브라우저에서 확인함
       const on = eng === 'naver' ? m.raw.getOptions('scrollWheel') : m.raw.scrollWheelZoom.enabled();
       ok(`${w} ${eng}: 클릭 없이도 지도 위 휠 확대가 켜져 있음`, on === true, String(on)); }
@@ -48,18 +48,15 @@ const until = async (f, ms = 15000) => { for (let i = 0; i < ms / 200; i++) { if
     btn.click(); await W(600);
     const li = q(`#subFeed [data-fid="${id}"]`);
     ok(`${w} ${eng}: 이름 누름 → 목록으로 돌아와 그 공고에 초점 · 표시`, fw.eval('feedView') === 'list' && !q('#subFeed #feedBody').hidden && q('#feedMap').hidden && d.activeElement === li && li.classList.contains('flash'), d.activeElement?.dataset?.fid);
-    // 탭 바꿔도 지도 유지 · 진단 마친 상태 → 기본 조건 맞아 보임만
+    // 탭 바꿔도 지도 유지 · 진단을 마쳐도 판정으로 거르지 않음 (2026-12-31 사용자)
     q('#subFeed [data-fview="map"]').click(); await W(400);
     fw.eval("state.subs.wizard.done = true; state.subs.me = demoMe(state.subs.tab); renderFeed()"); await W(400);
-    const okN = fw.eval(`(() => { const t = todayYmd(); return subFeed.items.filter(i => i.region.startsWith('서울') && phaseOf(i, t) === feedTab && judgeFeed(i.id, state.subs.me, i.cr, { tier: state.subs.tab, today: t, seen: state.subs.seen || {} }).st === 'ok').filter(i => GU_XY[guOf(i)]).length; })()`);
     m.view(m.center(), 11); await W(600);
-    const cb = q('#subFeed [data-mapok]'); cb.click(); await W(800);
-    ok(`${w} ${eng}: 맞아 보임만 → 동그라미 숫자 합 ${okN}`, num('#feedMap .mgu') === okN && /맞아 보임만 \(\d+건\)/.test(q('#subFeed .mapok').textContent), `${num('#feedMap .mgu')} · ${q('#subFeed .mapok').textContent}`);
-    q('#subFeed [data-mapok]').click(); await W(400);
+    ok(`${w} ${eng}: 진단을 마쳐도 지도에 공고 모두 · '맞아 보임만' 체크 없음`, num('#feedMap .mgu') === withGu && !/맞아 보임/.test(q('#subFeed').textContent), `${num('#feedMap .mgu')}`);
     q('#subFeed [data-ftab="plan"]').click(); await W(600);
     ok(`${w} ${eng}: 지도에서 '예정' 탭 → 지도 그대로 · 안내가 예정으로`, fw.eval('feedView') === 'map' && /예정 공고/.test(q('#feedMap .mapnote').textContent), q('#feedMap .mapnote').textContent);
     q('#subFeed [data-fview="list"]').click(); await W(300);
-    ok(`${w} ${eng}: '목록' → 지도·막대 숨김`, q('#feedMap').hidden && q('#subFeed .mapbar').hidden && !q('#subFeed #feedBody').hidden, '');
+    ok(`${w} ${eng}: '목록' → 지도 숨김`, q('#feedMap').hidden && !q('#subFeed #feedBody').hidden, '');
     // 단지 탭
     fw.location.hash = 'danji'; await W(600);
     q('#danjiBox [data-dview="map"]').click();
