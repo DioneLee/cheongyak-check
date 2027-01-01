@@ -40,7 +40,7 @@
 - 검사 (2026-11-30 마지막: check 200 (TERMS_V 검사 추가 · "배포 전 점검" = release-check 스킬) · notify_check 14 · map 52(문래 건물 점 1개는 가끔 타이밍 NG · 예전 코드도 같음) · detail 66 · app_bridge 34) (2026-11-16: check 190/190 · detail 65/65 · sjcu worker_check 14/14) (2026-11-15): `python scripts/verify/check.py` 165/165 (판정 동등성은 기준 파일 있는 PC 에서만) · `map_check.py` 32 · `csp_check.py` 7 · `node scripts/verify/tools_check.mjs` 33 · `detail_check.mjs` 57 · `feed_check.mjs` 25 · `danji_check.mjs` 30 · `app_bridge_check.mjs` 32 · `cron_check.mjs` 5 · `sw_redirect_check.mjs` 10 (Pages 308 + 서비스 워커)
   - 한글 Windows 에서는 `PYTHONUTF8=1 PYTHONIOENCODING=utf-8` 를 붙여야 출력이 안 깨지고 check.py 가 cp949 오류를 안 냄
   - 판정 동등성 검사는 `../sjcu/index_v28_backup.html`(SUITABLE HOME 마지막 청약 버전)이 있는 PC 에서만 돈다
-  - check.py 의 파일 불러오기·PDF 항목이 가끔 타이밍으로 NG → 다시 돌리면 OK
+  - check.py 의 화면 검사는 실제 시간으로 돈다 (가상 시간은 파일 읽기를 앞질러 실행마다 다른 항목이 NG · 2027-01-01 바꿈 · 한 번에 약 40초)
 
 ## 구조 (데이터 흐름)
 
@@ -84,7 +84,7 @@ GitHub Actions '공고 피드' (매시 :17 schedule + Cloudflare Worker 매시 :
 
 ## 남은 일
 
-- [ ] `test_detail.py::test_gemini_only` 가 main 에서 실패 → 매시간 점검이 코드를 못 올림. 고친 뒤 `docs/work/보고서/sh-315784_수정안.patch` 적용 (sh-315784 신혼부부 예비 판정 자산 한도가 2억5,100만원으로 잘못 보임 · 원문 34,500만/36,200만 · 2027-01-01)
+- [ ] `docs/work/보고서/sh-315784_수정안.patch` 적용 (sh-315784 신혼부부 예비 판정 자산 한도가 2억5,100만원으로 잘못 보임 · 원문 34,500만/36,200만). 막던 검사 실패(test_detail · check.py)는 2027-01-01 고침
 - [ ] sh-315678 (접수 ~2027-01-04 18:00) 예비 판정·상세가 "세대원 모두 무주택"으로 보임 · 원문은 본인 무주택 (판정 결과는 같음)
 - [ ] 청년안심 민간 추가모집은 새 번호마다 원문 대조 필요 (2026-12-31 에 열린 9건+퀸즈W 는 `lib/points.js` 원문 표) · 기본 조건 `cr` 은 일반·특별을 구분하지 않아 텔레그램 알림에 영향 → 수집 규칙에서 고칠지 결정
 - [ ] lite↔첫 모델 비교 며칠 모은 뒤 칸별 판단 (`feed/detail/_compare.jsonl`). 첫 4건(SH)은 첫 모델이 일정·비용을 더 적게 채움

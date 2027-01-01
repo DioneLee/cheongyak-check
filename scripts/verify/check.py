@@ -56,17 +56,17 @@ async function open(hash) { if (f) f.remove(); f = document.createElement('ifram
  %(body)s
  ok('page errors', !errs.length, errs.join(' | '));
  document.body.innerHTML = '<pre id="r">' + encodeURIComponent(JSON.stringify(out)) + '</pre>';
-})().catch(e => { document.body.innerHTML = '<pre id="r">' + encodeURIComponent(JSON.stringify([...out, ['NG', 'script error', e.message + ' ' + e.stack]])) + '</pre>'; }).finally(() => fetch('/__done?' + Date.now()).catch(() => {}));"""
+})().catch(e => { document.body.innerHTML = '<pre id="r">' + encodeURIComponent(JSON.stringify([...out, ['NG', 'script error', e.message + ' ' + e.stack]])) + '</pre>'; }).finally(() => fetch('/__done?%(tag)s').catch(() => {}));"""
 
-def run(body, root, port, page, w=1280, h=800, seeds=None, hash_="", budget=60000):
+def run(body, root, port, page, w=1280, h=800, seeds=None, hash_=""):
     tag = uuid.uuid4().hex[:8]; hp = root / (f"_check_{tag}.html" if root == REPO else f"screenshots/process/_check_new_{tag}.html")   # 동시에 돌려도 안 겹치게
     hp.parent.mkdir(parents=True, exist_ok=True)
-    js = HARNESS % {"w": w, "h": h, "page": page, "seeds": json.dumps(seeds or {}, ensure_ascii=False), "hash": json.dumps(hash_), "body": body}
-    hold = '<img src="/__wait" alt="">' if budget is None else ''   # 가상 시간 없이: 서버가 /__done 까지 붙잡아 load 를 늦춘다
+    js = HARNESS % {"w": w, "h": h, "page": page, "seeds": json.dumps(seeds or {}, ensure_ascii=False), "hash": json.dumps(hash_), "body": body, "tag": tag}
+    hold = f'<img src="/__wait?{tag}" alt="">'   # 서버가 /__done 까지 붙잡아 load 를 늦춘다 · 가상 시간은 안 씀 (타이머가 파일 읽기를 앞질러 실행마다 다른 항목이 실패했음)
     hp.write_text('<!doctype html><meta charset="utf-8"><body>' + hold + '<script>' + js + "</script>", encoding="utf-8")
     try:
         with tempfile.TemporaryDirectory() as prof:
-            r = subprocess.run([CHROME, "--headless=new", f"--user-data-dir={prof}", "--enable-logging=stderr", "--v=0", *([f"--virtual-time-budget={budget}"] if budget else []), "--window-size=1400,1000",
+            r = subprocess.run([CHROME, "--headless=new", f"--user-data-dir={prof}", "--enable-logging=stderr", "--v=0", "--window-size=1400,1000",
                                 "--dump-dom", f"http://localhost:{port}/{hp.relative_to(root).as_posix()}"], capture_output=True, timeout=240)
     finally:
         hp.unlink(missing_ok=True)
@@ -660,10 +660,10 @@ def main():
         with ThreadPoolExecutor(4) as ex:
             new = lambda body, **kw: ex.submit(run, body, REPO, NEW_PORT, "/index.html", **kw)
             old = lambda body, **kw: ex.submit(run, body, OLD_REPO, OLD_PORT, OLD_PAGE, hash_="#subs", **kw)
-            jobs = [("PC 1280", new(PC, budget=120000)),   # 캘린더·배지·필터 검사가 늘어 가상 시간 60초 → 120초
+            jobs = [("PC 1280", new(PC)),
                     ("휴대폰 390", new(MOBILE, w=390, h=844, seeds={"newlywed-home-v1": old_seed, **TERMS})), ("예시 체험", new(DEMO_NEW))]
-            if have_old: same = [old(sc, seeds={"suitable-intro": "1", "newlywed-home-v1": old_seed}, budget=120000), new(sc, seeds={NEW_KEY: mine, **TERMS}, budget=120000), old(DEMO, seeds={"suitable-intro": "1"}), new(DEMO)]
-        for label, (res, logs) in [(l, j.result()) for l, j in jobs] + [("서비스 워커", run(SW, REPO, NEW_PORT, "/index.html", budget=None))]:
+            if have_old: same = [old(sc, seeds={"suitable-intro": "1", "newlywed-home-v1": old_seed}), new(sc, seeds={NEW_KEY: mine, **TERMS}), old(DEMO, seeds={"suitable-intro": "1"}), new(DEMO)]
+        for label, (res, logs) in [(l, j.result()) for l, j in jobs] + [("서비스 워커", run(SW, REPO, NEW_PORT, "/index.html"))]:
             logs_all += logs
             for st, n, g in res: rows.append((st, f"[{label}] {n}", g))
         if have_old:

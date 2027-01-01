@@ -9,7 +9,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..', '..'), PORT = 8771, CDP = 9335, BASE = `http://localhost:${PORT}`;
-const CHROME = process.platform === 'win32' ? 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe' : '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const CHROME = process.env.CHROME || (process.platform === 'win32' ? 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe' : '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome');
 const rows = [], ok = (n, c, g = '') => rows.push([c ? 'OK' : 'NG', n, c ? '' : String(g)]), W = ms => new Promise(r => setTimeout(r, ms));
 const tmp = mkdtempSync(join(tmpdir(), 'cc-sw-')), oldSw = join(tmp, 'sw.old.js');
 writeFileSync(oldSw, execFileSync('git', ['-C', REPO, 'show', 'dda33df~1:sw.js']));   // 고치기 전(리다이렉트를 그대로 넘기던) 서비스 워커 — 고친 커밋 dda33df 바로 앞

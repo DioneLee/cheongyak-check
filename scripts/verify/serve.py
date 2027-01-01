@@ -9,7 +9,8 @@ from pathlib import Path
 
 ROOT = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).resolve().parents[2]
 OFF = {"on": False}; PAGES = {"on": False}; SW = {"f": None}
-DONE = threading.Event()   # /__wait 는 /__done 이 올 때까지 붙잡는다 → Chrome --dump-dom 이 검사 끝까지 기다림 (가상 시간 없이)
+from collections import defaultdict
+DONE = defaultdict(threading.Event)   # /__wait 는 /__done 이 올 때까지 붙잡는다 → Chrome --dump-dom 이 검사 끝까지 기다림 (가상 시간 없이)
 HITS = {}   # 경로별 요청 수 (/__hits) — 서비스 워커가 인터넷 먼저/저장본 먼저로 받는지 검사
 
 class H(SimpleHTTPRequestHandler):
@@ -23,9 +24,9 @@ class H(SimpleHTTPRequestHandler):
             from urllib.parse import parse_qs, urlparse
             SW["f"] = (parse_qs(urlparse(self.path).query).get("f") or [None])[0]; self.send_response(204); self.end_headers(); return
         if p == "/__wait":
-            DONE.clear(); DONE.wait(180); self.send_response(204); self.end_headers(); return
+            DONE[self.path.partition("?")[2]].wait(220); self.send_response(204); self.end_headers(); return
         if p == "/__done":
-            DONE.set(); self.send_response(204); self.end_headers(); return
+            DONE[self.path.partition("?")[2]].set(); self.send_response(204); self.end_headers(); return
         if p == "/__hits":
             b = json.dumps(HITS).encode(); self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers(); self.wfile.write(b); return
         HITS[p] = HITS.get(p, 0) + 1
