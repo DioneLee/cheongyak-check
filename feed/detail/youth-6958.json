@@ -285,5 +285,10 @@
   "summary": "강변역 청년안심주택 강변 스카이타워 입주자 추가 모집",
   "url": "https://www.gangbyeonskytower.co.kr"
  },
- "noticeModel": "gemini-3.5-flash-lite"
+ "noticeModel": "gemini-3.5-flash-lite",
+ "defer": {
+  "n": 1,
+  "why": "연결 실패 (ECONNRESET)",
+  "at": "2027-01-02 05:54"
+ }
 }

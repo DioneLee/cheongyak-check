@@ -210,5 +210,10 @@
   "summary": "연신내역 루체스테이션 청년안심주택 공공지원 민간임대 추가모집",
   "url": "https://lucestation.com"
  },
- "noticeModel": "gemini-3.5-flash-lite"
+ "noticeModel": "gemini-3.5-flash-lite",
+ "defer": {
+  "n": 1,
+  "why": "연결 실패 (ECONNRESET)",
+  "at": "2027-01-02 05:52"
+ }
 }

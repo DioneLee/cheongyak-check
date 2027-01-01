@@ -234,5 +234,10 @@
   "summary": "미아사거리역 청년안심주택 헤리츠타워 예비입주자 모집공고",
   "url": "https://Heritz-Tower.com"
  },
- "noticeModel": "gemini-3.5-flash-lite"
+ "noticeModel": "gemini-3.5-flash-lite",
+ "defer": {
+  "n": 1,
+  "why": "연결 실패 (ECONNRESET)",
+  "at": "2027-01-02 05:53"
+ }
 }
