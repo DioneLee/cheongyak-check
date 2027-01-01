@@ -322,7 +322,10 @@ def clean_detail(x):
     def s(v, n=160): return slice16(js_trim(re.sub(r'\s+', ' ', v)), n) if isinstance(v, str) and js_trim(v) else None
     def arr(v, n): return [y for y in (s(t) for t in (v if isinstance(v, list) else [])) if y][:n]
     def objs(v, keys, n): return [o for o in ({k: s((o if isinstance(o, dict) else {}).get(k), 80) for k in keys} for o in (v if isinstance(v, list) else [])) if any(o[k] for k in keys)][:n]
-    def unit(o): return {**o, 'units': f"{o['units']}세대"} if o['units'] and re.fullmatch('[0-9]+', o['units']) else o
+    def unit(o):
+        u = o['units']
+        if u and len(u) > 20: m = re.match(r'[0-9]+\s*(?:세대|호|실)', u); u = m[0] if m else None   # AI 설명 글이 호수 칸에 섞이면 앞의 수만
+        return {**o, 'units': f'{u}세대' if u and re.fullmatch('[0-9]+', u) else u}
     d = {'target': s(x.get('target')), 'eligibility': arr(x.get('eligibility'), 8), 'income': s(x.get('income')), 'asset': s(x.get('asset')), 'car': s(x.get('car')),
          'supply': [unit(o) for o in objs(x.get('supply'), ['type', 'area', 'units', 'price', 'movein'], 10)], 'schedule': objs(x.get('schedule'), ['label', 'date'], 8),
          'apply': s(x.get('apply'), 200), 'costs': arr(x.get('costs'), 6), 'special': arr(x.get('special'), 8), 'contact': s(x.get('contact')), 'addr': s(x.get('addr'), 100)}

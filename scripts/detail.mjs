@@ -249,7 +249,8 @@ export function cleanDetail(x) {
   const s = (v, n = 160) => typeof v === 'string' && v.trim() ? v.replace(/\s+/g, ' ').trim().slice(0, n) : null;
   const arr = (v, n) => (Array.isArray(v) ? v : []).map(t => s(t)).filter(Boolean).slice(0, n);
   const objs = (v, keys, n) => (Array.isArray(v) ? v : []).map(o => Object.fromEntries(keys.map(k => [k, s(o?.[k], 80)]))).filter(o => keys.some(k => o[k])).slice(0, n);
-  const unit = o => (o.units && /^\d+$/.test(o.units) ? { ...o, units: `${o.units}세대` } : o);
+  const unit = o => { let u = o.units; if (u && u.length > 20) u = u.match(/^\d+\s*(?:세대|호|실)/)?.[0] ?? null;   // AI 설명 글이 호수 칸에 섞이면 앞의 수만
+    return { ...o, units: u && /^\d+$/.test(u) ? `${u}세대` : u }; };
   const d = { target: s(x?.target), eligibility: arr(x?.eligibility, 8), income: s(x?.income), asset: s(x?.asset), car: s(x?.car),
     supply: objs(x?.supply, ['type', 'area', 'units', 'price', 'movein'], 10).map(unit), schedule: objs(x?.schedule, ['label', 'date'], 8), apply: s(x?.apply, 200), costs: arr(x?.costs, 6), special: arr(x?.special, 8), contact: s(x?.contact), addr: s(x?.addr, 100) };
   return d.target || d.eligibility.length ? d : null;

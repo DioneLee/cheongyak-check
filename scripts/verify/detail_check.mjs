@@ -158,7 +158,8 @@ await t('원문 해시: 조회수 줄은 빼고 · PDF 나 본문이 바뀌면 �
   gem = () => J({ ...FULL, schedule: [{ label: '청약', date: '11.9' }] }); await D.addDetails(it, { dir: sd, log: () => {} });
   const first = JSON.parse(await readFile(sd + 'youth-31.json', 'utf8'));
   await t('읽으면 원문 해시(src) 저장 · 세대 수 숫자만 오면 n세대', async () => { assert.match(first.src, /^[0-9a-f]{16}$/);
-    assert.deepEqual(D.cleanDetail({ target: 'a', supply: [{ type: 'A', units: '1' }, { type: 'B', units: '총 3세대' }] }).supply.map(x => x.units), ['1세대', '총 3세대']); });
+    assert.deepEqual(D.cleanDetail({ target: 'a', supply: [{ type: 'A', units: '1' }, { type: 'B', units: '총 3세대' }] }).supply.map(x => x.units), ['1세대', '총 3세대']);
+    assert.equal(D.cleanDetail({ target: 'a', supply: [{ type: 'A', units: '78실 facility/unit count: 78실입니다.공급호수: 78실.' }] }).supply[0].units, '78실'); });
   const OLD = { ...first, model: 'gemini-3.5-flash-lite', schedule: [{ label: '옛 일정1', date: '10.1' }, { label: '옛 일정2', date: '10.2' }, { label: '옛 일정3', date: '10.3' }], special: ['옛 특이1', '옛 특이2', '옛 특이3'] };
   await writeFile(sd + 'youth-31.json', JSON.stringify(OLD)); await D.addDetails(it, { dir: sd, log: () => {} });
   await t('원문 해시가 같으면 칸별 합치기 (옛 일정 3개 유지)', async () => { const d = JSON.parse(await readFile(sd + 'youth-31.json', 'utf8')); assert.equal(d.schedule[0].label, '옛 일정1'); assert.equal(d.special.length, 3); });

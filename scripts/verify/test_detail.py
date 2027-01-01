@@ -143,7 +143,8 @@ def test_ai_spec_json_matches_index_html():   # scripts/ai_spec.json 이 index.h
 
 def test_pure_helpers_same_as_node():   # 쪼갠 함수들 (출처 PDF 찾기 · 본문 글 · 다듬기 · 합치기 · 해시 · 스키마)
     cases = {'pt': ['<div>메뉴</div><h3>[민간임대] 개봉역 세이지움 공고</h3><p>청약신청 : 11. 9. ~ 11. 10.</p><p>다음글</p><p>x</p>', '[민간임대] 개봉역 세이지움 공고'],
-             'clean': [DET, {}, {'target': ' ', 'eligibility': 'x'}, {'supply': [{'units': '3'}, 'x', None], 'target': 'a' * 300}],
+             'clean': [DET, {}, {'target': ' ', 'eligibility': 'x'}, {'supply': [{'units': '3'}, 'x', None], 'target': 'a' * 300},
+                       {'supply': [{'units': '78실 facility/unit count: 78실입니다.'}, {'units': '설명 글만 길게 섞여 들어온 호수 칸입니다 정말로'}], 'target': 'a'}],
              'fill': ['■ 문의전화 : 02-123-4567 (평일)\n■ 청약신청 페이지 : https://naver.me/abc 바로가기', ''],
              'src': ['조회수 12\n본문 한 줄\n첨부 a.pdf\n123\n다음글 x\n뒤'], 'sh': ['https://www.i-sh.co.kr/app/skin/doc.html?fn=2026_abc&rs=/app/upload/bbs/GS0401/2026/10/html/', 'https://x/doc.html?fn=a&rs=/etc/'],
              'yv': [VIEW('Q'), '<a href="/coHouse/cmmn/file/fileDown.do?a=1">배치도.jpg</a>'], 'miss': [None, {'kind': '분양'}, {**NOTICE, 'noticeDate': '2026.12.01'}, NOTICE, BAD_NOTICE, {**NOTICE, 'types': [None]}, {**NOTICE, 'types': [{'area': 5}]}],
