@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T05:49:20+09:00",
+ "updated": "2027-01-01T11:49:21+09:00",
  "source": "마이홈포털·LH 공식 API · SH·청년안심주택 게시판 · 롯데건설 엘리스(제목·링크) · HUG 든든전세 공고문",
  "items": [
   {
@@ -4546,7 +4546,7 @@
    "closed": false,
    "danji": "20000363",
    "detail": true,
-   "dv": "1b97eef9ef",
+   "dv": "cf82009f3e",
    "ev": [
     {
      "k": "end",
@@ -4654,7 +4654,7 @@
    "closed": false,
    "danji": "20000412",
    "detail": true,
-   "dv": "dda4c90e6b",
+   "dv": "37ec98bba1",
    "ev": [
     {
      "k": "start",
@@ -4778,7 +4778,7 @@
    "closed": false,
    "danji": "",
    "detail": true,
-   "dv": "e98e09c510",
+   "dv": "1b43a2b55a",
    "ev": [
     {
      "k": "start",
@@ -4801,7 +4801,7 @@
      },
      {
       "k": "homeless",
-      "scope": "본인"
+      "scope": "세대"
      },
      {
       "k": "single"
@@ -4822,7 +4822,7 @@
       }
      }
     ],
-    "x": 2
+    "x": 1
    },
    "ty": [
     {
@@ -4839,13 +4839,13 @@
     },
     {
      "n": "개포 201호",
-     "a": 29,
+     "a": 29.08,
      "dep": 6000,
      "rent": 33.9
     }
    ],
    "st": null,
-   "lm": "2026-12-30 06:52"
+   "lm": "2027-01-01 11:52"
   },
   {
    "id": "sh-315392",
@@ -5116,7 +5116,7 @@
    "closed": false,
    "danji": "20000600",
    "detail": true,
-   "dv": "7a9fd6ddf1",
+   "dv": "c5508bacb4",
    "ev": [
     {
      "k": "start",
@@ -5158,7 +5158,7 @@
       "max": 4542
      }
     ],
-    "x": 4
+    "x": 3
    },
    "ty": [
     {
@@ -5181,7 +5181,7 @@
     "src": "name",
     "exit": "3"
    },
-   "lm": "2027-01-01 05:55"
+   "lm": "2027-01-01 11:53"
   },
   {
    "id": "youth-6962",
@@ -5199,7 +5199,7 @@
    "closed": false,
    "danji": "20000525",
    "detail": true,
-   "dv": "0d958abbbd",
+   "dv": "ea9db958a5",
    "ev": [
     {
      "k": "start",
@@ -5288,7 +5288,7 @@
    "closed": false,
    "danji": "20000359",
    "detail": true,
-   "dv": "4c0e9f0d56",
+   "dv": "a84afeab70",
    "ev": [
     {
      "k": "start",
@@ -5413,7 +5413,7 @@
    "closed": false,
    "danji": "20000607",
    "detail": true,
-   "dv": "348357f1b6",
+   "dv": "f12df369ab",
    "ev": [
     {
      "k": "start",
@@ -5495,7 +5495,7 @@
    "closed": false,
    "danji": "20000611",
    "detail": true,
-   "dv": "3bc498f53d",
+   "dv": "e175f32c5e",
    "ev": [
     {
      "k": "start",
@@ -5815,7 +5815,7 @@
    "closed": false,
    "danji": "20000606",
    "detail": true,
-   "dv": "c1cc13ab5b",
+   "dv": "33da346970",
    "ev": [
     {
      "k": "start",
@@ -5946,7 +5946,7 @@
    "closed": false,
    "danji": "20000586",
    "detail": true,
-   "dv": "ccbe9a97ac",
+   "dv": "a41ab60a8d",
    "ev": [
     {
      "k": "start",
@@ -6870,7 +6870,7 @@
    "closed": false,
    "danji": "",
    "detail": true,
-   "dv": "881d794a54",
+   "dv": "8a302cadc0",
    "ev": [
     {
      "k": "start",
@@ -7028,7 +7028,7 @@
    "closed": false,
    "danji": "",
    "detail": true,
-   "dv": "8d84402b2b",
+   "dv": "d0063e6d49",
    "ev": [
     {
      "k": "start",
