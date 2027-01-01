@@ -1,11 +1,13 @@
 # 공고 상세 검사 (인터넷·진짜 키 없이 · 임시 폴더에만 씀): python -m pytest scripts/verify/test_detail.py -q
-# 저장소의 feed/detail(실제 상세 43건·_quota·_fail)을 임시 폴더에 복사하고, 게시판·PDF·Gemini·Claude 응답을 정해 둔 가짜 세상에서
+# 고정 자료 fixtures/detail(2026-12-11 의 실제 상세 43건·_quota·_fail·공고 목록)을 임시 폴더에 복사하고, 게시판·PDF·Gemini·Claude 응답을 정해 둔 가짜 세상에서
 # Node 판(detail.mjs addDetails)과 Python 판(detail.py add_details)을 같은 시각으로 돌려 비교:
+# 지금 feed/ 는 읽지 않는다: 매일 바뀌어서 아래 검사가 기대하는 상황(새 공고·다시 읽기)이 사라지면 코드가 그대로여도 실패했음
 #   상세 파일 전부 · _quota.json · _fail.json · _compare.jsonl · 미룸.md · 로그 · 돌려준 값 · 요청 순서 · Claude 요청 본문
 # Gemini·Claude 는 실제로 부르지 않음 (가짜 응답) · Node 판을 지우면 이 비교도 지운다
 import base64, hashlib, json, os, shutil, subprocess, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'scripts'))
+FIX = Path(__file__).resolve().parent / 'fixtures/detail'   # 검사 입력 (NOW 와 같은 날의 것) · 손으로 고치거나 새 피드로 덮지 않는다
 ENV = {'GEMINI_API_KEY': 'TESTGEMINIKEY-only', 'DETAIL_TEST': '1', 'DETAIL_RETRY_MS': '0', 'DETAIL_GAP_PRIMARY_MS': '0', 'DETAIL_GAP_LITE_MS': '0', 'SCRAPE_GAP_MS': '0', 'GEO_GAP_MS': '0'}
 os.environ.update(ENV); os.environ.pop('GITHUB_ACTIONS', None); os.environ.pop('DETAIL_ALLOW_REAL', None); os.environ.pop('ANTHROPIC_API_KEY', None)
 import httpx, net, detail as D
@@ -84,7 +86,7 @@ def run_py(items, dir_, w, basics, defer_log, monkeypatch):
     return {'ret': ret, 'logs': logs, 'calls': calls, 'claude': claude, 'items': [[i['id'], i['detail'], i['dv']] for i in items]}
 
 def scenario(tmp_path, monkeypatch, name, gem, cla, claude_key=None, quota=None, notice='1'):
-    base = json.loads((ROOT / 'feed/notices.json').read_text('utf-8'))['items']
+    base = json.loads((FIX / 'feed/notices.json').read_text('utf-8'))['items']
     items = [{k: i[k] for k in ('id', 'title', 'url', 'to', 'region', 'kind') if k in i} for i in base]
     items += [{'id': 'youth-990001', 'title': '[공공임대] 새 공고 하나', 'url': 'https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=990001&menuNo=400008', 'to': '2026-12-13'},
               {'id': 'youth-990002', 'title': '[민간임대] 새 공고 둘', 'url': 'https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=990002&menuNo=400008', 'to': '2026-12-30'},
@@ -94,7 +96,7 @@ def scenario(tmp_path, monkeypatch, name, gem, cla, claude_key=None, quota=None,
     w = world(items, gem, cla); out = {}
     for lang in ('node', 'py'):
         r = tmp_path / name / lang; d = r / 'feed/detail'
-        shutil.copytree(ROOT / 'feed/detail', d, ignore=shutil.ignore_patterns('*.DOCX', '*.docx'))
+        shutil.copytree(FIX / 'feed/detail', d, ignore=shutil.ignore_patterns('*.DOCX', '*.docx'))
         f = json.loads((d / '_fail.json').read_text('utf-8')); f['youth-gone1'] = {'n': 0, 'defer': 2, 'deferWhy': '503 붐빔', 'deferAt': '2026-12-01 10:00', 'title': '사라진 공고', 'to': '2026-12-02'}
         (d / '_fail.json').write_text(json.dumps(f, ensure_ascii=False), 'utf-8'); (d / 'youth-gone1.json').write_text('{"id":"youth-gone1","v":5,"model":"gemini-3.6-flash","target":"x"}', 'utf-8')
         if quota is not None: (d / '_quota.json').write_text(json.dumps(quota), 'utf-8')
