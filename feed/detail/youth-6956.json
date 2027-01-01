@@ -93,5 +93,141 @@
   "n": 2,
   "why": "연결 실패 (ECONNRESET)",
   "at": "2027-01-01 17:53"
- }
+ },
+ "notice": {
+  "kind": "임대",
+  "name": "세이지움 상봉 청년안심주택 예비입주자 모집공고",
+  "noticeDate": "2026-12-31",
+  "incomeBase": [
+   381.3,
+   586.6,
+   816.8,
+   880.2,
+   932.7
+  ],
+  "rules": {
+   "newlywed": {
+    "general": {
+     "age": [
+      19,
+      39
+     ],
+     "asset": null,
+     "car": 4542,
+     "homeless": "세대",
+     "incomeMax": null,
+     "incomeRanks": [],
+     "marriageDays": 2555,
+     "preMarried": true,
+     "single": false
+    },
+    "special": {
+     "age": [
+      19,
+      39
+     ],
+     "asset": null,
+     "car": 4542,
+     "homeless": "세대",
+     "incomeMax": 120,
+     "incomeRanks": [
+      100,
+      110,
+      120
+     ],
+     "marriageDays": 2555,
+     "preMarried": true,
+     "single": false
+    }
+   },
+   "youth": null
+  },
+  "types": [
+   {
+    "area": 48.99,
+    "fee": 103,
+    "id": "62",
+    "prices": {
+     "general": [
+      [
+       7000,
+       103
+      ],
+      [
+       10500,
+       90
+      ],
+      [
+       14100,
+       77
+      ]
+     ],
+     "special": [
+      [
+       7000,
+       103
+      ],
+      [
+       10500,
+       90
+      ],
+      [
+       14100,
+       77
+      ]
+     ]
+    },
+    "rooms": 2,
+    "tier": "newlywed",
+    "units": {
+     "general": null,
+     "special": null
+    }
+   }
+  ],
+  "addr": "서울특별시 중랑구 상봉동 503",
+  "cite": {
+   "rules": "3"
+  },
+  "city": "서울",
+  "contractPct": 10,
+  "id": "seizium-sb-2026",
+  "incomeExtra": 57.9,
+  "notes": [
+   "보증금 비율은 20%, 30%, 40% 단위로 전환 가능",
+   "계약 이후 임대보증금 비율 변경 불가"
+  ],
+  "parking": null,
+  "ratios": [
+   20,
+   30,
+   40
+  ],
+  "region": "중랑구",
+  "schedule": [
+   {
+    "from": "2026-12-31",
+    "key": "notice",
+    "label": "모집공고",
+    "to": "2026-12-31"
+   },
+   {
+    "from": "2027-01-04",
+    "key": "apply",
+    "label": "청약신청",
+    "to": "2027-01-07"
+   },
+   {
+    "from": "2027-01-11",
+    "key": "winner",
+    "label": "서류심사 대상자 발표",
+    "to": "2027-01-11"
+   }
+  ],
+  "short": "세이지움 상봉",
+  "station": "상봉역",
+  "summary": "상봉역 세이지움 상봉 청년안심주택 공공지원민간임대 예비입주자 모집",
+  "url": "https://seizium-sb.com"
+ },
+ "noticeModel": "gemini-3.5-flash-lite"
 }

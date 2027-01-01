@@ -93,5 +93,146 @@
    "n": 0,
    "s": "2027-01-07||17:00"
   }
- }
+ },
+ "notice": {
+  "kind": "임대",
+  "name": "미아 헤리츠타워 예비입주자 모집공고",
+  "noticeDate": "2026-12-31",
+  "incomeBase": [
+   381.3,
+   586.6,
+   816.8,
+   880.2,
+   932.7
+  ],
+  "rules": {
+   "newlywed": {
+    "special": {
+     "age": [
+      19,
+      39
+     ],
+     "asset": null,
+     "car": 4542,
+     "homeless": "세대",
+     "incomeMax": null,
+     "incomeRanks": [],
+     "marriageDays": 2555,
+     "preMarried": true,
+     "single": false
+    }
+   },
+   "youth": {
+    "special": {
+     "age": [
+      19,
+      39
+     ],
+     "asset": null,
+     "car": 4542,
+     "homeless": "본인",
+     "incomeMax": null,
+     "incomeRanks": [],
+     "marriageDays": null,
+     "preMarried": false,
+     "single": true
+    }
+   }
+  },
+  "types": [
+   {
+    "area": 36.93,
+    "fee": null,
+    "id": "36",
+    "prices": {
+     "special": [
+      [
+       20400,
+       81
+      ],
+      [
+       24500,
+       65
+      ],
+      [
+       28600,
+       48
+      ]
+     ]
+    },
+    "rooms": null,
+    "tier": "youth",
+    "units": {
+     "special": null
+    }
+   },
+   {
+    "area": 59.88,
+    "fee": null,
+    "id": "59",
+    "prices": {
+     "special": [
+      [
+       29400,
+       117
+      ],
+      [
+       35300,
+       94
+      ],
+      [
+       41200,
+       70
+      ]
+     ]
+    },
+    "rooms": null,
+    "tier": "newlywed",
+    "units": {
+     "special": null
+    }
+   }
+  ],
+  "addr": "서울특별시 성북구 월계로 38",
+  "city": "서울",
+  "contractPct": 10,
+  "id": "mia-heritz-2026",
+  "incomeExtra": 57.9,
+  "notes": [
+   "임대보증금 보증보험 전호실 전부보증 상품 가입 완료",
+   "청약신청은 네이버폼을 이용하므로 네이버 청약 아이디 소유자와 청약 신청자 동일해야 함"
+  ],
+  "parking": null,
+  "ratios": [
+   50,
+   60,
+   70
+  ],
+  "region": "성북구",
+  "schedule": [
+   {
+    "from": "2026-12-31",
+    "key": "notice",
+    "label": "입주자 모집공고",
+    "to": "2026-12-31"
+   },
+   {
+    "from": "2027-01-04",
+    "key": "apply",
+    "label": "청약 신청",
+    "to": "2027-01-06"
+   },
+   {
+    "from": "2027-01-07",
+    "key": "winner",
+    "label": "서류심사 대상자 발표",
+    "to": "2027-01-07"
+   }
+  ],
+  "short": "미아 헤리츠타워",
+  "station": "미아사거리역",
+  "summary": "미아사거리역 청년안심주택 헤리츠타워 예비입주자 모집공고",
+  "url": "https://Heritz-Tower.com"
+ },
+ "noticeModel": "gemini-3.5-flash-lite"
 }

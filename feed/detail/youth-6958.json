@@ -147,5 +147,143 @@
    "n": 0,
    "s": "2027-01-18|2027-01-25|"
   }
- }
+ },
+ "notice": {
+  "kind": "임대",
+  "name": "강변 스카이타워 입주자 추가 모집공고",
+  "noticeDate": "2026-12-31",
+  "incomeBase": [
+   381.3,
+   586.6,
+   816.8,
+   880.2,
+   932.7
+  ],
+  "rules": {
+   "newlywed": null,
+   "youth": {
+    "general": {
+     "age": [
+      19,
+      39
+     ],
+     "asset": null,
+     "car": 4542,
+     "homeless": "세대",
+     "incomeMax": null,
+     "incomeRanks": [],
+     "marriageDays": null,
+     "preMarried": false,
+     "single": true
+    },
+    "special": null
+   }
+  },
+  "types": [
+   {
+    "area": 36.76,
+    "fee": 66,
+    "id": "36A",
+    "prices": {
+     "general": [
+      [
+       11800,
+       66
+      ],
+      [
+       14700,
+       55
+      ],
+      [
+       17700,
+       45
+      ]
+     ],
+     "special": []
+    },
+    "rooms": 2,
+    "tier": "youth",
+    "units": {
+     "general": 6,
+     "special": null
+    }
+   },
+   {
+    "area": 39.57,
+    "fee": 69,
+    "id": "39",
+    "prices": {
+     "general": [
+      [
+       12400,
+       69
+      ],
+      [
+       15500,
+       58
+      ],
+      [
+       18600,
+       47
+      ]
+     ],
+     "special": []
+    },
+    "rooms": 2,
+    "tier": "youth",
+    "units": {
+     "general": 2,
+     "special": null
+    }
+   }
+  ],
+  "addr": "서울특별시 광진구 강변역로 10",
+  "cite": null,
+  "city": "서울",
+  "contractPct": 10,
+  "id": "gangbyeon-skytower-2026",
+  "incomeExtra": 57.9,
+  "notes": [
+   "금번 모집공고 호실들은 임대보증금 보증보험 전부보증에 가입되어 있습니다.",
+   "청년안심주택에서 반려동물과 공동거주가 가능합니다."
+  ],
+  "parking": null,
+  "ratios": [
+   40,
+   50,
+   60
+  ],
+  "region": "광진구",
+  "schedule": [
+   {
+    "from": "2027-01-05",
+    "key": "apply",
+    "label": "청약 접수",
+    "to": "2027-01-07"
+   },
+   {
+    "from": "2027-01-11",
+    "key": "winner",
+    "label": "서류심사 대상자 발표",
+    "to": "2027-01-11"
+   },
+   {
+    "from": "2027-01-12",
+    "key": "document",
+    "label": "당첨자 서류 사본 제출",
+    "to": "2027-01-15"
+   },
+   {
+    "from": "2027-01-18",
+    "key": "contract",
+    "label": "계약체결 및 원본서류제출",
+    "to": "2027-01-25"
+   }
+  ],
+  "short": "강변 스카이타워",
+  "station": "강변역, 구의역",
+  "summary": "강변역 청년안심주택 강변 스카이타워 입주자 추가 모집",
+  "url": "https://www.gangbyeonskytower.co.kr"
+ },
+ "noticeModel": "gemini-3.5-flash-lite"
 }
