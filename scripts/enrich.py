@@ -135,7 +135,7 @@ def crits_of(detail):
     as_l = [l for l in lines if re.search('자산', l)]; ast = ' '.join(x for x in [detail.get('asset'), *as_l] if truthy(x))
     if ast:
         by = {}
-        for seg in re.split(r',\s+|[/·;]|\s(?=신혼|청년|\(예비\))', ast):
+        for seg in re.split(r',\s+|[/·;]|\s(?=신혼|청년|\(예비\))|\((?=신혼|청년)', ast):
             v = first_money(seg)
             if not v: continue
             by.setdefault('youth' if re.search('청년', seg) else 'newlywed' if re.search('신혼', seg) else 'all', v)

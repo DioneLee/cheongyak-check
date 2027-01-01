@@ -90,7 +90,7 @@ export function critsOf(detail) {
   const carTx = [detail.car, ...lines.filter(l => /자동차/.test(l))].filter(Boolean).join(' '); if (carTx) { const v = firstMoney(carTx);
     if (v) c.push({ k: 'car', max: v, ...(COND.test(carTx) ? { cond: true } : {}) }); lines.filter(l => /자동차/.test(l)).forEach(l => used.add(l)); }
   const asTx = [detail.asset, ...lines.filter(l => /자산/.test(l))].filter(Boolean).join(' '); if (asTx) {
-    const by = {}; for (const seg of asTx.split(/,\s+|[/·;]|\s(?=신혼|청년|\(예비\))/)) { const v = firstMoney(seg); if (!v) continue; if (/청년/.test(seg)) by.youth ??= v; else if (/신혼/.test(seg)) by.newlywed ??= v; else by.all ??= v; }
+    const by = {}; for (const seg of asTx.split(/,\s+|[/·;]|\s(?=신혼|청년|\(예비\))|\((?=신혼|청년)/)) { const v = firstMoney(seg); if (!v) continue; if (/청년/.test(seg)) by.youth ??= v; else if (/신혼/.test(seg)) by.newlywed ??= v; else by.all ??= v; }
     if (Object.keys(by).length) c.push({ k: 'asset', ...(by.youth || by.newlywed ? { by } : { max: by.all }), ...(COND.test(asTx) ? { cond: true } : {}) }); lines.filter(l => /자산/.test(l)).forEach(l => used.add(l)); }
   const inTx = [detail.income, ...lines.filter(l => /소득/.test(l))].filter(Boolean).join(' '); if (inTx && /소득/.test(inTx) && !/소득\s*(?:기준|요건)\s*없음/.test(inTx.replace(/특별공급[^/]*/, ''))) {
     const pcts = [...inTx.matchAll(/(\d{2,3})\s*%/g)].map(m => +m[1]).filter(p => p >= 30 && p <= 200), amt = {};

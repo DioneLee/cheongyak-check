@@ -144,4 +144,6 @@ await t('역 이름·거리 문구 읽기: 출구 · 도보 · 직선거리 · (
 await t('요약 기준: 주거약자형만의 나이는 모두의 나이로 읽지 않음', async () => { const g = l => E.critsOf({ eligibility: l }).c.filter(x => x.k === 'age');
   assert.deepEqual(g(['만 65세 이상 고령자 또는 장애인']), [{ k: 'age', min: 65, max: null }]);
   assert.deepEqual(g(['무주택', '주거약자형은 고령자(만 65세 이상)·장애인 추가 자격 필요']), []); assert.deepEqual(g(['만 19세 이상 만 39세 이하', '주거약자형은 만 65세 이상']), [{ k: 'age', min: 19, max: 39 }]); });
+await t('요약 기준: 괄호 안 신혼부부 자산 금액을 청년 3순위 금액으로 읽지 않음 (sh-315784)', async () => {
+  assert.deepEqual(E.critsOf({ asset: '2순위 총자산 34,500만원 이하, 3순위 총자산 25,100만원 이하 (신혼부부Ⅰ 34,500만원 이하, 신혼부부Ⅱ 36,200만원 이하)' }).c.find(c => c.k === 'asset').by, { all: 34500, newlywed: 34500 }); });
 console.log(`${ok}개 모두 OK`);
