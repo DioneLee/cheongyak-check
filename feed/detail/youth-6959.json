@@ -257,8 +257,8 @@
  "noticeModel": "gemini-3.5-flash-lite",
  "noticeIncome": "2025년도 도시근로자 월평균소득 (2026년 적용, LH청약플러스)",
  "defer": {
-  "n": 4,
+  "n": 5,
   "why": "연결 실패 (ECONNRESET)",
-  "at": "2027-01-02 18:51"
+  "at": "2027-01-03 00:51"
  }
 }
