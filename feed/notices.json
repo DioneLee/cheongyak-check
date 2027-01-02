@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T17:49:13+09:00",
+ "updated": "2027-01-02T18:49:17+09:00",
  "source": "마이홈포털·LH 공식 API · SH·청년안심주택 게시판 · 롯데건설 엘리스(제목·링크) · HUG 든든전세 공고문",
  "items": [
   {
@@ -1696,15 +1696,15 @@
    "lm": ""
   },
   {
-   "id": "lh-2015122300021156",
+   "id": "lh-2015122300021157",
    "org": "LH",
-   "title": "[서울지역본부] 26년 4차 신혼·신생아 매입임대Ⅰ 예비입주자 모집공고",
+   "title": "[서울지역본부] 26년 4차 신혼·신생아매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
    "region": "서울",
    "kind": "매입임대",
    "posted": "2026-12-03",
    "from": "",
    "to": "2026-12-16",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021156&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021157&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
    "time": "",
    "startOnly": false,
    "direct": false,
@@ -1725,15 +1725,15 @@
    "lm": ""
   },
   {
-   "id": "lh-2015122300021157",
+   "id": "lh-2015122300021156",
    "org": "LH",
-   "title": "[서울지역본부] 26년 4차 신혼·신생아매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
+   "title": "[서울지역본부] 26년 4차 신혼·신생아 매입임대Ⅰ 예비입주자 모집공고",
    "region": "서울",
    "kind": "매입임대",
    "posted": "2026-12-03",
    "from": "",
    "to": "2026-12-16",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021157&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021156&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
    "time": "",
    "startOnly": false,
    "direct": false,
@@ -4546,7 +4546,7 @@
    "closed": false,
    "danji": "20000363",
    "detail": true,
-   "dv": "57df6b2824",
+   "dv": "7dfe0bae8e",
    "ev": [
     {
      "k": "end",
@@ -4654,7 +4654,7 @@
    "closed": false,
    "danji": "20000412",
    "detail": true,
-   "dv": "e08df09d23",
+   "dv": "030c2b92ee",
    "ev": [
     {
      "k": "start",
@@ -4778,7 +4778,7 @@
    "closed": false,
    "danji": "",
    "detail": true,
-   "dv": "b66e0107d0",
+   "dv": "8da99850f4",
    "ev": [
     {
      "k": "start",
@@ -5116,7 +5116,7 @@
    "closed": false,
    "danji": "20000600",
    "detail": true,
-   "dv": "88be92ba78",
+   "dv": "72f337b387",
    "ev": [
     {
      "k": "start",
@@ -5199,7 +5199,7 @@
    "closed": false,
    "danji": "20000525",
    "detail": true,
-   "dv": "7968a7b0a6",
+   "dv": "7a5264ee85",
    "ev": [
     {
      "k": "start",
@@ -5270,7 +5270,7 @@
     "src": "name",
     "exit": "3"
    },
-   "lm": "2027-01-01 23:57"
+   "lm": "2027-01-02 18:57"
   },
   {
    "id": "youth-6961",
@@ -5288,7 +5288,7 @@
    "closed": false,
    "danji": "20000359",
    "detail": true,
-   "dv": "011e4a4f4d",
+   "dv": "4d1c8858c6",
    "ev": [
     {
      "k": "start",
@@ -5354,7 +5354,7 @@
       "cond": true
      }
     ],
-    "x": 2
+    "x": 3
    },
    "ty": [
     {
@@ -5395,7 +5395,7 @@
     "src": "name",
     "exit": "3"
    },
-   "lm": "2027-01-02 17:53"
+   "lm": "2027-01-02 18:59"
   },
   {
    "id": "youth-6960",
@@ -5413,7 +5413,7 @@
    "closed": false,
    "danji": "20000607",
    "detail": true,
-   "dv": "73f5c4a65d",
+   "dv": "642fea2745",
    "ev": [
     {
      "k": "start",
@@ -5462,13 +5462,13 @@
      "n": "36TYPE",
      "a": 36.93,
      "dep": 20400,
-     "rent": 81
+     "rent": 48
     },
     {
      "n": "59TYPE",
      "a": 59.88,
      "dep": 29400,
-     "rent": 117
+     "rent": 70
     }
    ],
    "st": {
@@ -5477,7 +5477,7 @@
     "w": null,
     "src": "name"
    },
-   "lm": "2027-01-01 17:52"
+   "lm": "2027-01-02 18:59"
   },
   {
    "id": "youth-6957",
@@ -5495,7 +5495,7 @@
    "closed": false,
    "danji": "20000611",
    "detail": true,
-   "dv": "6fe6fc057c",
+   "dv": "4ceeda85ff",
    "ev": [
     {
      "k": "start",
@@ -5815,7 +5815,7 @@
    "closed": false,
    "danji": "20000606",
    "detail": true,
-   "dv": "eecc65cd79",
+   "dv": "2bace59507",
    "ev": [
     {
      "k": "start",
@@ -5946,7 +5946,7 @@
    "closed": false,
    "danji": "20000586",
    "detail": true,
-   "dv": "6ace030032",
+   "dv": "475bd21f5a",
    "ev": [
     {
      "k": "start",
@@ -6870,7 +6870,7 @@
    "closed": false,
    "danji": "",
    "detail": true,
-   "dv": "e77d8e509f",
+   "dv": "0292690c6a",
    "ev": [
     {
      "k": "start",
@@ -6973,50 +6973,50 @@
      "rent": 16.2
     },
     {
-     "n": "이.서 18B",
-     "a": 18.97,
-     "dep": 3855,
-     "rent": 17
-    },
-    {
-     "n": "이.서 19",
-     "a": 19.12,
-     "dep": 3885,
-     "rent": 17.2
-    },
-    {
-     "n": "이.서 42",
-     "a": 42.57,
-     "dep": 8010,
-     "rent": 35.4
-    },
-    {
-     "n": "이.서 49",
-     "a": 49.72,
-     "dep": 9165,
-     "rent": 40.5
-    },
-    {
      "n": "센트레빌 웨스트온 19A",
      "a": 19.33,
      "dep": 2955,
      "rent": 13.1
     },
     {
-     "n": "센트레빌 웨스트온 19B",
-     "a": 19.78,
-     "dep": 3030,
-     "rent": 13.4
+     "n": "더청아진 18",
+     "a": 18.22,
+     "dep": 3480,
+     "rent": 15.4
     },
     {
-     "n": "센트레빌 웨스트온 21",
-     "a": 21.21,
-     "dep": 3285,
-     "rent": 14.5
+     "n": "상봉생활 20",
+     "a": 20.2,
+     "dep": 3345,
+     "rent": 14.8
+    },
+    {
+     "n": "한강더퍼스트타워 18",
+     "a": 18.01,
+     "dep": 3615,
+     "rent": 16
+    },
+    {
+     "n": "송파해링턴타워 18A",
+     "a": 18.01,
+     "dep": 4290,
+     "rent": 18.9
+    },
+    {
+     "n": "맹그로브 창천 23A",
+     "a": 23.2,
+     "dep": 4740,
+     "rent": 20.9
+    },
+    {
+     "n": "리마크빌 마포 25",
+     "a": 25.35,
+     "dep": 5145,
+     "rent": 22.7
     }
    ],
    "st": null,
-   "lm": "2027-01-02 17:57"
+   "lm": "2027-01-02 19:02"
   },
   {
    "id": "sh-315784",
@@ -7034,7 +7034,7 @@
    "closed": false,
    "danji": "",
    "detail": true,
-   "dv": "52aa1be104",
+   "dv": "004bf1d9ab",
    "ev": [
     {
      "k": "start",
